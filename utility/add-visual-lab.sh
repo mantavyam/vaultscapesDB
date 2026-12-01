@@ -26,8 +26,6 @@ rm -rf "$TMP"
 COUNT=$(find "$DEST" -name 'p*.html' | wc -l | tr -d ' ')
 [[ "$COUNT" -gt 0 ]] || { echo "No .html files found in $ZIP" >&2; exit 1; }
 
-# Subject page shell (rendered from subjects.json), cloned from CSE723.
-sed "s/data-subject=\"CSE723\"/data-subject=\"$CODE\"/" "$SITE/cse723/index.html" > "$DEST/index.html.tmp" && mv "$DEST/index.html.tmp" "$DEST/index.html"
 
 # Upsert the subject in subjects.json. Lab id = filename prefix before "_", title = <title> minus id/"Lab".
 python3 -I - "$SITE/assets/subjects.json" "$DEST" "$CODE" "$NAME" "$SEM" <<'PY'
@@ -49,4 +47,5 @@ json.dump(data, open(manifest, "w", encoding="utf-8"), indent=2, ensure_ascii=Fa
 print(f"{code}: {len(labs)} labs registered")
 PY
 
-echo "Done. Optional: add \"groups\" for $CODE in visual-labs/assets/subjects.json, then commit and push to main."
+python3 "$REPO/utility/build-visual-labs.py"
+echo "Done. Optional: add \"groups\" for $CODE in visual-labs/assets/subjects.json and re-run utility/build-visual-labs.py. Then commit and push to main."

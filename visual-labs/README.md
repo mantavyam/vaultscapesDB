@@ -20,4 +20,6 @@ and registers the labs in `assets/subjects.json`. Optionally add `groups` for th
 - `index.html` — subject list
 - `<code>/index.html` — lab list for a subject
 - `<code>/pNN-lab-name.html` — the lab pages (lowercase kebab-case)
-- `assets/` — shared CSS/JS and `subjects.json`
+- `assets/` — shared CSS and `subjects.json`
+
+Index pages are static HTML generated from `subjects.json` by `utility/build-visual-labs.py`. Re-run it after editing the JSON.

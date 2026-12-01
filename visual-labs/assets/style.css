@@ -1,8 +1,8 @@
 /* Swiss editorial, International Klein Blue. Tokens match the lab pages. */
-:root{color-scheme:light dark;
---paper:light-dark(#fafaf8,#0a0a0a);--ink:light-dark(#0a0a0a,#fafaf8);
---rule:light-dark(#d4d4d2,#333331);--muted:light-dark(#737373,#8c8c8a);
---accent:light-dark(#002FA7,#2B59FF);--on:#fff;
+:root{color-scheme:light;
+--paper:#fafaf8;--ink:#0a0a0a;
+--rule:#d4d4d2;--muted:#737373;
+--accent:#002FA7;--on:#fff;
 --sans:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
 --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
 --ease:cubic-bezier(.2,0,.38,.9)}
