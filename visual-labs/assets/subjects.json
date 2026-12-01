@@ -1,0 +1,208 @@
+{
+  "subjects": [
+    {
+      "code": "CSE723",
+      "name": "Visual Labs: Algorithms, Operating Systems & DBMS",
+      "semester": "Sem 7",
+      "groups": [
+        {
+          "title": "Design & Analysis of Algorithms",
+          "labs": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P06",
+            "P07",
+            "P08",
+            "P09",
+            "P10",
+            "P11",
+            "P12",
+            "P13",
+            "P14"
+          ]
+        },
+        {
+          "title": "Operating Systems",
+          "labs": [
+            "P15",
+            "P16",
+            "P17",
+            "P18",
+            "P19",
+            "P20"
+          ]
+        },
+        {
+          "title": "Database Management Systems",
+          "labs": [
+            "P21",
+            "P22",
+            "P23",
+            "P24",
+            "P25",
+            "P26",
+            "P27",
+            "P28",
+            "P29",
+            "P30"
+          ]
+        }
+      ],
+      "labs": [
+        {
+          "id": "P01",
+          "title": "Binary Search",
+          "file": "p01-binary-search.html"
+        },
+        {
+          "id": "P02",
+          "title": "Linear Search",
+          "file": "p02-linear-search.html"
+        },
+        {
+          "id": "P03",
+          "title": "Max and Min",
+          "file": "p03-max-and-min.html"
+        },
+        {
+          "id": "P04",
+          "title": "Merge Sort",
+          "file": "p04-merge-sort.html"
+        },
+        {
+          "id": "P05",
+          "title": "Quick Sort",
+          "file": "p05-quick-sort.html"
+        },
+        {
+          "id": "P06",
+          "title": "DFS Reachability",
+          "file": "p06-dfs-reachability.html"
+        },
+        {
+          "id": "P07",
+          "title": "BFS Reachability",
+          "file": "p07-bfs-reachability.html"
+        },
+        {
+          "id": "P08",
+          "title": "0/1 Knapsack",
+          "file": "p08-0-1-knapsack.html"
+        },
+        {
+          "id": "P09",
+          "title": "Floyd Warshall",
+          "file": "p09-floyd-warshall.html"
+        },
+        {
+          "id": "P10",
+          "title": "Binomial Coefficient",
+          "file": "p10-binomial-coefficient.html"
+        },
+        {
+          "id": "P11",
+          "title": "Dijkstra",
+          "file": "p11-dijkstra.html"
+        },
+        {
+          "id": "P12",
+          "title": "Prim MST",
+          "file": "p12-prim-mst.html"
+        },
+        {
+          "id": "P13",
+          "title": "Kruskal MST",
+          "file": "p13-kruskal-mst.html"
+        },
+        {
+          "id": "P14",
+          "title": "N-Queens",
+          "file": "p14-n-queens.html"
+        },
+        {
+          "id": "P15",
+          "title": "CPU Scheduling",
+          "file": "p15-cpu-scheduling.html"
+        },
+        {
+          "id": "P16",
+          "title": "Contiguous Memory Allocation",
+          "file": "p16-contiguous-memory-allocation.html"
+        },
+        {
+          "id": "P17",
+          "title": "Banker's Algorithm",
+          "file": "p17-bankers-algorithm.html"
+        },
+        {
+          "id": "P18",
+          "title": "Page Replacement",
+          "file": "p18-page-replacement.html"
+        },
+        {
+          "id": "P19",
+          "title": "Producer Consumer",
+          "file": "p19-producer-consumer.html"
+        },
+        {
+          "id": "P20",
+          "title": "Dining Philosophers",
+          "file": "p20-dining-philosophers.html"
+        },
+        {
+          "id": "P21",
+          "title": "DDL and DML",
+          "file": "p21-ddl-and-dml.html"
+        },
+        {
+          "id": "P22",
+          "title": "Constraints and Normalization",
+          "file": "p22-constraints-and-normalization.html"
+        },
+        {
+          "id": "P23",
+          "title": "Aggregate Functions",
+          "file": "p23-aggregate-functions.html"
+        },
+        {
+          "id": "P24",
+          "title": "SQL Joins",
+          "file": "p24-sql-joins.html"
+        },
+        {
+          "id": "P25",
+          "title": "SQL Views",
+          "file": "p25-sql-views.html"
+        },
+        {
+          "id": "P26",
+          "title": "SQL Indexes",
+          "file": "p26-sql-indexes.html"
+        },
+        {
+          "id": "P27",
+          "title": "PL/SQL Procedure",
+          "file": "p27-pl-sql-procedure.html"
+        },
+        {
+          "id": "P28",
+          "title": "PL/SQL Exception Handling",
+          "file": "p28-pl-sql-exceptions.html"
+        },
+        {
+          "id": "P29",
+          "title": "PL/SQL Triggers",
+          "file": "p29-pl-sql-triggers.html"
+        },
+        {
+          "id": "P30",
+          "title": "PL/SQL Cursors",
+          "file": "p30-pl-sql-cursors.html"
+        }
+      ]
+    }
+  ]
+}
