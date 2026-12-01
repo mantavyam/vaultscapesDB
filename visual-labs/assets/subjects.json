@@ -55,152 +55,152 @@
         {
           "id": "P01",
           "title": "Binary Search",
-          "file": "P01_Binary_Search.html"
+          "file": "p01-binary-search.html"
         },
         {
           "id": "P02",
           "title": "Linear Search",
-          "file": "P02_Linear_Search.html"
+          "file": "p02-linear-search.html"
         },
         {
           "id": "P03",
           "title": "Max and Min",
-          "file": "P03_Max_and_Min.html"
+          "file": "p03-max-and-min.html"
         },
         {
           "id": "P04",
           "title": "Merge Sort",
-          "file": "P04_Merge_Sort.html"
+          "file": "p04-merge-sort.html"
         },
         {
           "id": "P05",
           "title": "Quick Sort",
-          "file": "P05_Quick_Sort.html"
+          "file": "p05-quick-sort.html"
         },
         {
           "id": "P06",
           "title": "DFS Reachability",
-          "file": "P06_DFS_Reachability.html"
+          "file": "p06-dfs-reachability.html"
         },
         {
           "id": "P07",
           "title": "BFS Reachability",
-          "file": "P07_BFS_Reachability.html"
+          "file": "p07-bfs-reachability.html"
         },
         {
           "id": "P08",
           "title": "0/1 Knapsack",
-          "file": "P08_0_1_Knapsack.html"
+          "file": "p08-0-1-knapsack.html"
         },
         {
           "id": "P09",
           "title": "Floyd Warshall",
-          "file": "P09_Floyd_Warshall.html"
+          "file": "p09-floyd-warshall.html"
         },
         {
           "id": "P10",
           "title": "Binomial Coefficient",
-          "file": "P10_Binomial_Coefficient.html"
+          "file": "p10-binomial-coefficient.html"
         },
         {
           "id": "P11",
           "title": "Dijkstra",
-          "file": "P11_Dijkstra.html"
+          "file": "p11-dijkstra.html"
         },
         {
           "id": "P12",
           "title": "Prim MST",
-          "file": "P12_Prim_MST.html"
+          "file": "p12-prim-mst.html"
         },
         {
           "id": "P13",
           "title": "Kruskal MST",
-          "file": "P13_Kruskal_MST.html"
+          "file": "p13-kruskal-mst.html"
         },
         {
           "id": "P14",
           "title": "N-Queens",
-          "file": "P14_N_Queens.html"
+          "file": "p14-n-queens.html"
         },
         {
           "id": "P15",
           "title": "CPU Scheduling",
-          "file": "P15_CPU_Scheduling.html"
+          "file": "p15-cpu-scheduling.html"
         },
         {
           "id": "P16",
           "title": "Contiguous Memory Allocation",
-          "file": "P16_Contiguous_Memory_Allocation.html"
+          "file": "p16-contiguous-memory-allocation.html"
         },
         {
           "id": "P17",
           "title": "Banker's Algorithm",
-          "file": "P17_Banker_s_Algorithm.html"
+          "file": "p17-bankers-algorithm.html"
         },
         {
           "id": "P18",
           "title": "Page Replacement",
-          "file": "P18_Page_Replacement.html"
+          "file": "p18-page-replacement.html"
         },
         {
           "id": "P19",
           "title": "Producer Consumer",
-          "file": "P19_Producer_Consumer.html"
+          "file": "p19-producer-consumer.html"
         },
         {
           "id": "P20",
           "title": "Dining Philosophers",
-          "file": "P20_Dining_Philosophers.html"
+          "file": "p20-dining-philosophers.html"
         },
         {
           "id": "P21",
           "title": "DDL and DML",
-          "file": "P21_DDL_and_DML.html"
+          "file": "p21-ddl-and-dml.html"
         },
         {
           "id": "P22",
           "title": "Constraints and Normalization",
-          "file": "P22_Constraints_and_Normalization.html"
+          "file": "p22-constraints-and-normalization.html"
         },
         {
           "id": "P23",
           "title": "Aggregate Functions",
-          "file": "P23_Aggregate_Functions.html"
+          "file": "p23-aggregate-functions.html"
         },
         {
           "id": "P24",
           "title": "SQL Joins",
-          "file": "P24_SQL_Joins.html"
+          "file": "p24-sql-joins.html"
         },
         {
           "id": "P25",
           "title": "SQL Views",
-          "file": "P25_SQL_Views.html"
+          "file": "p25-sql-views.html"
         },
         {
           "id": "P26",
           "title": "SQL Indexes",
-          "file": "P26_SQL_Indexes.html"
+          "file": "p26-sql-indexes.html"
         },
         {
           "id": "P27",
           "title": "PL/SQL Procedure",
-          "file": "P27_PL_SQL_Procedure.html"
+          "file": "p27-pl-sql-procedure.html"
         },
         {
           "id": "P28",
           "title": "PL/SQL Exception Handling",
-          "file": "P28_PL_SQL_Exceptions.html"
+          "file": "p28-pl-sql-exceptions.html"
         },
         {
           "id": "P29",
           "title": "PL/SQL Triggers",
-          "file": "P29_PL_SQL_Triggers.html"
+          "file": "p29-pl-sql-triggers.html"
         },
         {
           "id": "P30",
           "title": "PL/SQL Cursors",
-          "file": "P30_PL_SQL_Cursors.html"
+          "file": "p30-pl-sql-cursors.html"
         }
       ]
     }
