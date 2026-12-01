@@ -26,17 +26,8 @@ rm -rf "$TMP"
 COUNT=$(find "$DEST" -name 'p*.html' | wc -l | tr -d ' ')
 [[ "$COUNT" -gt 0 ]] || { echo "No .html files found in $ZIP" >&2; exit 1; }
 
-# Subject page shell (rendered from subjects.json).
-cat > "$DEST/index.html" <<HTML
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Visual Labs</title><link rel="stylesheet" href="../assets/style.css"></head>
-<body data-root=".." data-subject="$CODE"><main>
-<a class="crumb" href="../">← All subjects</a>
-<h1 id="h1"></h1><p class="sub" id="sub"></p>
-<div id="content"></div>
-</main><script src="../assets/app.js"></script></body></html>
-HTML
+# Subject page shell (rendered from subjects.json), cloned from CSE723.
+sed "s/data-subject=\"CSE723\"/data-subject=\"$CODE\"/" "$SITE/cse723/index.html" > "$DEST/index.html.tmp" && mv "$DEST/index.html.tmp" "$DEST/index.html"
 
 # Upsert the subject in subjects.json. Lab id = filename prefix before "_", title = <title> minus id/"Lab".
 python3 -I - "$SITE/assets/subjects.json" "$DEST" "$CODE" "$NAME" "$SEM" <<'PY'
