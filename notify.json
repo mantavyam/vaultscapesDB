@@ -114,12 +114,12 @@
       "id": "endsem-collab-JAN2027",
       "duration": {
         "type": "range",
-        "startDate": "2027-01-01T00:00:00Z",
+        "startDate": "2026-12-01T00:00:00Z",
         "endDate": "2027-01-31T23:59:59Z"
       },
       "content": {
-        "title": "📸 Share Your EndSem Papers!",
-        "description": "Endsem is live! 📸 Snap your exam papers and contribute via the Collaborate form. Build a legacy for your juniors — just like someone did for you :)"
+        "title": "Share Your EndSem Papers!",
+        "description": "Endsem is live! Snap your exam papers and contribute via the Collaborate form. Build a legacy for your juniors — just like someone did for you :)"
       },
       "display": {
         "banner": {

@@ -587,7 +587,7 @@
       "id": "y3s6",
       "name": "Semester 6",
       "description": "Y3S6 of UG BTECH CSE & IT",
-      "order": 5,
+      "order": 6,
       "overview": {
         "name": "Overview - Semester 6",
         "path": "/sem-6/overview",
@@ -769,6 +769,82 @@
           "name": "IOT",
           "code": "CSI601",
           "path": "/sem-6/specialisation/csi601"
+        }
+      ]
+    },
+    {
+      "id": "y4s7",
+      "name": "Semester 7",
+      "description": "Y4S7 of UG BTECH CSE & IT",
+      "order": 7,
+      "overview": {
+        "name": "Overview - Semester 7",
+        "path": "/sem-7/overview",
+        "readme": "/sem-7/README"
+      },
+      "core": [
+        {
+          "id": "y4s7-cse702",
+          "name": "Artificial Intelligence",
+          "code": "CSE702",
+          "path": "/sem-7/cse702",
+          "readme": "/sem-7/cse702/README"
+        },
+        {
+          "id": "y4s7-cse704",
+          "name": "Data Analytics",
+          "code": "CSE704",
+          "path": "/sem-7/cse704",
+          "readme": "/sem-7/cse704/README"
+        },
+        {
+          "id": "y4s7-cse724",
+          "name": "Data Analytics Lab",
+          "code": "CSE724",
+          "path": "/sem-7/cse704/cse724",
+          "readme": "/sem-7/cse704/cse724/README"
+        },
+        {
+          "id": "y4s7-cse706",
+          "name": "Cyber Security",
+          "code": "CSE706",
+          "path": "/sem-7/cse706",
+          "readme": "/sem-7/cse706/README"
+        },
+        {
+          "id": "y4s7-cse726",
+          "name": "Cyber Security Lab",
+          "code": "CSE726",
+          "path": "/sem-7/cse706/cse726",
+          "readme": "/sem-7/cse706/cse726/README"
+        },
+        {
+          "id": "y4s7-cse723",
+          "name": "Adv PST Lab",
+          "code": "CSE723",
+          "path": "/sem-7/cse723",
+          "readme": "/sem-7/cse723/README"
+        },
+        {
+          "id": "y4s7-it702",
+          "name": "Cloud Computing",
+          "code": "IT702",
+          "path": "/sem-7/it702",
+          "readme": "/sem-7/it702/README"
+        },
+        {
+          "id": "y4s7-it722",
+          "name": "Cloud Computing Lab",
+          "code": "IT722",
+          "path": "/sem-7/it702/it722",
+          "readme": "/sem-7/it702/it722/README"
+        },
+        {
+          "id": "y4s7-npt750",
+          "name": "IPT-2",
+          "code": "NPT750",
+          "path": "/sem-7/npt750",
+          "readme": "/sem-7/npt750/README"
         }
       ]
     }
