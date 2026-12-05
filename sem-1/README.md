@@ -1,3 +1,6 @@
+---
+description: Year-1-Semester-1 (Y1S1)
+---
 # Overview - Semester 1
 
 ## Syllabus
@@ -155,6 +158,17 @@
 \[⤓] \[PDF][ Back-QPaper-Nov24-CHE101](https://drive.google.com/file/d/13_mslOhgFzRmCMahSb1E5voMK7KsWtbA/view?usp=drive_link)
 
 \[⤓] \[PDF] [Back-QPaper-Nov24-CSE104](https://drive.google.com/file/d/15PZSkr3wYiaienEZzz3NFYv4FBjldsue/view?usp=drive_link)
+
+{% hint style="info" icon="arrow-up-from-bracket" %}
+### "Become the Senior you needed, when you were a Junior"
+
+#### _"This archive survives on student collaboration, not algorithms. Don't let it freeze in time — contribute your Endsem Exam Papers."_
+
+* "You found what you needed here because someone took the time to share. Pass the help forward."
+* "The best way to thank the seniors who helped you is to **be that senior for someone else**."
+
+<p align="center"><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes" class="button primary">Share via App</a><a href="https://mantavyam.notion.site/18152f7cde8880d699a5f2e65f87374e?pvs=105" class="button secondary">Share via Form</a></p>
+{% endhint %}
 
 {% embed url="https://mantavyam.notion.site/18152f7cde8880d699a5f2e65f87374e?pvs=105" %}
 Get Credited for sharing your Knowledge Source with your Peers

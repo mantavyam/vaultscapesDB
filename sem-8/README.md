@@ -1,5 +1,5 @@
 ---
-description: Year-3-Semester-6
+description: Year-4-Semester-8 (Y4S8)
 metaLinks:
   alternates:
     - https://app.gitbook.com/s/LN0puSSAgKgcy1Upnznn/

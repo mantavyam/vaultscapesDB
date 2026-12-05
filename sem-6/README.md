@@ -1,6 +1,17 @@
 ---
-description: Year-3-Semester-6
+description: Year-3-Semester-6 (Y3S6)
 ---
+
+{% hint style="info" icon="arrow-up-from-bracket" %}
+### "Become the Senior you needed, when you were a Junior"
+
+#### _"This archive survives on student collaboration, not algorithms. Don't let it freeze in time — contribute your Endsem Exam Papers."_
+
+* "You found what you needed here because someone took the time to share. Pass the help forward."
+* "The best way to thank the seniors who helped you is to **be that senior for someone else**."
+
+<p align="center"><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes" class="button primary">Share via App</a><a href="https://mantavyam.notion.site/18152f7cde8880d699a5f2e65f87374e?pvs=105" class="button secondary">Share via Form</a></p>
+{% endhint %}
 
 # Overview
 
