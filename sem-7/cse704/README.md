@@ -125,8 +125,9 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
 
 ### Assignment Questions
 
-/ [⤓] [CSE704-DA-Assignment+Quiz-1](https://docs.google.com/document/d/1HHRbfIpinFaEyjYlXrIK645pfu7KoUDz4UvbYNDJvec/edit?usp=drivesdk)
-/ [⤓] [CSE704-DA-Assignment-2](https://drive.google.com/file/d/1-C3Xa8cmy_CpeOVfcUFZAQ20Xk_45iwR/view?usp=drivesdk)
+[⤓] [CSE704-DA-Assignment+Quiz-1](https://docs.google.com/document/d/1HHRbfIpinFaEyjYlXrIK645pfu7KoUDz4UvbYNDJvec/edit?usp=drivesdk)
+
+[⤓] [CSE704-DA-Assignment-2](https://drive.google.com/file/d/1-C3Xa8cmy_CpeOVfcUFZAQ20Xk_45iwR/view?usp=drivesdk)
 
 ### Previous Year Questions
 
