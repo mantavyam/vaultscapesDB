@@ -28,6 +28,10 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
 * World Wide Web (www), the Internet and the HTTP protocol
   * security of browser to web server interaction
 
+---
+
+[⤓](https://drive.google.com/uc?export=download&id=114Kv4cNH3ILWaP0CLm-OXvmp6Rv4RJLI) - [CSE706-AoCS-M1-Digital-Security-Primitives](https://drive.google.com/file/d/114Kv4cNH3ILWaP0CLm-OXvmp6Rv4RJLI/view?usp=drivesdk)
+
 </details>
 
 <details>
@@ -47,6 +51,10 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
 * Compliance standards
 * Computer Ethics
 
+---
+
+[⤓](https://drive.google.com/uc?export=download&id=18dRrfMbhArjgewpule1fp_psPJ_CiJW2) - [CSE706-AoCS-M2-Detect+Prevent-Attacks](https://drive.google.com/file/d/18dRrfMbhArjgewpule1fp_psPJ_CiJW2/view?usp=drivesdk)
+
 </details>
 
 <details>
@@ -63,6 +71,11 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
   * use of a typical playbook in the SOC
   * use of SOC metrics to measure the effectiveness of the SOC
   * use of a workflow management system and automation to improve the effectiveness of the SOC
+
+
+---
+
+[⤓](https://drive.google.com/uc?export=download&id=1uPYros-tItA1epWwUT-o9iE2cxXfcp54) - [CSE706-AoCS-M3-Comm-Charac+Deployment-Mechanisms](https://drive.google.com/file/d/1uPYros-tItA1epWwUT-o9iE2cxXfcp54/view?usp=drivesdk)
 
 </details>
 
@@ -94,4 +107,11 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
   * CyberChef
   * NetworkMiner
 
+
+---
+
+[⤓](https://drive.google.com/uc?export=download&id=1Qj9TWFhqtC7-1vw7NXWg3Mep0PnxKVr6) - [CSE706-AoCS-M4-Cyber-Sec-Issues](https://drive.google.com/file/d/1Qj9TWFhqtC7-1vw7NXWg3Mep0PnxKVr6/view?usp=drivesdk)
+
 </details>
+
+> Collaborators: Devesh Mishra & Hardik Pathak (BTECH CSE 2023-27)

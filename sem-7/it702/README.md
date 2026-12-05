@@ -31,6 +31,10 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
 * Cloud Adoption and rudiments
 * Overview of cloud applications
 
+---
+
+[⤓](https://docs.google.com/presentation/d/1V0hpcqsBcwJHeQ4U0Q7Y--iUclOa9j_h-4iIpZLNRgw/edit?usp=drivesdk) - [IT702-CCV-M1-Introduction](https://drive.google.com/uc?export=download&id=1V0hpcqsBcwJHeQ4U0Q7Y--iUclOa9j_h-4iIpZLNRgw)
+
 </details>
 
 <details>
@@ -46,6 +50,10 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
   * Cloud Ecosystem
   * Cloud Business Process Management
   * Cloud Service Management
+
+---
+
+[⤓](https://drive.google.com/uc?export=download&id=19atxKv8B85hUsoDYyXXun2bbcRL_Xkv0Rdlyz9Pp6ts) - [IT702-CCV-M2-Cloud-Architecture](https://docs.google.com/presentation/d/19atxKv8B85hUsoDYyXXun2bbcRL_Xkv0Rdlyz9Pp6ts/edit?usp=drivesdk)
 
 </details>
 
@@ -69,6 +77,12 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
   * Infrastructure Requirements
   * Virtual LAN(VLAN) and Virtual SAN(VSAN) and their benefits
 
+---
+
+[⤓](https://drive.google.com/uc?export=download&id=19a0-FkA3dLaBal_-2bZkom9NuR6RxPp-) - [IT702-CC-M3-Virtualization](https://drive.google.com/file/d/19a0-FkA3dLaBal_-2bZkom9NuR6RxPp-/view?usp=drivesdk)
+[⤓](https://drive.google.com/uc?export=download&id=1TStIBXOYX6lO8my_2A7BPD7VGvZXnWgZi-DxwSQw0N8) - [IT702-CC-M3-Map-Reduce+HDFS](https://docs.google.com/presentation/d/1TStIBXOYX6lO8my_2A7BPD7VGvZXnWgZi-DxwSQw0N8/edit?usp=drivesdk)
+[⤓](https://drive.google.com/uc?export=download&id=1_YotSNniGR3rTvkeCGZcH4We3pa2JISkpyIJ72M0MTo) - [IT702-CC-M3-RAID](https://docs.google.com/presentation/d/1_YotSNniGR3rTvkeCGZcH4We3pa2JISkpyIJ72M0MTo/edit?usp=drivesdk)
+
 </details>
 
 <details>
@@ -83,6 +97,10 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
 * Cloud Computing Security Challenges
 * Virtualization security Management
 * Cloud Computing Secutity Architecture
+
+---
+
+[⤓](https://drive.google.com/uc?export=download&id=1Bo66GUU1y1fRqkaLd3aXgwCl1UsVSCkb) - [IT702-CC-M4-Cloud-Security](https://drive.google.com/file/d/1Bo66GUU1y1fRqkaLd3aXgwCl1UsVSCkb/view?usp=drivesdk)
 
 </details>
 
@@ -101,9 +119,17 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
   * Amazon
   * Aneka
 
+---
+
+[⤓](https://drive.google.com/uc?export=download&id=1MjZLrtRRAfuauDIVMhHj9OkVy9Ooh6J8) - [IT702-CC-M5-Federation+Case-Study](https://drive.google.com/file/d/1MjZLrtRRAfuauDIVMhHj9OkVy9Ooh6J8/view?usp=drivesdk)
+
 </details>
 
 ## Question Directory
+
+### Assignment Questions
+
+/[⤓] [IT702-CCV-Assignment-SET-A+B](https://docs.google.com/document/d/1WpFk1G1NiXzJUCMRIhyXWaYUX3v2a0v4_gAYiDuSHSA/edit?usp=drivesdk)
 
 ### MidTerm
 
@@ -113,9 +139,9 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
 
 ### Previous Year Questions
 
-\[⤓] [IT702-Endsem-PYQ-DEC23](https://drive.google.com/uc?export=download\&id=1POvEfj904WqmIBQuYdQgOU45Yuzq21Vm)
+\[⤓] [IT702-CCV-Endsem-PYQ-DEC23](https://drive.google.com/uc?export=download\&id=1POvEfj904WqmIBQuYdQgOU45Yuzq21Vm)
 
-\[⤓] [IT702-Endsem-PYQ-DEC24](https://drive.google.com/uc?export=download\&id=1bdsMTV9WUqANoprWKl9o11sVchVRjZ4p)
+\[⤓] [IT702-CCV-Endsem-PYQ-DEC24](https://drive.google.com/uc?export=download\&id=1bdsMTV9WUqANoprWKl9o11sVchVRjZ4p)
 
 ***
 

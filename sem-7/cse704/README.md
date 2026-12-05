@@ -34,6 +34,10 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
   * MapReduce and YARN
     * Map Reduce Programming Model
 
+---
+
+[⤓](https://drive.google.com/uc?export=download&id=1hWou9MtIfQN7EyUbCUrqZPHDlXNiBFHm) - [CSE704-DA-M1-Big-Data-Intro](https://drive.google.com/file/d/1hWou9MtIfQN7EyUbCUrqZPHDlXNiBFHm/view?usp=drivesdk)
+
 </details>
 
 <details>
@@ -54,6 +58,10 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
       * The General Algorithm
       * Decision Tree Algorithms
       * Evaluating a Decision Tree
+
+---
+
+[⤓](https://drive.google.com/uc?export=download&id=1T4y2NXs_l1SgHxq2v4vBr683RdT7WoLb) - [CSE704-DA-M2-Cluster+Classify](https://drive.google.com/file/d/1T4y2NXs_l1SgHxq2v4vBr683RdT7WoLb/view?usp=drivesdk)
 
 </details>
 
@@ -79,6 +87,10 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
   * Using Graph Analytics for Big Data:
     * Graph Analytics
 
+---
+
+[⤓](https://drive.google.com/uc?export=download&id=1VFUsazzgBVrAIZplmX8ibvEE_onp3B6Z) - [CSE704-DA-M3-Associate+Recommend](https://drive.google.com/file/d/1VFUsazzgBVrAIZplmX8ibvEE_onp3B6Z/view?usp=drivesdk)
+
 </details>
 
 <details>
@@ -101,7 +113,20 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
 * Big data for blogs
 * Review of Basic Data Analytic Methods using R.
 
+---
+
+[⤓](https://drive.google.com/uc?export=download&id=1xunVvWDcx0Xowz4F74B0Jkqtf41N4peB) - [CSE704-DA-M4-NoSQL+Data-Visualisation](https://drive.google.com/file/d/1xunVvWDcx0Xowz4F74B0Jkqtf41N4peB/view?usp=drivesdk)
+
 </details>
+
+> Collaborators: Devesh Mishra & Hardik Pathak (BTECH CSE 2023-27)
+
+## Question Directory
+
+### Assignment Questions
+
+/ [⤓] [CSE704-DA-Assignment+Quiz-1](https://docs.google.com/document/d/1HHRbfIpinFaEyjYlXrIK645pfu7KoUDz4UvbYNDJvec/edit?usp=drivesdk)
+/ [⤓] [CSE704-DA-Assignment-2](https://drive.google.com/file/d/1-C3Xa8cmy_CpeOVfcUFZAQ20Xk_45iwR/view?usp=drivesdk)
 
 ### Previous Year Questions
 
