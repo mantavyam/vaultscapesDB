@@ -1,4 +1,4 @@
-# CSE503 / Android App Dev
+# CSE503 / Android
 
 ## Syllabus
 
@@ -28,7 +28,9 @@
 
 ***
 
-<table><thead><tr><th width="81.0859375">[⤓]</th><th>Content Preview</th></tr></thead><tbody><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1qNsy2ONdhmRDEVDo-ToWc3z4ymgk-Ebr" class="button primary" data-icon="arrow-down-to-square"></a></td><td><a href="https://drive.google.com/file/d/1qNsy2ONdhmRDEVDo-ToWc3z4ymgk-Ebr/view?usp=drive_link">CSE503-M1-COMPLETE</a></td></tr></tbody></table>
+| Content Preview                                                                                             |
+| ----------------------------------------------------------------------------------------------------------- |
+| [CSE503-M1-COMPLETE](https://drive.google.com/file/d/1qNsy2ONdhmRDEVDo-ToWc3z4ymgk-Ebr/view?usp=drive_link) |
 
 </details>
 
@@ -51,7 +53,9 @@
 
 ***
 
-<table><thead><tr><th width="81.0859375">[⤓]</th><th>Content Preview</th></tr></thead><tbody><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1pdmDqCGhD__RBGY4u6ImFSpuyycZlVk4" class="button primary" data-icon="arrow-down-to-square"></a></td><td><a href="https://drive.google.com/file/d/1pdmDqCGhD__RBGY4u6ImFSpuyycZlVk4/view?usp=drive_link">CSE503-M2-COMPLETE</a></td></tr></tbody></table>
+| Content Preview                                                                                             |
+| ----------------------------------------------------------------------------------------------------------- |
+| [CSE503-M2-COMPLETE](https://drive.google.com/file/d/1pdmDqCGhD__RBGY4u6ImFSpuyycZlVk4/view?usp=drive_link) |
 
 </details>
 
@@ -72,7 +76,9 @@
 
 ***
 
-<table><thead><tr><th width="81.0859375">[⤓]</th><th>Content Preview</th></tr></thead><tbody><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1IzXxphK2PiTjrgNkzfVcQ_thCkGh6gB1" class="button primary" data-icon="arrow-down-to-square"></a></td><td><a href="https://drive.google.com/file/d/1IzXxphK2PiTjrgNkzfVcQ_thCkGh6gB1/view?usp=drive_link">CSE503-M3-COMPLETE</a></td></tr></tbody></table>
+| Content Preview                                                                                             |
+| ----------------------------------------------------------------------------------------------------------- |
+| [CSE503-M3-COMPLETE](https://drive.google.com/file/d/1IzXxphK2PiTjrgNkzfVcQ_thCkGh6gB1/view?usp=drive_link) |
 
 </details>
 
@@ -92,7 +98,9 @@
 
 ***
 
-<table><thead><tr><th width="81.0859375">[⤓]</th><th>Content Preview</th></tr></thead><tbody><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1N97HhG1KQTDaEqyvIG2wLL9tSMlA44C4" class="button primary" data-icon="arrow-down-to-square"></a></td><td><a href="https://drive.google.com/file/d/1N97HhG1KQTDaEqyvIG2wLL9tSMlA44C4/view?usp=drive_link">CSE503-M4-COMPLETE</a></td></tr></tbody></table>
+| Content Preview                                                                                             |
+| ----------------------------------------------------------------------------------------------------------- |
+| [CSE503-M4-COMPLETE](https://drive.google.com/file/d/1N97HhG1KQTDaEqyvIG2wLL9tSMlA44C4/view?usp=drive_link) |
 
 </details>
 
@@ -109,7 +117,9 @@
 
 ***
 
-<table><thead><tr><th width="81.0859375">[⤓]</th><th>Content Preview</th></tr></thead><tbody><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1tWtei8DnSTXgllZnjMfa48xeFM-LgoQl" class="button primary" data-icon="arrow-down-to-square"></a></td><td><a href="https://drive.google.com/file/d/1tWtei8DnSTXgllZnjMfa48xeFM-LgoQl/view?usp=drive_link">CSE503-M5-COMPLETE</a></td></tr></tbody></table>
+| Content Preview                                                                                             |
+| ----------------------------------------------------------------------------------------------------------- |
+| [CSE503-M5-COMPLETE](https://drive.google.com/file/d/1tWtei8DnSTXgllZnjMfa48xeFM-LgoQl/view?usp=drive_link) |
 
 </details>
 
@@ -117,27 +127,33 @@
 
 ### MidTerm
 
-<a href="https://drive.google.com/uc?export=download&#x26;id=1H0cIzh4ymaUQmMpXNmFNot2yUK4Of2NJ" class="button primary" data-icon="arrow-down-to-square"></a> [CSE503-AAD-M1+M2-MidTerm-QB-Solutions+Notes](https://drive.google.com/file/d/1H0cIzh4ymaUQmMpXNmFNot2yUK4Of2NJ/view?usp=drive_link)
+[CSE503-AAD-M1+M2-MidTerm-QB-Solutions+Notes](https://drive.google.com/file/d/1H0cIzh4ymaUQmMpXNmFNot2yUK4Of2NJ/view?usp=drive_link)
 
 {% embed url="https://docs.google.com/document/d/1zCaQgSt030vT2nw5wEgtBQJ-rRrZn1MxuUib6Tf0yO0/edit?usp=drive_link" %}
 
-### EndSem
+***
 
-\[⤓]
+Helpful Resources (Shared by Contributors)
+
+[CSE503-AAD-M1-Android-Intro-Notes](https://drive.google.com/uc?export=download\&id=1th9azWcThqr7ZJY5PUZEueXRuYAQT2AW)
+
+[CSE503-AAD-M2-UI-Design+Layouts-Notes](https://drive.google.com/uc?export=download\&id=166hdb9sl_-YZQMWp3fzyeQ5jLdYx7g9r)
+
+> **Collaborator:** Parikshit Singh : BTECH CSE (2024-28)
 
 ## Question Directory
 
-<table><thead><tr><th width="81.0859375">[⤓]</th><th>Content Preview</th></tr></thead><tbody><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1RCC5JTcPSIYrJLjRSgza2uECbqnOhiq1" class="button primary" data-icon="arrow-down-to-square"></a></td><td><a href="https://drive.google.com/file/d/1RCC5JTcPSIYrJLjRSgza2uECbqnOhiq1/view?usp=drive_link">CSE503-AAD-MidTerm-Assignment+Qs-Bank</a></td></tr><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1sPCNi5rVjATRQgzCeftm367A9InYb6CO" class="button primary" data-icon="arrow-down-to-square"></a></td><td><a href="https://drive.google.com/file/d/1sPCNi5rVjATRQgzCeftm367A9InYb6CO/view?usp=drive_link">CSE503-AAD-EndSem-Assignment+Qs-Bank</a></td></tr></tbody></table>
+<table><thead><tr><th width="81.0859375">[⤓]</th><th>Content Preview</th></tr></thead><tbody><tr><td></td><td><a href="https://drive.google.com/file/d/1RCC5JTcPSIYrJLjRSgza2uECbqnOhiq1/view?usp=drive_link">CSE503-AAD-MidTerm-Assignment+Qs-Bank</a></td></tr><tr><td></td><td><a href="https://drive.google.com/file/d/1sPCNi5rVjATRQgzCeftm367A9InYb6CO/view?usp=drive_link">CSE503-AAD-EndSem-Assignment+Qs-Bank</a></td></tr></tbody></table>
 
 ### Previous Year Questions
 
 #### Mid-Sem-PYQ
 
-<table><thead><tr><th width="81.90771484375">[⤓]</th><th width="554.568115234375">Content Preview</th></tr></thead><tbody><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1s0HBzpLiHqHDzf4Qord1lK85HAgfRQMG" class="button primary" data-icon="arrow-down-to-square"></a></td><td><a href="https://drive.google.com/file/d/1s0HBzpLiHqHDzf4Qord1lK85HAgfRQMG/view?usp=drive_link">Y3S5-CSE503-IAD-MidTerm-Set-A-PYQ-OCT25</a></td></tr><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1hQ0E8w858Pd4ZiNUjpOs4sYZoY6uWYF5" class="button primary" data-icon="arrow-down-to-square"></a></td><td><a href="https://drive.google.com/file/d/1hQ0E8w858Pd4ZiNUjpOs4sYZoY6uWYF5/view?usp=drive_link">Y3S5-CSE503-IAD-MidTerm-Set-B-PYQ-OCT25</a></td></tr></tbody></table>
+<table><thead><tr><th width="81.90771484375">[⤓]</th><th width="554.568115234375">Content Preview</th></tr></thead><tbody><tr><td></td><td><a href="https://drive.google.com/file/d/1s0HBzpLiHqHDzf4Qord1lK85HAgfRQMG/view?usp=drive_link">Y3S5-CSE503-IAD-MidTerm-Set-A-PYQ-OCT25</a></td></tr><tr><td></td><td><a href="https://drive.google.com/file/d/1hQ0E8w858Pd4ZiNUjpOs4sYZoY6uWYF5/view?usp=drive_link">Y3S5-CSE503-IAD-MidTerm-Set-B-PYQ-OCT25</a></td></tr><tr><td></td><td><a href="https://drive.google.com/file/d/12U-VraFDoJ4HE6nu7-vAdnE6qZALUaix/view?usp=drive_link">Y3S5-CSC503-IAD-MidTerm-SET-A-OCT26</a> (by: Adarsh S - BTECH CSE (2024-28))</td></tr></tbody></table>
 
 #### End-Sem-PYQ
 
-<table><thead><tr><th width="81.9005126953125">[⤓]</th><th width="547.80322265625">Content Preview</th></tr></thead><tbody><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1gsq9Ow-MENsgjz-brQ-8Y44pQkHKd7Sq" class="button primary" data-icon="arrow-down-to-square"></a></td><td><a href="https://drive.google.com/file/d/1gsq9Ow-MENsgjz-brQ-8Y44pQkHKd7Sq/view?usp=drive_link">Y3S5-CSE503-IAD-EndSem-PYQ-APR17</a></td></tr><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1_GRuIeJrgx7FEmPMoPUJbL12pjRDRpJy" class="button primary" data-icon="arrow-down-to-square"></a></td><td><a href="https://drive.google.com/file/d/1_GRuIeJrgx7FEmPMoPUJbL12pjRDRpJy/view?usp=drive_link">Y3S5-CSE503-IAD-EndSem-PYQ-APR18</a></td></tr><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1e24NDxOaGXiijByT9yeMBAtwsAoOVtvU" class="button primary" data-icon="arrow-down-to-square"></a></td><td><a href="https://drive.google.com/file/d/1e24NDxOaGXiijByT9yeMBAtwsAoOVtvU/view?usp=drive_link">Y3S5-CSE503-IAD-EndSem-PYQ-JAN23</a></td></tr><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1lZRLtOwgzRiN8aIEcekb7s9_zytRcF4-" class="button primary" data-icon="arrow-down-to-square"></a></td><td><a href="https://drive.google.com/file/d/1lZRLtOwgzRiN8aIEcekb7s9_zytRcF4-/view?usp=drive_link">Y3S5-CSE503-IAD-EndSem-PYQ-DEC23</a></td></tr><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1LWx9h6UcGyT292keAITqBpluPXS33zvn" class="button primary" data-icon="arrow-down-to-square"></a></td><td><a href="https://drive.google.com/file/d/1LWx9h6UcGyT292keAITqBpluPXS33zvn/view?usp=drive_link">Y3S5-CSE503-IAD-EndSem-PYQ-DEC24</a></td></tr></tbody></table>
+<table><thead><tr><th width="81.9005126953125">[⤓]</th><th width="547.80322265625">Content Preview</th></tr></thead><tbody><tr><td></td><td><a href="https://drive.google.com/file/d/1gsq9Ow-MENsgjz-brQ-8Y44pQkHKd7Sq/view?usp=drive_link">Y3S5-CSE503-IAD-EndSem-PYQ-APR17</a></td></tr><tr><td></td><td><a href="https://drive.google.com/file/d/1_GRuIeJrgx7FEmPMoPUJbL12pjRDRpJy/view?usp=drive_link">Y3S5-CSE503-IAD-EndSem-PYQ-APR18</a></td></tr><tr><td></td><td><a href="https://drive.google.com/file/d/1e24NDxOaGXiijByT9yeMBAtwsAoOVtvU/view?usp=drive_link">Y3S5-CSE503-IAD-EndSem-PYQ-JAN23</a></td></tr><tr><td></td><td><a href="https://drive.google.com/file/d/1lZRLtOwgzRiN8aIEcekb7s9_zytRcF4-/view?usp=drive_link">Y3S5-CSE503-IAD-EndSem-PYQ-DEC23</a></td></tr><tr><td></td><td><a href="https://drive.google.com/file/d/1LWx9h6UcGyT292keAITqBpluPXS33zvn/view?usp=drive_link">Y3S5-CSE503-IAD-EndSem-PYQ-DEC24</a></td></tr></tbody></table>
 
 ## External Sources
 
