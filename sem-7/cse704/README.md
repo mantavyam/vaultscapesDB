@@ -121,6 +121,15 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
 
 > Collaborators: Devesh Mishra & Hardik Pathak (BTECH CSE 2023-27)
 
+## Notes
+
+| Notes | Web | PDF | Download |
+| --- | :---: | :---: | :---: |
+| CSE704-M1-Introduction-to-Big-Data | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m1-introduction-to-big-data.html) | [🔗](https://drive.google.com/file/d/1V4SuWVyMAaLxS3Xv6zCFE-6QkejpYGfL/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1V4SuWVyMAaLxS3Xv6zCFE-6QkejpYGfL) |
+| CSE704-M2-Clustering-and-Classification | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m2-clustering-and-classification.html) | [🔗](https://drive.google.com/file/d/1HsSamkNFQsAa9EHibUKq90fJdPqtA7zc/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1HsSamkNFQsAa9EHibUKq90fJdPqtA7zc) |
+| CSE704-M3-Association-and-Recommendation-System | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m3-association-and-recommendation-system.html) | [🔗](https://drive.google.com/file/d/1M6200zDbZ3OwCrkSLVprc84yR2MZZlwp/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1M6200zDbZ3OwCrkSLVprc84yR2MZZlwp) |
+| CSE704-M4-NoSQL-Data-Management-and-Visualization | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m4-nosql-data-management-and-visualization.html) | [🔗](https://drive.google.com/file/d/1SMUqY9sITxwd0JgjXP0JxX6YSfK5pGxG/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1SMUqY9sITxwd0JgjXP0JxX6YSfK5pGxG) |
+
 ## Question Directory
 
 ### Assignment Questions

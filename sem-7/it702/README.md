@@ -125,6 +125,16 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
 
 </details>
 
+## Notes
+
+| Notes | Web | PDF | Download |
+| --- | :---: | :---: | :---: |
+| IT702-M1-Introduction | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/it702/m1-introduction.html) | [🔗](https://drive.google.com/file/d/1hNgmMZx0k3HCINi7uJpyMqcq8k7JZ2T7/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1hNgmMZx0k3HCINi7uJpyMqcq8k7JZ2T7) |
+| IT702-M2-Cloud-Architecture | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/it702/m2-cloud-architecture.html) | [🔗](https://drive.google.com/file/d/1l2LJXPUwuoeoMPZgyrpNMSsZdIxvRCnJ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1l2LJXPUwuoeoMPZgyrpNMSsZdIxvRCnJ) |
+| IT702-M3-Virtualization | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/it702/m3-virtualization.html) | [🔗](https://drive.google.com/file/d/1Y57M7iUgNqdUycl1hSvwKd_GIEc0xjkp/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Y57M7iUgNqdUycl1hSvwKd_GIEc0xjkp) |
+| IT702-M4-Cloud-Security | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/it702/m4-cloud-security.html) | [🔗](https://drive.google.com/file/d/17lepZ2Tekke9tpc11NpsLAKxSQMIfq8A/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=17lepZ2Tekke9tpc11NpsLAKxSQMIfq8A) |
+| IT702-M5-Market-Based-Management-of-Clouds | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/it702/m5-market-based-management-of-clouds.html) | [🔗](https://drive.google.com/file/d/1voowoTLGsLUElWdj2ML_-wo5Qp63OmgW/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1voowoTLGsLUElWdj2ML_-wo5Qp63OmgW) |
+
 ## Question Directory
 
 ### Assignment Questions
