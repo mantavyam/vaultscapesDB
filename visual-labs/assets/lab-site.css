@@ -1,0 +1,8 @@
+/* Aligns the lab pages with the rest of the site: same column, same lede and title weights. Loaded after each lab's own styles. */
+.wrap,.hin{max-width:1200px;padding-left:40px;padding-right:40px}
+.tabs .tab:last-child{padding-right:0}
+body{padding-bottom:0}
+.lede{font-weight:300;font-size:19px;line-height:1.55;color:#525252}
+.brand b{font-weight:500}
+header{border-bottom-color:#0a0a0a}
+@media (max-width:720px){.wrap,.hin{padding-left:20px;padding-right:20px}.tabs .tab:last-child{padding-right:4px}.lede{font-size:17px}}

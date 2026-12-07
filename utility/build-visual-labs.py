@@ -286,7 +286,7 @@ def main():
                 nxt = (quote(order[k + 1]["file"]), order[k + 1]["title"], order[k + 1]["id"]) if k + 1 < len(order) else None
                 p = pager(prev, nxt)
                 nav = raw_nav("../..", crumb_items([(f"Sem {n}", "../"), (code, "./"), (l["id"], None)]), p[0][0] + p[1][0])
-                inject(folder / l["file"], '<link rel="stylesheet" href="../../assets/chrome.css">\n<style>:root{color-scheme:light}</style>', nav, foot)
+                inject(folder / l["file"], '<link rel="stylesheet" href="../../assets/chrome.css">\n<link rel="stylesheet" href="../../assets/lab-site.css">\n<style>:root{color-scheme:light}</style>', nav, foot)
             for g in groups:
                 i += 1
                 ls = [by_id[x] for x in g["labs"] if x in by_id]
@@ -312,9 +312,12 @@ def main():
         old.mkdir(exist_ok=True)
         for f in ["index.html"] + [l["file"] for l in s["labs"]]:
             tgt = f'../{s["semester"]}/{s["code"].lower()}/{"" if f == "index.html" else f}'
-            (old / f).write_text(f'<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{tgt}">'
-                                 f'<meta http-equiv="refresh" content="0;url={tgt}"><script>location.replace("{tgt}"+location.hash)</script>'
-                                 f'<a href="{tgt}">This page moved here.</a>\n', encoding="utf-8")
+            moved = (f'<link rel="canonical" href="{tgt}"><meta http-equiv="refresh" content="0;url={tgt}">'
+                     f'<script>location.replace("{tgt}"+location.hash)</script>')
+            html = page("..", "Moved · Vaultscapes", "This lab moved to its semester folder.", top_nav("..", crumb_items([("Moved", None)]), ext_links()),
+                        page_head("Visual labs", "This page moved", "The labs now live under their semester. You are being taken there.")
+                        + block(1, "New address", f'{s["semester"]} / {s["code"].lower()}', f'<p class="empty"><a href="{tgt}">Open the new page →</a></p>'))
+            (old / f).write_text(html.replace("</head>", moved + "</head>", 1), encoding="utf-8")
     print("site built:", SITE.relative_to(REPO))
 
 

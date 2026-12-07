@@ -26,7 +26,8 @@
 .vs-foot .c2 a:last-child{border-bottom:1px solid var(--vs-line)}
 .vs-foot .c2 a:hover{color:var(--vs-ikb)}
 .vs-foot .c3{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.vs-foot .gp img{display:block;height:48px;width:auto}
+.vs-foot .gp,.vs-foot .c3 .vs-btn{display:flex;align-items:center;justify-content:center;width:162px;height:48px;padding:0;box-sizing:border-box}
+.vs-foot .gp img{display:block;width:162px;height:48px}
 .vs-foot .vs-btn{display:inline-block;padding:13px 18px;background:var(--vs-ikb);color:#fff;text-decoration:none;font:500 11px/1 var(--vs-mono);letter-spacing:.14em;text-transform:uppercase}
 .vs-foot .vs-btn:hover{background:var(--vs-ink)}
 .vs-foot .base{max-width:1120px;margin:0 auto;padding:16px 0 28px;display:flex;justify-content:space-between;border-top:1px solid var(--vs-line);
