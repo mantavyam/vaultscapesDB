@@ -30,4 +30,3 @@
   .tbl table{width:100%}
   .tbl td,.tbl th{word-break:normal;overflow-wrap:anywhere}
 }
-@media screen{ .vl-nav{zoom:1} }

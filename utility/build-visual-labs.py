@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Render the Vaultscapes static site in visual-labs/ (GitHub Pages).
 
-    /                         home: banner + semester cards
-    /sem-N/                   semester: subject cards (from sem-N/README.md "Subject Wise Resources")
+    /                         home: IKB cover, semester index, about
+    /sem-N/                   semester: subject index (from sem-N/README.md cards and sem-N/SUMMARY.md)
     /sem-N/<code>/            subject: notes (assets/notes.json) and labs (assets/subjects.json)
-    /sem-N/<code>/<page>.html note or lab pages (site nav + footer injected)
+    /sem-N/<code>/<page>.html note or lab pages (site nav bar + footer injected)
 
-Subjects without web content open their Vault page, after a short toast.
-Run after editing the JSON files or the semester READMEs:
+Design: Swiss Internationalism, Klein Blue, the same tokens as the notes (Inter 200/300 display,
+JetBrains Mono meta, hairlines, one accent). Subjects without web content open their Vault page
+after a short notice. Run after editing the JSON files or the semester READMEs:
     python3 utility/build-visual-labs.py
 """
 import json
@@ -21,10 +22,13 @@ SITE = REPO / "visual-labs"
 VAULT = "https://mantavyam.gitbook.io/vaultscapes"
 PLAY = "https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes"
 WEB = "https://vaultscapes.in/"
+DEMO = "https://youtu.be/OgTFFl5Nnuo?si=uig056UwmFmHs_0p"
 REPO_URL = "https://github.com/mantavyam/vaultscapesDB"
 BADGE = "https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
 SEMS = range(1, 9)
 YEAR = {1: 1, 2: 1, 3: 2, 4: 2, 5: 3, 6: 3, 7: 4, 8: 4}
+PITCH = ("From scattered chaos to structured clarity. Vaultscapes is built for how students learn and designed for how "
+         "institutions scale—curated semester resources, PYQs, and an AI knowledge base, all in one place.")
 
 
 def pad(n): return f"{n:02d}"
@@ -33,9 +37,9 @@ def plural(n, w): return f"{n} {w}" + ("" if n == 1 else "s")
 
 # ---------------------------------------------------------------- source data
 def summary_titles(sem):
-    """path (as in SUMMARY.md) -> 'CODE / Name' title, plus the group heading it sits under."""
+    """path (as in SUMMARY.md) -> ('CODE / Name', group heading)."""
     f = REPO / f"sem-{sem}/SUMMARY.md"
-    out, group = {}, "Subjects"
+    out, group = {}, "Core subjects"
     if not f.exists():
         return out
     for line in f.read_text(encoding="utf-8").splitlines():
@@ -54,123 +58,99 @@ def vault_path(p):
 
 
 def semester_subjects(sem):
-    """Subject cards in the order of the semester README, with title, group, vault URL and icon."""
+    """Subjects in the order of the semester README cards, then any others from SUMMARY.md."""
     readme = REPO / f"sem-{sem}/README.md"
     titles = summary_titles(sem)
     by_vault = {vault_path(p): t for p, t in titles.items()}
-    cards = []
+    subs = []
     if readme.exists():
         txt = readme.read_text(encoding="utf-8")
-        for href, img in re.findall(r'<a href="([^"#]+)">[^<]*</a></td><td><a href="(\.gitbook/assets/[^"]+)"', txt):
+        for href, _img in re.findall(r'<a href="([^"#]+)">[^<]*</a></td><td><a href="(\.gitbook/assets/[^"]+)"', txt):
             if href.startswith(("http:", "https:")):          # stale external card; SUMMARY entry covers it
                 continue
             vp = vault_path(href)
-            title, group = by_vault.get(vp, (vp.split("/")[-1].upper(), "Subjects"))
-            cards.append({"path": vp, "title": title, "group": group, "icon": img, "vault": f"{VAULT}/sem-{sem}/{vp}"})
-    seen = {c["path"] for c in cards}
-    for p, (title, group) in titles.items():            # subjects in SUMMARY but not on the README cards
+            title, group = by_vault.get(vp, (vp.split("/")[-1].upper(), "Core subjects"))
+            subs.append({"path": vp, "title": title, "group": group})
+    seen = {s["path"] for s in subs}
+    for p, (title, group) in titles.items():
         if vault_path(p) not in seen:
-            cards.append({"path": vault_path(p), "title": title, "group": group, "icon": None, "vault": f"{VAULT}/sem-{sem}/{vault_path(p)}"})
-    for c in cards:
-        c["code"] = c["title"].split(" / ")[0].strip()
-        c["name"] = c["title"].split(" / ", 1)[1].strip() if " / " in c["title"] else ""
-    return cards
+            subs.append({"path": vault_path(p), "title": title, "group": group})
+    for s in subs:
+        s["code"] = s["title"].split(" / ")[0].strip()
+        s["name"] = s["title"].split(" / ", 1)[1].strip() if " / " in s["title"] else ""
+        s["vault"] = f"{VAULT}/sem-{sem}/{s['path']}"
+    return subs
 
 
-def icon_url(sem, icon):
-    """Copy a README card icon into the site once (as webp) and return its site path."""
-    if not icon:
-        return None
-    src = REPO / f"sem-{sem}" / icon
-    if not src.exists():
-        return None
-    name = re.sub(r"[^a-z0-9]+", "-", src.stem.lower()).strip("-") + ".webp"
-    out = SITE / f"assets/img/sem-{sem}/{name}"
-    if not out.exists():
-        from PIL import Image
-        out.parent.mkdir(parents=True, exist_ok=True)
-        im = Image.open(src).convert("RGB")
-        im.thumbnail((640, 640))
-        im.save(out, quality=82)
-    return f"assets/img/sem-{sem}/{name}"
-
-
-# ---------------------------------------------------------------- page chrome
-def head(root, title, desc, extra=""):
+# ---------------------------------------------------------------- chrome shared by every page
+def head(root, title, desc):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><meta name="description" content="{e(desc)}">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="theme-color" content="#002FA7">
 <link rel="icon" href="{root}/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="{root}/assets/style.css"><link rel="stylesheet" href="{root}/assets/chrome.css">{extra}</head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="{root}/assets/chrome.css"><link rel="stylesheet" href="{root}/assets/style.css"></head>
 <body>
 """
 
 
-def crumbs(root, trail):
-    """Top band: wordmark home link, breadcrumb trail, Vault/App/Website links."""
-    parts = "".join(f'<span class="sep">/</span><a href="{e(h)}">{e(t)}</a>' if h else f'<span class="sep">/</span><span>{e(t)}</span>' for t, h in trail)
-    return (f'<div class="band"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a class="home" href="{root}/">'
-            f'<img src="{root}/assets/img/wordmark-white.svg" alt="Vaultscapes"></a>{parts}</nav>'
-            f'<nav class="links"><a href="{VAULT}">Vault</a><a href="{PLAY}">App</a><a href="{WEB}">Website</a></nav></div></div>\n')
+def top_nav(root, left, right):
+    """The IKB bar used on every page. left/right are lists of (text, href|None, extra-class)."""
+    def links(items):
+        return "".join(f'<a class="{c}" href="{e(h)}">{t}</a>' if h else f'<span class="{c}">{t}</span>' for t, h, c in items)
+    return ('<!-- vs-nav -->\n<nav class="vs-nav" aria-label="Vaultscapes"><div class="in">'
+            f'<div class="g"><a class="brand" href="{root}/" aria-label="Vaultscapes home"><img src="{root}/assets/img/wordmark-white.svg" alt="Vaultscapes" width="98" height="17"></a>'
+            f'{links(left)}</div><div class="g r">{links(right)}</div></div></nav>\n<!-- /vs-nav -->\n')
 
 
-def site_footer(root=None):
+def ext_links():
+    return [("Vault", VAULT, "h"), ("App", PLAY, "h"), ("Website", WEB, "h")]
+
+
+def crumb_items(trail):
+    out = []
+    for t, h in trail:
+        out.append(("/", None, "sep"))
+        out.append((e(t), h, "crumb"))
+    return out
+
+
+def site_footer(root):
     return (f'<footer class="vs-foot"><div class="in">'
-            f'<a class="gp" href="{PLAY}" aria-label="Get it on Google Play"><img src="{BADGE}" alt="Get it on Google Play" width="180" height="53"></a>'
-            f'<div class="btns"><a class="vs-btn" href="{VAULT}">Vault ↗</a><a class="vs-btn" href="{WEB}">Website ↗</a>'
-            f'<a class="vs-btn vs-ghost" href="{REPO_URL}">GitHub ↗</a></div>'
-            f'<p>Vaultscapes · an organised collection of academic resources for students.</p></div></footer>\n')
+            f'<div class="c1"><a class="wm" href="{root}/"><img src="{root}/assets/img/wordmark-ikb.svg" alt="Vaultscapes"></a>'
+            f'<p>An organised collection of academic resources: semester notes, PYQs and interactive labs, built by students for students.</p></div>'
+            f'<div class="c2"><span class="lbl">Explore</span><a href="{VAULT}">Vault ↗</a><a href="{WEB}">Website ↗</a><a href="{REPO_URL}">GitHub ↗</a></div>'
+            f'<div class="c3"><span class="lbl">Get the app</span><a class="gp" href="{PLAY}"><img src="{BADGE}" alt="Get it on Google Play" width="162" height="48"></a>'
+            f'<a class="vs-btn" href="{VAULT}">Open the Vault</a></div>'
+            f'</div><div class="base"><span>Vaultscapes</span><span>B.Tech CSE + IT</span></div></footer>\n')
 
 
-def toast_script(root):
-    return f'<script src="{root}/assets/site.js" defer></script>\n'
+def page(root, title, desc, nav, body):
+    return (head(root, title, desc) + nav + f'<main>\n{body}\n</main>\n' + site_footer(root)
+            + f'<script src="{root}/assets/site.js" defer></script>\n</body></html>\n')
 
 
-def page(root, title, desc, trail, hero, body):
-    return (head(root, title, desc) + crumbs(root, trail) + f'<main class="wrap">\n{hero}\n{body}\n</main>\n'
-            + site_footer() + toast_script(root) + "</body></html>\n")
+def kpis(items):
+    return '<dl class="kpis">' + "".join(f'<div><dt>{e(l)}</dt><dd>{e(v)}</dd></div>' for v, l in items) + '</dl>'
 
 
-def hero(kicker, h1, lede, count_html="", img=None):
-    pic = f'<figure class="hero-img"><img src="{e(img)}" alt="" loading="eager"></figure>' if img else ""
-    cnt = f'<div class="count">{count_html}</div>' if count_html else ""
-    return (f'<header class="hero"><p class="kicker">{e(kicker)}</p><h1>{e(h1)}</h1>\n'
-            f'<p>{e(lede)}</p>\n{cnt}</header>{pic}')
+def page_head(kicker, title, lede, kpi=None, sub=None):
+    """Paper header used on semester and subject pages: mono kicker, Inter 200 display, lede, KPI row."""
+    s = f'<p class="sub">{e(sub)}</p>' if sub else ""
+    return (f'<header class="ph wrap"><p class="kicker">{e(kicker)}</p><h1>{title}</h1>{s}'
+            f'<p class="lede">{e(lede)}</p>{kpis(kpi) if kpi else ""}</header>')
 
 
-# ---------------------------------------------------------------- rows and cards
-def row(href, rid, title, meta="", vault=None, ext=""):
-    small = f"<small>{e(meta)}</small>" if meta else ""
-    attr = f' data-vault="{e(vault)}"' if vault else ""
-    return (f'<li><a class="row" href="{e(href)}"{attr}><span class="id">{e(rid)}</span>'
-            f'<span class="t">{e(title)}{small}</span><span class="go" aria-hidden="true">{"↗" if vault else "→"}</span></a>{ext}</li>')
-
-
-def section(i, title, count_txt, rows, cls=""):
-    return (f'<section class="{cls}"><h2><span class="n">{pad(i)}</span>{e(title)}<span class="c">{e(count_txt)}</span></h2>'
-            f'<ol class="rows">{"".join(rows)}</ol></section>')
-
-
-def card(href, img, label, sub, vault=None, msg=None):
-    attr = (f' data-vault="{e(vault)}"' if vault else "") + (f' data-msg="{e(msg)}"' if msg else "")
-    pic = f'<img src="{e(img)}" alt="" loading="lazy">' if img else f'<span class="ph">{e(label.split(" ")[0])}</span>'
-    return (f'<li><a class="card" href="{e(href)}"{attr}><span class="pic">{pic}</span>'
-            f'<span class="lab"><b>{e(label)}</b><small>{e(sub)}</small></span></a></li>')
+def block(n, title, meta, inner, cls=""):
+    """12-column section: label column (number, title, meta) and content column."""
+    return (f'<section class="blk wrap {cls}"><header><span class="n">{pad(n)}</span><h2>{e(title)}</h2>'
+            f'<span class="m">{e(meta)}</span></header><div class="bd">{inner}</div></section>')
 
 
 # ---------------------------------------------------------------- injected chrome for note/lab pages
 CHROME_RE = re.compile(r"\n?<!-- vs-(nav|foot|head) -->.*?<!-- /vs-\1 -->\n?", re.S)
 OLD_NAV_RE = re.compile(r"<!-- vl-nav -->.*?<!-- /vl-nav -->\n?", re.S)
-
-
-def nav_bar(back_href, back_txt, sem_href, sem_txt, prev, nxt, extra=""):
-    p = f'<a href="{e(prev[0])}" title="{e(prev[1])}">← {e(prev[2])}</a>' if prev else '<span class="x">← Prev</span>'
-    n = f'<a href="{e(nxt[0])}" title="{e(nxt[1])}">{e(nxt[2])} →</a>' if nxt else '<span class="x">Next →</span>'
-    return ('<!-- vs-nav -->\n<nav class="vl-nav" aria-label="Vaultscapes"><div class="in">'
-            f'<div class="g"><a href="{e(back_href)}">← {e(back_txt)}</a><a class="h" href="{e(sem_href)}">{e(sem_txt)}</a><a class="h" href="../../">Home</a></div>'
-            f'<div class="g">{extra}{p}{n}</div></div></nav>\n<!-- /vs-nav -->\n')
 
 
 def inject(path, head_html, nav, foot):
@@ -179,6 +159,17 @@ def inject(path, head_html, nav, foot):
     html = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + nav, html, count=1)
     html = html.replace("</body>", f"\n<!-- vs-foot -->\n{foot}<!-- /vs-foot -->\n</body>", 1)
     path.write_text(html, encoding="utf-8")
+
+
+def pager(prev, nxt):
+    p = (f'<a class="pg" href="{e(prev[0])}" title="{e(prev[1])}">← {e(prev[2])}</a>' if prev else '<span class="pg x">← Prev</span>')
+    n = (f'<a class="pg" href="{e(nxt[0])}" title="{e(nxt[1])}">{e(nxt[2])} →</a>' if nxt else '<span class="pg x">Next →</span>')
+    return [(p, None, "raw"), (n, None, "raw")]
+
+
+def raw_nav(root, left, right_html):
+    nav = top_nav(root, left, [])
+    return nav.replace('<div class="g r"></div>', f'<div class="g r">{right_html}</div>')
 
 
 # ---------------------------------------------------------------- build
@@ -190,87 +181,98 @@ def main():
         content.setdefault((s["semester"], s["code"]), {})["labs"] = s
     for s in notes:
         content.setdefault((s["semester"], s["code"]), {})["notes"] = s
+    sems = {n: semester_subjects(n) for n in SEMS}
+    n_notes = sum(len(v.get("notes", {}).get("modules", [])) for v in content.values())
+    n_labs = sum(len(v.get("labs", {}).get("labs", [])) for v in content.values())
+    n_subj = sum(len(v) for v in sems.values())
 
     # ---------- home
-    cards, total_pages = [], 0
-    sems = {}
+    tiles = []
     for n in SEMS:
-        subs = semester_subjects(n)
-        sems[n] = subs
         here = [k for k in content if k[0] == f"sem-{n}"]
-        sub = f"Year {YEAR[n]} · " + (f"{plural(len(subs), 'subject')}" if subs else "Coming soon")
-        if here:
-            sub += " · web notes and labs"
-        cards.append(card(f"./sem-{n}/", f"./assets/img/sem-{n}.webp", f"Sem {n} / BTECH", sub))
-    for v in content.values():
-        total_pages += len(v.get("notes", {}).get("modules", [])) + len(v.get("labs", {}).get("labs", []))
-    body = (f'<section class="cards-sec"><h2><span class="n">01</span>Course Structure<span class="c">8 semesters</span></h2>'
-            f'<ol class="cards">{"".join(cards)}</ol></section>')
+        status = (f'<span class="st on">{plural(len(here), "subject")} on the web</span>' if here else
+                  f'<span class="st">{plural(len(sems[n]), "subject")} on the Vault</span>' if sems[n] else '<span class="st">Coming soon</span>')
+        tiles.append(f'<li><a class="tile{" live" if here else ""}" href="./sem-{n}/"><span class="tm">Year {YEAR[n]} · Semester</span>'
+                     f'<span class="tn">{pad(n)}</span>{status}<span class="go" aria-hidden="true">→</span></a></li>')
+    cover = (f'<section class="cover"><canvas class="field" aria-hidden="true"></canvas><div class="wrap in">'
+             f'<p class="kicker">B.Tech CSE + IT · Academic resources</p>'
+             f'<h1>Notes and<br><span class="it">visual labs</span></h1>'
+             f'<p class="lede">Every semester in one place. Read module notes on the web, download them as PDF, '
+             f'or run a lab step by step in your browser.</p>'
+             f'<div class="cta"><a class="btn" href="#semesters">Browse semesters</a><a class="lnk" href="{PLAY}">Get it on Android ↗</a></div>'
+             + kpis([(pad(8), "Semesters"), (pad(n_subj), "Subjects"), (pad(n_notes), "Web notes"), (pad(n_labs), "Visual labs")])
+             + '</div></section>')
+    sem_block = block(1, "Course structure", "8 semesters", f'<ol class="tiles">{"".join(tiles)}</ol>', "semesters")
+    about = block(2, "About Vaultscapes", "App · Vault · Website",
+                  f'<div class="about"><figure><img src="./assets/img/banner.webp" alt="Vaultscapes: students on campus with their phones" loading="lazy"></figure>'
+                  f'<div><p class="pitch">{e(PITCH)}</p><div class="cta dark"><a class="btn" href="{PLAY}">Get it on Android</a>'
+                  f'<a class="lnk" href="{DEMO}">Watch demo ↗</a></div></div></div>')
     (SITE / "index.html").write_text(page(
         ".", "Vaultscapes · Notes and Visual Labs", "Semester-wise web notes and interactive visual labs from Vaultscapes.",
-        [], hero("B.Tech CSE + IT", "Vaultscapes",
-                 "From scattered chaos to structured clarity. Semester-wise notes you can read on the web and interactive labs you can run in your browser.",
-                 f"<b>{pad(total_pages)}</b>Web pages", "./assets/img/banner.webp"), body), encoding="utf-8")
+        top_nav(".", [], ext_links()), cover + sem_block.replace('class="blk', 'id="semesters" class="blk', 1) + about), encoding="utf-8")
 
     # ---------- semesters
     for n in SEMS:
         subs, d = sems[n], SITE / f"sem-{n}"
         d.mkdir(parents=True, exist_ok=True)
         groups = {}
-        for c in subs:
-            groups.setdefault(c["group"], []).append(c)
-        body, i = "", 0
+        for s in subs:
+            groups.setdefault(s["group"], []).append(s)
+        body, i, online = "", 0, 0
         for g, lst in groups.items():
             i += 1
-            items = []
-            for c in lst:
-                has = content.get((f"sem-{n}", c["code"]))
+            rows = []
+            for s in lst:
+                has = content.get((f"sem-{n}", s["code"]))
                 if has:
-                    parts = []
-                    if has.get("notes"): parts.append(plural(len(has["notes"]["modules"]), "module note"))
-                    if has.get("labs"): parts.append(plural(len(has["labs"]["labs"]), "interactive lab"))
-                    items.append(card(f'./{c["code"].lower()}/', icon_url(n, c["icon"]) and "../" + icon_url(n, c["icon"]), c["title"], " · ".join(parts)))
+                    online += 1
+                    chips = ""
+                    if has.get("notes"): chips += f'<span class="chip on">{pad(len(has["notes"]["modules"]))} Notes</span>'
+                    if has.get("labs"): chips += f'<span class="chip on">{pad(len(has["labs"]["labs"]))} Labs</span>'
+                    rows.append(f'<li><a class="ix" href="./{s["code"].lower()}/"><span class="code">{e(s["code"])}</span>'
+                                f'<span class="nm">{e(s["name"])}</span><span class="chips">{chips}</span><span class="go" aria-hidden="true">→</span></a></li>')
                 else:
-                    items.append(card(c["vault"], icon_url(n, c["icon"]) and "../" + icon_url(n, c["icon"]), c["title"], "Resources on the Vault ↗", vault=c["vault"]))
-            body += (f'<section class="cards-sec"><h2><span class="n">{pad(i)}</span>{e(g)}<span class="c">{plural(len(lst), "subject")}</span></h2>'
-                     f'<ol class="cards subj">{"".join(items)}</ol></section>')
+                    rows.append(f'<li><a class="ix off" href="{e(s["vault"])}" data-vault="{e(s["vault"])}"><span class="code">{e(s["code"])}</span>'
+                                f'<span class="nm">{e(s["name"])}</span><span class="chips"><span class="chip">Vault</span></span><span class="go" aria-hidden="true">↗</span></a></li>')
+            body += block(i, g, plural(len(lst), "subject"), f'<ol class="index">{"".join(rows)}</ol>')
         if not subs:
-            body = (f'<section class="cards-sec"><h2><span class="n">01</span>Subjects</h2><div class="msg">Semester {n} resources are not on the Vault yet. '
-                    f'<a href="{VAULT}">Open the Vault ↗</a></div></section>')
-        online = sum(1 for c in subs if (f"sem-{n}", c["code"]) in content)
+            body = block(1, "Subjects", "Not yet published",
+                         f'<p class="empty">Semester {n} resources are not on the Vault yet. <a href="{VAULT}">Open the Vault ↗</a></p>')
+        kpi = [(pad(len(subs)), "Subjects"), (pad(online), "On the web")] if subs else None
         (d / "index.html").write_text(page(
             "..", f"Semester {n} · Vaultscapes", f"Semester {n} subjects: web notes, visual labs and Vault resources.",
-            [(f"Sem {n}", None)],
-            hero(f"Year {YEAR[n]} · Semester {n}", f"Semester {n}",
-                 "Subjects with web notes or labs open here. Every other subject opens its resource page on the Vault.",
-                 f"<b>{pad(online)}</b>Subjects on the web" if subs else ""), body), encoding="utf-8")
+            top_nav("..", crumb_items([(f"Sem {n}", None)]), ext_links()),
+            page_head(f"Year {YEAR[n]} · B.Tech CSE + IT", f'<span class="num">{pad(n)}</span>Semester',
+                      "Subjects marked Notes or Labs open here. Every other subject opens its resource page on the Vault.", kpi) + body),
+            encoding="utf-8")
 
     # ---------- subjects
     for (sem, code), has in content.items():
         n = int(sem.split("-")[1])
-        meta = next((c for c in sems.get(n, []) if c["code"] == code), {"title": code, "name": "", "vault": f"{VAULT}/{sem}"})
-        name = meta["name"] or (has.get("labs") or {}).get("name", "")
+        meta = next((s for s in sems.get(n, []) if s["code"] == code), {"name": "", "vault": f"{VAULT}/{sem}"})
+        name = meta["name"] or (has.get("labs") or {}).get("name", code)
         folder = SITE / sem / code.lower()
         folder.mkdir(parents=True, exist_ok=True)
-        body, i, sub_parts = "", 0, []
-        head_html = '<link rel="stylesheet" href="../../assets/chrome.css">'
-        foot = site_footer()
+        body, i, kpi = "", 0, []
+        foot = site_footer("../..")
 
         if has.get("notes"):
             mods = has["notes"]["modules"]
-            sub_parts.append(plural(len(mods), "module note"))
+            kpi.append((pad(len(mods)), "Module notes"))
             rows = []
             for k, m in enumerate(mods):
-                ext = (f'<span class="dl"><a href="{e(m["pdf"])}" title="Open PDF">PDF ↗</a>'
-                       f'<a href="{e(m["download"])}" title="Download PDF">Download ⤓</a></span>')
-                rows.append(row(quote(m["file"]), f'M{m["no"]}', m["title"], "Read on the web", ext=ext))
-                prev = (quote(mods[k - 1]["file"]), mods[k - 1]["title"], f'M{mods[k - 1]["no"]}') if k else None
-                nxt = (quote(mods[k + 1]["file"]), mods[k + 1]["title"], f'M{mods[k + 1]["no"]}') if k + 1 < len(mods) else None
-                extra = f'<a href="{e(m["pdf"])}">PDF ↗</a><a href="{e(m["download"])}">⤓</a>'
-                inject(folder / m["file"], head_html + '\n<link rel="stylesheet" href="../../assets/notes-web.css">',
-                       nav_bar("./", f"{code} notes", "../", f"Sem {n}", prev, nxt, extra), foot)
+                rows.append(f'<li class="nr"><a class="ix" href="{quote(m["file"])}"><span class="code">M{pad(m["no"])}</span>'
+                            f'<span class="nm">{e(m["title"])}</span><span class="go" aria-hidden="true">→</span></a>'
+                            f'<span class="acts"><a href="{quote(m["file"])}">Read</a><a href="{e(m["pdf"])}">PDF ↗</a>'
+                            f'<a href="{e(m["download"])}">Download ⤓</a></span></li>')
+                prev = (quote(mods[k - 1]["file"]), mods[k - 1]["title"], f'M{pad(mods[k - 1]["no"])}') if k else None
+                nxt = (quote(mods[k + 1]["file"]), mods[k + 1]["title"], f'M{pad(mods[k + 1]["no"])}') if k + 1 < len(mods) else None
+                p = pager(prev, nxt)
+                right = (f'<a class="h" href="{e(m["pdf"])}">PDF ↗</a><a class="h" href="{e(m["download"])}">⤓</a>' + p[0][0] + p[1][0])
+                nav = raw_nav("../..", crumb_items([(f"Sem {n}", "../"), (code, "./"), (f'M{pad(m["no"])}', None)]), right)
+                inject(folder / m["file"], '<link rel="stylesheet" href="../../assets/chrome.css">\n<link rel="stylesheet" href="../../assets/notes-web.css">', nav, foot)
             i += 1
-            body += section(i, "Notes", plural(len(mods), "module"), rows, "notes")
+            body += block(i, "Module notes", "Read · PDF · Download", f'<ol class="index notes">{"".join(rows)}</ol>')
 
         if has.get("labs"):
             s = has["labs"]
@@ -278,27 +280,31 @@ def main():
             groups = s.get("groups") or [{"title": "Labs", "labs": [l["id"] for l in s["labs"]]}]
             order = [by_id[x] for g in groups for x in g["labs"] if x in by_id]
             order += [l for l in s["labs"] if l not in order]
-            sub_parts.append(plural(len(order), "interactive lab"))
+            kpi.append((pad(len(order)), "Visual labs"))
             for k, l in enumerate(order):
                 prev = (quote(order[k - 1]["file"]), order[k - 1]["title"], order[k - 1]["id"]) if k else None
                 nxt = (quote(order[k + 1]["file"]), order[k + 1]["title"], order[k + 1]["id"]) if k + 1 < len(order) else None
-                inject(folder / l["file"], head_html + "\n<style>:root{color-scheme:light}</style>", nav_bar("./", f"{code} labs", "../", f"Sem {n}", prev, nxt), foot)
+                p = pager(prev, nxt)
+                nav = raw_nav("../..", crumb_items([(f"Sem {n}", "../"), (code, "./"), (l["id"], None)]), p[0][0] + p[1][0])
+                inject(folder / l["file"], '<link rel="stylesheet" href="../../assets/chrome.css">\n<style>:root{color-scheme:light}</style>', nav, foot)
             for g in groups:
                 i += 1
                 ls = [by_id[x] for x in g["labs"] if x in by_id]
-                body += section(i, g["title"], plural(len(ls), "lab"), [row(quote(l["file"]), l["id"], l["title"]) for l in ls])
+                rows = "".join(f'<li><a class="ix" href="{quote(l["file"])}"><span class="code">{e(l["id"])}</span>'
+                               f'<span class="nm">{e(l["title"])}</span><span class="go" aria-hidden="true">→</span></a></li>' for l in ls)
+                body += block(i, g["title"], plural(len(ls), "lab"), f'<ol class="index">{rows}</ol>')
 
-        body += (f'<p class="vault-link">More for {e(code)} on the Vault: syllabus, PYQs and shared notes. '
-                 f'<a href="{e(meta["vault"])}">Open {e(code)} on the Vault ↗</a></p>')
+        i += 1
+        body += block(i, "On the Vault", "Syllabus · PYQs · Shared notes",
+                      f'<p class="empty">Syllabus, previous year questions and notes shared by classmates for {e(code)}. '
+                      f'<a href="{e(meta["vault"])}">Open {e(code)} on the Vault ↗</a></p>')
+        lede = " ".join(x for x in ["Read each module on the web, open it as a PDF or download it." if has.get("notes") else "",
+                                    "Open any lab to step through it in your browser." if has.get("labs") else ""] if x)
         (folder / "index.html").write_text(page(
-            "../..", f"{code} · {name} · Vaultscapes", f"{code} {name}: " + ", ".join(sub_parts) + ".",
-            [(f"Sem {n}", "../"), (code, None)],
-            hero(f"{code} · Semester {n}", name or code,
-                 " ".join(x for x in ["Read each module on the web, open it as a PDF or download it." if has.get("notes") else "",
-                                      "Open any lab to step through it in your browser." if has.get("labs") else ""] if x),
-                 f"<b>{pad(len(has.get('notes', {}).get('modules', [])) + len(has.get('labs', {}).get('labs', [])))}</b>" + " · ".join(sub_parts)), body),
-            encoding="utf-8")
-        print(f"{sem}/{code.lower()}: " + ", ".join(sub_parts))
+            "../..", f"{code} · {name} · Vaultscapes", f"{code} {name}: web notes and labs.",
+            top_nav("../..", crumb_items([(f"Sem {n}", "../"), (code, None)]), ext_links()),
+            page_head(f"Semester {n} · {code}", e(name), lede, kpi, sub=None) + body), encoding="utf-8")
+        print(f"{sem}/{code.lower()}: " + ", ".join(f"{v} {l.lower()}" for v, l in kpi))
 
     # ---------- old lab URLs (/<code>/...) redirect to /sem-N/<code>/...
     for s in labs:
