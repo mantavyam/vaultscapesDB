@@ -138,8 +138,9 @@ def kpis(items):
 def page_head(kicker, title, lede, kpi=None, sub=None):
     """Paper header used on semester and subject pages: mono kicker, Inter 200 display, lede, KPI row."""
     s = f'<p class="sub">{e(sub)}</p>' if sub else ""
-    return (f'<header class="ph wrap"><p class="kicker">{e(kicker)}</p><h1>{title}</h1>{s}'
-            f'<p class="lede">{e(lede)}</p>{kpis(kpi) if kpi else ""}</header>')
+    return (f'<header class="cover sub"><canvas class="field" aria-hidden="true"></canvas><div class="wrap in">'
+            f'<p class="kicker">{e(kicker)}</p><h1>{title}</h1>{s}'
+            f'<p class="lede">{e(lede)}</p>{kpis(kpi) if kpi else ""}</div></header>')
 
 
 def block(n, title, meta, inner, cls=""):
@@ -270,7 +271,8 @@ def main():
                 p = pager(prev, nxt)
                 right = (f'<a class="h" href="{e(m["pdf"])}">PDF ↗</a><a class="h" href="{e(m["download"])}">⤓</a>' + p[0][0] + p[1][0])
                 nav = raw_nav("../..", crumb_items([(f"Sem {n}", "../"), (code, "./"), (f'M{pad(m["no"])}', None)]), right)
-                inject(folder / m["file"], '<link rel="stylesheet" href="../../assets/chrome.css">\n<link rel="stylesheet" href="../../assets/notes-web.css">', nav, foot)
+                inject(folder / m["file"], '<link rel="stylesheet" href="../../assets/chrome.css">\n<link rel="stylesheet" href="../../assets/notes-web.css">\n'
+                       '<script src="../../assets/site.js" defer></script>', nav, foot)
             i += 1
             body += block(i, "Module notes", "Read · PDF · Download", f'<ol class="index notes">{"".join(rows)}</ol>')
 

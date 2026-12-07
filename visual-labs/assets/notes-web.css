@@ -10,6 +10,7 @@
   .sec{border-top:1px solid var(--border-subtle);padding-top:10mm!important}
   .sec-body h3,.sec-body h4,.sec-body h5{padding-bottom:0!important;margin-bottom:2.4mm!important}
   .mk{display:none}
+  .cover canvas.ascii-bg{mix-blend-mode:screen;opacity:.92}
   figure.img{min-width:0!important}
   .tbl{overflow-x:auto}
   .katex-display{overflow-x:auto;overflow-y:hidden;padding:1mm 0}
@@ -22,6 +23,7 @@
   .cover-in{min-height:calc(100svh - 44px);padding:10mm 6mm}
   .cover-code{font-size:52pt!important}
   .cover-top{flex-wrap:wrap;gap:3mm}
+  .cover canvas.ascii-bg{opacity:.5}
   .cover-kpis .k{font-size:26pt}
   .outline{columns:1!important}
   .open-r{columns:1!important;display:block!important}
