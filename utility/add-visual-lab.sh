@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Add a subject's visual-lab HTML pages to the Visual Labs site.
-# Usage: utility/add-visual-lab.sh <zip> <CODE> "<Subject name>" ["Sem N"]
-# Example: utility/add-visual-lab.sh CSE724_Visual_Labs.zip CSE724 "Computer Networks Labs" "Sem 7"
+# Usage: utility/add-visual-lab.sh <zip> <CODE> "<Subject name>" <sem-N>
+# Example: utility/add-visual-lab.sh CSE724_Visual_Labs.zip CSE724 "Data Analytics Lab" sem-7
 set -euo pipefail
 
 ZIP=${1:?zip path required}; CODE=${2:?subject code required}
-NAME=${3:?subject name required}; SEM=${4:-}
+NAME=${3:?subject name required}; SEM=${4:?semester folder required, e.g. sem-7}
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 SLUG=$(echo "$CODE" | tr 'A-Z' 'a-z')
-SITE="$REPO/visual-labs"; DEST="$SITE/$SLUG"; TMP=$(mktemp -d)
+SITE="$REPO/visual-labs"; DEST="$SITE/$SEM/$SLUG"; TMP=$(mktemp -d)
 
 [[ -f "$ZIP" ]] || { echo "Zip not found: $ZIP" >&2; exit 1; }
 mkdir -p "$DEST"

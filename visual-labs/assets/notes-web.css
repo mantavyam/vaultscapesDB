@@ -1,0 +1,33 @@
+/* Web reading mode for the Swiss notes (screen only; print keeps the A4 layout). */
+@media screen{
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--paper)!important;padding:0!important;margin:0}
+  .brand-hdr,.brand-wm{display:none!important}
+  .flow{padding:0!important;zoom:1.32}
+  .cover{width:auto!important;height:auto!important;min-height:0;margin:0!important;zoom:1.2}
+  .cover-in{height:auto;min-height:calc(100svh / 1.2 - 44px);padding:12mm max(6mm,calc((100vw/1.2 - 190mm)/2)) 10mm}
+  .contents,.sec{width:auto!important;max-width:192mm;margin:0 auto!important;padding:6mm 5mm!important;background:transparent!important}
+  .sec{border-top:1px solid var(--border-subtle);padding-top:10mm!important}
+  .sec-body h3,.sec-body h4,.sec-body h5{padding-bottom:0!important;margin-bottom:2.4mm!important}
+  .mk{display:none}
+  figure.img{min-width:0!important}
+  .tbl{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:1mm 0}
+  .flow{overflow-x:clip}
+  pre,figure.ascii,figure.code{overflow-x:auto}
+}
+@media screen and (max-width:760px){
+  .flow{zoom:1.12}
+  .cover{zoom:1}
+  .cover-in{min-height:calc(100svh - 44px);padding:10mm 6mm}
+  .cover-code{font-size:52pt!important}
+  .cover-top{flex-wrap:wrap;gap:3mm}
+  .cover-kpis .k{font-size:26pt}
+  .outline{columns:1!important}
+  .open-r{columns:1!important;display:block!important}
+  .open-grid{display:block!important}
+  .fig-row{flex-direction:column;align-items:center}
+  .tbl table{width:100%}
+  .tbl td,.tbl th{word-break:normal;overflow-wrap:anywhere}
+}
+@media screen{ .vl-nav{zoom:1} }

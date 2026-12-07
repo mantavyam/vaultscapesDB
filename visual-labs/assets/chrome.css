@@ -1,0 +1,24 @@
+/* Site chrome shared by every page, including note and lab pages: nav bar, footer, toast. Class-scoped so it never restyles page content. */
+.vl-nav{background:#002FA7;color:#fff;font:500 12px/1 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase;position:relative;z-index:60}
+.vl-nav .in{max-width:1120px;margin:0 auto;padding:0 32px;height:44px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.vl-nav a{color:#fff;text-decoration:none}.vl-nav a:hover{text-decoration:underline;text-underline-offset:3px}
+.vl-nav a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.vl-nav .g{display:flex;gap:22px;align-items:center}.vl-nav .x{opacity:.45}
+@media(max-width:640px){.vl-nav .in{padding:0 16px}.vl-nav .g{gap:14px}.vl-nav .h{display:none}}
+
+.vs-foot{background:#fafaf8;color:#0a0a0a;border-top:1px solid #d4d4d2;font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;position:relative;z-index:5}
+.vs-foot .in{max-width:1120px;margin:0 auto;padding:40px 32px 48px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.vs-foot .gp img{display:block;height:53px;width:auto}
+.vs-foot .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.vs-foot .vs-btn{display:inline-block;padding:10px 18px;background:#002FA7;color:#fff;text-decoration:none;font:500 12px/1 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
+.vs-foot .vs-btn:hover{background:#0a0a0a}
+.vs-foot .vs-btn.vs-ghost{background:transparent;color:#0a0a0a;box-shadow:inset 0 0 0 1px #0a0a0a}
+.vs-foot .vs-btn.vs-ghost:hover{background:#0a0a0a;color:#fff}
+.vs-foot p{margin:0;font:400 12px/1.5 'JetBrains Mono',ui-monospace,Menlo,monospace;color:#737373}
+
+.vs-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;z-index:100;max-width:min(560px,calc(100vw - 32px));
+ background:#0a0a0a;color:#fff;padding:14px 18px;font:400 14px/1.45 'Inter',Helvetica,Arial,sans-serif;transition:opacity .2s,transform .2s;pointer-events:none}
+.vs-toast.on{opacity:1;transform:translate(-50%,0)}
+.vs-toast b{display:block;font:500 11px/1.2 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#8fa8ff;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){.vs-toast{transition:none}}
+@media print{.vl-nav,.vs-foot,.vs-toast{display:none!important}}

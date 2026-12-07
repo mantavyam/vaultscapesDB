@@ -1,0 +1,120 @@
+{
+  "subjects": [
+    {
+      "code": "CSE702",
+      "semester": "sem-7",
+      "modules": [
+        {
+          "no": 1,
+          "title": "Problem Solving and Scope of AI",
+          "file": "m1-problem-solving-and-scope-of-ai.html",
+          "pdf": "https://drive.google.com/file/d/1YYDtMzEcsW5y-_qqauuVeNGldhNJD5Nw/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1YYDtMzEcsW5y-_qqauuVeNGldhNJD5Nw"
+        },
+        {
+          "no": 2,
+          "title": "Knowledge Representation",
+          "file": "m2-knowledge-representation.html",
+          "pdf": "https://drive.google.com/file/d/1JpmG6QUisXbU0UmGoleyBOEwIk7bsuoJ/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1JpmG6QUisXbU0UmGoleyBOEwIk7bsuoJ"
+        },
+        {
+          "no": 3,
+          "title": "Understanding Natural Languages",
+          "file": "m3-understanding-natural-languages.html",
+          "pdf": "https://drive.google.com/file/d/1tzq_utTKjmYo4RKoPsb-FGHh3BoRYcxt/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1tzq_utTKjmYo4RKoPsb-FGHh3BoRYcxt"
+        },
+        {
+          "no": 4,
+          "title": "Expert Systems and Machine Learning",
+          "file": "m4-expert-systems-and-machine-learning.html",
+          "pdf": "https://drive.google.com/file/d/1wWuso96jUeMELV5T3lEHMXaP1Xz54uuZ/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1wWuso96jUeMELV5T3lEHMXaP1Xz54uuZ"
+        },
+        {
+          "no": 5,
+          "title": "Introduction to Robotics",
+          "file": "m5-introduction-to-robotics.html",
+          "pdf": "https://drive.google.com/file/d/1CKLVGsNXkwDjvkpgtvSWYU3OEeS7nHUg/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1CKLVGsNXkwDjvkpgtvSWYU3OEeS7nHUg"
+        }
+      ]
+    },
+    {
+      "code": "CSE704",
+      "semester": "sem-7",
+      "modules": [
+        {
+          "no": 1,
+          "title": "Introduction to Big Data",
+          "file": "m1-introduction-to-big-data.html",
+          "pdf": "https://drive.google.com/file/d/1V4SuWVyMAaLxS3Xv6zCFE-6QkejpYGfL/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1V4SuWVyMAaLxS3Xv6zCFE-6QkejpYGfL"
+        },
+        {
+          "no": 2,
+          "title": "Clustering and Classification",
+          "file": "m2-clustering-and-classification.html",
+          "pdf": "https://drive.google.com/file/d/1HsSamkNFQsAa9EHibUKq90fJdPqtA7zc/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1HsSamkNFQsAa9EHibUKq90fJdPqtA7zc"
+        },
+        {
+          "no": 3,
+          "title": "Association and Recommendation System",
+          "file": "m3-association-and-recommendation-system.html",
+          "pdf": "https://drive.google.com/file/d/1M6200zDbZ3OwCrkSLVprc84yR2MZZlwp/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1M6200zDbZ3OwCrkSLVprc84yR2MZZlwp"
+        },
+        {
+          "no": 4,
+          "title": "NoSQL Data Management for Big Data and Visualization",
+          "file": "m4-nosql-data-management-and-visualization.html",
+          "pdf": "https://drive.google.com/file/d/1SMUqY9sITxwd0JgjXP0JxX6YSfK5pGxG/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1SMUqY9sITxwd0JgjXP0JxX6YSfK5pGxG"
+        }
+      ]
+    },
+    {
+      "code": "IT702",
+      "semester": "sem-7",
+      "modules": [
+        {
+          "no": 1,
+          "title": "Introduction",
+          "file": "m1-introduction.html",
+          "pdf": "https://drive.google.com/file/d/1hNgmMZx0k3HCINi7uJpyMqcq8k7JZ2T7/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1hNgmMZx0k3HCINi7uJpyMqcq8k7JZ2T7"
+        },
+        {
+          "no": 2,
+          "title": "Cloud Architecture",
+          "file": "m2-cloud-architecture.html",
+          "pdf": "https://drive.google.com/file/d/1l2LJXPUwuoeoMPZgyrpNMSsZdIxvRCnJ/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1l2LJXPUwuoeoMPZgyrpNMSsZdIxvRCnJ"
+        },
+        {
+          "no": 3,
+          "title": "Virtualization",
+          "file": "m3-virtualization.html",
+          "pdf": "https://drive.google.com/file/d/1Y57M7iUgNqdUycl1hSvwKd_GIEc0xjkp/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1Y57M7iUgNqdUycl1hSvwKd_GIEc0xjkp"
+        },
+        {
+          "no": 4,
+          "title": "Cloud Security",
+          "file": "m4-cloud-security.html",
+          "pdf": "https://drive.google.com/file/d/17lepZ2Tekke9tpc11NpsLAKxSQMIfq8A/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=17lepZ2Tekke9tpc11NpsLAKxSQMIfq8A"
+        },
+        {
+          "no": 5,
+          "title": "Market Based Management of Clouds",
+          "file": "m5-market-based-management-of-clouds.html",
+          "pdf": "https://drive.google.com/file/d/1voowoTLGsLUElWdj2ML_-wo5Qp63OmgW/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1voowoTLGsLUElWdj2ML_-wo5Qp63OmgW"
+        }
+      ]
+    }
+  ]
+}

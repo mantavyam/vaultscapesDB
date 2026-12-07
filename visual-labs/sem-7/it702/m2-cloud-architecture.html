@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>IT702 M2 · Cloud Architecture</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<style>/* Swiss Internationalism · Klein Blue · adapted from guizang-ppt-skill template-swiss for A4 print */
+:root{
+  --paper:#fafaf8; --paper-rgb:250,250,248;
+  --ink:#0a0a0a; --ink-rgb:10,10,10;
+  --grey-1:#f0f0ee; --grey-2:#d4d4d2; --grey-3:#737373;
+  --accent:#002FA7; --accent-rgb:0,47,167; --accent-on:#ffffff;
+  --text-primary:#0a0a0a; --text-secondary:#525252; --text-helper:#737373;
+  --border-subtle:#e0e0e0; --border-strong:#a3a3a3;
+  --card:#f5f5f4;
+  --sans:"Inter","Helvetica Neue","Helvetica","Arial",system-ui,sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono","SF Mono","Consolas",ui-monospace,monospace;
+  --col:192mm;
+}
+@page{ size:A4; margin:4mm 9mm 9mm 9mm; }
+@page cover{ margin:0; }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:9.6pt; line-height:1.56; font-weight:400;
+  font-feature-settings:"ss01","cv11"; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+strong{font-weight:600}
+em{font-style:italic}
+
+/* ---------- screen preview: A4 sheets ---------- */
+@media print{ :root{--paper:#ffffff} }
+@media screen{
+  body{background:#d4d4d2;padding:10mm 0}
+  .cover,.contents,.sec{width:210mm;margin:0 auto 8mm;background:var(--paper)}
+  .contents,.sec{padding:9mm}
+  .cover{height:297mm}
+}
+
+/* ---------- shared Swiss tokens ---------- */
+.t-cat{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text-helper);line-height:1.3}
+.t-cat.accent{color:var(--accent)}
+.t-meta{font-family:var(--mono);font-size:7.5pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper)}
+.chrome-min{display:flex;justify-content:space-between;gap:6mm;font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper);padding-bottom:3mm;border-bottom:1px solid var(--border-subtle)}
+.card-fill{background:var(--card)}
+.on-accent{color:rgba(255,255,255,.72)!important;border-color:rgba(255,255,255,.22)!important}
+
+/* ---------- S01 cover · IKB full bleed + ASCII field ---------- */
+.cover{page:cover;position:relative;width:210mm;height:296.8mm;background:var(--accent);color:#fff;overflow:hidden}
+.cover canvas.ascii-bg{position:absolute;inset:0;width:100%;height:100%}
+.cover-in{position:relative;z-index:1;height:100%;padding:14mm 12mm 12mm;display:grid;grid-template-rows:auto 1fr auto;gap:10mm}
+.cover-mid{align-self:center;display:flex;flex-direction:column;gap:6mm}
+.cover-title{font-weight:200;font-size:56pt;line-height:.96;letter-spacing:-.035em;color:#fff}
+.cover-title .it{font-style:italic;font-weight:300}
+.cover-foot{display:grid;gap:7mm;border-top:1px solid rgba(255,255,255,.22);padding-top:6mm}
+.cover-kpis{display:grid;grid-template-columns:repeat(3,1fr)}
+.cover-kpis>div{padding:0 6mm;border-left:1px solid rgba(255,255,255,.22)}
+.cover-kpis>div:first-child{padding-left:0;border-left:0}
+.cover-kpis .k{font-weight:200;font-size:34pt;line-height:1;letter-spacing:-.04em;font-feature-settings:"tnum"}
+.cover-kpis .l{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:2mm}
+
+/* ---------- contents · S01 index rows ---------- */
+.contents{margin-bottom:9mm}
+.contents .chrome-min{margin-bottom:9mm}
+.contents-title{font-weight:200;font-size:36pt;line-height:1;letter-spacing:-.035em;margin:2mm 0 7mm}
+.idx{border-top:1px solid var(--ink)}
+.idx-row{display:grid;grid-template-columns:18mm 1fr;gap:4mm;padding:1.9mm 0 2mm;border-bottom:1px solid var(--border-subtle);break-inside:avoid}
+.idx-n{font-weight:200;font-size:19pt;line-height:1;letter-spacing:-.03em;color:var(--accent);font-feature-settings:"tnum"}
+.idx-t{font-weight:400;font-size:11pt;line-height:1.25;letter-spacing:-.01em}
+.idx-s{font-size:7.2pt;line-height:1.45;color:var(--text-secondary);margin-top:1mm}
+.idx-s .sep{color:var(--grey-2);margin:0 1.6mm}
+
+/* ---------- section opener · S03 split adapted ---------- */
+.sec{break-before:auto;margin-top:6mm}
+.contents + main > .sec:first-child,main > .sec:first-child{margin-top:0}
+.open-keep{break-inside:avoid}
+.open-keep > :not(.sec-open){margin-bottom:3.2mm}
+.sec-open{margin-bottom:4mm}
+.sec-open .chrome-min{margin-bottom:3.5mm}
+.open-grid{display:block}
+.open-l{display:grid;grid-template-columns:auto 1fr;gap:5mm;align-items:baseline;margin-bottom:3mm}
+.sec-num{font-weight:200;font-size:34pt;line-height:.9;letter-spacing:-.05em;color:var(--accent);font-feature-settings:"tnum"}
+.sec-title{font-weight:200;font-size:22pt;line-height:1.04;letter-spacing:-.03em}
+.open-r{list-style:none;padding:2.4mm 3.5mm;columns:3;column-gap:6mm}
+.open-r li{display:grid;grid-template-columns:9mm 1fr;font-size:7.2pt;line-height:1.3;font-weight:500;break-inside:avoid;margin-bottom:.8mm}
+.open-r .hn{font-family:var(--mono);font-size:7pt;color:var(--accent);font-weight:600;padding-top:.3mm}
+.open-grid:has(> :only-child){grid-template-columns:1fr}
+
+/* ---------- body typography ---------- */
+.sec-body > *{margin-bottom:3.2mm}
+p{orphans:3;widows:3}
+h3{font-weight:300;font-size:15pt;line-height:1.2;letter-spacing:-.015em;margin:7mm 0 3mm;padding-top:3mm;border-top:1px solid var(--ink)}
+h3 .hn{display:block;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;color:var(--accent);margin-bottom:1.6mm}
+h4{font-weight:600;font-size:10.6pt;line-height:1.3;letter-spacing:-.005em;margin:5mm 0 2mm}
+h4 .hn{font-family:var(--mono);font-size:7.5pt;font-weight:600;color:var(--accent);margin-right:2.4mm;letter-spacing:.08em}
+h5{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary);margin:4mm 0 1.6mm}
+h5 .hn{color:var(--accent);margin-right:2mm}
+.keep{break-inside:avoid}
+.keep > h3,.keep > h4,.keep > h5{margin-top:0}
+.keep{margin-top:6mm}
+.keep:has(> h4),.keep:has(> h5){margin-top:4mm}
+.keep > *:last-child{margin-bottom:0}
+.keep > * + *{margin-top:0}
+h3 + *, h4 + *, h5 + *{margin-top:0}
+
+ul,ol{padding-left:0;list-style:none}
+.sec-body li{position:relative;padding-left:5mm;margin-bottom:1mm}
+.sec-body ul > li::before{content:"";position:absolute;left:.4mm;top:.62em;width:4.4pt;height:4.4pt;background:var(--ink)}
+.sec-body ul ul > li::before{background:var(--grey-2)}
+.sec-body ol{counter-reset:li}
+.sec-body ol > li{counter-increment:li;padding-left:7mm}
+.sec-body ol > li::before{content:counter(li,decimal-leading-zero);position:absolute;left:0;top:.18em;font-family:var(--mono);font-size:7pt;font-weight:600;color:var(--accent)}
+li > ul,li > ol{margin-top:1mm}
+li p{margin:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--grey-1);padding:.2mm 1mm}
+hr{border:0;border-top:1px solid var(--border-subtle);margin:6mm 0}
+
+/* ---------- tables ---------- */
+.tbl{margin:3mm 0 4.5mm}
+table{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.42}
+thead{display:table-header-group}
+th{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--text-secondary);padding:1.6mm 2.4mm 1.6mm 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:1.7mm 2.4mm 1.7mm 0;border-bottom:1px solid var(--border-subtle);vertical-align:top}
+tr{break-inside:avoid}
+td:first-child{font-weight:500}
+td strong{font-weight:600}
+
+/* ---------- blockquotes ---------- */
+blockquote.pyq{border-left:2pt solid var(--accent);padding:1.2mm 0 1.2mm 4mm;margin:1.6mm 0 2.4mm}
+.pyq-meta{display:block;margin:0 0 .6mm}
+.pyq-meta .pyq-tag{display:inline-block;margin-right:2.6mm}
+
+.pyq-meta + ul{margin-bottom:2.2mm}
+blockquote.pyq > :last-child{margin-bottom:0}
+.pyq-tag{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:#fff;background:var(--accent);padding:.5mm 1.6mm}
+.pyq-src{font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+blockquote.pyq li{padding-left:0;font-size:9.2pt;font-weight:500;margin:0}
+blockquote.pyq li::before{display:none}
+blockquote.note{background:var(--card);padding:3.4mm 4mm;margin:3mm 0 4mm;box-decoration-break:clone}
+blockquote.note > :last-child{margin-bottom:0}
+
+/* ---------- figures ---------- */
+figure{margin:4mm 0 5mm}
+figure.img,figure.mermaid,.fig-unit{break-inside:avoid}
+.fig-unit{position:relative;margin:4mm 0 5mm}
+.fig-unit > *{margin-bottom:2.6mm}
+.fig-unit > figure{margin:2mm 0 3mm}
+.fig-unit > :last-child{margin-bottom:0}
+figure.ascii,figure.code{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+figure.img{display:table;margin-left:auto;margin-right:auto;min-width:96mm;max-width:100%}
+figure.img .frame{background:var(--paper);border-top:2pt solid var(--accent);padding-top:3mm;text-align:center}
+figure.img img{display:block;margin:0 auto;max-width:100%;max-height:92mm;width:auto;height:auto;object-fit:contain}
+figcaption{display:grid;grid-template-columns:auto 1fr;gap:3mm;align-items:baseline;margin-top:2mm;padding-top:1.6mm;border-top:1px solid var(--border-subtle)}
+.fig-idx{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:var(--accent)}
+.fig-cap{font-size:7.8pt;line-height:1.45;color:var(--text-secondary)}
+.fig-cap a{color:var(--text-secondary);text-decoration:underline;text-decoration-color:var(--grey-2)}
+figure.mermaid{background:var(--card);padding:5mm 5mm 3mm}
+figure.mermaid svg{display:block;max-width:100%;margin:0 auto}
+figure.mermaid figcaption{margin-top:4mm;border-top-color:var(--grey-2)}
+figure.ascii{background:var(--card);padding:4mm 4.5mm}
+figure.ascii pre{font-family:var(--mono);line-height:1.38;white-space:pre;overflow:visible;color:var(--ink);font-variant-ligatures:none}
+figure.code{border-top:1px solid var(--ink);background:var(--card)}
+.code-lang{display:block;border:0;margin:0;padding:1.6mm 4mm 0;font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+figure.code pre{font-family:var(--mono);font-size:7.8pt;line-height:1.5;padding:2mm 4mm 3.4mm;white-space:pre-wrap;font-variant-ligatures:none}
+
+/* ---------- math ---------- */
+.katex{font-size:1.08em}
+.math-block{margin:3mm 0 4mm;padding:2.6mm 0 2.6mm 4mm;border-left:1px solid var(--grey-2);overflow:hidden}
+.math-block .katex-display{margin:0;text-align:left}
+.math-block .katex-display > .katex{text-align:left}
+
+/* ---------- sources ---------- */
+.sec.sources .sec-body{columns:2;column-gap:8mm}
+.sec.sources li{font-size:7.4pt;line-height:1.45;break-inside:avoid;color:var(--text-secondary)}
+.src-head{margin-bottom:7mm;padding-bottom:3mm;border-bottom:1px solid var(--ink)}
+.src-title{font-weight:200;font-size:28pt;letter-spacing:-.03em;line-height:1.1}
+.sec.sources a{overflow-wrap:break-word}
+
+/* ---------- optimiser markers (invisible, extractable) ---------- */
+figure.img,figure.mermaid,.open-keep,.fig-unit,.keep,.sec-body h3,.sec-body h4,.sec-body h5{position:relative}
+.brk{break-before:page}
+.mk{position:absolute;left:0;top:0;font-size:1pt;line-height:1;color:#ffffff;opacity:.01;pointer-events:none;user-select:none}
+
+/* ---------- contents · indented outline ---------- */
+.contents-title{margin-bottom:5mm}
+.outline{border-top:1px solid var(--ink);padding-top:3mm;columns:2;column-gap:9mm;column-rule:1px solid var(--border-subtle)}
+.outline ul{list-style:none;padding:0;margin:0}
+.outline li{margin:0;padding:0}
+.outline > ul > li.o1{break-inside:avoid;padding:2mm 0 2.4mm 9mm;position:relative;border-bottom:1px solid var(--border-subtle);font-size:11pt;font-weight:500;line-height:1.3;letter-spacing:-.005em}
+.outline .on{position:absolute;left:0;top:2.2mm;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.08em;color:var(--accent)}
+.outline li li{font-size:8.8pt;font-weight:400;color:var(--text-primary);padding-left:4mm;position:relative;line-height:1.4;margin-top:.5mm}
+.outline li li::before{content:"";position:absolute;left:.2mm;top:.55em;width:3pt;height:3pt;background:var(--ink)}
+.outline > ul > li > ul{margin-top:1.2mm}
+.outline li li li{font-size:8pt;color:var(--text-secondary)}
+.outline li li li::before{background:var(--grey-2)}
+.outline li li li li{font-size:7.6pt}
+
+/* ---------- headings reserve room for ~3 lines (Firefox ignores break-after:avoid) ---------- */
+.sec-body h3{break-inside:avoid;padding-bottom:12mm!important;margin-bottom:-9mm!important}
+.sec-body h4{break-inside:avoid;padding-bottom:10mm!important;margin-bottom:-8mm!important}
+.sec-body h5{break-inside:avoid;padding-bottom:9mm!important;margin-bottom:-7.4mm!important}
+.sec-body .keep > h3,.sec-body .keep > h4,.sec-body .keep > h5{padding-bottom:0!important;margin-bottom:3mm!important}
+
+/* ---------- rows of narrow images ---------- */
+.fig-row{display:flex;justify-content:center;align-items:flex-start;gap:6mm;margin:4mm 0 5mm;break-inside:avoid;position:relative}
+.fig-row > .fig-unit{margin:0;flex:0 1 auto}
+.fig-row figure.img{min-width:0;margin:0}
+.fig-row figure.img figcaption{max-width:90mm}
+
+/* ---------- Vaultscapes branding ---------- */
+.flow{padding-top:10mm;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.brand-hdr{position:fixed;top:1mm;right:0;z-index:5;display:flex;align-items:center;gap:3.2mm;font-family:var(--mono);font-size:6.6pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.brand-hdr a{color:var(--text-helper);text-decoration:none}
+.brand-hdr .mk-logo img{display:block;height:6.2mm;width:auto}
+.brand-wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:132mm;opacity:.045;z-index:1;pointer-events:none}
+.cover{z-index:10}
+.cover-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:4mm;border-bottom:1px solid rgba(255,255,255,.22)}
+.cover-wm img{display:block;height:8.5mm;width:auto}
+.cover-code{font-weight:200;font-size:72pt;line-height:.9;letter-spacing:-.045em;color:#fff;font-feature-settings:"tnum"}
+.cover-subject{font-weight:300;font-size:26pt;line-height:1.1;letter-spacing:-.02em;color:#fff;margin-top:4mm}
+.cover-module{font-weight:300;font-style:italic;font-size:19pt;line-height:1.2;letter-spacing:-.01em;color:rgba(255,255,255,.88);margin-top:5mm;max-width:150mm}
+.cover-module .cm-no{display:block;font-style:normal;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:2mm}
+.cover-pitch p{font-size:9.6pt;line-height:1.55;color:rgba(255,255,255,.88);max-width:150mm;font-weight:300}
+.cover-cta{display:flex;align-items:center;gap:6mm;margin-top:4mm}
+.cover-cta .btn{display:inline-block;background:#fff;color:var(--accent);font-family:var(--mono);font-size:8pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:2.6mm 5mm;text-decoration:none}
+.cover-cta .demo{color:#fff;font-size:9.6pt;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(255,255,255,.5)}
+.cover-links{display:flex;gap:6mm}
+.cover-links a{color:rgba(255,255,255,.72);text-decoration:none}
+.cover-foot{gap:6mm}
+@media screen{ .brand-hdr{position:absolute} .brand-wm{display:none} .flow{padding-top:0} }
+
+.fig-unit.full figure.img{display:block;min-width:100%}
+.fig-unit.full figure.img img{width:100%}
+
+.fig-unit.big figure.img{min-width:100%}
+</style>
+
+<!-- vs-head -->
+<link rel="stylesheet" href="../../assets/chrome.css">
+<link rel="stylesheet" href="../../assets/notes-web.css">
+<!-- /vs-head -->
+</head><body>
+<!-- vs-nav -->
+<nav class="vl-nav" aria-label="Vaultscapes"><div class="in"><div class="g"><a href="./">← IT702 notes</a><a class="h" href="../">Sem 7</a><a class="h" href="../../">Home</a></div><div class="g"><a href="https://drive.google.com/file/d/1l2LJXPUwuoeoMPZgyrpNMSsZdIxvRCnJ/view?usp=drivesdk">PDF ↗</a><a href="https://drive.google.com/uc?export=download&amp;id=1l2LJXPUwuoeoMPZgyrpNMSsZdIxvRCnJ">⤓</a><a href="m1-introduction.html" title="Introduction">← M1</a><a href="m3-virtualization.html" title="Virtualization">M3 →</a></div></div></nav>
+<!-- /vs-nav -->
+
+
+<section class="cover">
+  <canvas class="ascii-bg" aria-hidden="true"></canvas>
+  <div class="cover-in">
+    <div class="cover-top">
+      <a class="cover-wm" href="https://vaultscapes.in/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjkyLjcgMjk2LjAiIHdpZHRoPSIxNjkyLjciIGhlaWdodD0iMjk2LjAiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwIDIyOC4wMCkiPjxnIGNvbG9yPSIjZmZmZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwMCAtMTg4LjAwMCkgc2NhbGUoMS4wNTg4MjQpIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjZmZmZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDQuOTQgMCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMDAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0Mi40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTYwIDgwMEM2NyA3MjAgNjkgNjc3IDY5IDU5NFYzNDBDNjkgNTQgMjAyIC0yMCAzOTkgLTIwQzU4MiAtMjAgNjY5IDc4IDY2OSAzNDBWNTk0QzY2OSA2NzcgNjcxIDcyMCA2NzggODAwSDY0MUM2NDggNzIwIDY1MCA2NzcgNjUwIDU5NFYzNDBDNjUwIDk1IDU3MyAxMCA0MjIgMTBDMjY0IDEwIDIwNiAxMDUgMjA2IDM0MFY1OTRDMjA2IDY3NyAyMDggNzIwIDIxNSA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkwLjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNzIgODAwQzc5IDcyMCA4MSA2NzcgODEgNTk0VjIwNkM4MSAxMjMgNzggODAgNzAgMEg1NTFMNTg0IDY3QzQ2MCAyNSAzOTcgMTkgMjk0IDE5SDIxOFY1OTRDMjE4IDY3NyAyMjAgNzIwIDIyNyA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDE0LjgwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNjk5IDgwMEgyMEw3MiA3MzFDMTU2IDc3NCAyMjggNzgxIDI3OSA3ODFIMjkxVjIwNkMyOTEgMTIzIDI4OSA4MCAyODIgMEg0MzdDNDMwIDgwIDQyOCAxMjMgNDI4IDIwNlY3ODFINDQwQzQ5MSA3ODEgNTYzIDc3NCA2NDcgNzMxWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1OC42MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTQwIDIzNUMxMTkgNDYgMjM3IC0yMCAzODkgLTIwQzUxNiAtMjAgNjI0IDQ2IDYyNCAxODRDNjI0IDMxNCA1MzEgMzc3IDM1MSA1MDNDMjE3IDU5NiAxNjYgNjMwIDE2NiA2OTlDMTY2IDc1OSAyMTUgODAxIDI5NyA4MDFDNDI2IDgwMSA0NzggNjk1IDUwMiA1OTBMNjAzIDYzMUM1MjIgNzYxIDQyOCA4MjAgMzA0IDgyMEMxODMgODIwIDg5IDc2MiA4OSA2NTFDODkgNTQ2IDE1MiA0OTYgMzA1IDM4NkM0NjEgMjc0IDU0NyAyMTggNTQ3IDEzNkM1NDcgNDYgNDg2IC0xIDM5OCAtMUMyNjYgLTEgMTY4IDEyMSAxNDEgMjg5WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MS40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTgyOCAzMzdDNzgzIDEzOCA2NzIgMjEgNTA3IDIxQzMwMSAyMSAyMDggMjAzIDIwOCA0MTlDMjA4IDYzMCAzMDYgODAxIDQ2NyA4MDFDNTg2IDgwMSA2NDkgNjk1IDY3NiA1NTdMODA3IDU5NEM3MzkgNzM0IDYyOSA4MjAgNDY3IDgyMEMyNDIgODIwIDYwIDY1OSA2MCA0MTBDNjAgMTYxIDIxNSAtMjAgNDcwIC0yMEM2NzggLTIwIDc5NSAxMTkgODQ0IDMzN1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NjguMjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMTAuNjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik03MCAwSDIyNUMyMTggODAgMjE2IDEyMyAyMTYgMjA2VjM3MEgyODhDNDc0IDM3MCA2MzcgNDA4IDYzNyA1ODVDNjM3IDc2MiA0NzQgODAwIDI4OCA4MDBINzBDNzcgNzIwIDc5IDY3NyA3OSA1OTRWMjA2Qzc5IDEyMyA3NyA4MCA3MCAwWk0yMTYgMzg5Vjc4MUgyODdDMzk2IDc4MSA0OTggNzQxIDQ5OCA1ODVDNDk4IDQyOSAzOTYgMzg5IDI4NyAzODlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE0OC4wMCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTcwIDgwMEM3OCA3MjAgODEgNjc3IDgxIDU5NFYyMDZDODEgMTIzIDc4IDgwIDcwIDBINTcyTDYwNSA2N0M0ODIgMjUgNDE4IDE5IDMxNiAxOUgyMTdWNDEzSDI3NkMzMjkgNDEzIDM4MyA0MTMgNDc2IDQwM1Y0NDJDMzgzIDQzMiAzMjkgNDMyIDI3NiA0MzJIMjE3Vjc4MUgzMDVDMzU2IDc4MSA0NDYgNzc0IDUyOSA3MzFMNTgxIDgwMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjc1LjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNDAgMjM1QzExOSA0NiAyMzcgLTIwIDM4OSAtMjBDNTE2IC0yMCA2MjQgNDYgNjI0IDE4NEM2MjQgMzE0IDUzMSAzNzcgMzUxIDUwM0MyMTcgNTk2IDE2NiA2MzAgMTY2IDY5OUMxNjYgNzU5IDIxNSA4MDEgMjk3IDgwMUM0MjYgODAxIDQ3OCA2OTUgNTAyIDU5MEw2MDMgNjMxQzUyMiA3NjEgNDI4IDgyMCAzMDQgODIwQzE4MyA4MjAgODkgNzYyIDg5IDY1MUM4OSA1NDYgMTUyIDQ5NiAzMDUgMzg2QzQ2MSAyNzQgNTQ3IDIxOCA1NDcgMTM2QzU0NyA0NiA0ODYgLTEgMzk4IC0xQzI2NiAtMSAxNjggMTIxIDE0MSAyODlaIi8+PC9nPjwvZz48L3N2Zz4=" alt="Vaultscapes"></a>
+      <span class="t-meta on-accent">B.Tech Y4 · Semester 7</span>
+    </div>
+    <div class="cover-mid">
+      <div class="cover-code">IT702</div>
+      <div class="cover-subject">Cloud Computing &amp; Virtualization</div>
+      <div class="cover-module"><span class="cm-no">Module 02</span>Cloud Architecture</div>
+    </div>
+    <div class="cover-foot">
+      <div class="cover-kpis">
+        <div><div class="k">02</div><div class="l">Sections</div></div>
+        <div><div class="k">04</div><div class="l">PYQ links</div></div>
+        <div><div class="k">05</div><div class="l">Figures</div></div>
+      </div>
+      <div class="cover-pitch">
+        <p>From scattered chaos to structured clarity. Vaultscapes is built for how students learn and designed for how institutions scale—curated semester resources, PYQs, and an AI knowledge base, all in one place.</p>
+        <div class="cover-cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">Get it on Android</a><a class="demo" href="https://youtu.be/OgTFFl5Nnuo?si=uig056UwmFmHs_0p">Watch Demo</a></div>
+      </div>
+      <div class="cover-links t-meta on-accent"><a href="https://mantavyam.gitbook.io/vaultscapes/sem-7">Vault</a><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">App</a><a href="https://vaultscapes.in/">Website</a></div>
+    </div>
+  </div>
+</section>
+<div class="brand-hdr"><a href="https://mantavyam.gitbook.io/vaultscapes/sem-7">Vault</a><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">App</a><a href="https://vaultscapes.in/">Website</a><a class="mk-logo" href="https://vaultscapes.in/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDQuMCAyMjguMCIgd2lkdGg9IjI0NC4wIiBoZWlnaHQ9IjIyOC4wIj48ZyBjb2xvcj0iIzAwMkZBNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIuMDAwIDEyLjAwMCkgc2NhbGUoMS4wMDAwMDApIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48L3N2Zz4=" alt="Vaultscapes"></a></div>
+<img class="brand-wm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjkyLjcgMjk2LjAiIHdpZHRoPSIxNjkyLjciIGhlaWdodD0iMjk2LjAiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwIDIyOC4wMCkiPjxnIGNvbG9yPSIjMGEwYTBhIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwMCAtMTg4LjAwMCkgc2NhbGUoMS4wNTg4MjQpIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjMGEwYTBhIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDQuOTQgMCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMDAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0Mi40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTYwIDgwMEM2NyA3MjAgNjkgNjc3IDY5IDU5NFYzNDBDNjkgNTQgMjAyIC0yMCAzOTkgLTIwQzU4MiAtMjAgNjY5IDc4IDY2OSAzNDBWNTk0QzY2OSA2NzcgNjcxIDcyMCA2NzggODAwSDY0MUM2NDggNzIwIDY1MCA2NzcgNjUwIDU5NFYzNDBDNjUwIDk1IDU3MyAxMCA0MjIgMTBDMjY0IDEwIDIwNiAxMDUgMjA2IDM0MFY1OTRDMjA2IDY3NyAyMDggNzIwIDIxNSA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkwLjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNzIgODAwQzc5IDcyMCA4MSA2NzcgODEgNTk0VjIwNkM4MSAxMjMgNzggODAgNzAgMEg1NTFMNTg0IDY3QzQ2MCAyNSAzOTcgMTkgMjk0IDE5SDIxOFY1OTRDMjE4IDY3NyAyMjAgNzIwIDIyNyA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDE0LjgwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNjk5IDgwMEgyMEw3MiA3MzFDMTU2IDc3NCAyMjggNzgxIDI3OSA3ODFIMjkxVjIwNkMyOTEgMTIzIDI4OSA4MCAyODIgMEg0MzdDNDMwIDgwIDQyOCAxMjMgNDI4IDIwNlY3ODFINDQwQzQ5MSA3ODEgNTYzIDc3NCA2NDcgNzMxWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1OC42MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTQwIDIzNUMxMTkgNDYgMjM3IC0yMCAzODkgLTIwQzUxNiAtMjAgNjI0IDQ2IDYyNCAxODRDNjI0IDMxNCA1MzEgMzc3IDM1MSA1MDNDMjE3IDU5NiAxNjYgNjMwIDE2NiA2OTlDMTY2IDc1OSAyMTUgODAxIDI5NyA4MDFDNDI2IDgwMSA0NzggNjk1IDUwMiA1OTBMNjAzIDYzMUM1MjIgNzYxIDQyOCA4MjAgMzA0IDgyMEMxODMgODIwIDg5IDc2MiA4OSA2NTFDODkgNTQ2IDE1MiA0OTYgMzA1IDM4NkM0NjEgMjc0IDU0NyAyMTggNTQ3IDEzNkM1NDcgNDYgNDg2IC0xIDM5OCAtMUMyNjYgLTEgMTY4IDEyMSAxNDEgMjg5WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MS40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTgyOCAzMzdDNzgzIDEzOCA2NzIgMjEgNTA3IDIxQzMwMSAyMSAyMDggMjAzIDIwOCA0MTlDMjA4IDYzMCAzMDYgODAxIDQ2NyA4MDFDNTg2IDgwMSA2NDkgNjk1IDY3NiA1NTdMODA3IDU5NEM3MzkgNzM0IDYyOSA4MjAgNDY3IDgyMEMyNDIgODIwIDYwIDY1OSA2MCA0MTBDNjAgMTYxIDIxNSAtMjAgNDcwIC0yMEM2NzggLTIwIDc5NSAxMTkgODQ0IDMzN1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NjguMjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMTAuNjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik03MCAwSDIyNUMyMTggODAgMjE2IDEyMyAyMTYgMjA2VjM3MEgyODhDNDc0IDM3MCA2MzcgNDA4IDYzNyA1ODVDNjM3IDc2MiA0NzQgODAwIDI4OCA4MDBINzBDNzcgNzIwIDc5IDY3NyA3OSA1OTRWMjA2Qzc5IDEyMyA3NyA4MCA3MCAwWk0yMTYgMzg5Vjc4MUgyODdDMzk2IDc4MSA0OTggNzQxIDQ5OCA1ODVDNDk4IDQyOSAzOTYgMzg5IDI4NyAzODlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE0OC4wMCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTcwIDgwMEM3OCA3MjAgODEgNjc3IDgxIDU5NFYyMDZDODEgMTIzIDc4IDgwIDcwIDBINTcyTDYwNSA2N0M0ODIgMjUgNDE4IDE5IDMxNiAxOUgyMTdWNDEzSDI3NkMzMjkgNDEzIDM4MyA0MTMgNDc2IDQwM1Y0NDJDMzgzIDQzMiAzMjkgNDMyIDI3NiA0MzJIMjE3Vjc4MUgzMDVDMzU2IDc4MSA0NDYgNzc0IDUyOSA3MzFMNTgxIDgwMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjc1LjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNDAgMjM1QzExOSA0NiAyMzcgLTIwIDM4OSAtMjBDNTE2IC0yMCA2MjQgNDYgNjI0IDE4NEM2MjQgMzE0IDUzMSAzNzcgMzUxIDUwM0MyMTcgNTk2IDE2NiA2MzAgMTY2IDY5OUMxNjYgNzU5IDIxNSA4MDEgMjk3IDgwMUM0MjYgODAxIDQ3OCA2OTUgNTAyIDU5MEw2MDMgNjMxQzUyMiA3NjEgNDI4IDgyMCAzMDQgODIwQzE4MyA4MjAgODkgNzYyIDg5IDY1MUM4OSA1NDYgMTUyIDQ5NiAzMDUgMzg2QzQ2MSAyNzQgNTQ3IDIxOCA1NDcgMTM2QzU0NyA0NiA0ODYgLTEgMzk4IC0xQzI2NiAtMSAxNjggMTIxIDE0MSAyODlaIi8+PC9nPjwvZz48L3N2Zz4=" alt="" aria-hidden="true">
+<div class="flow">
+
+<section class="contents">
+  <div class="chrome-min"><span>IT702 · Module 02</span><span>Contents</span></div>
+  <div class="t-cat accent">Index</div>
+  <h2 class="contents-title">Contents</h2>
+  <div class="outline"><ul>
+<li class="o1"><span class="on">01</span>Cloud Computing Architecture
+<ul>
+<li>Overview</li>
+<li>Cloud Reference Model</li>
+<li>Types of Clouds</li>
+<li>Cloud Interoperability and Standards</li>
+<li>Scalability and Fault Tolerance</li>
+<li>Cloud Resources: Network, Compute and Storage</li>
+</ul>
+</li>
+<li class="o1"><span class="on">02</span>Cloud Solutions
+<ul>
+<li>Cloud Ecosystem</li>
+<li>Cloud Business Process Management</li>
+<li>Cloud Service Management</li>
+</ul>
+</li>
+
+</ul>
+</div>
+</section>
+<main><section class="sec" id="s1"><div class="open-keep"><span class="mk">QQS01QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>IT702 · Module 02 · Cloud Architecture</span><span>Section 01 / 02</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">01</div><h2 class="sec-title">Cloud Computing Architecture</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">1.0</span><span>Overview</span></li><li><span class="hn">1.1</span><span>Cloud Reference Model</span></li><li><span class="hn">1.2</span><span>Types of Clouds</span></li><li><span class="hn">1.3</span><span>Cloud Interoperability and Standards</span></li><li><span class="hn">1.4</span><span>Scalability and Fault Tolerance</span></li><li><span class="hn">1.5</span><span>Cloud Resources: Network, Compute and Storage</span></li></ol>
+      </div>
+    </header><p><strong>Cloud computing architecture</strong> defines the <strong>components of a cloud environment and how they combine</strong> to deliver applications and services. It is the blueprint from which cloud infrastructure is built, driven by workload requirements and operating cost. The standard decomposition has four parts: <strong>front end, back end, network and delivery model</strong>.</p></div><div class="sec-body"><figure class="ascii"><pre style="font-size:8.20pt">  FRONT END (client side)                 NETWORK                    BACK END (provider side)
+ ┌──────────────────────┐        ┌───────────────────┐      ┌──────────────────────────────────┐
+ │ Browser, mobile app, │        │ Internet, intranet│      │ Application │ Service (IaaS/PaaS/SaaS)│
+ │ thin / thick client, │◄──────►│ or Intercloud     │◄────►│ Runtime     │ Storage                 │
+ │ API consumer         │        │ Load balancer,CDN │      │ Infrastructure (servers, network)    │
+ └──────────────────────┘        └───────────────────┘      │ Management  │ Security                │
+                                                            └──────────────────────────────────┘</pre></figure><div class="tbl"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Front end</strong></td>
+<td>The user-facing part: graphical interfaces, dashboards, web browsers, mobile apps, and client devices — fat (thick) clients, thin clients, zero clients, tablets, phones. Hides the back end's complexity. A <strong>zero client</strong> boots over the network and is useless if the network fails (single point of failure)</td>
+</tr>
+<tr>
+<td><strong>Back end</strong></td>
+<td>The cloud itself: applications, services, <strong>cloud runtime</strong> (virtualisation lets several runtimes share a server), <strong>cloud storage</strong>, <strong>infrastructure</strong> (servers, CPU, GPU, routers, switches), <strong>management software</strong> (middleware linking front and back end; provisioning, monitoring, metering) and <strong>security</strong> (virtual firewalls, encryption, access control, authentication, backup and disaster recovery)</td>
+</tr>
+<tr>
+<td><strong>Network</strong></td>
+<td>Connects the ends; usually the Internet, but may be an intranet or an Intercloud link. Needs <strong>high bandwidth, low latency and agility</strong> (on-demand movement of workloads between servers and clouds); includes load balancers, CDNs and software-defined networking. Under multi-tenancy, <strong>network security</strong> must segregate customers</td>
+</tr>
+<tr>
+<td><strong>Delivery models</strong></td>
+<td><strong>IaaS, PaaS, SaaS</strong>, plus serverless/FaaS, Data as a Service, Development as a Service and Business Process as a Service (BPaaS)</td>
+</tr>
+</tbody>
+</table></div><h3 class="numbered" data-hid="H001"><span class="mk">QQH001QQ</span><span class="hn">1.0</span><span class="ht">Overview</span></h3><h4 data-hid="H002"><span class="mk">QQH002QQ</span>Key enabling technologies</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Technology</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Virtualisation</strong></td>
+<td>Splits hardware into virtual machines; also network and storage virtualisation; basis of pooling and isolation</td>
+</tr>
+<tr>
+<td><strong>Automation and orchestration</strong></td>
+<td>Reduce manual provisioning and configuration; support DevOps</td>
+</tr>
+<tr>
+<td><strong>Service-oriented architecture and APIs</strong></td>
+<td>Services exposed through standard interfaces</td>
+</tr>
+<tr>
+<td><strong>Multi-tenancy</strong></td>
+<td>Several customers share infrastructure with logical isolation</td>
+</tr>
+<tr>
+<td><strong>Metering and billing</strong></td>
+<td>Measured service</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H003"><span class="mk">QQH003QQ</span>Architectural principles</h4><ol>
+<li><strong>Abstraction:</strong> hide infrastructure details behind service interfaces.</li>
+<li><strong>Pooling and sharing:</strong> resources assigned dynamically from shared pools.</li>
+<li><strong>Elasticity and automation:</strong> capacity follows demand.</li>
+<li><strong>Design for failure:</strong> assume components fail; use redundancy.</li>
+<li><strong>Loose coupling:</strong> independent services communicate over APIs.</li>
+<li><strong>Security by design:</strong> across all layers.</li>
+<li><strong>Data gravity:</strong> move compute to where the data lives.</li>
+</ol><h4 data-hid="H004"><span class="mk">QQH004QQ</span>Role of the cloud architect</h4><p>Plans, executes, manages and monitors the architecture: selects the service and deployment models per workload, designs for availability, security and cost, and ensures portability.</p><p>The sections that follow cover the <strong>reference model</strong> (layers), the <strong>types of clouds</strong>, <strong>interoperability and standards</strong>, and <strong>scalability and fault tolerance</strong> and <strong>cloud resources</strong> (1.1–1.5), then the <strong>solutions</strong> built on the architecture: ecosystem, business process management and service management (section 2).</p><div class="fig-unit" data-fid="F01"><span class="mk">QQF01QQ</span><figure class="img"><div class="frame"><img src="https://cloudmanfr.wordpress.com/wp-content/uploads/2017/10/cloud-ref-model.jpg" alt="Cloud reference model" style="max-height:225.0pt"></div><figcaption><span class="fig-idx">FIG 01</span><span class="fig-cap">Cloud reference model</span></figcaption></figure></div><div class="keep"><h3 class="numbered" data-hid="H005"><span class="mk">QQH005QQ</span><span class="hn">1.1</span><span class="ht">Cloud Reference Model</span></h3><blockquote class="pyq">
+<p class="pyq-meta"><span class="pyq-tag">PYQ</span><span class="pyq-src">Endsem DEC 2023, A-Q2</span></p>
+<ul>
+<li>Describe cloud reference architecture in detail. Mention its key features also.</li>
+</ul>
+</blockquote></div><p>A <strong>cloud reference model</strong> organises and classifies all the key components of a cloud in layers, so that offerings can be compared and placed. The classic model in the Buyya et al. literature spans the <strong>entire computing stack</strong>: from the <strong>system level</strong>, where IT infrastructure is delivered on demand, to the <strong>user level</strong>, where applications are hosted transparently in the cloud and reached from anywhere. (Module 1 introduced the NIST actor-based model; this section uses the layered model.)</p><h4 data-hid="H006"><span class="mk">QQH006QQ</span>Layers of the reference model</h4><figure class="ascii"><pre style="font-size:8.20pt"> ┌───────────────────────────────────────────────────────────────────────────────┐
+ │ USER LEVEL      Cloud applications                                            │  ← SaaS
+ │                 Social computing · Enterprise · ISV · Scientific · CDNs       │
+ ├───────────────────────────────────────────────────────────────────────────────┤
+ │ USER-LEVEL      Cloud programming: environments and tools                     │  ← PaaS
+ │ MIDDLEWARE      Web 2.0 interfaces · Mashups · Concurrent and distributed     │
+ │                 programming · Workflows · Libraries · Scripting               │
+ │                 Autonomic / Cloud economy · Apps hosting platforms            │
+ ├───────────────────────────────────────────────────────────────────────────────┤
+ │ CORE MIDDLEWARE QoS negotiation · Admission control · Pricing · SLA management│
+ │                 Monitoring · Execution management · Metering · Accounting     │
+ │                 · Billing · Virtual machine (VM) management and deployment    │  ← IaaS
+ ├───────────────────────────────────────────────────────────────────────────────┤
+ │ SYSTEM LEVEL    Cloud resources: clusters, data centres, desktop machines     │
+ └───────────────────────────────────────────────────────────────────────────────┘</pre></figure><div class="tbl"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Content</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>System level — physical resources</strong></td>
+<td>Clusters, data centres (hundreds or thousands of machines), and in private clouds possibly heterogeneous machines including idle desktop CPU cycles</td>
+<td>The "horse power" of the cloud</td>
+</tr>
+<tr>
+<td><strong>Core middleware</strong></td>
+<td><strong>Virtualisation</strong> (hardware-level VMs, programming-language-level virtual machines such as JVM and .NET CLR), <strong>VM management and deployment</strong>, and commercial services: QoS negotiation, admission control, execution management and monitoring, pricing, SLA management, metering, accounting, billing</td>
+<td>Provides the runtime environment for applications and uses physical resources at best; delivers <strong>IaaS</strong></td>
+</tr>
+<tr>
+<td><strong>User-level middleware</strong></td>
+<td>Programming environments and tools: Web 2.0 interfaces, command-line tools, libraries, languages, workflows, mashups; <strong>application hosting platforms</strong>; autonomic management</td>
+<td>Simplifies development and deployment; the access point of applications; delivers <strong>PaaS</strong></td>
+</tr>
+<tr>
+<td><strong>User level — applications</strong></td>
+<td>Social networking, enterprise applications, scientific computing, content delivery networks, education</td>
+<td>End-user and ISV services; delivers <strong>SaaS</strong></td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H007"><span class="mk">QQH007QQ</span>Virtualisation in the core middleware</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hardware-level virtualisation</strong></td>
+<td>Virtual machines give complete isolation and fine partitioning of memory and CPU</td>
+</tr>
+<tr>
+<td><strong>Programming-language-level virtualisation</strong></td>
+<td>Sandboxed, managed execution for applications in a specific technology (Java, .NET, Python)</td>
+</tr>
+</tbody>
+</table></div><p>Virtualisation provides <strong>application isolation, quality of service and sandboxing</strong>, which allows the commercial services (negotiation, billing) to be built on top.</p><h4 data-hid="H008"><span class="mk">QQH008QQ</span>Service classes</h4><p>It is uncommon for one vendor to offer all layers. Vendors specialise in one class:</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Layer</th>
+<th>Characteristics</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SaaS</strong></td>
+<td>User level</td>
+<td>Web applications and services delivered to end users</td>
+<td>Salesforce CRM, Google Workspace</td>
+</tr>
+<tr>
+<td><strong>PaaS</strong></td>
+<td>User-level middleware</td>
+<td>Programming environments and hosting platforms for developers</td>
+<td>Google App Engine, Microsoft Azure, Heroku, Aneka</td>
+</tr>
+<tr>
+<td><strong>IaaS / HaaS</strong></td>
+<td>Core middleware and system level</td>
+<td>Virtualised servers, storage and networks on demand</td>
+<td>Amazon EC2/S3, GoGrid, Rackspace, OpenStack</td>
+</tr>
+</tbody>
+</table></div><p>A layer may depend on those beneath it (a SaaS application built on a PaaS running on IaaS) or stand alone.</p><h4 data-hid="H009"><span class="mk">QQH009QQ</span>Cross-cutting concerns</h4><p>Security, management, monitoring, QoS and SLA enforcement, economy (pricing, billing), and autonomic (self-managing) behaviour affect every layer.</p><h4 data-hid="H010"><span class="mk">QQH010QQ</span>Layered view and service ownership</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Who</th>
+<th>Works at</th>
+<th>Cares about</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>End user</td>
+<td>Application layer</td>
+<td>Features, availability</td>
+</tr>
+<tr>
+<td>Developer / ISV</td>
+<td>Programming environment</td>
+<td>APIs, runtimes, scaling</td>
+</tr>
+<tr>
+<td>System administrator / DevOps</td>
+<td>VM and infrastructure</td>
+<td>OS, network, storage</td>
+</tr>
+<tr>
+<td>Provider</td>
+<td>Core middleware and physical layer</td>
+<td>Utilisation, SLA, cost</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H011"><span class="mk">QQH011QQ</span>Comparison with the NIST orchestration stack</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Buyya reference model</th>
+<th>NIST provider stack (module 1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User level, user-level middleware</td>
+<td>Service layer (SaaS, PaaS, IaaS interfaces)</td>
+</tr>
+<tr>
+<td>Core middleware</td>
+<td>Resource abstraction and control layer</td>
+</tr>
+<tr>
+<td>System level</td>
+<td>Physical resource layer</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H012"><span class="mk">QQH012QQ</span>Why this model matters</h4><p>It separates concerns, lets vendors specialise, shows where QoS and billing mechanisms live, and shows where interoperability issues arise (section 1.3).</p><div class="keep"><h3 class="numbered" data-hid="H013"><span class="mk">QQH013QQ</span><span class="hn">1.2</span><span class="ht">Types of Clouds</span></h3><blockquote class="pyq">
+<p class="pyq-meta"><span class="pyq-tag">PYQ</span><span class="pyq-src">Endsem DEC 2024, C-Q9b, 16 marks</span></p>
+<ul>
+<li>Describe the various deployment models of cloud computing, such as public, private, hybrid, and community clouds. Explain their advantages and disadvantages, and their applications in real-world scenarios.</li>
+</ul>
+</blockquote></div><p>Clouds are classified by <strong>who can use them and who owns them</strong> (deployment type) and by <strong>how clouds are combined</strong>. NIST defines four types; practice adds multi-cloud, and research adds inter-cloud and federation.</p><h4 data-hid="H014"><span class="mk">QQH014QQ</span>Basic types</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Definition</th>
+<th>Ownership and location</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Public</strong></td>
+<td>Open to the general public; resources shared among many tenants</td>
+<td>Provider (AWS, Azure, Google Cloud, IBM Cloud, Alibaba) on provider premises</td>
+<td>Variable workloads, web apps, dev/test</td>
+</tr>
+<tr>
+<td><strong>Private</strong></td>
+<td>Exclusive to one organisation (or one user group), usually behind its firewall</td>
+<td>Organisation or third party; on or off premises. Subtypes: <strong>managed private cloud</strong> (run by a vendor) and <strong>dedicated cloud</strong> (a cloud within another cloud, e.g. a department cloud)</td>
+<td>Regulated or sensitive workloads (banks, healthcare)</td>
+</tr>
+<tr>
+<td><strong>Community</strong></td>
+<td>Shared by organisations with common concerns (mission, security, compliance)</td>
+<td>One or more members, or a third party</td>
+<td>Government groups, research consortia</td>
+</tr>
+<tr>
+<td><strong>Hybrid</strong></td>
+<td>Two or more distinct clouds bound by technology that enables data and application portability</td>
+<td>Mixed</td>
+<td>Cloud bursting, gradual migration, DR</td>
+</tr>
+</tbody>
+</table></div><p>Any cloud partitioned among multiple tenants is effectively a public cloud; private clouds are now also built on rented off-premises data centres.</p><h4 data-hid="H015"><span class="mk">QQH015QQ</span>Hybrid cloud</h4><p>Appears as a single IT environment built from several, connected through LANs, WANs, VPNs and APIs. Combinations: private + public, two or more private, two or more public, or bare-metal/virtual with a cloud. Managed as one through integrated management and orchestration.</p><figure class="ascii"><pre style="font-size:8.20pt">   On-premises / private cloud ◄── VPN, dedicated link, API ──► Public cloud
+        sensitive data, core systems          burst capacity, analytics, dev/test, SaaS
+                     └──────────── orchestration and unified management ────────────┘</pre></figure><p><strong>Cloud bursting:</strong> overflow demand from the private cloud is sent to a public cloud during peaks, then released.</p><h4 data-hid="H016"><span class="mk">QQH016QQ</span>Multi-cloud</h4><p><strong>More than one cloud service from more than one vendor</strong>, public or private. All hybrid clouds are multi-clouds, but not all multi-clouds are hybrid. It can be <strong>deliberate</strong> (best-of-breed services, data control, disaster recovery, avoiding lock-in) or <strong>accidental</strong> (shadow IT, acquisitions).</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best service for each workload; no single-vendor dependence</td>
+<td>Complexity: many consoles, APIs, skill sets</td>
+</tr>
+<tr>
+<td>Better availability and negotiating power</td>
+<td>Inconsistent security policies; more attack surface</td>
+</tr>
+<tr>
+<td>Region choice for latency and compliance</td>
+<td>Data transfer (egress) costs; integration effort</td>
+</tr>
+</tbody>
+</table></div><p><em>Example:</em> IBM Cloud for data and AI, Azure for compliance and security, Google Cloud for networking reach (a <strong>hybrid multi-cloud</strong>).</p><h4 data-hid="H017"><span class="mk">QQH017QQ</span>Inter-cloud and cloud federation</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inter-cloud</strong> ("cloud of clouds")</td>
+<td>An interconnected global set of clouds, each seamlessly integrated with the others to form a single multi-provider infrastructure, extending computing and storage capacity of a single cloud. Mostly based on future standards and open interfaces</td>
+</tr>
+<tr>
+<td><strong>Cloud federation</strong></td>
+<td>Aggregation of different cloud systems that <strong>cooperate</strong> to achieve shared goals (e.g. optimal use of resources), through orchestration of the interfaces of existing clouds; more practical today than full inter-cloud</td>
+</tr>
+</tbody>
+</table></div><p>Federation can be <strong>peering</strong> (provider-to-provider agreements), <strong>centralised</strong> (a broker or "cloud exchange") or <strong>decentralised</strong>. Inter-cloud interoperability and standards are covered in 1.3.</p><h4 data-hid="H018"><span class="mk">QQH018QQ</span>Comparison</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Public</th>
+<th>Private</th>
+<th>Community</th>
+<th>Hybrid</th>
+<th>Multi-cloud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tenancy</td>
+<td>Many</td>
+<td>One organisation</td>
+<td>Group</td>
+<td>Mixed</td>
+<td>Mixed</td>
+</tr>
+<tr>
+<td>Initial setup</td>
+<td>Easy</td>
+<td>Complex</td>
+<td>Complex</td>
+<td>Complex</td>
+<td>Complex</td>
+</tr>
+<tr>
+<td>Cost model</td>
+<td>Pay-per-use (OpEx)</td>
+<td>Mostly CapEx</td>
+<td>Shared</td>
+<td>Mixed</td>
+<td>Mixed</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>Very high</td>
+<td>Limited by owned capacity</td>
+<td>Fixed</td>
+<td>High</td>
+<td>Very high</td>
+</tr>
+<tr>
+<td>Security and control</td>
+<td>Lower (shared responsibility)</td>
+<td>High</td>
+<td>High</td>
+<td>High for private part</td>
+<td>Varies</td>
+</tr>
+<tr>
+<td>Compliance</td>
+<td>Harder</td>
+<td>Easier</td>
+<td>Easier for the group</td>
+<td>Flexible</td>
+<td>Varies</td>
+</tr>
+<tr>
+<td>Management effort</td>
+<td>Low</td>
+<td>High</td>
+<td>Medium</td>
+<td>High</td>
+<td>Highest</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H019"><span class="mk">QQH019QQ</span>Choosing a type</h4><ul>
+<li><strong>Public:</strong> high-volume, fluctuating workloads; fastest start.</li>
+<li><strong>Private:</strong> predictable workloads; strict security or sovereignty.</li>
+<li><strong>Community:</strong> shared regulatory requirements across organisations.</li>
+<li><strong>Hybrid:</strong> the common compromise; sensitive data private, elastic workloads public.</li>
+<li><strong>Multi-cloud:</strong> avoid lock-in, best-of-breed, resilience.</li>
+</ul><h4 data-hid="H020"><span class="mk">QQH020QQ</span>Security and cost remarks</h4><ul>
+<li>Public clouds face more multi-tenancy threats and split responsibilities; private clouds are more controllable but depend on the owner's own security practice; hybrid lets workloads move according to compliance and audit needs.</li>
+<li>Public cloud is pay-per-use operating expense; private means capital expense, with extra hardware for scale; hybrid allows choosing between scaling out with OpEx or scaling up with CapEx.</li>
+</ul><h4 data-hid="H021"><span class="mk">QQH021QQ</span>By service model (reminder)</h4><p>Every type can deliver <strong>IaaS, PaaS or SaaS</strong>; type (who) and service model (what) are independent dimensions.</p><div class="fig-unit" data-fid="F02"><span class="mk">QQF02QQ</span><figure class="img"><div class="frame"><img src="https://www.researchgate.net/profile/Adel-Toosi-2/publication/277679434/figure/fig1/AS:614299449950221@1523471810605/Cloud-interoperability-and-Inter-Cloud.png" alt="Cloud interoperability and Inter-Cloud" style="max-height:182.6pt"></div><figcaption><span class="fig-idx">FIG 02</span><span class="fig-cap">Cloud interoperability and Inter-Cloud</span></figcaption></figure></div><h3 class="numbered" data-hid="H022"><span class="mk">QQH022QQ</span><span class="hn">1.3</span><span class="ht">Cloud Interoperability and Standards</span></h3><h4 data-hid="H023"><span class="mk">QQH023QQ</span>The problem: lock-in and islands</h4><p>Each cloud has its own APIs, VM formats, hypervisor, network and storage architecture, identity system and billing. A customer who builds on one provider cannot easily move or combine services: <strong>vendor lock-in</strong>. If provider A fails, the customer would have to transfer the application to provider B, which requires the two to <strong>interoperate</strong>. Without standards, moving a workload means building a new VM and reinstalling the application, and preserving security policy, network policy and identity across clouds is difficult.</p><h4 data-hid="H024"><span class="mk">QQH024QQ</span>Key terms</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Interoperability</strong></td>
+<td>Ability of different clouds and services to <strong>work together</strong>: exchange messages and data and use each other's services through common interfaces</td>
+</tr>
+<tr>
+<td><strong>Portability</strong></td>
+<td>Ability to <strong>move</strong> data, applications or VMs from one cloud to another with minimal rework (data portability, application portability, system/VM portability)</td>
+</tr>
+<tr>
+<td><strong>Federation</strong></td>
+<td>Cooperation of several clouds under agreed rules, e.g. to share load</td>
+</tr>
+<tr>
+<td><strong>Inter-cloud</strong></td>
+<td>A "cloud of clouds" with common protocols and trust</td>
+</tr>
+<tr>
+<td><strong>Standard</strong></td>
+<td>An agreed specification (interface, format, protocol) published by a standards body</td>
+</tr>
+<tr>
+<td><strong>De facto standard</strong></td>
+<td>Interface that became standard through market dominance (e.g. the Amazon EC2/S3 APIs)</td>
+</tr>
+</tbody>
+</table></div><p>NIST (SP 500-292): <em>data portability</em> = copy data objects in or out of a cloud; <em>service interoperability</em> = use data and services across providers with a unified management interface; <em>system portability</em> = migrate a stopped VM image or application from one provider to another.</p><h4 data-hid="H025"><span class="mk">QQH025QQ</span>Levels of interoperability</h4><figure class="ascii"><pre style="font-size:8.20pt"> Application level   ── SaaS APIs, data formats, messages
+ Platform level      ── runtimes, programming APIs, services
+ Infrastructure level── VM images, hypervisors, storage and network interfaces
+ Management level    ── provisioning, monitoring, billing, identity, SLAs</pre></figure><h4 data-hid="H026"><span class="mk">QQH026QQ</span>Areas of cloud interoperability (research view)</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Requirement</th>
+<th>Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Message transmission</strong></td>
+<td>Applications on different clouds exchange messages</td>
+<td>Open messaging protocol such as <strong>XMPP</strong> (IETF RFC 6120–6122), with TLS and SASL for security; gateways to other protocols</td>
+</tr>
+<tr>
+<td><strong>Data transmission</strong></td>
+<td>Data moved between storage services and between private and public clouds</td>
+<td>Common data formats, <strong>Uniform Data Format (UDF)</strong>; cloud exchange root servers; standard storage interfaces (CDMI)</td>
+</tr>
+<tr>
+<td><strong>Virtual machine transfer</strong></td>
+<td>VM images move between providers</td>
+<td><strong>Complete VM platform:</strong> common virtual disk format and hardware abstraction layer; <strong>run-time environment platform:</strong> uniform API and HAL (e.g. JVM)</td>
+</tr>
+<tr>
+<td><strong>Trust and security</strong></td>
+<td>Clouds must trust each other</td>
+<td>PKI, certificates; an <strong>Intercloud Root</strong> acts as a trust authority and certificate authority; roots recommend trust to each other</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H027"><span class="mk">QQH027QQ</span>Standards bodies and standards</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Organisation</th>
+<th>Standard</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NIST</strong></td>
+<td>SP 800-145 (definition), SP 500-292 (reference architecture), SP 500-291 (standards roadmap)</td>
+<td>Common vocabulary, architecture, roadmap</td>
+</tr>
+<tr>
+<td><strong>DMTF</strong></td>
+<td><strong>OVF</strong> (Open Virtualization Format)</td>
+<td>Packaging and distributing virtual appliances: a container with VM metadata (CPU, memory, network, storage) that moves VMs between platforms; ANSI-recognised, later an ISO standard. Also <strong>CIMI</strong> (Cloud Infrastructure Management Interface)</td>
+</tr>
+<tr>
+<td><strong>OGF</strong> (Open Grid Forum)</td>
+<td><strong>OCCI</strong> (Open Cloud Computing Interface)</td>
+<td>Protocol and RESTful API for managing IaaS resources: deployment, auto-scaling, monitoring; builds on GoGrid and EC2 APIs</td>
+</tr>
+<tr>
+<td><strong>SNIA</strong></td>
+<td><strong>CDMI</strong> (Cloud Data Management Interface)</td>
+<td>Client-to-cloud storage, data management (QoS, encryption), cloud-to-cloud data movement</td>
+</tr>
+<tr>
+<td><strong>OASIS</strong></td>
+<td><strong>TOSCA</strong> (topology and orchestration specification) and IDCloud, Symptoms Automation Framework TCs</td>
+<td>Portable application topology; identity management; matching consumer requirements</td>
+</tr>
+<tr>
+<td><strong>IEEE</strong></td>
+<td><strong>IEEE 2301-2020</strong> (Guide for Cloud Portability and Interoperability Profiles, CPIP)</td>
+<td>A <strong>meta-standard</strong>: profiles of existing standards for application, portability, management and interoperability interfaces, file formats and operation conventions, organised by cloud role; avoids overlap and gaps</td>
+</tr>
+<tr>
+<td><strong>IEEE</strong></td>
+<td><strong>P2302</strong> (Standard for Intercloud Interoperability and Federation, SIIF)</td>
+<td>Defines topology, protocols, functionality and governance for cloud-to-cloud interoperability and data exchange (status: draft in the sources consulted)</td>
+</tr>
+<tr>
+<td><strong>ISO/IEC JTC 1 SC 38</strong></td>
+<td>Cloud computing vocabulary, reference architecture (ISO/IEC 17788, 17789, 22123)</td>
+<td>International definitions and architecture</td>
+</tr>
+<tr>
+<td><strong>ITU-T</strong></td>
+<td>Focus Group on Cloud Computing, Y-series recommendations</td>
+<td>Requirements, functional architecture, inter-cloud</td>
+</tr>
+<tr>
+<td><strong>ETSI</strong></td>
+<td>TS 103 142</td>
+<td>Interoperability test descriptions for OCCI and CDMI</td>
+</tr>
+<tr>
+<td><strong>Cloud Standards Customer Council</strong></td>
+<td>Customer guidance</td>
+<td>Brings user requirements to standards</td>
+</tr>
+</tbody>
+</table></div><p>(OCCI, OVF and CDMI details are from the 2011–2013 standards literature; check current versions. TOSCA and CIMI descriptions are from general knowledge.)</p><h4 data-hid="H028"><span class="mk">QQH028QQ</span>Intercloud model</h4><p>The <strong>Intercloud</strong> is an interconnected global "cloud of clouds" that extends the capacity of a single cloud. It is built from:</p><ul>
+<li><strong>Intercloud Root:</strong> acts as a directory, trust authority and exchange point (like a DNS root and CA).</li>
+<li><strong>Intercloud Exchange:</strong> brokers and matches demand with supply across clouds.</li>
+<li><strong>Gateways:</strong> translate between a cloud's native interface and the common inter-cloud protocol.</li>
+</ul><figure class="ascii"><pre style="font-size:8.20pt">   Cloud A ──┐                                ┌── Cloud D
+   Cloud B ──┼── Intercloud Gateways ── Intercloud Root / Exchange ──┼── Cloud E
+   Cloud C ──┘      (protocol translation, trust, SLAs, billing)     └── Cloud F</pre></figure><p>If one cloud fails or runs out of capacity, services transfer to another cloud in the federation.</p><h4 data-hid="H029"><span class="mk">QQH029QQ</span>Standardisation issues (market view)</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Too many competing efforts</strong></td>
+<td>Overlaps and gaps; vendors with competing agendas</td>
+</tr>
+<tr>
+<td><strong>De facto standards</strong></td>
+<td>AWS, Azure and Google App Engine APIs dominate and shape the market</td>
+</tr>
+<tr>
+<td><strong>Young market</strong></td>
+<td>Standards risk obsolescence; predicted to take years</td>
+</tr>
+<tr>
+<td><strong>Accurate service description</strong></td>
+<td>Consumers need a common description of what a service provides (like P2301)</td>
+</tr>
+<tr>
+<td><strong>Security and privacy standards missing</strong></td>
+<td>Encryption, identity, data privacy across clouds</td>
+</tr>
+<tr>
+<td><strong>Customer input</strong></td>
+<td>Needed; Cloud Standards Customer Council</td>
+</tr>
+<tr>
+<td><strong>Ecosystem</strong></td>
+<td>Providers should offer open platforms and SDKs (as app stores do)</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H030"><span class="mk">QQH030QQ</span>Practical strategies to reduce lock-in</h4><ol>
+<li>Use open standards and portable formats (OVF, OCCI, CDMI, TOSCA).</li>
+<li>Containerise applications (Docker, Kubernetes) and use infrastructure-as-code.</li>
+<li>Abstract provider services behind your own interfaces.</li>
+<li>Keep data exportable in open formats; plan an exit.</li>
+<li>Use multi-cloud management and broker tools.</li>
+</ol><h4 data-hid="H031"><span class="mk">QQH031QQ</span>Benefits of standards</h4><p>Lower lock-in and switching cost, freedom of choice, ability to combine services (hybrid, multi-cloud), better comparison of offerings, easier integration, stronger security consistency.</p><div class="keep"><h3 class="numbered" data-hid="H032"><span class="mk">QQH032QQ</span><span class="hn">1.4</span><span class="ht">Scalability and Fault Tolerance</span></h3><blockquote class="pyq">
+<p class="pyq-meta"><span class="pyq-tag">PYQ</span><span class="pyq-src">Midsem OCT 2026, B-Q13, 3 marks</span></p>
+<ul>
+<li>Explain scalability and fault tolerance with suitable cloud-based examples.</li>
+</ul>
+</blockquote></div><p>Two quality attributes distinguish a well-designed cloud architecture: it must <strong>handle growing and varying load (scalability)</strong> and <strong>keep working when components fail (fault tolerance)</strong>. Failures are normal at cloud scale (thousands of servers), so the architecture assumes them.</p><h4 data-hid="H033"><span class="mk">QQH033QQ</span>Scalability</h4><p><strong>Scalability</strong> is the ability of a system to handle increasing workload by adding resources, with performance maintained. <strong>Elasticity</strong> is automatic, rapid scaling out <em>and back in</em> as demand changes, so cost follows use.</p><h4 data-hid="H034"><span class="mk">QQH034QQ</span>Types of scaling</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Vertical scaling (scale up/down)</th>
+<th>Horizontal scaling (scale out/in)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Method</td>
+<td>Make one machine bigger (more CPU, RAM, disk)</td>
+<td>Add or remove machines/instances</td>
+</tr>
+<tr>
+<td>Limit</td>
+<td>Hardware ceiling; single point of failure</td>
+<td>Practically unlimited</td>
+</tr>
+<tr>
+<td>Downtime</td>
+<td>Often needs restart (resize)</td>
+<td>None; new nodes join the pool</td>
+</tr>
+<tr>
+<td>Software need</td>
+<td>None</td>
+<td>Application must be distributable (stateless, partitioned)</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Expensive at high end</td>
+<td>Commodity hardware, linear</td>
+</tr>
+<tr>
+<td>Fault tolerance</td>
+<td>Low</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Cloud practice</td>
+<td>Quick fix, databases</td>
+<td>Preferred for web and application tiers</td>
+</tr>
+</tbody>
+</table></div><figure class="ascii"><pre style="font-size:8.20pt"> Vertical:    [ small VM ] ─► [ medium VM ] ─► [ large VM ]
+ Horizontal:  [VM] ─► [VM][VM] ─► [VM][VM][VM][VM]  behind a load balancer</pre></figure><p><strong>Diagonal scaling</strong> combines both: scale up until cost-effective, then out.</p><h4 data-hid="H035"><span class="mk">QQH035QQ</span>Mechanisms that provide scalability</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Load balancing</strong></td>
+<td>Distributes requests across instances using round robin, least connections, weighted or hash methods; health checks remove failed nodes; layer 4 (TCP) or layer 7 (HTTP)</td>
+</tr>
+<tr>
+<td><strong>Auto-scaling</strong></td>
+<td>Adds or removes instances according to rules or metrics: <em>reactive</em> (CPU above 70% → add), <em>scheduled</em> (more servers at 9 a.m.), <em>predictive</em> (forecast demand)</td>
+</tr>
+<tr>
+<td><strong>Stateless design</strong></td>
+<td>Keep session state in a shared store (cache or database) so any instance serves any request</td>
+</tr>
+<tr>
+<td><strong>Data partitioning (sharding)</strong></td>
+<td>Split data across nodes by key to spread load</td>
+</tr>
+<tr>
+<td><strong>Caching and CDN</strong></td>
+<td>Serve repeat content from memory or edge locations</td>
+</tr>
+<tr>
+<td><strong>Asynchronous processing and queues</strong></td>
+<td>Decouple producers and consumers; absorb bursts</td>
+</tr>
+<tr>
+<td><strong>Replication of read data</strong></td>
+<td>Read replicas for read-heavy workloads</td>
+</tr>
+<tr>
+<td><strong>Microservices and containers</strong></td>
+<td>Scale each service independently (Kubernetes horizontal pod autoscaler)</td>
+</tr>
+<tr>
+<td><strong>Serverless</strong></td>
+<td>Platform scales functions per request automatically</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H036"><span class="mk">QQH036QQ</span>Auto-scaling example (policy)</h4><div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">desired&nbsp;instances</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">⌈</span></span><span class="mord text"><span class="mord">current&nbsp;instances</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3449em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">target&nbsp;metric</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">current&nbsp;metric</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">⌉</span></span></span></span></span></span></span></div><p><em>Example:</em> 4 instances at 90% CPU with a 60% target gives <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">⌈</span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">90/60</span><span class="mclose">⌉</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span> instances. A <strong>cool-down period</strong> prevents oscillation ("thrashing").</p><h4 data-hid="H037"><span class="mk">QQH037QQ</span>Scalability limits</h4><ul>
+<li>Shared bottlenecks (a single database, network interconnect).</li>
+<li><strong>Amdahl's law:</strong> if a fraction <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> of work is serial, speed-up with <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> processors is at most <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.2574em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">s</span><span class="mclose">)</span><span class="mord">/</span><span class="mord mathnormal">n</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>.</li>
+<li>Consistency vs availability trade-offs in distributed data (CAP theorem).</li>
+<li>Cost; provider quotas.</li>
+</ul><h4 data-hid="H038"><span class="mk">QQH038QQ</span>Fault tolerance</h4><p><strong>Fault tolerance</strong> is the ability of a system to continue operating correctly when one or more components fail. <strong>High availability (HA)</strong> minimises downtime; <strong>reliability</strong> is the probability of failure-free operation; <strong>resilience</strong> is the ability to recover. A <em>fault</em> is a defect, an <em>error</em> its manifestation, a <em>failure</em> a deviation from specified service.</p><h4 data-hid="H039"><span class="mk">QQH039QQ</span>Types of faults in the cloud</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Fault</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hardware</strong></td>
+<td>Disk, server, power, cooling, network switch failure</td>
+</tr>
+<tr>
+<td><strong>Software</strong></td>
+<td>Bugs, memory leaks, hypervisor crash, misconfiguration</td>
+</tr>
+<tr>
+<td><strong>Network</strong></td>
+<td>Link failure, partition, congestion</td>
+</tr>
+<tr>
+<td><strong>Human</strong></td>
+<td>Wrong deployment, accidental deletion</td>
+</tr>
+<tr>
+<td><strong>Transient</strong></td>
+<td>Temporary glitches (retry fixes)</td>
+</tr>
+<tr>
+<td><strong>Permanent</strong></td>
+<td>Hardware dead until replaced</td>
+</tr>
+<tr>
+<td><strong>Byzantine</strong></td>
+<td>Component behaves arbitrarily or maliciously</td>
+</tr>
+<tr>
+<td><strong>Correlated / site-level</strong></td>
+<td>Data-centre fire, region outage, provider-wide failure</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H040"><span class="mk">QQH040QQ</span>Fault-tolerance techniques</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Redundancy</strong></td>
+<td>Duplicate components (servers, disks, links, power) so a spare takes over: <em>active–active</em> (all serve) or <em>active–passive</em> (standby)</td>
+</tr>
+<tr>
+<td><strong>Replication</strong></td>
+<td>Keep several copies of data or services (synchronous: strong consistency; asynchronous: lower latency, possible data loss); RAID, erasure coding</td>
+</tr>
+<tr>
+<td><strong>Multi-zone and multi-region deployment</strong></td>
+<td>Spread across physically isolated <strong>availability zones</strong> and <strong>regions</strong> so a site failure does not stop the service</td>
+</tr>
+<tr>
+<td><strong>Failover</strong></td>
+<td>Automatic switch to a standby when failure is detected (heartbeat/health checks)</td>
+</tr>
+<tr>
+<td><strong>Load balancing with health checks</strong></td>
+<td>Remove failed instances automatically</td>
+</tr>
+<tr>
+<td><strong>Checkpointing and rollback</strong></td>
+<td>Save state periodically; restart a failed task from the last checkpoint instead of from scratch (long-running jobs)</td>
+</tr>
+<tr>
+<td><strong>Restart / retry</strong></td>
+<td>Restart a failed VM or process; retry transient errors with <strong>exponential backoff</strong></td>
+</tr>
+<tr>
+<td><strong>Task re-execution and speculative execution</strong></td>
+<td>MapReduce re-runs failed or slow tasks on other nodes</td>
+</tr>
+<tr>
+<td><strong>Live migration</strong></td>
+<td>Move a running VM off a host before failure (preemptive migration)</td>
+</tr>
+<tr>
+<td><strong>Self-healing and software rejuvenation</strong></td>
+<td>Detect and replace failed instances; periodically restart components</td>
+</tr>
+<tr>
+<td><strong>Circuit breaker and bulkhead patterns</strong></td>
+<td>Stop calling a failing service; isolate failures to a compartment</td>
+</tr>
+<tr>
+<td><strong>Graceful degradation</strong></td>
+<td>Continue with reduced features</td>
+</tr>
+<tr>
+<td><strong>Backup and disaster recovery</strong></td>
+<td>Snapshots, off-site copies, restore plans</td>
+</tr>
+<tr>
+<td><strong>Monitoring and alerting</strong></td>
+<td>Detect faults early</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H041"><span class="mk">QQH041QQ</span>Proactive vs reactive fault tolerance</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Proactive</th>
+<th>Reactive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Idea</td>
+<td>Predict and prevent failure</td>
+<td>React after failure</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>Preemptive migration, software rejuvenation, self-healing, health prediction</td>
+<td>Retry, restart, checkpoint/restart, replication, failover</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H042"><span class="mk">QQH042QQ</span>Measuring availability</h4><div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p>where MTBF = mean time between failures and MTTR = mean time to repair. For components in <strong>series</strong>, availability multiplies: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">sy</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∏</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>. For <strong>redundant (parallel)</strong> components, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">sy</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∏</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>.</p><p><em>Example:</em> one server with <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.99</span></span></span></span>; two in parallel give <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0.01</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.9999</span></span></span></span> (about 52 minutes of downtime per year instead of 3.65 days).</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Availability</th>
+<th>Downtime per year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>99%</td>
+<td>3.65 days</td>
+</tr>
+<tr>
+<td>99.9%</td>
+<td>8.76 hours</td>
+</tr>
+<tr>
+<td>99.99%</td>
+<td>52.6 minutes</td>
+</tr>
+<tr>
+<td>99.999%</td>
+<td>5.26 minutes</td>
+</tr>
+</tbody>
+</table></div><p><strong>Recovery objectives:</strong> <strong>RPO</strong> (recovery point objective: maximum tolerable data loss, measured in time) and <strong>RTO</strong> (recovery time objective: maximum tolerable downtime).</p><h4 data-hid="H043"><span class="mk">QQH043QQ</span>Disaster-recovery strategies (cost vs RTO)</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Description</th>
+<th>RTO / cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Backup and restore</strong></td>
+<td>Periodic backups restored after disaster</td>
+<td>Hours; lowest cost</td>
+</tr>
+<tr>
+<td><strong>Pilot light</strong></td>
+<td>Minimal core running in another region; scale up on disaster</td>
+<td>Tens of minutes</td>
+</tr>
+<tr>
+<td><strong>Warm standby</strong></td>
+<td>Scaled-down full copy always running</td>
+<td>Minutes</td>
+</tr>
+<tr>
+<td><strong>Active–active (multi-site)</strong></td>
+<td>Full capacity in several regions</td>
+<td>Near zero; highest cost</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H044"><span class="mk">QQH044QQ</span>Designing for high availability and scale — practices</h4><ol>
+<li>Remove <strong>single points of failure</strong> at every layer (server, database, network, power, even the load balancer).</li>
+<li>Deploy across <strong>multiple availability zones</strong>; use multiple regions for critical systems.</li>
+<li>Make services <strong>stateless</strong>; store state in replicated services.</li>
+<li>Automate <strong>health checks, auto-scaling and self-healing</strong>.</li>
+<li>Use <strong>idempotent</strong> operations so retries are safe.</li>
+<li>Test failure regularly (<strong>chaos engineering</strong>).</li>
+<li>Use managed services with built-in HA and keep backups tested.</li>
+</ol><h4 data-hid="H045"><span class="mk">QQH045QQ</span>Scalability and fault tolerance together</h4><figure class="ascii"><pre style="font-size:7.83pt"> Users ─► DNS / global load balancer ─► Region A ─► LB ─► [web][web][web] ─► cache ─► DB primary ─┐
+                                    └► Region B ─► LB ─► [web][web][web] ─► cache ─► DB replica ◄─┘ replication
+                                         auto-scaling groups per zone · health checks · monitoring</pre></figure><p>Horizontal scaling gives both capacity and redundancy; replication and multi-zone placement turn that capacity into resilience.</p><h4 data-hid="H046"><span class="mk">QQH046QQ</span>Cloud-specific considerations</h4><ul>
+<li><strong>Shared responsibility:</strong> the provider offers redundant infrastructure, but the customer must design the application for HA (multi-zone, backups).</li>
+<li><strong>SLA:</strong> provider availability guarantees apply to specific services and configurations; credits do not compensate real losses.</li>
+<li><strong>Cost:</strong> redundancy and over-provisioning cost money; match the level to business value.</li>
+<li><strong>Elasticity limits:</strong> quotas, cold-start time, data gravity.</li>
+</ul><div class="keep"><h3 class="numbered" data-hid="H047"><span class="mk">QQH047QQ</span><span class="hn">1.5</span><span class="ht">Cloud Resources: Network, Compute and Storage</span></h3><blockquote class="pyq">
+<p class="pyq-meta"><span class="pyq-tag">PYQ</span><span class="pyq-src">Endsem DEC 2024, A-Q4, 6 marks</span></p>
+<ul>
+<li>What is the significance of network resources in cloud computing, including their role in resource allocation, scalability, and performance optimization.</li>
+</ul>
+</blockquote></div><p>Every cloud service is assembled from three kinds of resource: <strong>network</strong> (how data and requests travel), <strong>compute</strong> (where code runs) and <strong>storage</strong> (where data is kept). Providers expose all three as pooled, metered services controlled through <strong>APIs</strong>.</p><h4 data-hid="H048"><span class="mk">QQH048QQ</span>Network resources</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>What it is</th>
+<th>Key features</th>
+<th>Use cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Virtual Private Cloud (VPC)</strong></td>
+<td>Logically isolated section of the provider's network that the customer configures</td>
+<td>Own IP address range; <strong>subnets</strong> (public and private); <strong>route tables</strong>; <strong>Internet gateway</strong> (Internet access); <strong>NAT gateway</strong> (outbound-only Internet for private subnets); security groups and network ACLs</td>
+<td>Secure multi-tier applications; connecting on-premises data centres</td>
+</tr>
+<tr>
+<td><strong>Load balancers</strong></td>
+<td>Distribute incoming traffic across many instances</td>
+<td><strong>Application LB</strong> at Layer 7 (HTTP/HTTPS, path-based routing); <strong>Network LB</strong> at Layer 4 (TCP/UDP, very high throughput); health checks remove failed instances</td>
+<td>Horizontal scaling, fault tolerance</td>
+</tr>
+<tr>
+<td><strong>DNS services</strong></td>
+<td>Translate domain names to IP addresses and steer users to resources</td>
+<td><strong>Managed DNS</strong> (Amazon Route 53, Azure DNS); <strong>DNS failover</strong> to a backup site; latency- and geo-based routing</td>
+<td>Domain management, failover, global traffic</td>
+</tr>
+<tr>
+<td><strong>VPN gateways</strong></td>
+<td>Encrypted tunnels between on-premises networks and the cloud</td>
+<td><strong>Site-to-site VPN</strong> (whole network); <strong>client VPN</strong> (individual users)</td>
+<td>Hybrid cloud, secure remote access</td>
+</tr>
+<tr>
+<td><strong>Content delivery network (CDN)</strong></td>
+<td>Caches static content at edge locations near users</td>
+<td>Lower latency, offloads origin servers</td>
+<td>Web assets, video streaming</td>
+</tr>
+<tr>
+<td><strong>Dedicated links</strong></td>
+<td>Private high-bandwidth lines (AWS Direct Connect, Azure ExpressRoute)</td>
+<td>Predictable latency, no public Internet</td>
+<td>Large hybrid data transfers</td>
+</tr>
+</tbody>
+</table></div><figure class="ascii"><pre style="font-size:8.20pt"> Internet ──► DNS ──► Load balancer ──► ┌──────────── VPC (10.0.0.0/16) ────────────┐
+                                        │ Public subnet: web servers                 │
+ On-premises ══ VPN / Direct Connect ══►│ Private subnet: app servers, databases     │
+                                        │ NAT gateway → outbound Internet only       │
+                                        └────────────────────────────────────────────┘</pre></figure><h4 data-hid="H049"><span class="mk">QQH049QQ</span>Significance of network resources</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>How network resources contribute</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Resource allocation</strong></td>
+<td>Traffic is steered to available capacity: load balancers send requests only to healthy, less-loaded instances; DNS routes users to the nearest or least-loaded region; VPC subnets and security groups decide which resources can talk to each other</td>
+</tr>
+<tr>
+<td><strong>Scalability</strong></td>
+<td>Load balancers and auto-scaling groups let instances be added or removed without users noticing; a single DNS name or anycast IP hides how many servers sit behind it; CDNs absorb demand spikes</td>
+</tr>
+<tr>
+<td><strong>Performance optimisation</strong></td>
+<td>CDNs and edge locations cut latency; Layer 4/7 balancing evens out load; dedicated links and high-bandwidth data-centre networks reduce delay; private subnets keep internal traffic off the Internet</td>
+</tr>
+<tr>
+<td><strong>Availability and fault tolerance</strong></td>
+<td>Health checks, DNS failover and multi-zone load balancing route around failures</td>
+</tr>
+<tr>
+<td><strong>Security and isolation</strong></td>
+<td>VPC isolation, firewalls, NAT, VPN and TLS protect tenants from each other and from the Internet</td>
+</tr>
+<tr>
+<td><strong>Cost</strong></td>
+<td>Data-transfer (egress) charges depend on network design; caching and locality reduce them</td>
+</tr>
+</tbody>
+</table></div><p>Without well-designed network resources, elastic compute and storage cannot be reached reliably: the network is what turns pooled resources into a usable service.</p><h4 data-hid="H050"><span class="mk">QQH050QQ</span>API resources</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Description</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RESTful APIs</strong></td>
+<td>Every cloud resource is managed through HTTP requests: <strong>GET</strong> (read), <strong>POST</strong> (create), <strong>PUT</strong> (update), <strong>DELETE</strong> (remove); communication is <strong>stateless</strong> (each request carries all needed information)</td>
+<td>Creating a VM or bucket programmatically</td>
+</tr>
+<tr>
+<td><strong>SDKs</strong></td>
+<td>Language libraries wrapping the APIs</td>
+<td>AWS SDKs (Python boto3, Java, .NET), Azure SDKs, Google Cloud client libraries</td>
+</tr>
+<tr>
+<td><strong>CLI tools</strong></td>
+<td>Command-line control of resources, used in scripts</td>
+<td>AWS CLI, Azure CLI, gcloud</td>
+</tr>
+<tr>
+<td><strong>Infrastructure as Code</strong></td>
+<td>Declarative templates calling the APIs</td>
+<td>Terraform, AWS CloudFormation, Azure Resource Manager</td>
+</tr>
+</tbody>
+</table></div><p>APIs make self-service, automation and integration possible: the portal, the CLI and IaC tools all call the same underlying APIs.</p><h4 data-hid="H051"><span class="mk">QQH051QQ</span>Compute resources</h4><p><strong>Virtual compute resources</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Description</th>
+<th>Key features</th>
+<th>Use cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Virtual machines (VMs)</strong></td>
+<td>Software emulations of physical computers on a hypervisor</td>
+<td><strong>Instance types</strong> (general purpose, compute-, memory-, storage-optimised, GPU); elasticity; <strong>snapshots</strong> and images</td>
+<td>Web servers, databases, enterprise apps, dev/test</td>
+</tr>
+<tr>
+<td><strong>Containers</strong></td>
+<td>Lightweight packages of an application and its dependencies sharing the host OS kernel</td>
+<td>Process isolation; <strong>immutable images</strong>; fast start; orchestration by Kubernetes</td>
+<td>Microservices, CI/CD, scalable web apps</td>
+</tr>
+<tr>
+<td><strong>Serverless functions</strong></td>
+<td>Code run on events without provisioning servers; billed per execution time</td>
+<td>Event-driven (HTTP request, file upload, DB change); automatic scaling; no server management</td>
+<td>Event processing, workflows, APIs (AWS Lambda, Azure Functions)</td>
+</tr>
+</tbody>
+</table></div><p><strong>Physical compute resources</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Description</th>
+<th>Key features</th>
+<th>Use cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bare-metal servers</strong></td>
+<td>Dedicated physical servers rented from the provider, no hypervisor overhead</td>
+<td>Full hardware control; highest performance; install any OS or hypervisor</td>
+<td>HPC, large databases, licensing tied to hardware</td>
+</tr>
+<tr>
+<td><strong>Edge computing devices</strong></td>
+<td>Physical devices or servers placed near users to process data locally</td>
+<td>Local processing; low latency; deployable in many locations</td>
+<td>Smart cities, industrial automation, CDNs, remote monitoring (see M1 section 6.3)</td>
+</tr>
+</tbody>
+</table></div><div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>VM</th>
+<th>Container</th>
+<th>Serverless</th>
+<th>Bare metal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit</td>
+<td>Whole OS</td>
+<td>Application + libraries</td>
+<td>Function</td>
+<td>Physical server</td>
+</tr>
+<tr>
+<td>Start-up</td>
+<td>Minutes</td>
+<td>Seconds</td>
+<td>Milliseconds</td>
+<td>Minutes to hours</td>
+</tr>
+<tr>
+<td>Isolation</td>
+<td>Strong (hypervisor)</td>
+<td>Process-level</td>
+<td>Managed by provider</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>High</td>
+<td>Medium</td>
+<td>Low</td>
+<td>Highest</td>
+</tr>
+<tr>
+<td>Billing</td>
+<td>Per second/hour</td>
+<td>Per instance or pod</td>
+<td>Per invocation and duration</td>
+<td>Monthly/hourly</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H052"><span class="mk">QQH052QQ</span>Data-storage resources</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>How data is organised</th>
+<th>Key features</th>
+<th>Use cases</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Block storage</strong></td>
+<td>Fixed-size blocks, like a hard disk; attached to one VM as a volume</td>
+<td>Persistent volumes; replication and snapshots; high IOPS, low latency</td>
+<td>Databases, transactional apps, boot disks</td>
+<td>Amazon EBS, Azure Managed Disks</td>
+</tr>
+<tr>
+<td><strong>Object storage</strong></td>
+<td>Objects in a flat namespace; each object = data + <strong>metadata</strong> + unique ID</td>
+<td>Virtually unlimited scale; rich metadata; HTTP API access; high durability</td>
+<td>Images, video, backups, logs, data lakes</td>
+<td>Amazon S3, Azure Blob Storage, Google Cloud Storage</td>
+</tr>
+<tr>
+<td><strong>File storage</strong></td>
+<td>Hierarchical file system shared over the network</td>
+<td>Managed service; <strong>concurrent access</strong> by many instances; NFS and SMB protocols</td>
+<td>Shared application data, home directories, media</td>
+<td>Amazon EFS, Azure Files</td>
+</tr>
+<tr>
+<td><strong>Database storage</strong></td>
+<td>Managed relational (tables, SQL, fixed schema) or NoSQL (key-value, document, wide-column, graph)</td>
+<td>Provider handles backups, patching, scaling, replication</td>
+<td>Application data, analytics</td>
+<td>Amazon RDS, Azure SQL Database, DynamoDB, Cosmos DB</td>
+</tr>
+</tbody>
+</table></div><div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Block</th>
+<th>File</th>
+<th>Object</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Access</td>
+<td>Mounted by one server as a disk</td>
+<td>Mounted by many servers as folders</td>
+<td>HTTP API (GET/PUT)</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Highest, low latency</td>
+<td>Medium</td>
+<td>Higher latency, high throughput</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>Limited per volume</td>
+<td>Medium</td>
+<td>Massive</td>
+</tr>
+<tr>
+<td>Metadata</td>
+<td>None</td>
+<td>File attributes</td>
+<td>Custom, rich</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Databases, VMs</td>
+<td>Shared files</td>
+<td>Unstructured data, backups</td>
+</tr>
+</tbody>
+</table></div><hr></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sec" id="s2"><div class="open-keep"><span class="mk">QQS02QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>IT702 · Module 02 · Cloud Architecture</span><span>Section 02 / 02</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">02</div><h2 class="sec-title">Cloud Solutions</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">2.1</span><span>Cloud Ecosystem</span></li><li><span class="hn">2.2</span><span>Cloud Business Process Management</span></li><li><span class="hn">2.3</span><span>Cloud Service Management</span></li></ol>
+      </div>
+    </header><p>Architecture describes the technical structure of the cloud. <strong>Cloud solutions</strong> are what organisations build and operate on it. This section covers three solution areas: the <strong>ecosystem</strong> of actors around the cloud, <strong>business process management</strong> moved onto the cloud, and the <strong>management of cloud services</strong> across their life cycle.</p></div><div class="sec-body"><div class="tbl"><table>
+<thead>
+<tr>
+<th>Solution area</th>
+<th>Question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cloud ecosystem</strong></td>
+<td>Who takes part in delivering and consuming cloud services, and how do they relate?</td>
+</tr>
+<tr>
+<td><strong>Cloud business process management</strong></td>
+<td>How are business processes designed, run and improved on cloud resources?</td>
+</tr>
+<tr>
+<td><strong>Cloud service management</strong></td>
+<td>How are cloud services catalogued, provisioned, monitored, billed and improved?</td>
+</tr>
+</tbody>
+</table></div><h3 class="numbered" data-hid="H053"><span class="mk">QQH053QQ</span><span class="hn">2.1</span><span class="ht">Cloud Ecosystem</span></h3><p>A <strong>cloud ecosystem</strong> is the <strong>web of components, organisations and people that together deliver cloud services</strong>: hardware and software, cloud providers, developers, consultants, integrators, brokers, carriers, regulators and customers. Like a biological ecosystem, each member depends on others, and the whole evolves. It is described with a <strong>hub-and-spoke</strong> (wheel) model: a provider, usually a large public cloud, sits at the centre as the "nucleus", with partners and customers around it.</p><figure class="ascii"><pre style="font-size:8.20pt">                     Regulators / auditors / standards bodies
+                                   │
+   Developers, ISVs ─────  CLOUD PROVIDER (nucleus)  ───── Brokers, integrators, resellers
+     (apps, APIs)         infrastructure · platform         consultants, system integrators
+                                   │
+                      Carriers (network) · Technology suppliers
+                                   │
+                    Consumers: enterprises, SMEs, end users</pre></figure><h4 data-hid="H054"><span class="mk">QQH054QQ</span>Participants (actors)</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Actor</th>
+<th>Role</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cloud provider</strong></td>
+<td>Makes services available; owns or operates infrastructure, platform or software</td>
+<td>AWS, Microsoft Azure, Google Cloud, Salesforce</td>
+</tr>
+<tr>
+<td><strong>Cloud consumer / subscriber</strong></td>
+<td>Uses services under a contract</td>
+<td>A company hosting its shop on AWS</td>
+</tr>
+<tr>
+<td><strong>End users</strong></td>
+<td>People who use applications built on the cloud</td>
+<td>Customers of that shop</td>
+</tr>
+<tr>
+<td><strong>Developers / ISVs</strong></td>
+<td>Build applications and services on provider platforms (app stores, marketplaces, SDKs)</td>
+<td>SaaS start-ups, plug-in developers</td>
+</tr>
+<tr>
+<td><strong>Cloud broker</strong></td>
+<td>Intermediation, aggregation, arbitrage across providers</td>
+<td>Cloud management and reseller platforms</td>
+</tr>
+<tr>
+<td><strong>Cloud carrier</strong></td>
+<td>Network and telecom connectivity</td>
+<td>ISPs, telecom operators</td>
+</tr>
+<tr>
+<td><strong>Cloud auditor</strong></td>
+<td>Independent assessment of security, privacy, performance</td>
+<td>Certification and audit firms</td>
+</tr>
+<tr>
+<td><strong>System integrators and consultants</strong></td>
+<td>Design, migrate and operate solutions</td>
+<td>IT services companies</td>
+</tr>
+<tr>
+<td><strong>Technology and hardware suppliers</strong></td>
+<td>Servers, chips, network, virtualisation software</td>
+<td>Intel, NVIDIA, VMware</td>
+</tr>
+<tr>
+<td><strong>Enablers</strong></td>
+<td>Organisations that sell, facilitate delivery, adoption and use of cloud</td>
+<td>Resellers, training and support firms</td>
+</tr>
+<tr>
+<td><strong>Regulators and standards bodies</strong></td>
+<td>Laws, compliance, standards</td>
+<td>NIST, ISO, IEEE, data-protection authorities</td>
+</tr>
+<tr>
+<td><strong>Payment and identity providers</strong></td>
+<td>Billing, authentication</td>
+<td>Payment brokers, identity providers, attribute authorities</td>
+</tr>
+</tbody>
+</table></div><p>An academic ecosystem model (PaCE) lists <strong>26 roles</strong> in five groups: <strong>client, vendor, hybrid role, support and environment</strong>.</p><div class="fig-unit big" data-fid="F03"><span class="mk">QQF03QQ</span><figure class="img"><div class="frame"><img src="https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs12525-020-00419-2/MediaObjects/12525_2020_419_Fig1_HTML.png" alt="Cloud ecosystem" style="max-height:116mm;max-width:100%"></div><figcaption><span class="fig-idx">FIG 03</span><span class="fig-cap">Cloud ecosystem</span></figcaption></figure></div><h4 data-hid="H055"><span class="mk">QQH055QQ</span>Layers of the ecosystem</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Infrastructure</strong></td>
+<td>Data centres, hardware, IaaS providers</td>
+</tr>
+<tr>
+<td><strong>Platform</strong></td>
+<td>PaaS providers, middleware, development tools, container platforms</td>
+</tr>
+<tr>
+<td><strong>Application</strong></td>
+<td>SaaS providers, ISVs, marketplaces</td>
+</tr>
+<tr>
+<td><strong>Services around</strong></td>
+<td>Brokers, integrators, management tools, security services, training</td>
+</tr>
+<tr>
+<td><strong>Environment</strong></td>
+<td>Regulation, standards, market conditions, customers</td>
+</tr>
+</tbody>
+</table></div><p>Like the PC ecosystem: IaaS providers are like hardware makers, PaaS like operating-system vendors, SaaS like application developers.</p><h4 data-hid="H056"><span class="mk">QQH056QQ</span>Nested ecosystems</h4><p>Ecosystems overlap and nest. <em>Example:</em> <strong>Salesforce</strong> runs on <strong>AWS</strong> (AWS is provider; Salesforce is a consumer) while having its own ecosystem on top (Salesforce's engineers are developers; its paying customers are end users; third-party apps in its marketplace). Overlap makes the market more dynamic and helps limit lock-in.</p><h4 data-hid="H057"><span class="mk">QQH057QQ</span>Platform ecosystem and network effects</h4><p>A provider that opens its <strong>platform with APIs, SDKs and a marketplace</strong> attracts developers; more apps attract more customers; more customers attract more developers (<strong>network effects</strong>), as with mobile app stores. A healthy ecosystem needs open interfaces, fair terms and interoperability (see 1.3).</p><h4 data-hid="H058"><span class="mk">QQH058QQ</span>Value created</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>For</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consumers</td>
+<td>Choice, lower cost, faster innovation</td>
+</tr>
+<tr>
+<td>Providers</td>
+<td>Larger market, complementary services</td>
+</tr>
+<tr>
+<td>Developers</td>
+<td>Distribution, ready infrastructure</td>
+</tr>
+<tr>
+<td>Society</td>
+<td>Innovation, new business models</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H059"><span class="mk">QQH059QQ</span>Relationships and flows</h4><ul>
+<li><strong>Money:</strong> consumers pay providers (subscription, usage); brokers take margins; marketplaces share revenue.</li>
+<li><strong>Services and data:</strong> APIs, data exchange, integration.</li>
+<li><strong>Trust and compliance:</strong> SLAs, audits, certifications.</li>
+<li><strong>Knowledge:</strong> documentation, training, communities, open source.</li>
+</ul><h4 data-hid="H060"><span class="mk">QQH060QQ</span>Challenges</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Challenge</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dependence on a dominant provider</strong></td>
+<td>Power imbalance; platform-owner rule changes</td>
+</tr>
+<tr>
+<td><strong>Lock-in and weak interoperability</strong></td>
+<td>See 1.3</td>
+</tr>
+<tr>
+<td><strong>Security and responsibility across actors</strong></td>
+<td>Who is accountable when many parties are involved</td>
+</tr>
+<tr>
+<td><strong>Governance and regulation</strong></td>
+<td>Data sovereignty, competition</td>
+</tr>
+<tr>
+<td><strong>Complexity</strong></td>
+<td>Many contracts and interfaces; "Who do I call?" when something fails</td>
+</tr>
+<tr>
+<td><strong>Sustainability</strong></td>
+<td>Energy use of the whole chain</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H061"><span class="mk">QQH061QQ</span>Using the ecosystem</h4><p>When choosing a provider, evaluate not just the cloud but its <strong>ecosystem</strong>: partner network, marketplace, available skills, integrations, support, and exit options.</p><div class="fig-unit" data-fid="F04"><span class="mk">QQF04QQ</span><figure class="img"><div class="frame"><img src="https://docs.oracle.com/en/solutions/migrate-business-processes-to-the-cloud/img/migrate-business-process-cloud.png" alt="Migrate business processes to the cloud" style="max-height:235.0pt"></div><figcaption><span class="fig-idx">FIG 04</span><span class="fig-cap">Migrate business processes to the cloud</span></figcaption></figure></div><h3 class="numbered" data-hid="H062"><span class="mk">QQH062QQ</span><span class="hn">2.2</span><span class="ht">Cloud Business Process Management</span></h3><p><strong>Business process management (BPM)</strong> is the discipline of <strong>designing, modelling, executing, monitoring and continuously improving the business processes</strong> of an organisation (order handling, loan approval, claims processing). A <strong>business process</strong> is a set of related activities performed in an order to achieve a business goal. A <strong>BPM system (BPMS)</strong> supports this through a <strong>workflow/process engine</strong> that coordinates human tasks and automated services.</p><p><strong>Cloud BPM</strong> is BPM delivered or executed on cloud resources. It is described as a combination of <strong>BPM PaaS</strong> (a platform to build and run process applications) and <strong>BPaaS</strong> (Business Process as a Service: a complete process offered as a service, built from IaaS, PaaS and SaaS). <strong>BPMaaS</strong> packages process design, implementation and optimisation as a <strong>subscription cloud service with a workflow engine</strong>.</p><h4 data-hid="H063"><span class="mk">QQH063QQ</span>BPM lifecycle</h4><figure class="ascii"><pre style="font-size:8.20pt">        ┌─► Design &amp; analysis ──► Configuration / implementation ──┐
+        │   (identification,        (system selection, setup)     │
+        │    modelling)                                           ▼
+   Evaluation ◄──────────────── Enactment (execution, monitoring, administration)
+   (process mining,
+    business activity monitoring)</pre></figure><div class="tbl"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Activities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Design</strong></td>
+<td>Identify processes; model them (e.g. <strong>BPMN</strong> notation); analyse and simulate</td>
+</tr>
+<tr>
+<td><strong>Configuration / implementation</strong></td>
+<td>Choose the system; link to services, data and users; deploy</td>
+</tr>
+<tr>
+<td><strong>Enactment</strong></td>
+<td>The engine runs process <strong>instances</strong>; assigns human tasks; invokes services; administration</td>
+</tr>
+<tr>
+<td><strong>Evaluation</strong></td>
+<td>Monitor performance (<strong>business activity monitoring</strong>), analyse event logs (<strong>process mining</strong>), find improvements</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H064"><span class="mk">QQH064QQ</span>Why move BPM to the cloud</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Driver</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Quick start, low entry cost</strong></td>
+<td>No servers to install; pay-for-use subscription; try BPM before committing</td>
+</tr>
+<tr>
+<td><strong>Elasticity</strong></td>
+<td>Process load varies (month-end, campaigns); resources scale up and down instead of being sized for the peak</td>
+</tr>
+<tr>
+<td><strong>Collaboration</strong></td>
+<td>Distributed teams model, run and review processes together</td>
+</tr>
+<tr>
+<td><strong>Orchestration of cloud services</strong></td>
+<td>Processes that coordinate SaaS and cloud data are best run near them</td>
+</tr>
+<tr>
+<td><strong>Lower risk for innovation</strong></td>
+<td>Small experiments are cheap</td>
+</tr>
+<tr>
+<td><strong>Provider support and updates</strong></td>
+<td>Managed platform</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H065"><span class="mk">QQH065QQ</span>Elastic BPM</h4><p>Traditional BPM sized resources for peak load (over-provisioning when idle; under-provisioning means missed deadlines or low QoS). <strong>Elastic processes</strong> use elastic cloud resources, leased and released on demand. Special issues because processes <strong>carry state and may run longer than a VM's life</strong>. The elastic BPM literature (Schulte et al.) names five infrastructure challenges:</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Challenge</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Scheduling</strong></td>
+<td>Deciding when and where process steps run to meet deadlines and cost limits</td>
+</tr>
+<tr>
+<td><strong>Resource allocation</strong></td>
+<td>Leasing and releasing VMs; horizontal vs vertical scaling; prediction using process knowledge</td>
+</tr>
+<tr>
+<td><strong>Process monitoring and data collection</strong></td>
+<td>Gathering metrics at the process, task and infrastructure level</td>
+</tr>
+<tr>
+<td><strong>Decentralised coordination</strong></td>
+<td>Running a process across distributed engines without a single bottleneck</td>
+</tr>
+<tr>
+<td><strong>State management</strong></td>
+<td>Keeping process instance state consistent across failures and scaling</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H066"><span class="mk">QQH066QQ</span>Architecture of a cloud BPM solution</h4><figure class="ascii"><pre style="font-size:8.20pt"> Process designers / business users ─► Process modeller (web) ─► Process repository
+                                                                       │
+ Task users (browser, mobile) ◄──► Task / worklist  ◄─ Process engine (workflow) ─► Integration
+                                                          │        (elastic cluster)        │
+                                           Monitoring, analytics, rules            Services, SaaS, APIs,
+                                                          │                         on-premises systems
+                                                  IaaS: VMs, containers, storage, database</pre></figure><p>Typical components: modelling tools, rules engine, process (workflow) engine, task management, integration (connectors, APIs, messaging), analytics and dashboards, identity management.</p><h4 data-hid="H067"><span class="mk">QQH067QQ</span>Migrating on-premises BPM to the cloud (rehosting example)</h4><p>An Oracle reference architecture rehosts Oracle BPM from on premises to Oracle Cloud Infrastructure:</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>On premises</th>
+<th>Cloud counterpart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load balancer</td>
+<td>Cloud load balancer</td>
+</tr>
+<tr>
+<td>BPM domain (cluster of servers)</td>
+<td>BPM cluster on compute instances across availability domains</td>
+</tr>
+<tr>
+<td>Oracle database (SOA and process data)</td>
+<td>Database on VMs (optionally RAC) with block volumes</td>
+</tr>
+<tr>
+<td>Network and firewall</td>
+<td>Virtual cloud network, subnets, route tables, security lists or network security groups, gateways, bastion host</td>
+</tr>
+</tbody>
+</table></div><p>Recommendations: separate subnets per tier, network security groups, IAM policies and a vault for secrets, monitoring alerts for scaling, spread across availability or fault domains for availability, scale the application tier vertically by changing compute shape and the database by adding cores.</p><h4 data-hid="H068"><span class="mk">QQH068QQ</span>Service models for BPM</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BPM on IaaS</strong></td>
+<td>Customer installs BPM software on cloud VMs (rehost)</td>
+</tr>
+<tr>
+<td><strong>BPM PaaS (BPMaaS)</strong></td>
+<td>Provider offers the BPM platform; customer builds processes</td>
+</tr>
+<tr>
+<td><strong>BPaaS</strong></td>
+<td>Provider offers a ready business process (payroll, procurement) as a service</td>
+</tr>
+<tr>
+<td><strong>SaaS with embedded workflow</strong></td>
+<td>Applications with built-in process automation</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H069"><span class="mk">QQH069QQ</span>Benefits and challenges</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Benefits</th>
+<th>Challenges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fast deployment; pay-as-you-go</td>
+<td><strong>Security and control</strong> of process data</td>
+</tr>
+<tr>
+<td>Scalability for load peaks</td>
+<td><strong>Integration</strong> with on-premises and legacy systems; the "mess of many" — processes spanning cloud and on-premises systems</td>
+</tr>
+<tr>
+<td>Easy collaboration and access</td>
+<td>Long-running state and consistency (elastic BPM challenges)</td>
+</tr>
+<tr>
+<td>Lower infrastructure management</td>
+<td>Lock-in to a vendor's process language and tools</td>
+</tr>
+<tr>
+<td>Elastic cost matched to workload</td>
+<td>Compliance and data location</td>
+</tr>
+<tr>
+<td>Rapid innovation (small bets)</td>
+<td>Governance of citizen-built "mash apps"</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H070"><span class="mk">QQH070QQ</span>Hybrid BPM</h4><p>Many organisations keep core systems on premises and run front-end or collaborative processes in the cloud. Process-centric composite applications (<strong>mash apps</strong>) combine process information with data from both. Key questions: is data already in the cloud? do processes need to execute in the cloud? is the cloud suitable now and in the future?</p><h4 data-hid="H071"><span class="mk">QQH071QQ</span>Example</h4><p><em>Loan approval:</em> an applicant submits a form (SaaS portal) → the process engine in the cloud starts an instance → calls a credit-scoring service via API → a human task goes to a loan officer → rules decide approval → notification sent. During month-end peaks the engine cluster scales out; monitoring dashboards show average cycle time, and process mining identifies delays.</p><h4 data-hid="H072"><span class="mk">QQH072QQ</span>Relation to other topics</h4><p>BPM in the cloud depends on <strong>scalability</strong> (1.4), <strong>interoperability</strong> (1.3) for integration, <strong>ecosystem</strong> partners for connectors (2.1) and <strong>service management</strong> (2.3) for SLAs.</p><h3 class="numbered" data-hid="H073"><span class="mk">QQH073QQ</span><span class="hn">2.3</span><span class="ht">Cloud Service Management</span></h3><p><strong>Cloud service management</strong> covers <strong>all the service-related functions necessary to manage and operate cloud services</strong> offered to consumers: defining and cataloguing services, ordering and provisioning, monitoring and meeting SLAs, handling incidents, billing, and improving over time. It extends IT service management (ITSM, e.g. <strong>ITIL</strong>) to the cloud, where services are on-demand, elastic, multi-tenant and metered. (NIST SP 500-292 groups these functions as <em>business support</em>, <em>provisioning and configuration</em>, and <em>portability and interoperability</em>.)</p><div class="fig-unit" data-fid="F05"><span class="mk">QQF05QQ</span><figure class="img"><div class="frame"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfxm2XAaF11mxQYhe59ZYQ8Z3852xPLUFtcWax8J1mc86VxBsO1sadcXei&amp;s=10" alt="Cloud service management"></div><figcaption><span class="fig-idx">FIG 05</span><span class="fig-cap">Cloud service management</span></figcaption></figure></div><h4 data-hid="H074"><span class="mk">QQH074QQ</span>Functional components (ITU-T view)</h4><p>Operational support systems (OSS) and business support systems (BSS) of a cloud provider include:</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Service catalogue</strong></td>
+<td>Lists all services of the provider, with the technical information needed to deploy, provision and run each</td>
+</tr>
+<tr>
+<td><strong>Provisioning</strong></td>
+<td>Creates service implementations and access endpoints; runs the workflow so elements are provisioned in the correct sequence</td>
+</tr>
+<tr>
+<td><strong>Monitoring and reporting</strong></td>
+<td>Monitors components and service use; produces <strong>alerts</strong> for time-sensitive events (faults) and aggregated <strong>reports</strong> (usage); stores logging records; each tenant sees only its own data</td>
+</tr>
+<tr>
+<td><strong>Service policy management</strong></td>
+<td>Defines and stores business, technical, security, privacy and certification policies, global or customer-specific</td>
+</tr>
+<tr>
+<td><strong>Service automation</strong></td>
+<td>Executes service <strong>templates</strong> and <strong>orchestration</strong> workflows; automates provisioning and customer administration without provider intervention</td>
+</tr>
+<tr>
+<td><strong>Service level management (SLM)</strong></td>
+<td>Ensures the service meets its SLA; measures KPIs; allocates or de-allocates capacity based on them; capacity planning; placement rules (avoid single points of failure)</td>
+</tr>
+<tr>
+<td><strong>Incident and problem management</strong></td>
+<td>Captures incident and problem reports, tracks them to resolution</td>
+</tr>
+<tr>
+<td><strong>Platform and virtualisation management</strong></td>
+<td>Manages underlying compute, storage and network pools and their virtualisation (hypervisors): standardised hardware, easy expansion, automated shifting, tenant isolation, live moves, consumption managed against performance, availability, licence and energy goals</td>
+</tr>
+<tr>
+<td><strong>Peer service management</strong></td>
+<td>Connects the provider's OSS/BSS with peer cloud providers whose services it uses (federation)</td>
+</tr>
+<tr>
+<td><strong>Business support (BSS)</strong></td>
+<td>Customer, contract and inventory management; accounting and billing; pricing and rating; reporting and auditing</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H075"><span class="mk">QQH075QQ</span>Cloud service life cycle</h4><figure class="ascii"><pre style="font-size:8.20pt"> Strategy ─► Design ─► Transition (build, test, deploy) ─► Operation ─► Continual improvement
+ (what to offer)(catalogue,   (release, change,           (monitor, incident,   (measure, optimise)
+                SLA, cost)     provision)                  request, access)        │
+                                                                             Decommission / delete</pre></figure><div class="tbl"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Cloud considerations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Service strategy</strong></td>
+<td>Align cloud strategy with business strategy (or "shadow IT" appears); IT can become a <strong>cloud broker</strong>; governance with finance, legal, procurement; <strong>IT financial management</strong> (budget and chargeback)</td>
+</tr>
+<tr>
+<td><strong>Service design</strong></td>
+<td>Service catalogue, <strong>SLAs</strong> (providers often lack robust enterprise SLAs, so federated SLAs are hard), capacity, availability, security design</td>
+</tr>
+<tr>
+<td><strong>Service transition</strong></td>
+<td>Change and release management; the configuration database is smaller but more complex; auto-scaling and auto-provisioning risk <strong>over-billing</strong>, so use pre-approved capacity thresholds and check that services are still in use</td>
+</tr>
+<tr>
+<td><strong>Service operation</strong></td>
+<td>Event, incident, problem, request, access and operations management; the service desk</td>
+</tr>
+<tr>
+<td><strong>Continual service improvement (CSI)</strong></td>
+<td>Measure business outcomes (ROI, time to market, cost) and IT metrics (availability, utilisation) against baselines</td>
+</tr>
+</tbody>
+</table></div><p><em>Decommission vs delete:</em> decommissioning makes a service inactive but recoverable (e.g. dev/test); deletion removes all building blocks, releases resources and deletes the service definition irreversibly.</p><h4 data-hid="H076"><span class="mk">QQH076QQ</span>Service operations in detail</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Cloud specifics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Event management</strong></td>
+<td>Filter, categorise, correlate and enrich alarms from VMs, infrastructure and provisioning systems; orchestration workflows encode diagnostic knowledge across domains</td>
+</tr>
+<tr>
+<td><strong>Incident management</strong></td>
+<td>Restore service quickly; in multi-tenant clouds one incident may affect many tenants</td>
+</tr>
+<tr>
+<td><strong>Problem management</strong></td>
+<td>Find root causes to prevent recurrence</td>
+</tr>
+<tr>
+<td><strong>Request fulfilment</strong></td>
+<td>Standard changes pre-approved and fulfilled automatically</td>
+</tr>
+<tr>
+<td><strong>Access management</strong></td>
+<td>SaaS: application controls access. IaaS: granular access to VM, out-of-band console, backups, snapshots; identities provisioned consistently across repositories</td>
+</tr>
+<tr>
+<td><strong>Operations management</strong></td>
+<td>Patching, backup and restore, antivirus, compliance checks, monitoring (largely automated by orchestration)</td>
+</tr>
+<tr>
+<td><strong>Service desk</strong></td>
+<td>Single point of contact for consumer and provider; multi-tenant, web-based, embeddable, single sign-on</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H077"><span class="mk">QQH077QQ</span>SLA management</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Define</strong></td>
+<td>Metrics (availability, response time, throughput, RTO/RPO), targets, penalties, exclusions</td>
+</tr>
+<tr>
+<td><strong>Negotiate / contract</strong></td>
+<td>Often standard; negotiable for heavy users</td>
+</tr>
+<tr>
+<td><strong>Monitor</strong></td>
+<td>Measure against targets continuously</td>
+</tr>
+<tr>
+<td><strong>Report</strong></td>
+<td>Regular reports to the consumer</td>
+</tr>
+<tr>
+<td><strong>Enforce</strong></td>
+<td>Credits or termination rights on violation</td>
+</tr>
+<tr>
+<td><strong>Review</strong></td>
+<td>Adjust for changed needs</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H078"><span class="mk">QQH078QQ</span>Metering, billing and cost management</h4><ul>
+<li><strong>Metering:</strong> collect usage per tenant (VM-hours, GB-months, requests).</li>
+<li><strong>Rating and pricing:</strong> apply the price plan, discounts, reserved vs on-demand vs spot.</li>
+<li><strong>Billing and invoicing, payment.</strong></li>
+<li><strong>Chargeback and showback</strong> inside organisations; <strong>FinOps</strong> practice to control cloud spending (tagging, budgets, alerts, right-sizing).</li>
+</ul><h4 data-hid="H079"><span class="mk">QQH079QQ</span>Management by cloud role</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Concerns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Provider</strong></td>
+<td>Operating the platform efficiently, SLA compliance, capacity, billing, security</td>
+</tr>
+<tr>
+<td><strong>Consumer</strong></td>
+<td>Governance of its own use: cost, access, configuration, compliance, vendor management (multi-cloud tools)</td>
+</tr>
+<tr>
+<td><strong>Broker</strong></td>
+<td>Aggregating, comparing and managing services across providers</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H080"><span class="mk">QQH080QQ</span>ITIL applied to cloud (summary)</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>ITIL area</th>
+<th>Cloud adaptation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strategy</td>
+<td>Align cloud and business strategy; governance; financial management</td>
+</tr>
+<tr>
+<td>Design</td>
+<td>Service catalogue with automated provisioning; federated SLAs</td>
+</tr>
+<tr>
+<td>Transition</td>
+<td>Adapted change management; automated deployment; smaller but dynamic configuration records</td>
+</tr>
+<tr>
+<td>Operation</td>
+<td>Integrated multi-vendor support ("who do I call?" in hybrid setups)</td>
+</tr>
+<tr>
+<td>Continual improvement</td>
+<td>Measure business and technical outcomes</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H081"><span class="mk">QQH081QQ</span>Tools and technology</h4><p>Cloud management platforms and portals, orchestration and automation (Terraform, Ansible, Kubernetes), monitoring (Prometheus, CloudWatch, Azure Monitor), ITSM suites (ServiceNow, BMC), cost tools, identity and policy services.</p><h4 data-hid="H082"><span class="mk">QQH082QQ</span>Challenges</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Challenge</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Multi-cloud and hybrid complexity</strong></td>
+<td>Different tools, APIs, policies across providers</td>
+</tr>
+<tr>
+<td><strong>Dynamic, ephemeral resources</strong></td>
+<td>Inventory and configuration records change by the minute</td>
+</tr>
+<tr>
+<td><strong>Multi-tenancy</strong></td>
+<td>Isolation, per-tenant reporting</td>
+</tr>
+<tr>
+<td><strong>Shared responsibility</strong></td>
+<td>Boundaries between provider and consumer duties</td>
+</tr>
+<tr>
+<td><strong>Weak SLAs</strong></td>
+<td>Credits only; exclusions; federation across providers</td>
+</tr>
+<tr>
+<td><strong>Cost control</strong></td>
+<td>Elastic consumption causes surprises</td>
+</tr>
+<tr>
+<td><strong>Skills</strong></td>
+<td>Cloud and ITSM expertise</td>
+</tr>
+<tr>
+<td><strong>Security and compliance monitoring</strong></td>
+<td>Continuous across providers</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H083"><span class="mk">QQH083QQ</span>Summary</h4><p>Cloud service management = <strong>catalogue → provision → monitor → meet SLA → bill → resolve incidents → improve</strong>, largely <strong>automated by orchestration</strong>, over the whole service life cycle.</p><hr></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</main>
+</div>
+<script>(function () {
+  // Static ASCII breathing field (print version of the Swiss template's IKB cover field)
+  var RAMP = ' .·:-=+*#%@';
+  function draw(c) {
+    var r = c.getBoundingClientRect(), dpr = 3;
+    c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+    var g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, r.width, r.height);
+    var cw = 9, ch = 13;
+    g.font = '500 10px "JetBrains Mono", monospace'; g.textBaseline = 'top';
+    var cols = Math.ceil(r.width / cw), rows = Math.ceil(r.height / ch);
+    for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+      var u = x / cols, v = y / rows;
+      var n = Math.sin(u * 7.1 + Math.cos(v * 3.3) * 1.7) * Math.cos(v * 5.2 - u * 2.4) +
+              0.55 * Math.sin((u + v) * 11.0 + 1.3);
+      // denser toward lower right, fading toward the title area (upper left)
+      var w = Math.min(1, Math.max(0, (u * 0.9 + v * 0.45) - 0.62) * 1.9);
+      // keep the stats row (bottom ~22%) and the header band clear
+      if (v > 0.70) w *= Math.max(0, 1 - (v - 0.70) / 0.06);
+      if (v < 0.10) w *= Math.max(0, v / 0.10);
+      var d = (n * 0.5 + 0.5) * w;
+      if (d < 0.08) continue;
+      var k = Math.min(RAMP.length - 1, Math.floor(d * RAMP.length));
+      g.fillStyle = 'rgba(255,255,255,' + (0.18 + d * 0.5).toFixed(3) + ')';
+      g.fillText(RAMP[k], x * cw, y * ch);
+    }
+  }
+  function all() { document.querySelectorAll('canvas.ascii-bg').forEach(draw); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(all); else window.addEventListener('load', all);
+  window.addEventListener('beforeprint', all);
+})();
+</script>
+
+<!-- vs-foot -->
+<footer class="vs-foot"><div class="in"><a class="gp" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes" aria-label="Get it on Google Play"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" width="180" height="53"></a><div class="btns"><a class="vs-btn" href="https://mantavyam.gitbook.io/vaultscapes">Vault ↗</a><a class="vs-btn" href="https://vaultscapes.in/">Website ↗</a><a class="vs-btn vs-ghost" href="https://github.com/mantavyam/vaultscapesDB">GitHub ↗</a></div><p>Vaultscapes · an organised collection of academic resources for students.</p></div></footer>
+<!-- /vs-foot -->
+</body></html>

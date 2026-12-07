@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CSE704 M1 · Introduction to Big Data</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<style>/* Swiss Internationalism · Klein Blue · adapted from guizang-ppt-skill template-swiss for A4 print */
+:root{
+  --paper:#fafaf8; --paper-rgb:250,250,248;
+  --ink:#0a0a0a; --ink-rgb:10,10,10;
+  --grey-1:#f0f0ee; --grey-2:#d4d4d2; --grey-3:#737373;
+  --accent:#002FA7; --accent-rgb:0,47,167; --accent-on:#ffffff;
+  --text-primary:#0a0a0a; --text-secondary:#525252; --text-helper:#737373;
+  --border-subtle:#e0e0e0; --border-strong:#a3a3a3;
+  --card:#f5f5f4;
+  --sans:"Inter","Helvetica Neue","Helvetica","Arial",system-ui,sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono","SF Mono","Consolas",ui-monospace,monospace;
+  --col:192mm;
+}
+@page{ size:A4; margin:4mm 9mm 9mm 9mm; }
+@page cover{ margin:0; }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:9.6pt; line-height:1.56; font-weight:400;
+  font-feature-settings:"ss01","cv11"; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+strong{font-weight:600}
+em{font-style:italic}
+
+/* ---------- screen preview: A4 sheets ---------- */
+@media print{ :root{--paper:#ffffff} }
+@media screen{
+  body{background:#d4d4d2;padding:10mm 0}
+  .cover,.contents,.sec{width:210mm;margin:0 auto 8mm;background:var(--paper)}
+  .contents,.sec{padding:9mm}
+  .cover{height:297mm}
+}
+
+/* ---------- shared Swiss tokens ---------- */
+.t-cat{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text-helper);line-height:1.3}
+.t-cat.accent{color:var(--accent)}
+.t-meta{font-family:var(--mono);font-size:7.5pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper)}
+.chrome-min{display:flex;justify-content:space-between;gap:6mm;font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper);padding-bottom:3mm;border-bottom:1px solid var(--border-subtle)}
+.card-fill{background:var(--card)}
+.on-accent{color:rgba(255,255,255,.72)!important;border-color:rgba(255,255,255,.22)!important}
+
+/* ---------- S01 cover · IKB full bleed + ASCII field ---------- */
+.cover{page:cover;position:relative;width:210mm;height:296.8mm;background:var(--accent);color:#fff;overflow:hidden}
+.cover canvas.ascii-bg{position:absolute;inset:0;width:100%;height:100%}
+.cover-in{position:relative;z-index:1;height:100%;padding:14mm 12mm 12mm;display:grid;grid-template-rows:auto 1fr auto;gap:10mm}
+.cover-mid{align-self:center;display:flex;flex-direction:column;gap:6mm}
+.cover-title{font-weight:200;font-size:56pt;line-height:.96;letter-spacing:-.035em;color:#fff}
+.cover-title .it{font-style:italic;font-weight:300}
+.cover-foot{display:grid;gap:7mm;border-top:1px solid rgba(255,255,255,.22);padding-top:6mm}
+.cover-kpis{display:grid;grid-template-columns:repeat(3,1fr)}
+.cover-kpis>div{padding:0 6mm;border-left:1px solid rgba(255,255,255,.22)}
+.cover-kpis>div:first-child{padding-left:0;border-left:0}
+.cover-kpis .k{font-weight:200;font-size:34pt;line-height:1;letter-spacing:-.04em;font-feature-settings:"tnum"}
+.cover-kpis .l{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:2mm}
+
+/* ---------- contents · S01 index rows ---------- */
+.contents{margin-bottom:9mm}
+.contents .chrome-min{margin-bottom:9mm}
+.contents-title{font-weight:200;font-size:36pt;line-height:1;letter-spacing:-.035em;margin:2mm 0 7mm}
+.idx{border-top:1px solid var(--ink)}
+.idx-row{display:grid;grid-template-columns:18mm 1fr;gap:4mm;padding:1.9mm 0 2mm;border-bottom:1px solid var(--border-subtle);break-inside:avoid}
+.idx-n{font-weight:200;font-size:19pt;line-height:1;letter-spacing:-.03em;color:var(--accent);font-feature-settings:"tnum"}
+.idx-t{font-weight:400;font-size:11pt;line-height:1.25;letter-spacing:-.01em}
+.idx-s{font-size:7.2pt;line-height:1.45;color:var(--text-secondary);margin-top:1mm}
+.idx-s .sep{color:var(--grey-2);margin:0 1.6mm}
+
+/* ---------- section opener · S03 split adapted ---------- */
+.sec{break-before:auto;margin-top:6mm}
+.contents + main > .sec:first-child,main > .sec:first-child{margin-top:0}
+.open-keep{break-inside:avoid}
+.open-keep > :not(.sec-open){margin-bottom:3.2mm}
+.sec-open{margin-bottom:4mm}
+.sec-open .chrome-min{margin-bottom:3.5mm}
+.open-grid{display:block}
+.open-l{display:grid;grid-template-columns:auto 1fr;gap:5mm;align-items:baseline;margin-bottom:3mm}
+.sec-num{font-weight:200;font-size:34pt;line-height:.9;letter-spacing:-.05em;color:var(--accent);font-feature-settings:"tnum"}
+.sec-title{font-weight:200;font-size:22pt;line-height:1.04;letter-spacing:-.03em}
+.open-r{list-style:none;padding:2.4mm 3.5mm;columns:3;column-gap:6mm}
+.open-r li{display:grid;grid-template-columns:9mm 1fr;font-size:7.2pt;line-height:1.3;font-weight:500;break-inside:avoid;margin-bottom:.8mm}
+.open-r .hn{font-family:var(--mono);font-size:7pt;color:var(--accent);font-weight:600;padding-top:.3mm}
+.open-grid:has(> :only-child){grid-template-columns:1fr}
+
+/* ---------- body typography ---------- */
+.sec-body > *{margin-bottom:3.2mm}
+p{orphans:3;widows:3}
+h3{font-weight:300;font-size:15pt;line-height:1.2;letter-spacing:-.015em;margin:7mm 0 3mm;padding-top:3mm;border-top:1px solid var(--ink)}
+h3 .hn{display:block;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;color:var(--accent);margin-bottom:1.6mm}
+h4{font-weight:600;font-size:10.6pt;line-height:1.3;letter-spacing:-.005em;margin:5mm 0 2mm}
+h4 .hn{font-family:var(--mono);font-size:7.5pt;font-weight:600;color:var(--accent);margin-right:2.4mm;letter-spacing:.08em}
+h5{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary);margin:4mm 0 1.6mm}
+h5 .hn{color:var(--accent);margin-right:2mm}
+.keep{break-inside:avoid}
+.keep > h3,.keep > h4,.keep > h5{margin-top:0}
+.keep{margin-top:6mm}
+.keep:has(> h4),.keep:has(> h5){margin-top:4mm}
+.keep > *:last-child{margin-bottom:0}
+.keep > * + *{margin-top:0}
+h3 + *, h4 + *, h5 + *{margin-top:0}
+
+ul,ol{padding-left:0;list-style:none}
+.sec-body li{position:relative;padding-left:5mm;margin-bottom:1mm}
+.sec-body ul > li::before{content:"";position:absolute;left:.4mm;top:.62em;width:4.4pt;height:4.4pt;background:var(--ink)}
+.sec-body ul ul > li::before{background:var(--grey-2)}
+.sec-body ol{counter-reset:li}
+.sec-body ol > li{counter-increment:li;padding-left:7mm}
+.sec-body ol > li::before{content:counter(li,decimal-leading-zero);position:absolute;left:0;top:.18em;font-family:var(--mono);font-size:7pt;font-weight:600;color:var(--accent)}
+li > ul,li > ol{margin-top:1mm}
+li p{margin:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--grey-1);padding:.2mm 1mm}
+hr{border:0;border-top:1px solid var(--border-subtle);margin:6mm 0}
+
+/* ---------- tables ---------- */
+.tbl{margin:3mm 0 4.5mm}
+table{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.42}
+thead{display:table-header-group}
+th{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--text-secondary);padding:1.6mm 2.4mm 1.6mm 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:1.7mm 2.4mm 1.7mm 0;border-bottom:1px solid var(--border-subtle);vertical-align:top}
+tr{break-inside:avoid}
+td:first-child{font-weight:500}
+td strong{font-weight:600}
+
+/* ---------- blockquotes ---------- */
+blockquote.pyq{border-left:2pt solid var(--accent);padding:1.2mm 0 1.2mm 4mm;margin:1.6mm 0 2.4mm}
+.pyq-meta{display:block;margin:0 0 .6mm}
+.pyq-meta .pyq-tag{display:inline-block;margin-right:2.6mm}
+
+.pyq-meta + ul{margin-bottom:2.2mm}
+blockquote.pyq > :last-child{margin-bottom:0}
+.pyq-tag{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:#fff;background:var(--accent);padding:.5mm 1.6mm}
+.pyq-src{font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+blockquote.pyq li{padding-left:0;font-size:9.2pt;font-weight:500;margin:0}
+blockquote.pyq li::before{display:none}
+blockquote.note{background:var(--card);padding:3.4mm 4mm;margin:3mm 0 4mm;box-decoration-break:clone}
+blockquote.note > :last-child{margin-bottom:0}
+
+/* ---------- figures ---------- */
+figure{margin:4mm 0 5mm}
+figure.img,figure.mermaid,.fig-unit{break-inside:avoid}
+.fig-unit{position:relative;margin:4mm 0 5mm}
+.fig-unit > *{margin-bottom:2.6mm}
+.fig-unit > figure{margin:2mm 0 3mm}
+.fig-unit > :last-child{margin-bottom:0}
+figure.ascii,figure.code{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+figure.img{display:table;margin-left:auto;margin-right:auto;min-width:96mm;max-width:100%}
+figure.img .frame{background:var(--paper);border-top:2pt solid var(--accent);padding-top:3mm;text-align:center}
+figure.img img{display:block;margin:0 auto;max-width:100%;max-height:92mm;width:auto;height:auto;object-fit:contain}
+figcaption{display:grid;grid-template-columns:auto 1fr;gap:3mm;align-items:baseline;margin-top:2mm;padding-top:1.6mm;border-top:1px solid var(--border-subtle)}
+.fig-idx{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:var(--accent)}
+.fig-cap{font-size:7.8pt;line-height:1.45;color:var(--text-secondary)}
+.fig-cap a{color:var(--text-secondary);text-decoration:underline;text-decoration-color:var(--grey-2)}
+figure.mermaid{background:var(--card);padding:5mm 5mm 3mm}
+figure.mermaid svg{display:block;max-width:100%;margin:0 auto}
+figure.mermaid figcaption{margin-top:4mm;border-top-color:var(--grey-2)}
+figure.ascii{background:var(--card);padding:4mm 4.5mm}
+figure.ascii pre{font-family:var(--mono);line-height:1.38;white-space:pre;overflow:visible;color:var(--ink);font-variant-ligatures:none}
+figure.code{border-top:1px solid var(--ink);background:var(--card)}
+.code-lang{display:block;border:0;margin:0;padding:1.6mm 4mm 0;font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+figure.code pre{font-family:var(--mono);font-size:7.8pt;line-height:1.5;padding:2mm 4mm 3.4mm;white-space:pre-wrap;font-variant-ligatures:none}
+
+/* ---------- math ---------- */
+.katex{font-size:1.08em}
+.math-block{margin:3mm 0 4mm;padding:2.6mm 0 2.6mm 4mm;border-left:1px solid var(--grey-2);overflow:hidden}
+.math-block .katex-display{margin:0;text-align:left}
+.math-block .katex-display > .katex{text-align:left}
+
+/* ---------- sources ---------- */
+.sec.sources .sec-body{columns:2;column-gap:8mm}
+.sec.sources li{font-size:7.4pt;line-height:1.45;break-inside:avoid;color:var(--text-secondary)}
+.src-head{margin-bottom:7mm;padding-bottom:3mm;border-bottom:1px solid var(--ink)}
+.src-title{font-weight:200;font-size:28pt;letter-spacing:-.03em;line-height:1.1}
+.sec.sources a{overflow-wrap:break-word}
+
+/* ---------- optimiser markers (invisible, extractable) ---------- */
+figure.img,figure.mermaid,.open-keep,.fig-unit,.keep,.sec-body h3,.sec-body h4,.sec-body h5{position:relative}
+.brk{break-before:page}
+.mk{position:absolute;left:0;top:0;font-size:1pt;line-height:1;color:#ffffff;opacity:.01;pointer-events:none;user-select:none}
+
+/* ---------- contents · indented outline ---------- */
+.contents-title{margin-bottom:5mm}
+.outline{border-top:1px solid var(--ink);padding-top:3mm;columns:2;column-gap:9mm;column-rule:1px solid var(--border-subtle)}
+.outline ul{list-style:none;padding:0;margin:0}
+.outline li{margin:0;padding:0}
+.outline > ul > li.o1{break-inside:avoid;padding:2mm 0 2.4mm 9mm;position:relative;border-bottom:1px solid var(--border-subtle);font-size:11pt;font-weight:500;line-height:1.3;letter-spacing:-.005em}
+.outline .on{position:absolute;left:0;top:2.2mm;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.08em;color:var(--accent)}
+.outline li li{font-size:8.8pt;font-weight:400;color:var(--text-primary);padding-left:4mm;position:relative;line-height:1.4;margin-top:.5mm}
+.outline li li::before{content:"";position:absolute;left:.2mm;top:.55em;width:3pt;height:3pt;background:var(--ink)}
+.outline > ul > li > ul{margin-top:1.2mm}
+.outline li li li{font-size:8pt;color:var(--text-secondary)}
+.outline li li li::before{background:var(--grey-2)}
+.outline li li li li{font-size:7.6pt}
+
+/* ---------- headings reserve room for ~3 lines (Firefox ignores break-after:avoid) ---------- */
+.sec-body h3{break-inside:avoid;padding-bottom:12mm!important;margin-bottom:-9mm!important}
+.sec-body h4{break-inside:avoid;padding-bottom:10mm!important;margin-bottom:-8mm!important}
+.sec-body h5{break-inside:avoid;padding-bottom:9mm!important;margin-bottom:-7.4mm!important}
+.sec-body .keep > h3,.sec-body .keep > h4,.sec-body .keep > h5{padding-bottom:0!important;margin-bottom:3mm!important}
+
+/* ---------- rows of narrow images ---------- */
+.fig-row{display:flex;justify-content:center;align-items:flex-start;gap:6mm;margin:4mm 0 5mm;break-inside:avoid;position:relative}
+.fig-row > .fig-unit{margin:0;flex:0 1 auto}
+.fig-row figure.img{min-width:0;margin:0}
+.fig-row figure.img figcaption{max-width:90mm}
+
+/* ---------- Vaultscapes branding ---------- */
+.flow{padding-top:10mm;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.brand-hdr{position:fixed;top:1mm;right:0;z-index:5;display:flex;align-items:center;gap:3.2mm;font-family:var(--mono);font-size:6.6pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.brand-hdr a{color:var(--text-helper);text-decoration:none}
+.brand-hdr .mk-logo img{display:block;height:6.2mm;width:auto}
+.brand-wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:132mm;opacity:.045;z-index:1;pointer-events:none}
+.cover{z-index:10}
+.cover-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:4mm;border-bottom:1px solid rgba(255,255,255,.22)}
+.cover-wm img{display:block;height:8.5mm;width:auto}
+.cover-code{font-weight:200;font-size:72pt;line-height:.9;letter-spacing:-.045em;color:#fff;font-feature-settings:"tnum"}
+.cover-subject{font-weight:300;font-size:26pt;line-height:1.1;letter-spacing:-.02em;color:#fff;margin-top:4mm}
+.cover-module{font-weight:300;font-style:italic;font-size:19pt;line-height:1.2;letter-spacing:-.01em;color:rgba(255,255,255,.88);margin-top:5mm;max-width:150mm}
+.cover-module .cm-no{display:block;font-style:normal;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:2mm}
+.cover-pitch p{font-size:9.6pt;line-height:1.55;color:rgba(255,255,255,.88);max-width:150mm;font-weight:300}
+.cover-cta{display:flex;align-items:center;gap:6mm;margin-top:4mm}
+.cover-cta .btn{display:inline-block;background:#fff;color:var(--accent);font-family:var(--mono);font-size:8pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:2.6mm 5mm;text-decoration:none}
+.cover-cta .demo{color:#fff;font-size:9.6pt;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(255,255,255,.5)}
+.cover-links{display:flex;gap:6mm}
+.cover-links a{color:rgba(255,255,255,.72);text-decoration:none}
+.cover-foot{gap:6mm}
+@media screen{ .brand-hdr{position:absolute} .brand-wm{display:none} .flow{padding-top:0} }
+
+.fig-unit.full figure.img{display:block;min-width:100%}
+.fig-unit.full figure.img img{width:100%}
+</style>
+
+<!-- vs-head -->
+<link rel="stylesheet" href="../../assets/chrome.css">
+<link rel="stylesheet" href="../../assets/notes-web.css">
+<!-- /vs-head -->
+</head><body>
+<!-- vs-nav -->
+<nav class="vl-nav" aria-label="Vaultscapes"><div class="in"><div class="g"><a href="./">← CSE704 notes</a><a class="h" href="../">Sem 7</a><a class="h" href="../../">Home</a></div><div class="g"><a href="https://drive.google.com/file/d/1V4SuWVyMAaLxS3Xv6zCFE-6QkejpYGfL/view?usp=drivesdk">PDF ↗</a><a href="https://drive.google.com/uc?export=download&amp;id=1V4SuWVyMAaLxS3Xv6zCFE-6QkejpYGfL">⤓</a><span class="x">← Prev</span><a href="m2-clustering-and-classification.html" title="Clustering and Classification">M2 →</a></div></div></nav>
+<!-- /vs-nav -->
+
+
+<section class="cover">
+  <canvas class="ascii-bg" aria-hidden="true"></canvas>
+  <div class="cover-in">
+    <div class="cover-top">
+      <a class="cover-wm" href="https://vaultscapes.in/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjkyLjcgMjk2LjAiIHdpZHRoPSIxNjkyLjciIGhlaWdodD0iMjk2LjAiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwIDIyOC4wMCkiPjxnIGNvbG9yPSIjZmZmZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwMCAtMTg4LjAwMCkgc2NhbGUoMS4wNTg4MjQpIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjZmZmZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDQuOTQgMCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMDAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0Mi40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTYwIDgwMEM2NyA3MjAgNjkgNjc3IDY5IDU5NFYzNDBDNjkgNTQgMjAyIC0yMCAzOTkgLTIwQzU4MiAtMjAgNjY5IDc4IDY2OSAzNDBWNTk0QzY2OSA2NzcgNjcxIDcyMCA2NzggODAwSDY0MUM2NDggNzIwIDY1MCA2NzcgNjUwIDU5NFYzNDBDNjUwIDk1IDU3MyAxMCA0MjIgMTBDMjY0IDEwIDIwNiAxMDUgMjA2IDM0MFY1OTRDMjA2IDY3NyAyMDggNzIwIDIxNSA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkwLjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNzIgODAwQzc5IDcyMCA4MSA2NzcgODEgNTk0VjIwNkM4MSAxMjMgNzggODAgNzAgMEg1NTFMNTg0IDY3QzQ2MCAyNSAzOTcgMTkgMjk0IDE5SDIxOFY1OTRDMjE4IDY3NyAyMjAgNzIwIDIyNyA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDE0LjgwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNjk5IDgwMEgyMEw3MiA3MzFDMTU2IDc3NCAyMjggNzgxIDI3OSA3ODFIMjkxVjIwNkMyOTEgMTIzIDI4OSA4MCAyODIgMEg0MzdDNDMwIDgwIDQyOCAxMjMgNDI4IDIwNlY3ODFINDQwQzQ5MSA3ODEgNTYzIDc3NCA2NDcgNzMxWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1OC42MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTQwIDIzNUMxMTkgNDYgMjM3IC0yMCAzODkgLTIwQzUxNiAtMjAgNjI0IDQ2IDYyNCAxODRDNjI0IDMxNCA1MzEgMzc3IDM1MSA1MDNDMjE3IDU5NiAxNjYgNjMwIDE2NiA2OTlDMTY2IDc1OSAyMTUgODAxIDI5NyA4MDFDNDI2IDgwMSA0NzggNjk1IDUwMiA1OTBMNjAzIDYzMUM1MjIgNzYxIDQyOCA4MjAgMzA0IDgyMEMxODMgODIwIDg5IDc2MiA4OSA2NTFDODkgNTQ2IDE1MiA0OTYgMzA1IDM4NkM0NjEgMjc0IDU0NyAyMTggNTQ3IDEzNkM1NDcgNDYgNDg2IC0xIDM5OCAtMUMyNjYgLTEgMTY4IDEyMSAxNDEgMjg5WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MS40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTgyOCAzMzdDNzgzIDEzOCA2NzIgMjEgNTA3IDIxQzMwMSAyMSAyMDggMjAzIDIwOCA0MTlDMjA4IDYzMCAzMDYgODAxIDQ2NyA4MDFDNTg2IDgwMSA2NDkgNjk1IDY3NiA1NTdMODA3IDU5NEM3MzkgNzM0IDYyOSA4MjAgNDY3IDgyMEMyNDIgODIwIDYwIDY1OSA2MCA0MTBDNjAgMTYxIDIxNSAtMjAgNDcwIC0yMEM2NzggLTIwIDc5NSAxMTkgODQ0IDMzN1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NjguMjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMTAuNjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik03MCAwSDIyNUMyMTggODAgMjE2IDEyMyAyMTYgMjA2VjM3MEgyODhDNDc0IDM3MCA2MzcgNDA4IDYzNyA1ODVDNjM3IDc2MiA0NzQgODAwIDI4OCA4MDBINzBDNzcgNzIwIDc5IDY3NyA3OSA1OTRWMjA2Qzc5IDEyMyA3NyA4MCA3MCAwWk0yMTYgMzg5Vjc4MUgyODdDMzk2IDc4MSA0OTggNzQxIDQ5OCA1ODVDNDk4IDQyOSAzOTYgMzg5IDI4NyAzODlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE0OC4wMCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTcwIDgwMEM3OCA3MjAgODEgNjc3IDgxIDU5NFYyMDZDODEgMTIzIDc4IDgwIDcwIDBINTcyTDYwNSA2N0M0ODIgMjUgNDE4IDE5IDMxNiAxOUgyMTdWNDEzSDI3NkMzMjkgNDEzIDM4MyA0MTMgNDc2IDQwM1Y0NDJDMzgzIDQzMiAzMjkgNDMyIDI3NiA0MzJIMjE3Vjc4MUgzMDVDMzU2IDc4MSA0NDYgNzc0IDUyOSA3MzFMNTgxIDgwMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjc1LjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNDAgMjM1QzExOSA0NiAyMzcgLTIwIDM4OSAtMjBDNTE2IC0yMCA2MjQgNDYgNjI0IDE4NEM2MjQgMzE0IDUzMSAzNzcgMzUxIDUwM0MyMTcgNTk2IDE2NiA2MzAgMTY2IDY5OUMxNjYgNzU5IDIxNSA4MDEgMjk3IDgwMUM0MjYgODAxIDQ3OCA2OTUgNTAyIDU5MEw2MDMgNjMxQzUyMiA3NjEgNDI4IDgyMCAzMDQgODIwQzE4MyA4MjAgODkgNzYyIDg5IDY1MUM4OSA1NDYgMTUyIDQ5NiAzMDUgMzg2QzQ2MSAyNzQgNTQ3IDIxOCA1NDcgMTM2QzU0NyA0NiA0ODYgLTEgMzk4IC0xQzI2NiAtMSAxNjggMTIxIDE0MSAyODlaIi8+PC9nPjwvZz48L3N2Zz4=" alt="Vaultscapes"></a>
+      <span class="t-meta on-accent">B.Tech Y4 · Semester 7</span>
+    </div>
+    <div class="cover-mid">
+      <div class="cover-code">CSE704</div>
+      <div class="cover-subject">Data Analytics</div>
+      <div class="cover-module"><span class="cm-no">Module 01</span>Introduction to Big Data</div>
+    </div>
+    <div class="cover-foot">
+      <div class="cover-kpis">
+        <div><div class="k">03</div><div class="l">Sections</div></div>
+        <div><div class="k">12</div><div class="l">PYQ links</div></div>
+        <div><div class="k">06</div><div class="l">Figures</div></div>
+      </div>
+      <div class="cover-pitch">
+        <p>From scattered chaos to structured clarity. Vaultscapes is built for how students learn and designed for how institutions scale—curated semester resources, PYQs, and an AI knowledge base, all in one place.</p>
+        <div class="cover-cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">Get it on Android</a><a class="demo" href="https://youtu.be/OgTFFl5Nnuo?si=uig056UwmFmHs_0p">Watch Demo</a></div>
+      </div>
+      <div class="cover-links t-meta on-accent"><a href="https://mantavyam.gitbook.io/vaultscapes/sem-7">Vault</a><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">App</a><a href="https://vaultscapes.in/">Website</a></div>
+    </div>
+  </div>
+</section>
+<div class="brand-hdr"><a href="https://mantavyam.gitbook.io/vaultscapes/sem-7">Vault</a><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">App</a><a href="https://vaultscapes.in/">Website</a><a class="mk-logo" href="https://vaultscapes.in/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDQuMCAyMjguMCIgd2lkdGg9IjI0NC4wIiBoZWlnaHQ9IjIyOC4wIj48ZyBjb2xvcj0iIzAwMkZBNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIuMDAwIDEyLjAwMCkgc2NhbGUoMS4wMDAwMDApIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48L3N2Zz4=" alt="Vaultscapes"></a></div>
+<img class="brand-wm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjkyLjcgMjk2LjAiIHdpZHRoPSIxNjkyLjciIGhlaWdodD0iMjk2LjAiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwIDIyOC4wMCkiPjxnIGNvbG9yPSIjMGEwYTBhIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwMCAtMTg4LjAwMCkgc2NhbGUoMS4wNTg4MjQpIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjMGEwYTBhIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDQuOTQgMCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMDAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0Mi40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTYwIDgwMEM2NyA3MjAgNjkgNjc3IDY5IDU5NFYzNDBDNjkgNTQgMjAyIC0yMCAzOTkgLTIwQzU4MiAtMjAgNjY5IDc4IDY2OSAzNDBWNTk0QzY2OSA2NzcgNjcxIDcyMCA2NzggODAwSDY0MUM2NDggNzIwIDY1MCA2NzcgNjUwIDU5NFYzNDBDNjUwIDk1IDU3MyAxMCA0MjIgMTBDMjY0IDEwIDIwNiAxMDUgMjA2IDM0MFY1OTRDMjA2IDY3NyAyMDggNzIwIDIxNSA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkwLjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNzIgODAwQzc5IDcyMCA4MSA2NzcgODEgNTk0VjIwNkM4MSAxMjMgNzggODAgNzAgMEg1NTFMNTg0IDY3QzQ2MCAyNSAzOTcgMTkgMjk0IDE5SDIxOFY1OTRDMjE4IDY3NyAyMjAgNzIwIDIyNyA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDE0LjgwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNjk5IDgwMEgyMEw3MiA3MzFDMTU2IDc3NCAyMjggNzgxIDI3OSA3ODFIMjkxVjIwNkMyOTEgMTIzIDI4OSA4MCAyODIgMEg0MzdDNDMwIDgwIDQyOCAxMjMgNDI4IDIwNlY3ODFINDQwQzQ5MSA3ODEgNTYzIDc3NCA2NDcgNzMxWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1OC42MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTQwIDIzNUMxMTkgNDYgMjM3IC0yMCAzODkgLTIwQzUxNiAtMjAgNjI0IDQ2IDYyNCAxODRDNjI0IDMxNCA1MzEgMzc3IDM1MSA1MDNDMjE3IDU5NiAxNjYgNjMwIDE2NiA2OTlDMTY2IDc1OSAyMTUgODAxIDI5NyA4MDFDNDI2IDgwMSA0NzggNjk1IDUwMiA1OTBMNjAzIDYzMUM1MjIgNzYxIDQyOCA4MjAgMzA0IDgyMEMxODMgODIwIDg5IDc2MiA4OSA2NTFDODkgNTQ2IDE1MiA0OTYgMzA1IDM4NkM0NjEgMjc0IDU0NyAyMTggNTQ3IDEzNkM1NDcgNDYgNDg2IC0xIDM5OCAtMUMyNjYgLTEgMTY4IDEyMSAxNDEgMjg5WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MS40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTgyOCAzMzdDNzgzIDEzOCA2NzIgMjEgNTA3IDIxQzMwMSAyMSAyMDggMjAzIDIwOCA0MTlDMjA4IDYzMCAzMDYgODAxIDQ2NyA4MDFDNTg2IDgwMSA2NDkgNjk1IDY3NiA1NTdMODA3IDU5NEM3MzkgNzM0IDYyOSA4MjAgNDY3IDgyMEMyNDIgODIwIDYwIDY1OSA2MCA0MTBDNjAgMTYxIDIxNSAtMjAgNDcwIC0yMEM2NzggLTIwIDc5NSAxMTkgODQ0IDMzN1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NjguMjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMTAuNjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik03MCAwSDIyNUMyMTggODAgMjE2IDEyMyAyMTYgMjA2VjM3MEgyODhDNDc0IDM3MCA2MzcgNDA4IDYzNyA1ODVDNjM3IDc2MiA0NzQgODAwIDI4OCA4MDBINzBDNzcgNzIwIDc5IDY3NyA3OSA1OTRWMjA2Qzc5IDEyMyA3NyA4MCA3MCAwWk0yMTYgMzg5Vjc4MUgyODdDMzk2IDc4MSA0OTggNzQxIDQ5OCA1ODVDNDk4IDQyOSAzOTYgMzg5IDI4NyAzODlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE0OC4wMCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTcwIDgwMEM3OCA3MjAgODEgNjc3IDgxIDU5NFYyMDZDODEgMTIzIDc4IDgwIDcwIDBINTcyTDYwNSA2N0M0ODIgMjUgNDE4IDE5IDMxNiAxOUgyMTdWNDEzSDI3NkMzMjkgNDEzIDM4MyA0MTMgNDc2IDQwM1Y0NDJDMzgzIDQzMiAzMjkgNDMyIDI3NiA0MzJIMjE3Vjc4MUgzMDVDMzU2IDc4MSA0NDYgNzc0IDUyOSA3MzFMNTgxIDgwMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjc1LjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNDAgMjM1QzExOSA0NiAyMzcgLTIwIDM4OSAtMjBDNTE2IC0yMCA2MjQgNDYgNjI0IDE4NEM2MjQgMzE0IDUzMSAzNzcgMzUxIDUwM0MyMTcgNTk2IDE2NiA2MzAgMTY2IDY5OUMxNjYgNzU5IDIxNSA4MDEgMjk3IDgwMUM0MjYgODAxIDQ3OCA2OTUgNTAyIDU5MEw2MDMgNjMxQzUyMiA3NjEgNDI4IDgyMCAzMDQgODIwQzE4MyA4MjAgODkgNzYyIDg5IDY1MUM4OSA1NDYgMTUyIDQ5NiAzMDUgMzg2QzQ2MSAyNzQgNTQ3IDIxOCA1NDcgMTM2QzU0NyA0NiA0ODYgLTEgMzk4IC0xQzI2NiAtMSAxNjggMTIxIDE0MSAyODlaIi8+PC9nPjwvZz48L3N2Zz4=" alt="" aria-hidden="true">
+<div class="flow">
+
+<section class="contents">
+  <div class="chrome-min"><span>CSE704 · Module 01</span><span>Contents</span></div>
+  <div class="t-cat accent">Index</div>
+  <h2 class="contents-title">Contents</h2>
+  <div class="outline"><ul>
+<li class="o1"><span class="on">01</span>Big Data Foundations
+<ul>
+<li>Evolution of Big Data</li>
+<li>Best Practices for Big Data Analytics</li>
+<li>Big Data Characteristics
+<ul>
+<li>Validating</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="o1"><span class="on">02</span>Value and Use Cases
+<ul>
+<li>The Promotion of the Value of Big Data
+<ul>
+<li>Perception and Quantification of Value</li>
+</ul>
+</li>
+<li>Big Data Use Cases
+<ul>
+<li>Characteristics of Big Data Applications</li>
+</ul>
+</li>
+<li>Issues, Risks and Challenges of Big Data Analytics</li>
+</ul>
+</li>
+<li class="o1"><span class="on">03</span>High-Performance Architecture
+<ul>
+<li>A General Overview of High-Performance Architecture
+<ul>
+<li>Understanding Big Data Storage
+<ul>
+<li>HDFS</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>MapReduce and YARN
+<ul>
+<li>MapReduce Programming Model</li>
+</ul>
+</li>
+</ul>
+</li>
+
+</ul>
+</div>
+</section>
+<main><section class="sec" id="s1"><div class="open-keep"><span class="mk">QQS01QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>CSE704 · Module 01 · Introduction to Big Data</span><span>Section 01 / 03</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">01</div><h2 class="sec-title">Big Data Foundations</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">1.1</span><span>Evolution of Big Data</span></li><li><span class="hn">1.2</span><span>Best Practices for Big Data Analytics</span></li><li><span class="hn">1.3</span><span>Big Data Characteristics</span></li></ol>
+      </div>
+    </header></div><div class="sec-body"><div class="keep"><span class="mk">QQF01QQ</span><h3 class="numbered" data-hid="H001"><span class="mk">QQH001QQ</span><span class="hn">1.1</span><span class="ht">Evolution of Big Data</span></h3><div class="fig-unit" data-fid="F01"><figure class="img"><div class="frame"><img src="https://www.staging.veltris.com/wp-content/uploads/2024/06/evolution_of_big_data_timeline_of_crucial_developments.png" alt="Evolution of Big Data" style="max-height:200.0pt"></div><figcaption><span class="fig-idx">FIG 01</span><span class="fig-cap">Evolution of Big Data</span></figcaption></figure></div></div><h4 data-hid="H002"><span class="mk">QQH002QQ</span>What Is Big Data</h4><p><strong>Big data</strong> is data that is too large, too fast-changing or too varied to be stored and processed with traditional single-machine databases and tools, and which organizations mine for insight, machine learning, predictive modeling and advanced analytics. "Big" is relative: it shifts as computing power grows.</p><h4 data-hid="H003"><span class="mk">QQH003QQ</span>Evolution</h4><p>Big data analytics builds on ideas that are centuries old. The history can be read in three stages.</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Period</th>
+<th>Key developments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Roots of data analysis</strong></td>
+<td>1663 – 1960s</td>
+<td><strong>1663</strong> John Graunt analyzes plague death records (first statistical data analysis). <strong>1865</strong> term "business intelligence" coined. <strong>1884</strong> Hollerith's punch-card tabulator (1890 US Census; company later became IBM). <strong>1928</strong> magnetic tape storage. <strong>1943</strong> Colossus, early programmable electronic computer. <strong>1959</strong> Arthur Samuel coins "machine learning". <strong>1965</strong> first data centers planned to store tax records on tape. <strong>1969</strong> ARPANET</td>
+</tr>
+<tr>
+<td><strong>Internet age</strong></td>
+<td>1989 – 2000</td>
+<td><strong>1989–90</strong> World Wide Web (HTML, URL, HTTP) at CERN. <strong>1996</strong> digital storage becomes cheaper than paper. <strong>1998</strong> the name <strong>NoSQL</strong> first used (Strozzi) for a non-relational-model database. <strong>1999–2000</strong> first study (<em>How Much Information</em>) tries to measure the world's digital data</td>
+</tr>
+<tr>
+<td><strong>Big data era</strong></td>
+<td>2001 – today</td>
+<td><strong>2001</strong> Doug Laney (Gartner) describes the <strong>3 Vs</strong>: volume, velocity, variety. <strong>2003–2006</strong> Google publishes the <strong>GFS</strong>, <strong>MapReduce</strong> and <strong>Bigtable</strong> papers. <strong>2005</strong> <strong>Hadoop</strong> created by Doug Cutting and Mike Cafarella (from the Yahoo engineering effort). <strong>2006</strong> <strong>AWS</strong> begins cloud computing infrastructure. <strong>2011–2012</strong> national big data initiatives, "data scientist" becomes a mainstream role. <strong>2014 onward</strong> mobile, IoT and social data growth; cloud data lakes and lakehouses; <strong>machine learning / AI</strong> on big data; <strong>edge computing</strong></td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H004"><span class="mk">QQH004QQ</span>Phases</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Data</th>
+<th>Typical technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Structured era</strong> (1970s–1990s)</td>
+<td>Relational tables, transactions</td>
+<td>RDBMS, SQL, data warehouses, ETL</td>
+</tr>
+<tr>
+<td><strong>Web era</strong> (2000s)</td>
+<td>Web logs, text, clickstream (semi-structured)</td>
+<td>Hadoop, NoSQL stores, MapReduce</td>
+</tr>
+<tr>
+<td><strong>Mobile / IoT / social era</strong> (2010s)</td>
+<td>Sensor, location, media, social streams</td>
+<td>Streaming platforms, cloud, Spark, lakes</td>
+</tr>
+<tr>
+<td><strong>AI era</strong> (current)</td>
+<td>Unstructured text, images, video</td>
+<td>Lakehouses, ML pipelines, GenAI</td>
+</tr>
+</tbody>
+</table></div><p>(Phase naming such as "Big Data 1.0/2.0/3.0" varies between authors; the table is a summary, not a fixed standard.)</p><h4 data-hid="H005"><span class="mk">QQH005QQ</span>Why It Happened</h4><ol>
+<li><strong>Storage became cheap</strong>, so keeping everything became affordable.</li>
+<li><strong>Data sources multiplied:</strong> web, mobile, sensors, social media, e-commerce.</li>
+<li><strong>Commodity clusters and open-source software</strong> (Hadoop) made large-scale processing affordable without supercomputers.</li>
+<li><strong>Cloud computing</strong> (M5 of IT702) rented capacity by the hour.</li>
+<li><strong>Competitive pressure:</strong> companies that analyze data faster gain an edge.</li>
+</ol><div class="keep"><h3 class="numbered" data-hid="H006"><span class="mk">QQH006QQ</span><span class="hn">1.2</span><span class="ht">Best Practices for Big Data Analytics</span></h3><blockquote class="pyq">
+<p class="pyq-meta"><span class="pyq-tag">PYQ</span><span class="pyq-src">Endsem DEC 2023, A-Q1</span></p>
+<ul>
+<li>Define big data analytics. What are the best practices for big data analytics?</li>
+</ul>
+</blockquote></div><p>Best practices for big data analytics, consolidated from industry guidance (TechTarget, Gartner as cited by DQIndia, IBM):</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Practice</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Business needs first</strong></td>
+<td>Start from a decision or problem, not from technology. Collecting data at more detail or speed than the business can act on wastes money. "Right-time" analytics can fit better than real-time</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Define use cases and success measures</strong></td>
+<td>A big data project without a clear use case and measurable value is a wasted asset; Gartner notes failures often show as lost business value rather than technical errors</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Use the simplest approach that works</strong></td>
+<td>Not every problem needs advanced analytics or machine learning; some need a simple report</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Collect for current and future use</strong></td>
+<td>Store data for today's questions and for use cases not yet defined, but not indiscriminately: data without lineage or quality controls is a liability (data lake becomes a "data swamp")</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Track and manage data rigorously</strong></td>
+<td>Catalog contents, <strong>lineage</strong> (where data came from, how it moved), versions and access. Lakehouse table formats (Iceberg, Delta Lake) add transactions, versioning and audit trails</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Govern data</strong></td>
+<td>Policies for quality, ownership, privacy and security; compliance with GDPR, HIPAA and similar laws; good governance also makes data easier to use</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Check data quality and assumptions continually</strong></td>
+<td>Validate sources, completeness and accuracy (veracity; see 1.3.1)</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Design for scalability</strong></td>
+<td>Use horizontally scalable storage and processing so growth does not require redesign</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Keep analytics off production systems</strong></td>
+<td>Run analysis on copies or separate clusters so it does not slow operational systems</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Balance cost, sovereignty and cloud choices</strong></td>
+<td>Multi-cloud and hybrid cloud give resilience but add cost and governance complexity; some laws require data to stay in-country</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Apply AI sensibly</strong></td>
+<td>Use AI for data preparation and unstructured data where it gives measurable value; treat it as a tool for business outcomes</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Secure and use data ethically</strong></td>
+<td>Protect personal data, reduce bias, and be transparent about use</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H007"><span class="mk">QQH007QQ</span>Typical Lifecycle Followed by These Practices</h4><figure class="ascii"><pre style="font-size:8.20pt"> Business question → Identify data sources → Ingest &amp; store → Clean &amp; validate
+        → Analyze / model → Visualize &amp; act → Measure value → Refine</pre></figure><p>The measurement step closes the loop: results are compared with the success measures defined at the start (see 2.1.1).</p><div class="keep"><h3 class="numbered" data-hid="H008"><span class="mk">QQH008QQ</span><span class="hn">1.3</span><span class="ht">Big Data Characteristics</span></h3><blockquote class="pyq">
+<p class="pyq-meta"><span class="pyq-tag">PYQ</span><span class="pyq-src">Endsem JAN 2023, B-Q7a</span></p>
+<ul>
+<li>Determine the different sources of structured data. How the data flow takes places in MapReduce framework and YARN?</li>
+</ul>
+</blockquote></div><p>Big data is described by a set of "V" characteristics. The original <strong>3 Vs</strong> (Doug Laney, 2001) are volume, velocity and variety; <strong>veracity</strong> and <strong>value</strong> were added later, giving the <strong>5 Vs</strong>. Some authors add a sixth, <strong>variability</strong>, and a seventh, <strong>visualization</strong> (the "6 Vs" and "7 Vs").</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>V</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Volume</strong></td>
+<td>The amount of data collected; what counts as "big" is relative and grows with available computing power</td>
+<td>A store chain with hundreds of stores producing millions of transactions per day</td>
+</tr>
+<tr>
+<td><strong>Velocity</strong></td>
+<td>Speed at which data is created and moves, and how fast it must be ingested and analyzed (sometimes near real time)</td>
+<td>Wearables and hospital equipment streaming patient data; social media feeds</td>
+</tr>
+<tr>
+<td><strong>Variety</strong></td>
+<td>Diversity of data types and sources, inside and outside the enterprise</td>
+<td>Transactions (structured), logs and JSON (semi-structured), text, images, audio, video (unstructured)</td>
+</tr>
+<tr>
+<td><strong>Veracity</strong></td>
+<td>Quality, accuracy, integrity and credibility of data, i.e. the level of trust in it</td>
+<td>Incomplete medication records could endanger a patient</td>
+</tr>
+<tr>
+<td><strong>Value</strong></td>
+<td>Benefit the organization obtains from the data; data has no use until value is extracted</td>
+<td>Personalized marketing from customer profiles</td>
+</tr>
+<tr>
+<td><strong>Variability</strong> (6th)</td>
+<td>Inconsistency in the data, in its meaning, or in the speed at which it is loaded</td>
+<td>Different departments using different risk thresholds; bursty social-media load at events</td>
+</tr>
+<tr>
+<td><strong>Visualization</strong> (7th)</td>
+<td>Presenting huge, complex data in readable charts, dashboards and graphs so that people can act on it</td>
+<td>Real-time dashboards, heat maps, network graphs</td>
+</tr>
+</tbody>
+</table></div><div class="fig-unit" data-fid="F02"><span class="mk">QQF02QQ</span><figure class="img"><div class="frame"><img src="https://www.staging.veltris.com/wp-content/uploads/2024/06/characteristics_of_big_data.png" alt="Characteristics of Big Data"></div><figcaption><span class="fig-idx">FIG 02</span><span class="fig-cap">Characteristics of Big Data</span></figcaption></figure></div><h4 data-hid="H009"><span class="mk">QQH009QQ</span>Types of Data (Variety)</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Structured</strong></td>
+<td>Organized in a formatted repository with a fixed schema; easy to query</td>
+<td>Relational tables, spreadsheets</td>
+</tr>
+<tr>
+<td><strong>Semi-structured</strong></td>
+<td>No fixed schema but has tags/metadata, so easier to process than unstructured</td>
+<td>JSON, XML, logs, email headers</td>
+</tr>
+<tr>
+<td><strong>Quasi-structured</strong></td>
+<td>Textual data with <strong>erratic, inconsistent formats</strong> that can be structured only with effort, tools and time</td>
+<td>Clickstream data (web URLs with inconsistent parameters), some logs</td>
+</tr>
+<tr>
+<td><strong>Unstructured</strong></td>
+<td>Unorganized; varied formats; fits poorly in relational databases</td>
+<td>Text, images, video, audio, social posts, PDFs, e-mails</td>
+</tr>
+</tbody>
+</table></div><p>Big data is commonly classified into <strong>four types</strong> (EMC, <em>Data Science and Big Data Analytics</em>): structured, semi-structured, <strong>quasi-structured</strong> and unstructured. Most big data (an estimated 80–90%) is unstructured or quasi-structured; structured data is the smallest share.</p><figure class="ascii"><pre style="font-size:8.20pt"> Structure ▲   Structured        RDBMS tables, CSV with defined types
+           │   Semi-structured   XML, JSON (self-describing, schema/tags)
+           │   Quasi-structured  clickstream, erratic text formats
+           │   Unstructured      documents, images, video, audio
+ Volume   ─┼──────────────────────────────►  grows downwards</pre></figure><p><strong>Sources of structured data:</strong> relational databases (OLTP systems), data warehouses, spreadsheets and CSV files, ERP and CRM systems, point-of-sale and banking transactions, sensor readings with fixed fields, web forms, and machine logs with fixed columns.</p><div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Structured</th>
+<th>Unstructured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Format</td>
+<td>Fixed schema, rows and columns</td>
+<td>No predefined model</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>RDBMS, data warehouses</td>
+<td>Data lakes, NoSQL, object storage</td>
+</tr>
+<tr>
+<td>Querying</td>
+<td>SQL, easy to search</td>
+<td>Needs text mining, NLP, image analysis</td>
+</tr>
+<tr>
+<td>Share of data</td>
+<td>Small (about 10–20%)</td>
+<td>Large (about 80–90%)</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>Customer table, transactions</td>
+<td>E-mail, video, social posts</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H010"><span class="mk">QQH010QQ</span>Notes on the Vs</h4><ul>
+<li><strong>Volume</strong> is only one dimension; big data is "more than the size of data".</li>
+<li><strong>Velocity</strong> has two parts: speed of arrival (ingestion) and speed of required response (analysis). Collecting more than can be handled slows velocity, so a limited set can be better.</li>
+<li><strong>Value and veracity together</strong> decide the quality of insights; executives should set thresholds for how "true" data must be before it is used for high-level decisions.</li>
+<li><strong>Missing data lineage</strong> (no verifiable trace of origin and movement) is a red flag for veracity.</li>
+<li><strong>Minimizing variability</strong> (carefully designed flows from transactional to analytical systems) is the biggest way to improve veracity.</li>
+</ul><h4 data-hid="H011"><span class="mk">QQH011QQ</span>From 3 Vs to 7 Vs</h4><figure class="ascii"><pre style="font-size:8.20pt"> 3 Vs (2001):  Volume ── Velocity ── Variety
+                              +
+ 5 Vs:         Veracity (trust)  ── Value (benefit)
+                              +
+ 6th V (some): Variability
+                              +
+ 7th V:        Visualization</pre></figure><h4 class="numbered" data-hid="H012"><span class="mk">QQH012QQ</span><span class="hn">1.3.1</span><span class="ht">Validating</span></h4><p>"Validating" has two meanings in big data: validating the hype (is the organization ready and is the investment justified?) and validating the data itself.</p><h5 data-hid="H013"><span class="mk">QQH013QQ</span>Validating the Hype (Organizational Fitness)</h5><p>In Loshin's <em>Big Data Analytics</em>, Chapter 2 begins with <strong>validating (against) the hype</strong>: before adopting big data technology, an organization checks whether the opportunity is real and whether it is ready. A common way to express the check is a set of fitness questions.</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Feasibility</strong></td>
+<td>Is the technology and skill set available to attempt it?</td>
+</tr>
+<tr>
+<td><strong>Reasonability</strong></td>
+<td>Is the effort reasonable relative to the problem?</td>
+</tr>
+<tr>
+<td><strong>Value</strong></td>
+<td>Will the business benefit measurably?</td>
+</tr>
+<tr>
+<td><strong>Integrability</strong></td>
+<td>Can results be integrated into existing business processes and systems?</td>
+</tr>
+<tr>
+<td><strong>Sustainability</strong></td>
+<td>Can the solution be kept running and funded over time?</td>
+</tr>
+</tbody>
+</table></div><p><strong>Quantifying organizational readiness (after Loshin):</strong> each factor is scored from 0 (not ready) to 4 (fully ready); the total shows whether the organization should adopt big data now, pilot first, or wait.</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Score 0</th>
+<th>Score 1</th>
+<th>Score 2</th>
+<th>Score 3</th>
+<th>Score 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Feasibility</strong></td>
+<td>Evaluating new technology is not officially sanctioned</td>
+<td>New technologies tested in reaction to market pressure</td>
+<td>New technologies evaluated after market evidence</td>
+<td>Organization evaluates and tests new technology for adoption</td>
+<td>Organization encourages evaluation and testing, with a clear adopt/reject decision process</td>
+</tr>
+<tr>
+<td><strong>Reasonability</strong></td>
+<td>Resource needs for near, mid and long term are met by the current environment</td>
+<td>Near- and mid-term needs met; unclear for long term</td>
+<td>Near-term needs met; mid/long-term needs unclear</td>
+<td>Business challenges expected to exceed existing capability in mid and long term</td>
+<td>Resource needs clearly exceed existing and planned capability; business model is highly information-centric</td>
+</tr>
+<tr>
+<td><strong>Value</strong></td>
+<td>Investment widely exceeds expected quantifiable value</td>
+<td>Expected value evenly balanced by investment</td>
+<td>Some instances suggest positive return</td>
+<td>Expectations of quantifiable value in limited aspects</td>
+<td>Expected quantifiable value widely exceeds investment in hardware, software, skills, management and maintenance</td>
+</tr>
+<tr>
+<td><strong>Integrability</strong></td>
+<td>Significant impediments to incorporating any non-traditional technology</td>
+<td>Willingness to invest effort in integration, with some success</td>
+<td>New technologies can be integrated with limitations and some effort</td>
+<td>Clear processes for migrating or integrating, but need dedicated resources</td>
+<td>No constraints to fully integrating technology into operations</td>
+</tr>
+<tr>
+<td><strong>Sustainability</strong></td>
+<td>No plan for funding ongoing management and maintenance</td>
+<td>Funding for maintenance given ad hoc</td>
+<td>Year-by-year business justification needed</td>
+<td>Business justifications ensure continued funding and investment</td>
+<td>Programme management office effective in absorbing and amortizing costs</td>
+</tr>
+</tbody>
+</table></div><p>Typical rule: pilot a small, well-defined use case, measure results, then scale.</p><h5 data-hid="H014"><span class="mk">QQH014QQ</span>Validating the Data (Veracity)</h5><p>Data must be validated before analysis so that results can be trusted.</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Source validation</strong></td>
+<td>Is the source known, authorized and reliable?</td>
+</tr>
+<tr>
+<td><strong>Completeness</strong></td>
+<td>Are required fields and records present?</td>
+</tr>
+<tr>
+<td><strong>Accuracy</strong></td>
+<td>Do values match reality or a trusted reference?</td>
+</tr>
+<tr>
+<td><strong>Consistency</strong></td>
+<td>Do values agree across sources and over time?</td>
+</tr>
+<tr>
+<td><strong>Timeliness</strong></td>
+<td>Is the data fresh enough for the decision?</td>
+</tr>
+<tr>
+<td><strong>Lineage</strong></td>
+<td>Can the origin and each transformation be traced?</td>
+</tr>
+<tr>
+<td><strong>Duplicates and outliers</strong></td>
+<td>Are repeated or abnormal records handled?</td>
+</tr>
+</tbody>
+</table></div><p><strong>Definition:</strong> data validation checks the <strong>accuracy and quality</strong> of data: that it is <strong>complete</strong> (no blank or null values), <strong>unique</strong> (no duplicates) and within the <strong>expected range</strong>. It is often part of <strong>ETL</strong> (extract, transform, load) when data moves from a source database to a data warehouse.</p><p><strong>Steps to data validation:</strong></p><ol>
+<li><strong>Determine the data sample:</strong> choose how much data to validate (sampling saves time with large volumes).</li>
+<li><strong>Validate the database:</strong> confirm that all required data is present in the source before moving it (record counts, unique IDs).</li>
+<li><strong>Validate the data format:</strong> check that values, formats and structure match the target system's requirements.</li>
+</ol><p><strong>Methods for data validation:</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Scripting</strong></td>
+<td>Write validation scripts, commonly in <strong>Python</strong>; flexible but needs coding</td>
+</tr>
+<tr>
+<td><strong>Enterprise tools</strong></td>
+<td>Commercial tools that validate and repair data, e.g. <strong>FME</strong> (Feature Manipulation Engine), Informatica</td>
+</tr>
+<tr>
+<td><strong>Open-source tools</strong></td>
+<td>Cost-effective, cloud-friendly, but need skill and hand-coding, e.g. <strong>OpenRefine</strong>, Great Expectations</td>
+</tr>
+</tbody>
+</table></div><p><strong>Challenges:</strong> data may be outdated; validation of very large data sets is extremely time-consuming (sampling helps); data from many sources and formats is hard to reconcile.</p><p>Practical points: define quality thresholds up front; validate at ingestion rather than only at reporting (decentralized ingestion with no common entry point creates conflicting sources of truth); and keep raw data separate from cleaned data so that checks can be repeated.</p><hr></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sec" id="s2"><div class="open-keep"><span class="mk">QQS02QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>CSE704 · Module 01 · Introduction to Big Data</span><span>Section 02 / 03</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">02</div><h2 class="sec-title">Value and Use Cases</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">2.1</span><span>The Promotion of the Value of Big Data</span></li><li><span class="hn">2.2</span><span>Big Data Use Cases</span></li><li><span class="hn">2.3</span><span>Issues, Risks and Challenges of Big Data Analytics</span></li></ol>
+      </div>
+    </header></div><div class="sec-body"><h3 class="numbered" data-hid="H015"><span class="mk">QQH015QQ</span><span class="hn">2.1</span><span class="ht">The Promotion of the Value of Big Data</span></h3><p>Adopting big data technology costs money and effort, so its value has to be <strong>promoted and justified</strong> to decision makers, not assumed. The business case rests on four commonly cited value drivers.</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Value driver</th>
+<th>How big data contributes</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Increased revenue</strong></td>
+<td>Better targeting, personalization, new products, dynamic pricing</td>
+<td>Recommendation engines (Netflix, Amazon)</td>
+</tr>
+<tr>
+<td><strong>Lowered cost</strong></td>
+<td>Commodity hardware and open-source software; process optimization; less waste</td>
+<td>Hadoop cluster replacing an expensive warehouse; predictive maintenance</td>
+</tr>
+<tr>
+<td><strong>Increased productivity</strong></td>
+<td>Faster analysis of larger data; analysts spend time on insight, not data wrangling</td>
+<td>Hours of processing cut to minutes</td>
+</tr>
+<tr>
+<td><strong>Reduced risk</strong></td>
+<td>Fraud detection, credit scoring, threat detection, compliance monitoring</td>
+<td>Real-time card-fraud scoring</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H016"><span class="mk">QQH016QQ</span>How the Value Is Promoted</h4><ol>
+<li><strong>Lower the barrier to entry:</strong> cloud and open-source tools mean no large upfront purchase.</li>
+<li><strong>Start with a pilot</strong> on one problem with a measurable result.</li>
+<li><strong>Show quick wins</strong> to build support.</li>
+<li><strong>Link to strategy:</strong> connect the project to business goals such as growth or customer retention.</li>
+<li><strong>Involve the right decision makers</strong> from business and IT, since the culture of reporting teams and the culture of analytics teams differ.</li>
+</ol><h4 data-hid="H017"><span class="mk">QQH017QQ</span>Hype vs Reality</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Hype</th>
+<th>Reality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Big data solves every problem"</td>
+<td>Needs a use case, quality data and skills</td>
+</tr>
+<tr>
+<td>"More data is always better"</td>
+<td>Poor-quality or irrelevant data adds cost and noise</td>
+</tr>
+<tr>
+<td>"Technology alone creates value"</td>
+<td>Value comes from acting on the insight in a business process</td>
+</tr>
+</tbody>
+</table></div><h4 class="numbered" data-hid="H018"><span class="mk">QQH018QQ</span><span class="hn">2.1.1</span><span class="ht">Perception and Quantification of Value</span></h4><p><strong>Perception</strong> is how stakeholders see the value (often qualitative and optimistic or skeptical). <strong>Quantification</strong> converts it into numbers that can be compared with cost.</p><h5 data-hid="H019"><span class="mk">QQH019QQ</span>Perceived Value</h5><ul>
+<li>Benefits such as "better customer understanding" or "faster decisions" are real but hard to measure.</li>
+<li>Different groups perceive different value: business managers care about revenue and risk, IT cares about cost and performance, analysts care about data access.</li>
+<li>Perception can be wrong in both directions; hype inflates it and past failed projects deflate it.</li>
+</ul><h5 data-hid="H020"><span class="mk">QQH020QQ</span>Quantifying Value</h5><div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Pick a <strong>business objective</strong> (reduce churn, cut fraud losses)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Choose a <strong>metric</strong> (churn rate, fraud loss in currency, processing time)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Record a <strong>baseline</strong> before the project</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Estimate or measure the <strong>improvement</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Estimate <strong>total cost</strong> (hardware or cloud, software, skills, data preparation, operations)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Compare benefit with cost</td>
+</tr>
+</tbody>
+</table></div><p>Simple measures:</p><div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">Cost</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">Benefit</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">Cost</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">100%</span></span></span></span></span></div><div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Payback&nbsp;period</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.2519em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">Net&nbsp;benefit&nbsp;per&nbsp;period</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">Initial&nbsp;investment</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p>Example: a fraud model costs 40 lakh to build and run for a year and avoids 100 lakh of losses: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">40</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">100</span><span class="mbin mtight">−</span><span class="mord mtight">40</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">100</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">150%</span></span></span></span>.</p><h5 data-hid="H021"><span class="mk">QQH021QQ</span>Difficulties</h5><ul>
+<li><strong>Attribution:</strong> it is hard to prove that an improvement came from the big data project and not from other changes.</li>
+<li><strong>Intangible benefits</strong> (brand, agility) do not fit simple formulas.</li>
+<li><strong>Hidden costs:</strong> data cleaning, integration and skills often exceed software cost.</li>
+<li><strong>Time lag:</strong> value may appear only after the process is changed.</li>
+</ul><p>Because of these, organizations use pilots with controlled comparison (with and without the model) to get a defensible figure.</p><h3 class="numbered" data-hid="H022"><span class="mk">QQH022QQ</span><span class="hn">2.2</span><span class="ht">Big Data Use Cases</span></h3><p>A <strong>big data use case</strong> is a distinct situation in which an organization collects, processes and analyzes big data to reach a goal. Data comes from many sources: machine and sensor data (IoT), web logs and clickstream, social media, transactions, mobile devices, and public or third-party data.</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Use case</th>
+<th>What is done</th>
+<th>Data used</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>360-degree customer view</strong></td>
+<td>Combine all customer touchpoints to personalize marketing, detect churn</td>
+<td>Web, app, social, call center, in-store</td>
+<td>Amazon, Netflix recommendations</td>
+</tr>
+<tr>
+<td><strong>Demand forecasting and price optimization</strong></td>
+<td>Predict demand; set dynamic prices</td>
+<td>Sales, inventory, weather, seasonality, competitors</td>
+<td>Walmart (about 10 PB of data per day, per TechTarget); Amazon dynamic pricing</td>
+</tr>
+<tr>
+<td><strong>Operational efficiency</strong></td>
+<td>Optimize routes, staffing, workflows</td>
+<td>Telemetry, traffic, weather, logs</td>
+<td>UPS route optimization</td>
+</tr>
+<tr>
+<td><strong>Fraud detection</strong></td>
+<td>Score transactions in real time with adaptive models</td>
+<td>Transaction, device, location, behavior</td>
+<td>PayPal (500+ data points per transaction, per TechTarget); JP Morgan Chase reportedly cut fraud losses by 50% in its first year (IBM)</td>
+</tr>
+<tr>
+<td><strong>Threat detection and response</strong></td>
+<td>Find security attacks in log and network data</td>
+<td>Network, endpoint, identity logs</td>
+<td>Banks analyzing trillions of security events a year</td>
+</tr>
+<tr>
+<td><strong>Risk management</strong></td>
+<td>Credit, market, supply chain risk; scenario modeling</td>
+<td>Market, supplier, regulatory data</td>
+<td>Credit scoring with rent and utility payment history</td>
+</tr>
+<tr>
+<td><strong>Unstructured data analysis</strong></td>
+<td>Sentiment analysis, search, clinical notes, document review using NLP and computer vision</td>
+<td>Text, image, audio, video</td>
+<td>Contact-center transcript analysis</td>
+</tr>
+<tr>
+<td><strong>Predictive maintenance</strong></td>
+<td>Predict equipment failure from sensor readings</td>
+<td>Sensor data, machine logs</td>
+<td>Shell monitors over 13,000 pieces of equipment (TechTarget)</td>
+</tr>
+<tr>
+<td><strong>Healthcare analytics</strong></td>
+<td>Disease risk modeling, precision medicine</td>
+<td>EHRs, wearables, genomics</td>
+<td>Cardiovascular risk model trained on over 150,000 people (IBM)</td>
+</tr>
+<tr>
+<td><strong>Smart cities and government</strong></td>
+<td>Traffic, public services, tax-fraud detection</td>
+<td>Sensors, public records</td>
+<td>IRS and SSA fraud detection</td>
+</tr>
+</tbody>
+</table></div><p>By industry:</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Industry</th>
+<th>Typical uses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Financial services</td>
+<td>Fraud detection, credit scoring, algorithmic trading</td>
+</tr>
+<tr>
+<td>Healthcare</td>
+<td>Risk modeling, personalized treatment, hospital capacity planning</td>
+</tr>
+<tr>
+<td>Retail / e-commerce</td>
+<td>Segmentation, recommendations, dynamic pricing</td>
+</tr>
+<tr>
+<td>Manufacturing</td>
+<td>Defect detection, supply chain optimization, predictive maintenance</td>
+</tr>
+<tr>
+<td>Media and entertainment</td>
+<td>Recommendations (Netflix, Spotify), campaign personalization</td>
+</tr>
+<tr>
+<td>Government</td>
+<td>Fraud detection, smart cities, public comment analysis</td>
+</tr>
+</tbody>
+</table></div><div class="fig-unit" data-fid="F03"><span class="mk">QQF03QQ</span><figure class="img"><div class="frame"><img src="https://www.staging.veltris.com/wp-content/uploads/2024/06/sources_big_data.png" alt="Sources of Big Data"></div><figcaption><span class="fig-idx">FIG 03</span><span class="fig-cap">Sources of Big Data</span></figcaption></figure></div><h4 data-hid="H023"><span class="mk">QQH023QQ</span>Business Problems Suited to Big Data Analytics (Market Drivers)</h4><p>Loshin identifies <strong>market drivers</strong> that show when big data technology benefits an organization:</p><ol>
+<li><strong>Accelerating growth of data volumes</strong> to be consumed.</li>
+<li><strong>Desire to blend structured and unstructured data</strong> for richer analysis.</li>
+<li><strong>Lowered barrier to entry</strong> for scalable high-performance analytics (open source, cloud).</li>
+<li><strong>Reduced operational cost</strong> by using commodity hardware.</li>
+<li><strong>Simplified programming and execution model</strong> for scalable applications (MapReduce, Spark).</li>
+</ol><p>A business problem suits big data when it involves large or fast-growing data, mixed data types, heavy computation that can be parallelized, or questions that need data from many sources combined (fraud detection, recommendation, predictive maintenance, sentiment analysis).</p><h4 class="numbered" data-hid="H024"><span class="mk">QQH024QQ</span><span class="hn">2.2.1</span><span class="ht">Characteristics of Big Data Applications</span></h4><p>Not every application needs big data technology. Loshin lists characteristics that indicate a good fit; an application showing several of them is a candidate.</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Characteristic</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data throttling</strong></td>
+<td>Current systems cannot keep up with the rate at which data must be moved or processed; the data pipeline is the bottleneck</td>
+</tr>
+<tr>
+<td><strong>Computation-restricted throttling</strong></td>
+<td>Processing (not data movement) limits throughput: the algorithms are expensive and the data is large</td>
+</tr>
+<tr>
+<td><strong>Large data volumes</strong></td>
+<td>Data sets too big for existing storage or too slow to process on a single system</td>
+</tr>
+<tr>
+<td><strong>Significant data variety</strong></td>
+<td>Many formats and sources (structured, semi-structured, unstructured) that must be combined</td>
+</tr>
+<tr>
+<td><strong>Benefits from data parallelization</strong></td>
+<td>The work can be split into independent pieces processed at the same time on many nodes</td>
+</tr>
+</tbody>
+</table></div><h5 data-hid="H025"><span class="mk">QQH025QQ</span>Reading the Characteristics</h5><ul>
+<li><strong>Throttling:</strong> more data arrives than the system can ingest or transform in the time available. Example: log analysis that takes longer than the logs take to arrive.</li>
+<li><strong>Parallelization:</strong> the strongest technical indicator. If the same operation can run on different parts of the data (for example counting words in each file), a cluster scales the work almost linearly. If steps depend heavily on each other, big data tools help little.</li>
+<li><strong>Variety:</strong> when combining relational data with logs, text and sensor feeds, a schema-on-read approach (store first, interpret on read) is more practical than a fixed warehouse schema.</li>
+</ul><h5 data-hid="H026"><span class="mk">QQH026QQ</span>Quick Fit Test</h5><figure class="ascii"><pre style="font-size:8.20pt"> Large volume?      ─┐
+ Fast arrival?       ├─ yes to several ─► consider big data platform
+ Many data types?    │
+ Parallelizable?    ─┘
+ None of these ─► conventional database / analytics is likely enough</pre></figure><div class="keep"><h3 class="numbered" data-hid="H027"><span class="mk">QQH027QQ</span><span class="hn">2.3</span><span class="ht">Issues, Risks and Challenges of Big Data Analytics</span></h3><blockquote class="pyq">
+<p class="pyq-meta"><span class="pyq-tag">PYQ</span><span class="pyq-src">Endsem JAN 2023, A-Q4</span></p>
+<ul>
+<li>Describe the various issues, risk, challenges in big data analytics.</li>
+</ul>
+</blockquote></div><h4 data-hid="H028"><span class="mk">QQH028QQ</span>Issues and challenges</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Issue or challenge</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data volume and storage</strong></td>
+<td>Petabytes overwhelm traditional storage; cost grows</td>
+<td>Distributed storage (HDFS, object stores), tiering, compression</td>
+</tr>
+<tr>
+<td><strong>Data quality (veracity)</strong></td>
+<td>Inaccurate, incomplete, inconsistent, duplicated or non-standard data (units, dates) gives wrong insights</td>
+<td>Validation at ingestion, cleansing, master data management, quality thresholds</td>
+</tr>
+<tr>
+<td><strong>Data integration (variety)</strong></td>
+<td>Combining structured, semi-, quasi- and unstructured data from many sources; data silos</td>
+<td>Data lakes, ETL/ELT pipelines, common schemas and metadata</td>
+</tr>
+<tr>
+<td><strong>Velocity and real-time processing</strong></td>
+<td>Streams arrive faster than batch systems can process</td>
+<td>Stream processing (Kafka, Spark Streaming, Flink), sampling</td>
+</tr>
+<tr>
+<td><strong>Privacy</strong></td>
+<td>Personal data may be exposed or re-identified; regulations (GDPR, HIPAA, India's DPDP Act)</td>
+<td>Anonymization, consent management, data minimization</td>
+</tr>
+<tr>
+<td><strong>Security</strong></td>
+<td>Many nodes and access points; breaches of large data stores</td>
+<td>Encryption, access control, monitoring, secure clusters (Kerberos)</td>
+</tr>
+<tr>
+<td><strong>Skills shortage</strong></td>
+<td>Shortage of data scientists and engineers; about half of firms report inadequate know-how (BARC survey)</td>
+<td>Training, managed platforms, self-service tools</td>
+</tr>
+<tr>
+<td><strong>Cost</strong></td>
+<td>Infrastructure, licences, staff; unclear return on investment</td>
+<td>Cloud pay-per-use, open source, pilot projects, value quantification</td>
+</tr>
+<tr>
+<td><strong>Tool sprawl and complexity</strong></td>
+<td>Many tools for each layer; complex architecture to manage</td>
+<td>Integrated platforms, standard stack</td>
+</tr>
+<tr>
+<td><strong>Governance</strong></td>
+<td>Unclear ownership, lineage and policies</td>
+<td>Data governance programme, data catalogues, lineage tracking</td>
+</tr>
+<tr>
+<td><strong>Scalability and performance</strong></td>
+<td>Algorithms and queries that do not scale</td>
+<td>Parallel frameworks, partitioning, indexing</td>
+</tr>
+<tr>
+<td><strong>Visualization</strong></td>
+<td>Huge, high-dimensional data is hard to present clearly</td>
+<td>Dashboards, aggregation, interactive visual analytics</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H029"><span class="mk">QQH029QQ</span>Risks</h4><ul>
+<li><strong>Wrong decisions</strong> from poor-quality or biased data and misread correlations.</li>
+<li><strong>Privacy and legal risk:</strong> fines, lawsuits and loss of trust after misuse or leakage.</li>
+<li><strong>Security risk:</strong> large data stores are attractive targets.</li>
+<li><strong>Ethical risk:</strong> discrimination from biased models; surveillance concerns.</li>
+<li><strong>Financial risk:</strong> high investment without measurable value ("hype" without validation).</li>
+<li><strong>Vendor lock-in</strong> and dependence on specific platforms.</li>
+<li><strong>Organizational risk:</strong> lack of readiness, skills or executive support (see section 1.3.1).</li>
+</ul><hr></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sec" id="s3"><div class="open-keep"><span class="mk">QQS03QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>CSE704 · Module 01 · Introduction to Big Data</span><span>Section 03 / 03</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">03</div><h2 class="sec-title">High-Performance Architecture</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">3.1</span><span>A General Overview of High-Performance Architecture</span></li><li><span class="hn">3.2</span><span>MapReduce and YARN</span></li></ol>
+      </div>
+    </header></div><div class="sec-body"><div class="keep"><h3 class="numbered" data-hid="H030"><span class="mk">QQH030QQ</span><span class="hn">3.1</span><span class="ht">A General Overview of High-Performance Architecture</span></h3><blockquote class="pyq">
+<p class="pyq-meta"><span class="pyq-tag">PYQ</span><span class="pyq-src">Endsem JAN 2023, B-Q7b</span></p>
+<ul>
+<li>Discuss HDFS and High-Performance Architecture with suitable diagram.</li>
+</ul>
+</blockquote></div><p>A big data platform must store and process data far beyond the capacity of one machine. A <strong>high-performance architecture</strong> achieves this by combining many ordinary machines (a <strong>cluster</strong>) so that storage and computation are spread across them.</p><h4 data-hid="H031"><span class="mk">QQH031QQ</span>Core Ideas</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Scale out, not up</strong></td>
+<td>Add more commodity nodes (horizontal scaling) instead of buying one bigger server</td>
+</tr>
+<tr>
+<td><strong>Distributed storage</strong></td>
+<td>Files are split into blocks and spread (and replicated) across nodes</td>
+</tr>
+<tr>
+<td><strong>Data locality</strong></td>
+<td>Move the computation to where the data is, not the data to the computation</td>
+</tr>
+<tr>
+<td><strong>Parallel processing</strong></td>
+<td>Many nodes work on different parts of the data at once</td>
+</tr>
+<tr>
+<td><strong>Fault tolerance</strong></td>
+<td>Failures are expected; replication and task re-execution hide them</td>
+</tr>
+<tr>
+<td><strong>Shared-nothing</strong></td>
+<td>Nodes have their own CPU, memory and disk and cooperate over the network</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H032"><span class="mk">QQH032QQ</span>Layers of a Big Data Stack</h4><figure class="ascii"><pre style="font-size:8.20pt"> ┌───────────────────────────────────────────┐
+ │ Applications / analytics (Hive, Pig, ML)  │
+ ├───────────────────────────────────────────┤
+ │ Processing: MapReduce, Spark, others      │
+ ├───────────────────────────────────────────┤
+ │ Resource management: YARN                 │
+ ├───────────────────────────────────────────┤
+ │ Storage: HDFS (and NoSQL stores)          │
+ ├───────────────────────────────────────────┤
+ │ Cluster of commodity nodes + network      │
+ └───────────────────────────────────────────┘</pre></figure><h4 data-hid="H033"><span class="mk">QQH033QQ</span>Why a Cluster Instead of a Large Server</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Single large server</th>
+<th>Commodity cluster</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cost growth</td>
+<td>Very steep</td>
+<td>Roughly linear</td>
+</tr>
+<tr>
+<td>Failure impact</td>
+<td>Total</td>
+<td>One node of many</td>
+</tr>
+<tr>
+<td>Ceiling</td>
+<td>Hardware limit</td>
+<td>Add more nodes</td>
+</tr>
+<tr>
+<td>Complexity</td>
+<td>Low</td>
+<td>Higher (distribution, network, coordination)</td>
+</tr>
+</tbody>
+</table></div><p>The two foundations of this architecture, <strong>HDFS</strong> for storage and <strong>MapReduce with YARN</strong> for processing, are described below. They are the core of Apache Hadoop (compare M3 §1.4 and M5 §2.3 of IT702, which describe the same framework from the cloud side).</p><div class="keep"><h4 class="numbered" data-hid="H034"><span class="mk">QQH034QQ</span><span class="hn">3.1.1</span><span class="ht">Understanding Big Data Storage</span></h4><blockquote class="pyq"><p class="pyq-meta"><span class="pyq-tag">PYQ</span><span class="pyq-src">Endsem DEC 2024, A-Q1, 6 marks</span></p><ul>
+<li>Describe big data storage and explain its importance in managing and processing large volumes of data.</li>
+</ul></blockquote></div><blockquote class="pyq"><p class="pyq-meta"><span class="pyq-tag">PYQ</span><span class="pyq-src">Endsem DEC 2024, A-Q2, 6 marks</span></p><ul>
+<li>Define Hadoop Distributed File System and explain its role in the Hadoop architecture for data storage and retrieval.</li>
+</ul></blockquote><blockquote class="pyq"><p class="pyq-meta"><span class="pyq-tag">PYQ</span><span class="pyq-src">Endsem DEC 2023, A-Q6</span></p><ul>
+<li>Draw the major component of Hadoop. How MapReduce works in Hadoop?</li>
+</ul></blockquote><blockquote class="pyq"><p class="pyq-meta"><span class="pyq-tag">PYQ</span><span class="pyq-src">Endsem DEC 2023, B-Q9</span></p><ul>
+<li>Demonstrate the working of HDFS. Compare HDFS and HBase.</li>
+</ul></blockquote><blockquote class="pyq"><p class="pyq-meta"><span class="pyq-tag">PYQ</span><span class="pyq-src">Endsem JAN 2023, B-Q9</span></p><ul>
+<li>Illustrate the various Hadoop daemons and their roles in a Hadoop cluster? Explain Map Reduce Programming Model with example.</li>
+</ul></blockquote><p>Big data storage must hold very large, varied data, grow by adding nodes and survive hardware failure.</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+<th>Suited to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Distributed file system (HDFS)</strong></td>
+<td>Files split into blocks across nodes, replicated</td>
+<td>Large files, batch analytics, data lakes</td>
+</tr>
+<tr>
+<td><strong>NoSQL databases</strong></td>
+<td>Non-relational stores: key-value, document, column-family, graph</td>
+<td>Flexible schema, high write/read rates, specific access patterns (HBase, Cassandra, MongoDB)</td>
+</tr>
+<tr>
+<td><strong>Cloud object storage</strong></td>
+<td>Objects in buckets (S3, Blob storage), scalable and durable</td>
+<td>Data lakes, separating storage from compute</td>
+</tr>
+<tr>
+<td><strong>Data warehouse</strong></td>
+<td>Structured, modeled, query-optimized</td>
+<td>Reporting on curated data</td>
+</tr>
+<tr>
+<td><strong>Data lake / lakehouse</strong></td>
+<td>Raw data in native formats, with table formats adding transactions</td>
+<td>Mixed analytics and ML</td>
+</tr>
+</tbody>
+</table></div><p>Design considerations: <strong>scalability</strong> (add nodes), <strong>throughput over latency</strong> (large sequential reads), <strong>replication</strong> for durability, <strong>schema flexibility</strong>, and <strong>cost per terabyte</strong>.</p><p>Trade-off: strict relational consistency (ACID) is traded for scalability and availability in many NoSQL systems (eventual consistency, BASE), which suits web-scale workloads but needs care for financial records.</p><h5 class="numbered" data-hid="H035"><span class="mk">QQH035QQ</span><span class="hn">3.1.1.1</span><span class="ht">HDFS</span></h5><p><strong>HDFS (Hadoop Distributed File System)</strong> is the storage layer of Hadoop. It stores very large files across a cluster of commodity machines and is based on the design of the Google File System.</p><div class="fig-unit" data-fid="F04"><span class="mk">QQF04QQ</span><figure class="img"><div class="frame"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFZjlmtLsPB7QSiEWHIbpE9aih_tuKS_A_8k0NTPPudQ&amp;s=10" alt="HDFS"></div><figcaption><span class="fig-idx">FIG 04</span><span class="fig-cap">HDFS</span></figcaption></figure></div><h6>Design Assumptions and Goals</h6><ul>
+<li><strong>Hardware failure is the norm:</strong> fast, automatic detection and recovery is a core goal.</li>
+<li><strong>Streaming access:</strong> favors high throughput for batch processing over low latency.</li>
+<li><strong>Large data sets:</strong> files are gigabytes to terabytes; clusters hold tens of millions of files.</li>
+<li><strong>Write-once, read-many:</strong> a file is written once and read many times (append and truncate are allowed).</li>
+<li><strong>Moving computation is cheaper than moving data.</strong></li>
+<li><strong>Portability</strong> across heterogeneous hardware and operating systems.</li>
+</ul><h6>Architecture (Master/Slave)</h6><div class="tbl"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NameNode (master)</strong></td>
+<td>Manages the <strong>namespace</strong> (directory tree and file metadata), regulates client access and records which DataNodes hold each block. Stores metadata only; user data never flows through it</td>
+</tr>
+<tr>
+<td><strong>DataNodes (slaves)</strong></td>
+<td>Usually one per node; store the <strong>blocks</strong> and serve read and write requests; create, delete and replicate blocks on the NameNode's instruction</td>
+</tr>
+<tr>
+<td><strong>Secondary / standby NameNode</strong></td>
+<td>Checkpointing helper (Secondary) or hot standby for high availability</td>
+</tr>
+<tr>
+<td><strong>Client</strong></td>
+<td>Asks the NameNode where blocks are, then reads or writes directly with DataNodes</td>
+</tr>
+</tbody>
+</table></div><figure class="ascii"><pre style="font-size:8.20pt"> Client ──(1) metadata request──► NameNode  (namespace + block map)
+   │                                  │ heartbeat + block report
+   └──(2) read/write data──► DataNode 1 ─► DataNode 2 ─► DataNode 3
+                              (rack 1)     (rack 2)      (rack 2)</pre></figure><h6>Blocks and Replication</h6><ul>
+<li>A file is split into <strong>blocks</strong> (typical size <strong>128 MB</strong>; older versions used 64 MB). Block size and replication factor are set per file.</li>
+<li>Each block is replicated (<strong>default factor 3</strong>) on different DataNodes.</li>
+<li><strong>Rack-aware placement</strong> for factor 3: first replica on the writer's node (or a node in its rack), second on a node in a <strong>different rack</strong>, third on another node in that <strong>remote rack</strong>. This balances reliability against cross-rack traffic.</li>
+<li>Reads use the <strong>closest</strong> replica.</li>
+<li><strong>Write pipeline:</strong> the client sends the block to the first DataNode, which forwards it to the second, which forwards it to the third.</li>
+</ul><p>Example: a 500 MB file with 128 MB blocks gives 4 blocks (3 full, 1 of 116 MB) and, at factor 3, 12 stored block copies.</p><h6>Metadata and Failure Handling</h6><div class="tbl"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FsImage</strong></td>
+<td>Snapshot of the namespace</td>
+</tr>
+<tr>
+<td><strong>EditLog</strong></td>
+<td>Transaction log of changes since the snapshot; <strong>checkpoint</strong> merges it into FsImage</td>
+</tr>
+<tr>
+<td><strong>Heartbeat</strong></td>
+<td>Each DataNode periodically tells the NameNode it is alive</td>
+</tr>
+<tr>
+<td><strong>Block report</strong></td>
+<td>DataNode lists the blocks it holds</td>
+</tr>
+<tr>
+<td><strong>Re-replication</strong></td>
+<td>If a DataNode stops sending heartbeats (marked dead after about 10 minutes by default) its blocks are copied to other nodes</td>
+</tr>
+<tr>
+<td><strong>Safemode</strong></td>
+<td>At start-up the NameNode waits until enough blocks have reported before allowing changes</td>
+</tr>
+<tr>
+<td><strong>Checksums</strong></td>
+<td>Detect corrupted blocks; client reads another replica</td>
+</tr>
+<tr>
+<td><strong>High availability</strong></td>
+<td>A standby NameNode with shared journal removes the NameNode as a single point of failure</td>
+</tr>
+</tbody>
+</table></div><h6>Strengths and Limits</h6><div class="tbl"><table>
+<thead>
+<tr>
+<th>Strengths</th>
+<th>Limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scales to thousands of nodes and petabytes</td>
+<td>Poor for low-latency random access</td>
+</tr>
+<tr>
+<td>Fault tolerant by replication</td>
+<td><strong>Many small files</strong> strain the NameNode (all metadata in memory)</td>
+</tr>
+<tr>
+<td>High aggregate throughput</td>
+<td>Write-once model: no arbitrary in-place updates</td>
+</tr>
+<tr>
+<td>Runs on commodity hardware</td>
+<td>Replication triples raw storage use</td>
+</tr>
+</tbody>
+</table></div><h6>Common Commands</h6><figure class="code"><figcaption class="code-lang">bash</figcaption><pre><code>hdfs dfs -mkdir /data            # create directory
+hdfs dfs -put local.txt /data    # upload file
+hdfs dfs -ls /data               # list
+hdfs dfs -cat /data/local.txt    # read
+hdfs dfsadmin -report            # cluster status</code></pre></figure><div class="keep"><h3 class="numbered" data-hid="H036"><span class="mk">QQH036QQ</span><span class="hn">3.2</span><span class="ht">MapReduce and YARN</span></h3><blockquote class="pyq"><p class="pyq-meta"><span class="pyq-tag">PYQ</span><span class="pyq-src">Endsem DEC 2023, A-Q6</span></p><ul>
+<li>Draw the major component of Hadoop. How MapReduce works in Hadoop?</li>
+</ul></blockquote></div><blockquote class="pyq"><p class="pyq-meta"><span class="pyq-tag">PYQ</span><span class="pyq-src">Endsem JAN 2023, B-Q7a</span></p><ul>
+<li>Determine the different sources of structured data. How the data flow takes places in MapReduce framework and YARN?</li>
+</ul></blockquote><p><strong>MapReduce</strong> is the processing model of Hadoop, and <strong>YARN</strong> (Yet Another Resource Negotiator) is the resource-management layer that runs it (and other engines).</p><h4 data-hid="H037"><span class="mk">QQH037QQ</span>MapReduce in Brief</h4><p>A job is split into independent <strong>map tasks</strong> run in parallel next to the data, followed by <strong>reduce tasks</strong> that combine results by key. The framework handles scheduling, data movement, sorting and re-execution of failed tasks. Compute and storage nodes are normally the same, so tasks run where the data already is.</p><div class="fig-unit" data-fid="F05"><span class="mk">QQF05QQ</span><figure class="img"><div class="frame"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4cT8qMJWBNuDs8De6AXilYzAhTubOz4YvbNgF6xl-DQ&amp;s=10" alt="MapReduce"></div><figcaption><span class="fig-idx">FIG 05</span><span class="fig-cap">MapReduce</span></figcaption></figure></div><h4 data-hid="H038"><span class="mk">QQH038QQ</span>Hadoop 1 vs YARN (Hadoop 2+)</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Hadoop 1 (classic)</th>
+<th>Hadoop 2+ with YARN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resource management and job tracking</td>
+<td>One <strong>JobTracker</strong> does both</td>
+<td>Split: <strong>ResourceManager</strong> (resources) and per-application <strong>ApplicationMaster</strong> (job logic)</td>
+</tr>
+<tr>
+<td>Worker daemon</td>
+<td>TaskTracker with fixed map/reduce slots</td>
+<td><strong>NodeManager</strong> running flexible <strong>containers</strong></td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>Limited by single JobTracker</td>
+<td>Thousands of nodes</td>
+</tr>
+<tr>
+<td>Workloads</td>
+<td>MapReduce only</td>
+<td>MapReduce, Spark, Tez and others</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H039"><span class="mk">QQH039QQ</span>YARN Components</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ResourceManager (RM)</strong></td>
+<td>Global authority over cluster resources. Contains the <strong>Scheduler</strong> (allocates containers subject to capacity and queue limits; pluggable: Capacity, Fair) and the <strong>ApplicationsManager</strong> (accepts job submissions, starts the ApplicationMaster, restarts it on failure)</td>
+</tr>
+<tr>
+<td><strong>NodeManager (NM)</strong></td>
+<td>One per node; manages containers and reports CPU, memory, disk and network use to the RM</td>
+</tr>
+<tr>
+<td><strong>ApplicationMaster (AM)</strong></td>
+<td>One per application; negotiates containers from the RM and works with NodeManagers to run and monitor tasks (for MapReduce, the MRAppMaster)</td>
+</tr>
+<tr>
+<td><strong>Container</strong></td>
+<td>Bundle of resources (memory, CPU) granted to a task</td>
+</tr>
+</tbody>
+</table></div><div class="fig-unit" data-fid="F06"><span class="mk">QQF06QQ</span><figure class="img"><div class="frame"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9HLwA9oncTozkjqj7AV4BOeePGcKYSYFxZD937eNi1w&amp;s=10" alt="YARN components"></div><figcaption><span class="fig-idx">FIG 06</span><span class="fig-cap">YARN components</span></figcaption></figure></div><h4 data-hid="H040"><span class="mk">QQH040QQ</span>Job Execution on YARN</h4><ol>
+<li>Client submits the application to the <strong>ResourceManager</strong>.</li>
+<li>RM allocates the first container and starts the <strong>ApplicationMaster</strong> in it.</li>
+<li>AM requests containers for map and reduce tasks, preferring nodes that hold the input blocks (data locality).</li>
+<li>NodeManagers launch the tasks; the AM monitors them and re-runs failed ones.</li>
+<li>On completion the AM reports to the RM and releases its containers.</li>
+</ol><figure class="ascii"><pre style="font-size:8.20pt"> Client ─► ResourceManager ─► NodeManager(container: ApplicationMaster)
+                │                         │ asks for containers
+                └──────────────► NodeManager(container: map task)
+                                 NodeManager(container: reduce task)</pre></figure><p>YARN also offers a <strong>ReservationSystem</strong> (reserve resources ahead for deadline jobs) and <strong>Federation</strong> (link several clusters to scale beyond a few thousand nodes).</p><div class="keep"><h4 class="numbered" data-hid="H041"><span class="mk">QQH041QQ</span><span class="hn">3.2.1</span><span class="ht">MapReduce Programming Model</span></h4><blockquote class="pyq">
+<p class="pyq-meta"><span class="pyq-tag">PYQ</span><span class="pyq-src">Endsem JAN 2023, B-Q9</span></p>
+<ul>
+<li>Illustrate the various Hadoop daemons and their roles in a Hadoop cluster? Explain Map Reduce Programming Model with example.</li>
+</ul>
+</blockquote></div><p>The model works only on <strong>key-value pairs</strong>. The programmer writes two functions; the framework does the rest.</p><div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">map</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">list</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:2em;"></span><span class="mord text"><span class="mord">reduce</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">list</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">))</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">list</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></div><h5 data-hid="H042"><span class="mk">QQH042QQ</span>Phases</h5><div class="tbl"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Input split</strong></td>
+<td>Input is divided into splits (typically one per HDFS block); one <strong>map task</strong> per split</td>
+</tr>
+<tr>
+<td><strong>Map</strong></td>
+<td><code>map()</code> is called for every record and emits intermediate <code>&lt;key, value&gt;</code> pairs (zero, one or many per record)</td>
+</tr>
+<tr>
+<td><strong>Combine</strong> (optional)</td>
+<td>A local mini-reducer on each mapper's output cuts the data sent over the network</td>
+</tr>
+<tr>
+<td><strong>Partition</strong></td>
+<td>Each intermediate key is assigned to a reducer, by default <code>hash(key) mod R</code> (HashPartitioner)</td>
+</tr>
+<tr>
+<td><strong>Shuffle</strong></td>
+<td>Reducers fetch their partition from every mapper's output over the network</td>
+</tr>
+<tr>
+<td><strong>Sort / merge</strong></td>
+<td>Data is grouped and sorted by key</td>
+</tr>
+<tr>
+<td><strong>Reduce</strong></td>
+<td><code>reduce()</code> is called once per key with the list of its values; output is written to HDFS</td>
+</tr>
+</tbody>
+</table></div><figure class="ascii"><pre style="font-size:8.20pt"> Input ─► split ─► Map ─► (Combine) ─► Partition ─► Shuffle &amp; Sort ─► Reduce ─► Output (HDFS)</pre></figure><h5 data-hid="H043"><span class="mk">QQH043QQ</span>Example: WordCount</h5><p>Input: file 1 = <code>Hello World Bye World</code>, file 2 = <code>Hello Hadoop Goodbye Hadoop</code>.</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Map 1</td>
+<td>(Hello,1) (World,1) (Bye,1) (World,1)</td>
+</tr>
+<tr>
+<td>Map 2</td>
+<td>(Hello,1) (Hadoop,1) (Goodbye,1) (Hadoop,1)</td>
+</tr>
+<tr>
+<td>Combine 1</td>
+<td>(Bye,1) (Hello,1) (World,2)</td>
+</tr>
+<tr>
+<td>Combine 2</td>
+<td>(Goodbye,1) (Hadoop,2) (Hello,1)</td>
+</tr>
+<tr>
+<td>Shuffle + sort + reduce</td>
+<td>(Bye,1) (Goodbye,1) (Hadoop,2) (Hello,2) (World,2)</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><figcaption class="code-lang">java</figcaption><pre><code>public class TokenizerMapper extends Mapper&lt;Object, Text, Text, IntWritable&gt; {
+  private final static IntWritable one = new IntWritable(1);
+  private Text word = new Text();
+  public void map(Object key, Text value, Context context) throws IOException, InterruptedException {
+    StringTokenizer itr = new StringTokenizer(value.toString());
+    while (itr.hasMoreTokens()) { word.set(itr.nextToken()); context.write(word, one); }
+  }
+}
+public class IntSumReducer extends Reducer&lt;Text, IntWritable, Text, IntWritable&gt; {
+  public void reduce(Text key, Iterable&lt;IntWritable&gt; values, Context context) throws IOException, InterruptedException {
+    int sum = 0;
+    for (IntWritable v : values) sum += v.get();
+    context.write(key, new IntWritable(sum));
+  }
+}</code></pre></figure><p>The driver sets the mapper, combiner (the same reducer class is valid because addition is associative and commutative), reducer, output types and input/output paths, then calls <code>job.waitForCompletion(true)</code>.</p><h5 data-hid="H044"><span class="mk">QQH044QQ</span>Key Types and Rules</h5><ul>
+<li>Keys and values implement <code>Writable</code>; keys also implement <code>WritableComparable</code> so they can be sorted.</li>
+<li>Type flow: <code>&lt;k1,v1&gt; → map → &lt;k2,v2&gt; → combine → &lt;k2,v2&gt; → reduce → &lt;k3,v3&gt;</code>.</li>
+<li>A <strong>combiner</strong> must not change the result; it is only an optimization.</li>
+<li>Reducer output is sorted by key within each reducer, but not globally unless a total-order partitioner is used.</li>
+<li><strong>Zero reducers</strong> is allowed: map output is written straight to HDFS (map-only job).</li>
+</ul><h5 data-hid="H045"><span class="mk">QQH045QQ</span>Number of Tasks</h5><ul>
+<li><strong>Maps:</strong> driven by the number of input blocks (about 10 TB with 128 MB blocks gives roughly 82,000 maps).</li>
+<li><strong>Reduces:</strong> commonly 0.95 or 1.75 times (nodes × containers per node). With 0.95 all reducers start at once; with 1.75 faster nodes run a second wave, giving better load balancing. The factors stay slightly below whole numbers to leave room for failed and speculative tasks.</li>
+</ul><h5 data-hid="H046"><span class="mk">QQH046QQ</span>Fault Tolerance and Optimizations</h5><ul>
+<li>Failed tasks are re-executed on another node; slow tasks may be run speculatively on a second node.</li>
+<li>Data locality: map tasks are scheduled on or near nodes that hold the input block.</li>
+<li>Combiners, compression of intermediate data and a suitable partitioner reduce network traffic and skew.</li>
+</ul><p>M3 §1.4 of IT702 covers these topics from the Google MapReduce paper.</p><h5 data-hid="H047"><span class="mk">QQH047QQ</span>Other Languages</h5><p><strong>Hadoop Streaming</strong> lets any executable (for example a Python script) act as mapper or reducer through standard input and output; <strong>Hadoop Pipes</strong> offers a C++ API.</p><h5 data-hid="H048"><span class="mk">QQH048QQ</span>When MapReduce Fits</h5><div class="tbl"><table>
+<thead>
+<tr>
+<th>Fits</th>
+<th>Does not fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Batch aggregation, counting, indexing, log analysis</td>
+<td>Low-latency queries</td>
+</tr>
+<tr>
+<td>Embarrassingly parallel data processing</td>
+<td>Iterative algorithms (each iteration writes to disk; Spark is better)</td>
+</tr>
+<tr>
+<td>Very large data on cheap hardware</td>
+<td>Small data sets (job start-up overhead)</td>
+</tr>
+</tbody>
+</table></div><hr></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</main>
+</div>
+<script>(function () {
+  // Static ASCII breathing field (print version of the Swiss template's IKB cover field)
+  var RAMP = ' .·:-=+*#%@';
+  function draw(c) {
+    var r = c.getBoundingClientRect(), dpr = 3;
+    c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+    var g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, r.width, r.height);
+    var cw = 9, ch = 13;
+    g.font = '500 10px "JetBrains Mono", monospace'; g.textBaseline = 'top';
+    var cols = Math.ceil(r.width / cw), rows = Math.ceil(r.height / ch);
+    for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+      var u = x / cols, v = y / rows;
+      var n = Math.sin(u * 7.1 + Math.cos(v * 3.3) * 1.7) * Math.cos(v * 5.2 - u * 2.4) +
+              0.55 * Math.sin((u + v) * 11.0 + 1.3);
+      // denser toward lower right, fading toward the title area (upper left)
+      var w = Math.min(1, Math.max(0, (u * 0.9 + v * 0.45) - 0.62) * 1.9);
+      // keep the stats row (bottom ~22%) and the header band clear
+      if (v > 0.70) w *= Math.max(0, 1 - (v - 0.70) / 0.06);
+      if (v < 0.10) w *= Math.max(0, v / 0.10);
+      var d = (n * 0.5 + 0.5) * w;
+      if (d < 0.08) continue;
+      var k = Math.min(RAMP.length - 1, Math.floor(d * RAMP.length));
+      g.fillStyle = 'rgba(255,255,255,' + (0.18 + d * 0.5).toFixed(3) + ')';
+      g.fillText(RAMP[k], x * cw, y * ch);
+    }
+  }
+  function all() { document.querySelectorAll('canvas.ascii-bg').forEach(draw); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(all); else window.addEventListener('load', all);
+  window.addEventListener('beforeprint', all);
+})();
+</script>
+
+<!-- vs-foot -->
+<footer class="vs-foot"><div class="in"><a class="gp" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes" aria-label="Get it on Google Play"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" width="180" height="53"></a><div class="btns"><a class="vs-btn" href="https://mantavyam.gitbook.io/vaultscapes">Vault ↗</a><a class="vs-btn" href="https://vaultscapes.in/">Website ↗</a><a class="vs-btn vs-ghost" href="https://github.com/mantavyam/vaultscapesDB">GitHub ↗</a></div><p>Vaultscapes · an organised collection of academic resources for students.</p></div></footer>
+<!-- /vs-foot -->
+</body></html>
