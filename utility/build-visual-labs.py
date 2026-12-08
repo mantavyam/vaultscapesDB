@@ -183,9 +183,6 @@ def main():
     for s in notes:
         content.setdefault((s["semester"], s["code"]), {})["notes"] = s
     sems = {n: semester_subjects(n) for n in SEMS}
-    n_notes = sum(len(v.get("notes", {}).get("modules", [])) for v in content.values())
-    n_labs = sum(len(v.get("labs", {}).get("labs", [])) for v in content.values())
-    n_subj = sum(len(v) for v in sems.values())
 
     # ---------- home
     tiles = []
@@ -201,7 +198,6 @@ def main():
              f'<p class="lede">Every semester in one place. Read module notes on the web, download them as PDF, '
              f'or run a lab step by step in your browser.</p>'
              f'<div class="cta"><a class="btn" href="#semesters">Browse semesters</a><a class="lnk" href="{PLAY}">Get it on Android ↗</a></div>'
-             + kpis([(pad(8), "Semesters"), (pad(n_subj), "Subjects"), (pad(n_notes), "Web notes"), (pad(n_labs), "Visual labs")])
              + '</div></section>')
     sem_block = block(1, "Course structure", "8 semesters", f'<ol class="tiles">{"".join(tiles)}</ol>', "semesters")
     about = block(2, "About Vaultscapes", "App · Vault · Website",

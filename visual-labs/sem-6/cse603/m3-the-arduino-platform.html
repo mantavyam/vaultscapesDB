@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CSE603 M3 · The Arduino Platform</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Internet of Things (CSE603) Module 3: The Arduino Platform. Semester 6 notes from Vaultscapes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+<style>/* Swiss Internationalism · Klein Blue · adapted from guizang-ppt-skill template-swiss for A4 print */
+:root{
+  --paper:#fafaf8; --paper-rgb:250,250,248;
+  --ink:#0a0a0a; --ink-rgb:10,10,10;
+  --grey-1:#f0f0ee; --grey-2:#d4d4d2; --grey-3:#737373;
+  --accent:#002FA7; --accent-rgb:0,47,167; --accent-on:#ffffff;
+  --text-primary:#0a0a0a; --text-secondary:#525252; --text-helper:#737373;
+  --border-subtle:#e0e0e0; --border-strong:#a3a3a3;
+  --card:#f5f5f4;
+  --sans:"Inter","Helvetica Neue","Helvetica","Arial",system-ui,sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono","SF Mono","Consolas",ui-monospace,monospace;
+  --col:192mm;
+}
+@page{ size:A4; margin:4mm 9mm 9mm 9mm; }
+@page cover{ margin:0; }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:9.6pt; line-height:1.56; font-weight:400;
+  font-feature-settings:"ss01","cv11"; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+strong{font-weight:600}
+em{font-style:italic}
+
+/* ---------- screen preview: A4 sheets ---------- */
+@media print{ :root{--paper:#ffffff} }
+@media screen{
+  body{background:#d4d4d2;padding:10mm 0}
+  .cover,.contents,.sec{width:210mm;margin:0 auto 8mm;background:var(--paper)}
+  .contents,.sec{padding:9mm}
+  .cover{height:297mm}
+}
+
+/* ---------- shared Swiss tokens ---------- */
+.t-cat{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text-helper);line-height:1.3}
+.t-cat.accent{color:var(--accent)}
+.t-meta{font-family:var(--mono);font-size:7.5pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper)}
+.chrome-min{display:flex;justify-content:space-between;gap:6mm;font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper);padding-bottom:3mm;border-bottom:1px solid var(--border-subtle)}
+.card-fill{background:var(--card)}
+.on-accent{color:rgba(255,255,255,.72)!important;border-color:rgba(255,255,255,.22)!important}
+
+/* ---------- S01 cover · IKB full bleed + ASCII field ---------- */
+.cover{page:cover;position:relative;width:210mm;height:296.8mm;background:var(--accent);color:#fff;overflow:hidden}
+.cover canvas.ascii-bg{position:absolute;inset:0;width:100%;height:100%}
+.cover-in{position:relative;z-index:1;height:100%;padding:14mm 12mm 12mm;display:grid;grid-template-rows:auto 1fr auto;gap:10mm}
+.cover-mid{align-self:center;display:flex;flex-direction:column;gap:6mm}
+.cover-title{font-weight:200;font-size:56pt;line-height:.96;letter-spacing:-.035em;color:#fff}
+.cover-title .it{font-style:italic;font-weight:300}
+.cover-foot{display:grid;gap:7mm;border-top:1px solid rgba(255,255,255,.22);padding-top:6mm}
+.cover-kpis{display:grid;grid-template-columns:repeat(3,1fr)}
+.cover-kpis>div{padding:0 6mm;border-left:1px solid rgba(255,255,255,.22)}
+.cover-kpis>div:first-child{padding-left:0;border-left:0}
+.cover-kpis .k{font-weight:200;font-size:34pt;line-height:1;letter-spacing:-.04em;font-feature-settings:"tnum"}
+.cover-kpis .l{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:2mm}
+
+/* ---------- contents · S01 index rows ---------- */
+.contents{margin-bottom:9mm}
+.contents .chrome-min{margin-bottom:9mm}
+.contents-title{font-weight:200;font-size:36pt;line-height:1;letter-spacing:-.035em;margin:2mm 0 7mm}
+.idx{border-top:1px solid var(--ink)}
+.idx-row{display:grid;grid-template-columns:18mm 1fr;gap:4mm;padding:1.9mm 0 2mm;border-bottom:1px solid var(--border-subtle);break-inside:avoid}
+.idx-n{font-weight:200;font-size:19pt;line-height:1;letter-spacing:-.03em;color:var(--accent);font-feature-settings:"tnum"}
+.idx-t{font-weight:400;font-size:11pt;line-height:1.25;letter-spacing:-.01em}
+.idx-s{font-size:7.2pt;line-height:1.45;color:var(--text-secondary);margin-top:1mm}
+.idx-s .sep{color:var(--grey-2);margin:0 1.6mm}
+
+/* ---------- section opener · S03 split adapted ---------- */
+.sec{break-before:auto;margin-top:6mm}
+.contents + main > .sec:first-child,main > .sec:first-child{margin-top:0}
+.open-keep{break-inside:avoid}
+.open-keep > :not(.sec-open){margin-bottom:3.2mm}
+.sec-open{margin-bottom:4mm}
+.sec-open .chrome-min{margin-bottom:3.5mm}
+.open-grid{display:block}
+.open-l{display:grid;grid-template-columns:auto 1fr;gap:5mm;align-items:baseline;margin-bottom:3mm}
+.sec-num{font-weight:200;font-size:34pt;line-height:.9;letter-spacing:-.05em;color:var(--accent);font-feature-settings:"tnum"}
+.sec-title{font-weight:200;font-size:22pt;line-height:1.04;letter-spacing:-.03em}
+.open-r{list-style:none;padding:2.4mm 3.5mm;columns:3;column-gap:6mm}
+.open-r li{display:grid;grid-template-columns:9mm 1fr;font-size:7.2pt;line-height:1.3;font-weight:500;break-inside:avoid;margin-bottom:.8mm}
+.open-r .hn{font-family:var(--mono);font-size:7pt;color:var(--accent);font-weight:600;padding-top:.3mm}
+.open-grid:has(> :only-child){grid-template-columns:1fr}
+
+/* ---------- body typography ---------- */
+.sec-body > *{margin-bottom:3.2mm}
+p{orphans:3;widows:3}
+h3{font-weight:300;font-size:15pt;line-height:1.2;letter-spacing:-.015em;margin:7mm 0 3mm;padding-top:3mm;border-top:1px solid var(--ink)}
+h3 .hn{display:block;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;color:var(--accent);margin-bottom:1.6mm}
+h4{font-weight:600;font-size:10.6pt;line-height:1.3;letter-spacing:-.005em;margin:5mm 0 2mm}
+h4 .hn{font-family:var(--mono);font-size:7.5pt;font-weight:600;color:var(--accent);margin-right:2.4mm;letter-spacing:.08em}
+h5{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary);margin:4mm 0 1.6mm}
+h5 .hn{color:var(--accent);margin-right:2mm}
+.keep{break-inside:avoid}
+.keep > h3,.keep > h4,.keep > h5{margin-top:0}
+.keep{margin-top:6mm}
+.keep:has(> h4),.keep:has(> h5){margin-top:4mm}
+.keep > *:last-child{margin-bottom:0}
+.keep > * + *{margin-top:0}
+h3 + *, h4 + *, h5 + *{margin-top:0}
+
+ul,ol{padding-left:0;list-style:none}
+.sec-body li{position:relative;padding-left:5mm;margin-bottom:1mm}
+.sec-body ul > li::before{content:"";position:absolute;left:.4mm;top:.62em;width:4.4pt;height:4.4pt;background:var(--ink)}
+.sec-body ul ul > li::before{background:var(--grey-2)}
+.sec-body ol{counter-reset:li}
+.sec-body ol > li{counter-increment:li;padding-left:7mm}
+.sec-body ol > li::before{content:counter(li,decimal-leading-zero);position:absolute;left:0;top:.18em;font-family:var(--mono);font-size:7pt;font-weight:600;color:var(--accent)}
+li > ul,li > ol{margin-top:1mm}
+li p{margin:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--grey-1);padding:.2mm 1mm}
+hr{border:0;border-top:1px solid var(--border-subtle);margin:6mm 0}
+
+/* ---------- tables ---------- */
+.tbl{margin:3mm 0 4.5mm}
+table{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.42}
+thead{display:table-header-group}
+th{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--text-secondary);padding:1.6mm 2.4mm 1.6mm 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:1.7mm 2.4mm 1.7mm 0;border-bottom:1px solid var(--border-subtle);vertical-align:top}
+tr{break-inside:avoid}
+td:first-child{font-weight:500}
+td strong{font-weight:600}
+
+/* ---------- blockquotes ---------- */
+blockquote.pyq{border-left:2pt solid var(--accent);padding:1.2mm 0 1.2mm 4mm;margin:1.6mm 0 2.4mm}
+.pyq-meta{display:block;margin:0 0 .6mm}
+.pyq-meta .pyq-tag{display:inline-block;margin-right:2.6mm}
+
+.pyq-meta + ul{margin-bottom:2.2mm}
+blockquote.pyq > :last-child{margin-bottom:0}
+.pyq-tag{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:#fff;background:var(--accent);padding:.5mm 1.6mm}
+.pyq-src{font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+blockquote.pyq li{padding-left:0;font-size:9.2pt;font-weight:500;margin:0}
+blockquote.pyq li::before{display:none}
+blockquote.note{background:var(--card);padding:3.4mm 4mm;margin:3mm 0 4mm;box-decoration-break:clone}
+blockquote.note > :last-child{margin-bottom:0}
+
+/* ---------- figures ---------- */
+figure{margin:4mm 0 5mm}
+figure.img,figure.mermaid,.fig-unit{break-inside:avoid}
+.fig-unit{position:relative;margin:4mm 0 5mm}
+.fig-unit > *{margin-bottom:2.6mm}
+.fig-unit > figure{margin:2mm 0 3mm}
+.fig-unit > :last-child{margin-bottom:0}
+figure.ascii,figure.code{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+figure.img{display:table;margin-left:auto;margin-right:auto;min-width:96mm;max-width:100%}
+figure.img .frame{background:var(--paper);border-top:2pt solid var(--accent);padding-top:3mm;text-align:center}
+figure.img img{display:block;margin:0 auto;max-width:100%;max-height:92mm;width:auto;height:auto;object-fit:contain}
+figcaption{display:grid;grid-template-columns:auto 1fr;gap:3mm;align-items:baseline;margin-top:2mm;padding-top:1.6mm;border-top:1px solid var(--border-subtle)}
+.fig-idx{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:var(--accent)}
+.fig-cap{font-size:7.8pt;line-height:1.45;color:var(--text-secondary)}
+.fig-cap a{color:var(--text-secondary);text-decoration:underline;text-decoration-color:var(--grey-2)}
+figure.mermaid{background:var(--card);padding:5mm 5mm 3mm}
+figure.mermaid svg{display:block;max-width:100%;margin:0 auto}
+figure.mermaid figcaption{margin-top:4mm;border-top-color:var(--grey-2)}
+figure.ascii{background:var(--card);padding:4mm 4.5mm}
+figure.ascii pre{font-family:var(--mono);line-height:1.38;white-space:pre;overflow:visible;color:var(--ink);font-variant-ligatures:none}
+figure.code{border-top:1px solid var(--ink);background:var(--card)}
+.code-lang{display:block;border:0;margin:0;padding:1.6mm 4mm 0;font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+figure.code pre{font-family:var(--mono);font-size:7.8pt;line-height:1.5;padding:2mm 4mm 3.4mm;white-space:pre-wrap;font-variant-ligatures:none}
+
+/* ---------- math ---------- */
+.katex{font-size:1.08em}
+.math-block{margin:3mm 0 4mm;padding:2.6mm 0 2.6mm 4mm;border-left:1px solid var(--grey-2);overflow:hidden}
+.math-block .katex-display{margin:0;text-align:left}
+.math-block .katex-display > .katex{text-align:left}
+
+/* ---------- sources ---------- */
+.sec.sources .sec-body{columns:2;column-gap:8mm}
+.sec.sources li{font-size:7.4pt;line-height:1.45;break-inside:avoid;color:var(--text-secondary)}
+.src-head{margin-bottom:7mm;padding-bottom:3mm;border-bottom:1px solid var(--ink)}
+.src-title{font-weight:200;font-size:28pt;letter-spacing:-.03em;line-height:1.1}
+.sec.sources a{overflow-wrap:break-word}
+
+/* ---------- optimiser markers (invisible, extractable) ---------- */
+figure.img,figure.mermaid,.open-keep,.fig-unit,.keep,.sec-body h3,.sec-body h4,.sec-body h5{position:relative}
+.brk{break-before:page}
+.mk{position:absolute;left:0;top:0;font-size:1pt;line-height:1;color:#ffffff;opacity:.01;pointer-events:none;user-select:none}
+
+/* ---------- contents · indented outline ---------- */
+.contents-title{margin-bottom:5mm}
+.outline{border-top:1px solid var(--ink);padding-top:3mm;columns:2;column-gap:9mm;column-rule:1px solid var(--border-subtle)}
+.outline ul{list-style:none;padding:0;margin:0}
+.outline li{margin:0;padding:0}
+.outline > ul > li.o1{break-inside:avoid;padding:2mm 0 2.4mm 9mm;position:relative;border-bottom:1px solid var(--border-subtle);font-size:11pt;font-weight:500;line-height:1.3;letter-spacing:-.005em}
+.outline .on{position:absolute;left:0;top:2.2mm;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.08em;color:var(--accent)}
+.outline li li{font-size:8.8pt;font-weight:400;color:var(--text-primary);padding-left:4mm;position:relative;line-height:1.4;margin-top:.5mm}
+.outline li li::before{content:"";position:absolute;left:.2mm;top:.55em;width:3pt;height:3pt;background:var(--ink)}
+.outline > ul > li > ul{margin-top:1.2mm}
+.outline li li li{font-size:8pt;color:var(--text-secondary)}
+.outline li li li::before{background:var(--grey-2)}
+.outline li li li li{font-size:7.6pt}
+
+/* ---------- headings reserve room for ~3 lines (Firefox ignores break-after:avoid) ---------- */
+.sec-body h3{break-inside:avoid;padding-bottom:12mm!important;margin-bottom:-9mm!important}
+.sec-body h4{break-inside:avoid;padding-bottom:10mm!important;margin-bottom:-8mm!important}
+.sec-body h5{break-inside:avoid;padding-bottom:9mm!important;margin-bottom:-7.4mm!important}
+.sec-body .keep > h3,.sec-body .keep > h4,.sec-body .keep > h5{padding-bottom:0!important;margin-bottom:3mm!important}
+
+/* ---------- rows of narrow images ---------- */
+.fig-row{display:flex;justify-content:center;align-items:flex-start;gap:6mm;margin:4mm 0 5mm;break-inside:avoid;position:relative}
+.fig-row > .fig-unit{margin:0;flex:0 1 auto}
+.fig-row figure.img{min-width:0;margin:0}
+.fig-row figure.img figcaption{max-width:90mm}
+
+/* ---------- Vaultscapes branding ---------- */
+.flow{padding-top:10mm;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.brand-hdr{position:fixed;top:1mm;right:0;z-index:5;display:flex;align-items:center;gap:3.2mm;font-family:var(--mono);font-size:6.6pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.brand-hdr a{color:var(--text-helper);text-decoration:none}
+.brand-hdr .mk-logo img{display:block;height:6.2mm;width:auto}
+.brand-wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:132mm;opacity:.045;z-index:1;pointer-events:none}
+.cover{z-index:10}
+.cover-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:4mm;border-bottom:1px solid rgba(255,255,255,.22)}
+.cover-wm img{display:block;height:8.5mm;width:auto}
+.cover-code{font-weight:200;font-size:72pt;line-height:.9;letter-spacing:-.045em;color:#fff;font-feature-settings:"tnum"}
+.cover-subject{font-weight:300;font-size:26pt;line-height:1.1;letter-spacing:-.02em;color:#fff;margin-top:4mm}
+.cover-module{font-weight:300;font-style:italic;font-size:19pt;line-height:1.2;letter-spacing:-.01em;color:rgba(255,255,255,.88);margin-top:5mm;max-width:150mm}
+.cover-module .cm-no{display:block;font-style:normal;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:2mm}
+.cover-pitch p{font-size:9.6pt;line-height:1.55;color:rgba(255,255,255,.88);max-width:150mm;font-weight:300}
+.cover-cta{display:flex;align-items:center;gap:6mm;margin-top:4mm}
+.cover-cta .btn{display:inline-block;background:#fff;color:var(--accent);font-family:var(--mono);font-size:8pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:2.6mm 5mm;text-decoration:none}
+.cover-cta .demo{color:#fff;font-size:9.6pt;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(255,255,255,.5)}
+.cover-links{display:flex;gap:6mm}
+.cover-links a{color:rgba(255,255,255,.72);text-decoration:none}
+.cover-foot{gap:6mm}
+@media screen{ .brand-hdr{position:absolute} .brand-wm{display:none} .flow{padding-top:0} }
+
+.fig-unit.full figure.img{display:block;min-width:100%}
+.fig-unit.full figure.img img{width:100%}
+
+/* ---------- Sem-6 component set (Swiss IKB: hairlines, single accent, right angles) ---------- */
+.lede{font-weight:300;font-size:12pt;line-height:1.5;letter-spacing:-.005em;color:var(--text-secondary);max-width:165mm;margin-bottom:5mm!important}
+p.ct{font-weight:600;font-size:10pt;line-height:1.3;margin:3mm 0 1.4mm}
+.box{margin:3mm 0 4.5mm;padding:3.2mm 4mm}
+.box-l{font-family:var(--mono);font-size:7pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);line-height:1.35;margin-bottom:1.6mm}
+.box-b > *{margin-bottom:2mm}
+.box-b > :last-child{margin-bottom:0}
+.box-b .tbl{margin:2mm 0}
+.box.note{background:var(--card)}
+.box.def{border-top:2pt solid var(--accent);border-bottom:1px solid var(--border-subtle);padding:2.6mm 0 3mm}
+.box.def .box-b{font-size:10.2pt;line-height:1.55}
+.box.warn{border-left:2pt solid var(--ink);padding:1.4mm 0 1.4mm 4mm}
+.box.warn .box-l{color:var(--ink)}
+.box.fx{border-left:1px solid var(--accent);padding:2mm 0 2mm 4mm}
+.box.fx.mono .box-b,.cell.fx.mono .box-b{font-family:var(--mono);font-size:8.4pt;line-height:1.6;white-space:pre-line}
+.box.ex{border:1px solid var(--border-subtle);border-top:1px solid var(--ink);padding:3mm 4mm}
+.box.ex .box-l{color:var(--ink)}
+.box.sum{background:var(--ink);color:#fff;padding:4mm 4.6mm}
+.box.sum .box-l{color:rgba(255,255,255,.62)}
+.box.sum a{color:#fff;text-decoration:underline}
+.sec-body .box.sum ul > li::before{background:#fff}
+.box.sum code{background:rgba(255,255,255,.12)}
+.box.algo{border-top:1px solid var(--ink);border-bottom:1px solid var(--border-subtle);padding:0 0 3mm}
+.algo-h{padding:2.6mm 0 2.4mm;margin-bottom:2.4mm;border-bottom:1px solid var(--border-subtle)}
+.algo-h .box-l{display:flex;justify-content:space-between;gap:4mm;margin-bottom:1mm}
+.algo-tag{color:var(--text-helper)}
+.algo-t{font-weight:300;font-size:13pt;line-height:1.22;letter-spacing:-.012em}
+.box.algo .box.ex{margin-top:3mm}
+p.ans{font-weight:500;border-top:1px solid var(--border-subtle);padding-top:2mm;margin-top:2.4mm}
+.cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm;margin:3mm 0 4.5mm}
+.cells.one{grid-template-columns:1fr}
+.cell{background:var(--card);padding:3mm 3.6mm;min-width:0}
+.cell.warn{background:var(--paper);border-left:2pt solid var(--ink)}
+.cell.warn .box-l{color:var(--ink)}
+.cell.fx{background:var(--paper);border-left:1px solid var(--accent);padding:2mm 0 2mm 4mm}
+.rows{border-top:1px solid var(--ink);margin:3mm 0 4.5mm}
+.rows .row{display:grid;grid-template-columns:12mm 1fr;gap:4mm;padding:2mm 0 2.2mm;border-bottom:1px solid var(--border-subtle)}
+.rows .rn{font-family:var(--mono);font-size:8pt;font-weight:600;letter-spacing:.06em;color:var(--accent);padding-top:.4mm}
+.rows .rk{display:block;font-weight:600;margin-bottom:.4mm}
+.fx-i{font-family:var(--mono);font-size:.92em}
+span.math-block{display:block}
+figure.ascii figcaption{border-top-color:var(--grey-2);margin-top:3mm}
+.sec-body figure.ascii pre{line-height:1.36}
+@media screen and (max-width:760px){
+  .cells{grid-template-columns:1fr}
+  .rows .row{grid-template-columns:9mm 1fr;gap:3mm}
+  .lede{font-size:11pt}
+}
+.box.fx .math-block,.cell.fx .math-block{border-left:0;padding-left:0;margin:1.6mm 0}
+</style>
+
+<!-- vs-head -->
+<link rel="stylesheet" href="../../assets/chrome.css">
+<link rel="stylesheet" href="../../assets/notes-web.css">
+<script src="../../assets/site.js" defer></script>
+<!-- /vs-head -->
+</head>
+<body>
+<!-- vs-nav -->
+<nav class="vs-nav" aria-label="Vaultscapes"><div class="in"><div class="g"><a class="brand" href="../../" aria-label="Vaultscapes home"><img src="../../assets/img/wordmark-white.svg" alt="Vaultscapes" width="98" height="17"></a><span class="sep">/</span><a class="crumb" href="../">Sem 6</a><span class="sep">/</span><a class="crumb" href="./">CSE603</a><span class="sep">/</span><span class="crumb">M03</span></div><div class="g r"><a class="h" href="https://drive.google.com/file/d/13JzXbpl67W-TE8K08K44sUEOIqJwFUv0/view?usp=drivesdk">PDF ↗</a><a class="h" href="https://drive.google.com/uc?export=download&amp;id=13JzXbpl67W-TE8K08K44sUEOIqJwFUv0">⤓</a><a class="pg" href="m2-architectural-overview-and-technology-fundamentals.html" title="Architectural Overview and Technology Fundamentals">← M02</a><a class="pg" href="m4-arduino-programming-and-sensor-interfacing.html" title="Arduino Programming and Sensor Interfacing">M04 →</a></div></div></nav>
+<!-- /vs-nav -->
+
+<section class="cover">
+  <canvas class="ascii-bg" aria-hidden="true"></canvas>
+  <div class="cover-in">
+    <div class="cover-top">
+      <a class="cover-wm" href="https://vaultscapes.in/"><img src="../../assets/img/wordmark-white.svg" alt="Vaultscapes"></a>
+      <span class="t-meta on-accent">B.Tech Y3 · Semester 6</span>
+    </div>
+    <div class="cover-mid">
+      <div class="cover-code">CSE603</div>
+      <div class="cover-subject">Internet of Things</div>
+      <div class="cover-module"><span class="cm-no">Module 03</span>The Arduino Platform</div>
+    </div>
+    <div class="cover-foot">
+      <div class="cover-kpis">
+        <div><div class="k">04</div><div class="l">Sections</div></div>
+        <div><div class="k">10</div><div class="l">Topics</div></div>
+        <div><div class="k">10</div><div class="l">Figures</div></div>
+      </div>
+      <div class="cover-pitch">
+        <p>From scattered chaos to structured clarity. Vaultscapes is built for how students learn and designed for how institutions scale—curated semester resources, PYQs, and an AI knowledge base, all in one place.</p>
+        <div class="cover-cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">Get it on Android</a><a class="demo" href="https://youtu.be/OgTFFl5Nnuo?si=uig056UwmFmHs_0p">Watch Demo</a></div>
+      </div>
+      <div class="cover-links t-meta on-accent"><a href="https://mantavyam.gitbook.io/vaultscapes/sem-6">Vault</a><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">App</a><a href="https://vaultscapes.in/">Website</a></div>
+    </div>
+  </div>
+</section>
+<div class="flow">
+<section class="contents">
+  <div class="chrome-min"><span>CSE603 · Module 03</span><span>Contents</span></div>
+  <div class="t-cat accent">Index</div>
+  <h2 class="contents-title">Contents</h2>
+  <div class="outline"><ul><li class="o1"><span class="on">01</span>Introduction to Arduino<ul><li>What is Arduino</li><li>Why Arduino</li></ul></li><li class="o1"><span class="on">02</span>Setup and Configuration<ul><li>Driver Installation</li><li>Programming and Burning</li></ul></li><li class="o1"><span class="on">03</span>Programming<ul><li>Coding in Wiring Language</li><li>Compiling in Arduino</li></ul></li><li class="o1"><span class="on">04</span>Hardware<ul><li>The Arduino Open-Microcontroller Platform</li><li>Arduino Board Layout and Architecture</li><li>Arduino Basics</li><li>Reading from Sensors</li></ul></li></ul></div>
+</section>
+<main><section class="sec" id="s1"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE603 · Module 03 · The Arduino Platform</span><span>Section 01 / 04</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">01</div><h2 class="sec-title">Introduction to Arduino</h2></div><ol class="open-r card-fill"><li><span class="hn">1.1</span><span>What is Arduino</span></li><li><span class="hn">1.2</span><span>Why Arduino</span></li></ol></div></header></div><div class="sec-body"><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://www.paulillsley.com/arduino/images/uno_small.jpg" alt="Arduino Uno Board" loading="lazy"></div><figcaption><span class="fig-idx">FIG 01</span><span class="fig-cap">The Arduino Uno — the most widely used Arduino board, serving as the standard reference board for beginners and professionals alike.</span></figcaption></figure></div><h3 class="numbered"><span class="hn">1.1</span><span class="ht">What is Arduino</span></h3><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p><strong>Arduino</strong> is an open-source electronics platform consisting of two components: (1) physical programmable circuit boards (microcontroller boards), and (2) an Integrated Development Environment (IDE) — a piece of software used to write, compile, and upload code to the board. Together, they form a complete ecosystem for building interactive electronic systems.</p></div></div><h4>Origins and History</h4><p>The Arduino project was born in 2005 at the Interaction Design Institute Ivrea (IDII) in Ivrea, Italy. At the time, students relied on the BASIC Stamp microcontroller, which cost over $100 per unit — a prohibitive price for student projects. A group of developers, including Massimo Banzi, David Cuartielles, Tom Igoe, Gianluca Martino, and David Mellis, set out to create an affordable, accessible alternative. The result was Arduino — named after a local bar in Ivrea (Bar di Re Arduino), which in turn was named after King Arduin of Italy (c. 1002 AD).</p><p>Arduino evolved from an earlier project called <strong>Wiring</strong>, created by Hernando Barragan as a Master's thesis at IDII under the supervision of Massimo Banzi and Casey Reas (co-creator of the Processing programming environment). The Wiring project established the core concepts that Arduino would later adopt: a simplified programming API, a cross-platform IDE, and affordable microcontroller hardware.</p><h4>The Two Halves of Arduino</h4><h5><span class="hn">1</span>Hardware — The Arduino Board</h5><p>The Arduino board is a small printed circuit board (PCB) built around a microcontroller chip — most commonly the Atmel (now Microchip) ATmega328P for the Arduino Uno. The board integrates all the supporting circuitry needed to power the microcontroller, interface with external sensors and actuators, and communicate with a computer via USB. Key hardware characteristics include:</p><ul><li>A microcontroller (the "brain") that executes the user's program</li><li>Digital and analog input/output (I/O) pins for connecting sensors, LEDs, motors, and other components</li><li>A USB interface for programming and serial communication with a computer</li><li>A voltage regulator to provide stable 5V and 3.3V power rails</li><li>A crystal oscillator to provide a precise clock signal (16 MHz on the Uno)</li><li>A reset button to restart the program</li><li>An ICSP (In-Circuit Serial Programming) header for direct microcontroller programming</li></ul><h5><span class="hn">2</span>Software — The Arduino IDE</h5><p>The Arduino IDE (Integrated Development Environment) is a cross-platform application — available for Windows, macOS, and Linux — that provides:</p><ul><li>A code editor with syntax highlighting, auto-indentation, and brace matching</li><li>A compiler that translates the user's code into machine instructions the microcontroller can execute</li><li>An uploader that transfers the compiled binary to the board via USB</li><li>A serial monitor for real-time communication between the board and the computer</li><li>A library manager for installing pre-written code libraries</li><li>A board manager for adding support for different Arduino and third-party boards</li></ul><p>The IDE is based on the Processing development environment and is written in Java. Programs written in the Arduino IDE are called <strong>sketches</strong> and are saved with the <code>.ino</code> file extension.</p><h4>Key Terminology</h4><div class="tbl"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>Sketch</strong></td><td>An Arduino program. Every sketch has two mandatory functions: <code>setup()</code> and <code>loop()</code>.</td></tr><tr><td><strong>Shield</strong></td><td>A pre-built circuit board that plugs on top of an Arduino board to extend its capabilities (e.g., Ethernet shield, motor shield, Wi-Fi shield).</td></tr><tr><td><strong>Pin</strong></td><td>A physical connector on the board through which the microcontroller sends or receives electrical signals.</td></tr><tr><td><strong>Bootloader</strong></td><td>A small program pre-loaded on the microcontroller that allows new sketches to be uploaded via USB without needing a dedicated hardware programmer.</td></tr><tr><td><strong>Library</strong></td><td>A collection of pre-written code that simplifies interaction with hardware components (e.g., Servo library, Wire library for I2C, SPI library).</td></tr><tr><td><strong>Serial Monitor</strong></td><td>A built-in tool in the IDE that displays text data sent from the Arduino board to the computer via the USB serial connection.</td></tr></tbody></table></div><div class="box note"><div class="box-l">Open Source — Both Hardware and Software</div><div class="box-b"><p>Arduino's hardware designs are published under a Creative Commons Attribution Share-Alike (CC BY-SA) license, meaning anyone can study, modify, and manufacture their own Arduino-compatible boards. The software (IDE and core libraries) is released under the GNU Lesser General Public License (LGPL) and GNU General Public License (GPL). This open-source philosophy has led to a thriving ecosystem of compatible boards, clones, and extensions from hundreds of manufacturers worldwide.</p></div></div><h3 class="numbered"><span class="hn">1.2</span><span class="ht">Why Arduino</span></h3><p>There are many microcontroller platforms available — PIC, Raspberry Pi Pico, ESP32, STM32, BASIC Stamp, Parallax Propeller — but Arduino has become the dominant platform for prototyping, education, and hobbyist electronics. The following reasons explain why:</p><h4>Advantages of Arduino</h4><div class="tbl"><table><thead><tr><th>Advantage</th><th>Explanation</th></tr></thead><tbody><tr><td><strong>Affordability</strong></td><td>Arduino boards are inexpensive compared to other microcontroller platforms. An official Arduino Uno costs approximately $25, and compatible clones are available for as low as $3-5. The least expensive version can even be assembled by hand on a breadboard.</td></tr><tr><td><strong>Cross-Platform IDE</strong></td><td>The Arduino Software runs on Windows, macOS, and Linux. Most competing microcontroller tools are Windows-only, limiting their accessibility.</td></tr><tr><td><strong>Simple Programming Environment</strong></td><td>The IDE uses a simplified version of C/C++ with a clean, beginner-friendly interface. Complex low-level tasks (register manipulation, timer configuration) are abstracted behind simple function calls like <code>digitalWrite()</code> and <code>analogRead()</code>.</td></tr><tr><td><strong>Extensible Software</strong></td><td>The Arduino language can be extended through C++ libraries. Advanced users can bypass the abstraction and write AVR-C code directly. Thousands of community-contributed libraries are available through the Library Manager.</td></tr><tr><td><strong>Extensible Hardware</strong></td><td>Arduino's open-source hardware designs and standardized pin header layout enable a vast ecosystem of plug-in expansion boards (shields) for Ethernet, Wi-Fi, Bluetooth, GPS, motor control, displays, and more.</td></tr><tr><td><strong>Massive Community</strong></td><td>Arduino has one of the largest active communities in electronics. Thousands of tutorials, forum posts, project guides, and video courses are freely available. Beginners can find solutions to virtually any problem within minutes.</td></tr><tr><td><strong>No Prior Experience Required</strong></td><td>Arduino was designed for artists, designers, hobbyists, and students with no background in electronics or programming. The learning curve is gentle, and results are immediate — a blinking LED can be achieved in under 5 minutes.</td></tr><tr><td><strong>Complete Integrated Package</strong></td><td>An Arduino board is a complete system: voltage regulator, oscillator, microcontroller, communication interface, and LED are all included. Simply plug it into a USB port and start building.</td></tr><tr><td><strong>Versatility</strong></td><td>Arduino can be used standalone for simple projects or integrated with more powerful platforms (Raspberry Pi, ESP32) for complex IoT deployments. It serves as the physical-world interface in many IoT systems.</td></tr><tr><td><strong>IoT Gateway Role</strong></td><td>In the context of IoT, Arduino serves as a device-level controller that reads sensors, drives actuators, and communicates with gateways or cloud platforms — making it a core component at the Perception Layer of any IoT architecture.</td></tr></tbody></table></div><h4>Arduino in the IoT Context</h4><p>Arduino is not just a hobbyist tool — it plays a critical role in IoT prototyping and deployment. In the IoT architecture (covered in Module 2), Arduino operates at the <strong>Perception Layer</strong> — the bottom-most layer where physical data is collected from the environment. An Arduino board connected to temperature sensors, motion detectors, or air quality monitors can gather real-world data, perform basic pre-processing (filtering, thresholding), and transmit data to an IoT gateway via serial, Wi-Fi (using an ESP8266/ESP32 shield), Bluetooth (using an HC-05 module), or even LoRa (using an SX1278 module).</p><p>Many commercial IoT products began as Arduino-based prototypes before transitioning to custom PCBs for production. The rapid prototyping capability of Arduino dramatically shortens the concept-to-prototype cycle from months to days.</p></div></section>
+<section class="sec" id="s2"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE603 · Module 03 · The Arduino Platform</span><span>Section 02 / 04</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">02</div><h2 class="sec-title">Setup and Configuration</h2></div><ol class="open-r card-fill"><li><span class="hn">2.1</span><span>Driver Installation</span></li><li><span class="hn">2.2</span><span>Programming and Burning</span></li></ol></div></header></div><div class="sec-body"><h3 class="numbered"><span class="hn">2.1</span><span class="ht">Driver Installation</span></h3><h4>Overview</h4><p>Before an Arduino board can be programmed from a computer, the computer must be able to recognize the board as a connected device. This requires two things: the Arduino IDE software and, on some operating systems, a USB driver that enables serial communication between the computer and the board.</p><h4>Step-by-Step Driver Installation by Operating System</h4><h5>Windows</h5><ol><li><strong>Download the Arduino IDE</strong> from the official website (arduino.cc). The installer version (not the ZIP) is recommended for Windows, as it includes drivers automatically.</li><li><strong>Run the installer</strong> and accept the license agreement. When prompted, ensure the checkbox for "Install USB driver" is selected (it is selected by default).</li><li><strong>Connect the Arduino board</strong> to the computer using a USB Type-A to Type-B cable (the same cable used for many printers). Windows will detect the new hardware.</li><li><strong>Windows may prompt</strong> to install the driver. If the Arduino IDE installer was used, the driver (signed by Arduino LLC) will be installed automatically. If using a clone board with a CH340/CH341 USB-to-serial chip (instead of the official ATmega16U2), a separate CH340 driver must be downloaded and installed from the chip manufacturer's website.</li><li><strong>Verify detection</strong> by opening Device Manager (right-click Start &gt; Device Manager). Under "Ports (COM &amp; LPT)," the Arduino should appear as "Arduino Uno (COMx)" where x is the assigned COM port number.</li></ol><h5>macOS</h5><ol><li><strong>Download the Arduino IDE</strong> (DMG file) from arduino.cc.</li><li><strong>Drag the application</strong> to the Applications folder.</li><li><strong>Connect the Arduino board</strong> via USB. macOS includes built-in drivers for the ATmega16U2 USB-to-serial chip used on official Arduino boards — no additional driver installation is needed.</li><li>For <strong>clone boards using CH340 chips</strong>, download and install the CH340 macOS driver. On newer macOS versions (Catalina and later), you may need to allow the driver in System Preferences &gt; Security &amp; Privacy.</li><li><strong>Verify detection</strong> by opening Arduino IDE &gt; Tools &gt; Port. The board should appear as <code>/dev/cu.usbmodemXXXX</code> (official boards) or <code>/dev/cu.wchusbserialXXXX</code> (CH340 clones).</li></ol><h5>Linux</h5><ol><li><strong>Install the Arduino IDE</strong> via the package manager (<code>sudo apt install arduino</code> on Debian/Ubuntu) or by downloading the tarball from arduino.cc.</li><li><strong>Linux includes built-in kernel drivers</strong> for both the ATmega16U2 and CH340 chips. No additional drivers are typically needed.</li><li><strong>Add your user to the dialout group</strong> to gain serial port access without root: <code>sudo usermod -aG dialout $USER</code>. Log out and log back in for the change to take effect.</li><li><strong>Connect the board</strong> via USB. The board appears as <code>/dev/ttyACM0</code> (official) or <code>/dev/ttyUSB0</code> (CH340).</li></ol><h4>Identifying the USB-to-Serial Chip</h4><p>The USB-to-serial chip is the component on the Arduino board that converts USB signals to serial TTL signals that the ATmega328P microcontroller can understand. Knowing which chip your board uses is important for driver installation:</p><div class="tbl"><table><thead><tr><th>Chip</th><th>Used On</th><th>Driver Status</th></tr></thead><tbody><tr><td><strong>ATmega16U2</strong></td><td>Official Arduino Uno Rev3, Mega 2560</td><td>Built-in on all major OS; included with Arduino IDE installer</td></tr><tr><td><strong>FTDI FT232RL</strong></td><td>Older Arduino boards (Duemilanove, early Nano)</td><td>Requires FTDI driver download (VCP driver from ftdichip.com)</td></tr><tr><td><strong>CH340 / CH341</strong></td><td>Most Chinese-manufactured Arduino clones</td><td>Requires CH340 driver download (from wch-ic.com)</td></tr><tr><td><strong>CP2102</strong></td><td>Some clone boards, NodeMCU ESP8266</td><td>Requires Silicon Labs CP2102 driver download</td></tr></tbody></table></div><div class="box warn"><div class="box-l">Common Pitfall</div><div class="box-b"><p>If the Arduino IDE shows no ports under Tools &gt; Port, or the port appears but upload fails, the most common cause is a missing or incorrect USB-to-serial driver. Identify the USB chip on your board (look at the markings on the IC near the USB connector) and install the corresponding driver.</p></div></div><h3 class="numbered"><span class="hn">2.2</span><span class="ht">Programming and Burning</span></h3><h4>What Does "Burning" Mean?</h4><p>In embedded systems terminology, <strong>"burning"</strong> (or "flashing") refers to the process of writing a compiled program (binary machine code) into the microcontroller's non-volatile flash memory. Once burned, the program persists even after the board is powered off. Every time the board is powered on or reset, it begins executing the burned program from the beginning.</p><h4>The Programming Workflow</h4><p>The complete workflow from writing code to executing it on the Arduino board follows these steps:</p><div class="rows"><div class="row"><div class="rn">1</div><div class="rv"><span class="rk">Write the Sketch</span>Open the Arduino IDE, create a new sketch, and write your program using the Arduino programming language (based on C/C++).</div></div><div class="row"><div class="rn">2</div><div class="rv"><span class="rk">Select Board and Port</span>Go to Tools &gt; Board and select "Arduino Uno" (or the appropriate board). Then go to Tools &gt; Port and select the COM port or device path where the board is connected.</div></div><div class="row"><div class="rn">3</div><div class="rv"><span class="rk">Verify / Compile</span>Click the checkmark button (Verify). The IDE invokes the avr-gcc compiler toolchain to compile the sketch into AVR machine code. Syntax errors are caught at this stage.</div></div><div class="row"><div class="rn">4</div><div class="rv"><span class="rk">Upload / Burn</span>Click the arrow button (Upload). The IDE uses the avrdude utility to transfer the compiled hex file to the ATmega328P's flash memory via the USB-to-serial connection and the bootloader.</div></div><div class="row"><div class="rn">5</div><div class="rv"><span class="rk">Execution</span>The board automatically resets and begins executing the new program. <code>setup()</code> runs once, then <code>loop()</code> runs continuously until power is removed or a new sketch is uploaded.</div></div></div><h4>The Role of the Bootloader</h4><p>The bootloader is a small program (~0.5 KB) that resides in a protected section of the ATmega328P's flash memory. It is factory-installed on every Arduino board and serves a critical purpose: it allows new sketches to be uploaded via the USB serial connection without needing a dedicated external hardware programmer (such as an AVR ISP or JTAG debugger).</p><p>When the Arduino board is reset (either manually via the reset button or automatically during upload), the bootloader runs first. It waits briefly (about 1 second) for incoming data on the serial port. If the IDE is sending a new sketch, the bootloader receives it and writes it to flash. If no upload is detected, the bootloader jumps to the user's program and execution begins.</p><h5>Burning a Bootloader</h5><p>If you purchase a bare ATmega328P chip (without a pre-installed bootloader), or if the bootloader becomes corrupted, you must burn it manually using an external ISP programmer. The process is: connect an ISP programmer (such as USBasp or another Arduino acting as ISP) to the ICSP header on the target board, then use Tools &gt; Burn Bootloader in the IDE. This writes the bootloader hex file to the chip and configures the fuse bits (low-level hardware configuration registers) correctly.</p><h4>Understanding the Compilation and Upload Process (Detailed)</h4><figure class="ascii"><pre style="font-size:8.40pt">[User's Sketch (.ino)]
+       |
+       v
+[Preprocessor: adds #include, function prototypes]
+       |
+       v
+[avr-gcc Compiler: .ino -&gt; .cpp -&gt; .o (object code)]
+       |
+       v
+[avr-gcc Linker: links with Arduino core + libraries -&gt; .elf]
+       |
+       v
+[avr-objcopy: .elf -&gt; .hex (Intel HEX format)]
+       |
+       v
+[avrdude: sends .hex to board via serial / USB]
+       |
+       v
+[Bootloader receives .hex -&gt; writes to Flash memory]
+       |
+       v
+[ATmega328P resets -&gt; executes from Flash]</pre><figcaption><span class="fig-idx">DIAGRAM</span><span class="fig-cap">The complete Arduino compilation and upload pipeline: from .ino source to machine code execution on the microcontroller</span></figcaption></figure><p>During compilation, the Arduino IDE preprocessor first transforms the <code>.ino</code> sketch into a valid C++ source file. It automatically inserts <code>#include &lt;Arduino.h&gt;</code> at the top (which pulls in all the core Arduino function definitions) and generates forward declarations for user-defined functions. The resulting <code>.cpp</code> file is then compiled by the avr-gcc cross-compiler into AVR machine code, linked with the Arduino core library and any additional libraries, and converted into an Intel HEX file. The avrdude utility then sends this HEX file to the board.</p><div class="box note"><div class="box-l">Key Concept</div><div class="box-b"><p>The Arduino board can only hold <strong>one sketch at a time</strong> in its flash memory. Uploading a new sketch completely overwrites the previous one. The ATmega328P has 32 KB of flash, of which approximately 0.5 KB is occupied by the bootloader, leaving about 31.5 KB for user programs.</p></div></div></div></section>
+<section class="sec" id="s3"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE603 · Module 03 · The Arduino Platform</span><span>Section 03 / 04</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">03</div><h2 class="sec-title">Programming</h2></div><ol class="open-r card-fill"><li><span class="hn">3.1</span><span>Coding in Wiring Language</span></li><li><span class="hn">3.2</span><span>Compiling in Arduino</span></li></ol></div></header></div><div class="sec-body"><h3 class="numbered"><span class="hn">3.1</span><span class="ht">Coding in Wiring Language</span></h3><h4>What is the Wiring Language?</h4><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p>The <strong>Arduino programming language</strong> is based on <strong>Wiring</strong>, which is itself built on top of C/C++. Wiring provides a simplified Application Programming Interface (API) — a set of predefined functions and constants — that abstracts the complex low-level register manipulation of the AVR microcontroller into intuitive, human-readable function calls. The Arduino IDE further wraps this in a user-friendly environment.</p></div></div><p>While Arduino code looks like simplified C, it is technically valid C++. Advanced users can use any C++ construct — classes, templates, operator overloading, dynamic memory allocation — though this is rarely necessary for typical Arduino projects. The Wiring API provides the bridge between human intent ("turn on the LED") and machine instruction ("set bit 5 of PORTB register to 1").</p><h4>Program Structure — The Two Mandatory Functions</h4><p>Every Arduino sketch must contain exactly two functions. The Arduino framework calls them automatically:</p><h5><span class="hn">1</span>setup()</h5><p>This function runs <strong>exactly once</strong> when the board is powered on or reset. It is used for one-time initialization tasks: configuring pin modes, starting serial communication, initializing libraries, and setting initial variable values.</p><h5><span class="hn">2</span>loop()</h5><p>After <code>setup()</code> completes, the <code>loop()</code> function runs <strong>continuously</strong> — it is called over and over again in an infinite cycle until the board is powered off or reset. This is where the main logic of the program resides: reading sensors, making decisions, and controlling outputs.</p><figure class="code"><figcaption class="code-lang">Arduino</figcaption><pre><code>// Minimal Arduino sketch structure
+
+void setup() {
+  // Runs once at startup
+  // Initialize pins, serial, libraries here
+}
+
+void loop() {
+  // Runs repeatedly forever
+  // Main program logic here
+}</code></pre></figure><p>Behind the scenes, the Arduino core library provides a hidden <code>main()</code> function that calls <code>setup()</code> once and then calls <code>loop()</code> in an infinite <code>while(true)</code> loop. The user never sees or writes this <code>main()</code> function — it is generated automatically.</p><h4>Data Types</h4><div class="tbl"><table><thead><tr><th>Data Type</th><th>Size (bytes)</th><th>Range</th><th>Use Case</th></tr></thead><tbody><tr><td><code>boolean</code> / <code>bool</code></td><td>1</td><td><code>true</code> or <code>false</code></td><td>Flags, on/off states</td></tr><tr><td><code>byte</code></td><td>1</td><td>0 to 255</td><td>Raw data, register values</td></tr><tr><td><code>char</code></td><td>1</td><td>-128 to 127</td><td>Single ASCII characters</td></tr><tr><td><code>int</code></td><td>2</td><td>-32,768 to 32,767</td><td>General-purpose integer (pin numbers, counters)</td></tr><tr><td><code>unsigned int</code></td><td>2</td><td>0 to 65,535</td><td>Non-negative values, timers</td></tr><tr><td><code>long</code></td><td>4</td><td>-2,147,483,648 to 2,147,483,647</td><td>Large values, millisecond timekeeping</td></tr><tr><td><code>unsigned long</code></td><td>4</td><td>0 to 4,294,967,295</td><td>Return type of <code>millis()</code>, large positive values</td></tr><tr><td><code>float</code></td><td>4</td><td>±3.4 x 10<sup>38</sup> (6-7 decimal digits precision)</td><td>Sensor calculations, voltage conversion</td></tr><tr><td><code>double</code></td><td>4 (same as float on AVR)</td><td>Same as float on Arduino Uno</td><td>On AVR-based Arduinos, <code>double</code> is identical to <code>float</code></td></tr><tr><td><code>String</code></td><td>Variable</td><td>Dynamic</td><td>Text manipulation (uses heap memory; use cautiously)</td></tr></tbody></table></div><h4>Core Arduino Functions (Wiring API)</h4><h5>Digital I/O Functions</h5><div class="tbl"><table><thead><tr><th>Function</th><th>Syntax</th><th>Description</th></tr></thead><tbody><tr><td><code>pinMode()</code></td><td><code>pinMode(pin, mode)</code></td><td>Configures a pin as <code>INPUT</code>, <code>OUTPUT</code>, or <code>INPUT_PULLUP</code>. Called in <code>setup()</code>.</td></tr><tr><td><code>digitalWrite()</code></td><td><code>digitalWrite(pin, value)</code></td><td>Sets a digital pin to <code>HIGH</code> (5V) or <code>LOW</code> (0V). The pin must first be set as <code>OUTPUT</code>.</td></tr><tr><td><code>digitalRead()</code></td><td><code>digitalRead(pin)</code></td><td>Reads the state of a digital pin. Returns <code>HIGH</code> or <code>LOW</code>. The pin must be set as <code>INPUT</code>.</td></tr></tbody></table></div><h5>Analog I/O Functions</h5><div class="tbl"><table><thead><tr><th>Function</th><th>Syntax</th><th>Description</th></tr></thead><tbody><tr><td><code>analogRead()</code></td><td><code>analogRead(pin)</code></td><td>Reads the analog voltage on an analog pin (A0–A5). Returns an integer from 0 (0V) to 1023 (5V) using the 10-bit ADC.</td></tr><tr><td><code>analogWrite()</code></td><td><code>analogWrite(pin, value)</code></td><td>Outputs a PWM (Pulse Width Modulation) signal on PWM-capable digital pins (~3, ~5, ~6, ~9, ~10, ~11). Value ranges from 0 (always off) to 255 (always on). Used to control LED brightness, motor speed, etc.</td></tr><tr><td><code>analogReference()</code></td><td><code>analogReference(type)</code></td><td>Configures the reference voltage for analog input. Options: <code>DEFAULT</code> (5V), <code>INTERNAL</code> (1.1V), <code>EXTERNAL</code> (voltage on AREF pin).</td></tr></tbody></table></div><h5>Time Functions</h5><div class="tbl"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>delay(ms)</code></td><td>Pauses execution for the specified number of milliseconds. <strong>Blocking</strong> — the processor does nothing else during this time.</td></tr><tr><td><code>delayMicroseconds(us)</code></td><td>Pauses execution for the specified number of microseconds.</td></tr><tr><td><code>millis()</code></td><td>Returns the number of milliseconds since the board started running the current program. Returns <code>unsigned long</code>. Overflows (resets to 0) after approximately 49.7 days.</td></tr><tr><td><code>micros()</code></td><td>Returns the number of microseconds since the board started. Overflows after approximately 70 minutes.</td></tr></tbody></table></div><h5>Serial Communication Functions</h5><div class="tbl"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>Serial.begin(baud)</code></td><td>Initializes serial communication at the given baud rate (commonly 9600). Called in <code>setup()</code>.</td></tr><tr><td><code>Serial.print(data)</code></td><td>Sends data to the serial port as human-readable text (no newline appended).</td></tr><tr><td><code>Serial.println(data)</code></td><td>Same as <code>print()</code> but appends a newline character at the end.</td></tr><tr><td><code>Serial.read()</code></td><td>Reads one byte of incoming serial data. Returns -1 if no data is available.</td></tr><tr><td><code>Serial.available()</code></td><td>Returns the number of bytes available to read from the serial buffer.</td></tr></tbody></table></div><h4>Example: LED Blink (The "Hello World" of Arduino)</h4><figure class="code"><figcaption class="code-lang">Arduino</figcaption><pre><code>// Blink: turns an LED on for one second, then off for one second, repeatedly.
+
+int ledPin = 13;            // Built-in LED is connected to digital pin 13
+
+void setup() {
+  pinMode(ledPin, OUTPUT);  // Configure pin 13 as output
+}
+
+void loop() {
+  digitalWrite(ledPin, HIGH);  // Turn LED ON (set pin to 5V)
+  delay(1000);                 // Wait 1000 milliseconds (1 second)
+  digitalWrite(ledPin, LOW);   // Turn LED OFF (set pin to 0V)
+  delay(1000);                 // Wait another second
+}</code></pre></figure><h4>Example: Reading a Button and Controlling an LED</h4><figure class="code"><figcaption class="code-lang">Arduino</figcaption><pre><code>int buttonPin = 7;    // Push button connected to digital pin 7
+int ledPin = 8;       // LED connected to digital pin 8
+
+void setup() {
+  pinMode(buttonPin, INPUT);   // Button is an input
+  pinMode(ledPin, OUTPUT);     // LED is an output
+}
+
+void loop() {
+  int buttonState = digitalRead(buttonPin);  // Read button state
+
+  if (buttonState == HIGH) {        // If button is pressed
+    digitalWrite(ledPin, HIGH);     // Turn LED on
+  } else {
+    digitalWrite(ledPin, LOW);      // Turn LED off
+  }
+}</code></pre></figure><h4>Control Structures</h4><p>Arduino supports all standard C/C++ control structures:</p><ul><li><strong>Conditional:</strong> <code>if</code>, <code>else if</code>, <code>else</code>, <code>switch...case</code></li><li><strong>Loops:</strong> <code>for</code>, <code>while</code>, <code>do...while</code></li><li><strong>Comparison Operators:</strong> <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code></li><li><strong>Logical Operators:</strong> <code>&amp;&amp;</code> (AND), <code>||</code> (OR), <code>!</code> (NOT)</li><li><strong>Arithmetic:</strong> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code> (modulo)</li><li><strong>Bitwise:</strong> <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code></li></ul><h3 class="numbered"><span class="hn">3.2</span><span class="ht">Compiling in Arduino</span></h3><h4>What Happens When You Click "Verify"</h4><p>When the Verify (compile) button is clicked in the Arduino IDE, the following sequence occurs internally:</p><ol><li><strong>Preprocessing:</strong> The IDE's preprocessor scans all <code>.ino</code> files in the sketch folder, concatenates them into a single file, adds <code>#include &lt;Arduino.h&gt;</code> at the top, and generates forward declarations (prototypes) for all user-defined functions. This is what makes Arduino "simpler" than raw C — the user does not need to write function prototypes or include the core header manually.</li><li><strong>Compilation:</strong> The preprocessed C++ file is passed to the <strong>avr-gcc</strong> cross-compiler (a version of the GNU Compiler Collection targeting the AVR architecture). avr-gcc compiles the source into object code (<code>.o</code> files) — machine instructions specific to the ATmega328P processor.</li><li><strong>Library Compilation:</strong> Any libraries used in the sketch (referenced via <code>#include</code>) are also compiled into object files.</li><li><strong>Linking:</strong> The linker combines the user's object code, the Arduino core library object code, and all included library object files into a single Executable and Linkable Format (<code>.elf</code>) binary.</li><li><strong>Binary Extraction:</strong> The <code>avr-objcopy</code> tool extracts the executable sections from the <code>.elf</code> file and produces an Intel HEX file (<code>.hex</code>) — a text-based representation of the binary data that will be written to the microcontroller's flash memory.</li></ol><h4>What Happens When You Click "Upload"</h4><p>Uploading extends the compilation process with an additional transfer step:</p><ol><li>The entire compilation pipeline (steps 1-5 above) runs first, producing the <code>.hex</code> file.</li><li>The IDE invokes <strong>avrdude</strong> (AVR Downloader/UploaDEr), a command-line utility that communicates with the bootloader on the Arduino board.</li><li>The IDE sends a reset signal to the board by toggling the DTR (Data Terminal Ready) line on the serial connection. This causes the ATmega328P to reset and enter the bootloader.</li><li>avrdude transmits the <code>.hex</code> file to the bootloader using the STK500 communication protocol over the serial connection.</li><li>The bootloader writes the received data into the flash memory page by page.</li><li>After the upload is complete, the bootloader resets the microcontroller, which begins executing the newly uploaded program.</li></ol><h4>Compiler Output and Memory Usage</h4><p>After successful compilation, the IDE displays memory usage information in the console area at the bottom:</p><figure class="code"><figcaption class="code-lang">Text</figcaption><pre><code>Sketch uses 924 bytes (2%) of program storage space. Maximum is 32,256 bytes.
+Global variables use 9 bytes (0%) of dynamic memory, leaving 2,039 bytes for
+local variables. Maximum is 2,048 bytes.</code></pre></figure><p>Two memory types are reported:</p><div class="cells"><div class="cell"><div class="box-l">Flash Memory (Program Storage)</div><div class="box-b"><p>32 KB total (32,256 bytes usable after bootloader). Stores the compiled program code. Non-volatile — persists when power is removed. When this fills up, the program cannot be uploaded.</p></div></div><div class="cell"><div class="box-l">SRAM (Dynamic Memory)</div><div class="box-b"><p>2 KB (2,048 bytes). Stores runtime variables, the stack, and the heap. Volatile — lost when power is removed. When this fills up, the program crashes or behaves unpredictably at runtime.</p></div></div></div><div class="box note"><div class="box-l">Memory Management Tip</div><div class="box-b"><p>On the ATmega328P, 2 KB of SRAM is extremely limited. Avoid large arrays, excessive <code>String</code> object usage (which fragments heap memory), and deep recursion. Use the <code>F()</code> macro to store constant strings in flash instead of SRAM: <code>Serial.println(F("Hello World"));</code> keeps the string in flash rather than copying it to SRAM.</p></div></div><div class="box sum"><div class="box-l">Parts 2 &amp; 3 Summary</div><div class="box-b"><ul><li>Driver installation depends on the USB-to-serial chip: official boards (ATmega16U2) are plug-and-play on most systems; clone boards (CH340) may require a separate driver.</li><li>"Burning" means writing compiled machine code into the microcontroller's flash memory. The bootloader enables this via USB without external hardware programmers.</li><li>The Arduino programming language is based on Wiring (a simplified C/C++ API). Every sketch requires <code>setup()</code> (runs once) and <code>loop()</code> (runs forever).</li><li>Core functions include <code>pinMode()</code>, <code>digitalWrite()</code>, <code>digitalRead()</code>, <code>analogRead()</code>, <code>analogWrite()</code>, <code>delay()</code>, <code>millis()</code>, and <code>Serial</code> communication.</li><li>Compilation follows a pipeline: .ino preprocessing, avr-gcc compilation, linking with Arduino core and libraries, and conversion to Intel HEX format. Upload uses avrdude to transfer the HEX file to the board via the bootloader.</li><li>The ATmega328P has 32 KB flash (program) and 2 KB SRAM (runtime variables) — both are limited and require careful management.</li></ul></div></div></div></section>
+<section class="sec" id="s4"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE603 · Module 03 · The Arduino Platform</span><span>Section 04 / 04</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">04</div><h2 class="sec-title">Hardware</h2></div><ol class="open-r card-fill"><li><span class="hn">4.1</span><span>The Arduino Open-Microcontroller Platform</span></li><li><span class="hn">4.2</span><span>Arduino Board Layout and Architecture</span></li><li><span class="hn">4.3</span><span>Arduino Basics</span></li><li><span class="hn">4.4</span><span>Reading from Sensors</span></li></ol></div></header></div><div class="sec-body"><h3 class="numbered"><span class="hn">4.1</span><span class="ht">The Arduino Open-Microcontroller Platform</span></h3><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p><strong>Arduino as an Open-Microcontroller Platform</strong> refers to the fact that Arduino provides a standardized, open-source hardware and software ecosystem for building microcontroller-based systems. The board designs, schematic diagrams, bill of materials, and PCB layout files are all publicly available. Anyone — individual, company, or educational institution — can study, modify, manufacture, and sell Arduino-compatible boards.</p></div></div><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://docs.arduino.cc/static/25dfccbc3527697bc74127d27acda5c1/e85cb/arduino_board.png" alt="Arduino Board Official Diagram" loading="lazy"></div><figcaption><span class="fig-idx">FIG 02</span><span class="fig-cap">Official Arduino board diagram showing the major components and their locations — the microcontroller, USB port, power connector, digital and analog pins, and supporting circuitry.</span></figcaption></figure></div><h4>Arduino Board Family</h4><p>Arduino offers a range of boards designed for different use cases. Each board is built around a different microcontroller with varying capabilities:</p><div class="tbl"><table><thead><tr><th>Board</th><th>Microcontroller</th><th>Digital I/O</th><th>Analog In</th><th>Flash</th><th>SRAM</th><th>Clock</th><th>Best For</th></tr></thead><tbody><tr><td><strong>Uno R3</strong></td><td>ATmega328P</td><td>14 (6 PWM)</td><td>6</td><td>32 KB</td><td>2 KB</td><td>16 MHz</td><td>Learning, prototyping, general-purpose</td></tr><tr><td><strong>Nano</strong></td><td>ATmega328P</td><td>14 (6 PWM)</td><td>8</td><td>32 KB</td><td>2 KB</td><td>16 MHz</td><td>Breadboard-friendly, compact projects</td></tr><tr><td><strong>Mega 2560</strong></td><td>ATmega2560</td><td>54 (15 PWM)</td><td>16</td><td>256 KB</td><td>8 KB</td><td>16 MHz</td><td>Complex projects requiring many I/O pins (3D printers, robotics)</td></tr><tr><td><strong>Leonardo</strong></td><td>ATmega32U4</td><td>20 (7 PWM)</td><td>12</td><td>32 KB</td><td>2.5 KB</td><td>16 MHz</td><td>USB HID devices (keyboard/mouse emulation)</td></tr><tr><td><strong>Due</strong></td><td>ATSAM3X8E (ARM Cortex-M3)</td><td>54 (12 PWM)</td><td>12</td><td>512 KB</td><td>96 KB</td><td>84 MHz</td><td>High-performance applications (operates at 3.3V)</td></tr><tr><td><strong>MKR WiFi 1010</strong></td><td>SAMD21 + NINA-W102</td><td>8 (12 PWM)</td><td>7</td><td>256 KB</td><td>32 KB</td><td>48 MHz</td><td>IoT projects with built-in Wi-Fi and Bluetooth</td></tr><tr><td><strong>Uno R4 WiFi</strong></td><td>Renesas RA4M1 + ESP32-S3</td><td>14 (6 PWM)</td><td>6</td><td>256 KB</td><td>32 KB</td><td>48 MHz</td><td>Latest generation Uno with built-in Wi-Fi, BLE, and LED matrix</td></tr></tbody></table></div><div class="box note"><div class="box-l">Why the Uno is the Standard</div><div class="box-b"><p>Throughout this module and in most Arduino courses, the <strong>Arduino Uno</strong> (based on the ATmega328P) is used as the reference board. Its balanced feature set, widespread availability, abundant documentation, and compatibility with virtually every shield and library make it the de facto standard for learning and prototyping.</p></div></div><h3 class="numbered"><span class="hn">4.2</span><span class="ht">Arduino Board Layout and Architecture</span></h3><h4>Physical Components of the Arduino Uno</h4><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://www.elprocus.com/wp-content/uploads/2013/08/2.jpg" alt="Arduino Uno component layout" loading="lazy"></div><figcaption><span class="fig-idx">FIG 03</span><span class="fig-cap">Arduino Uno component layout — identifying the major hardware components on the board including the microcontroller, USB connector, power jack, voltage regulators, crystal oscillator, and pin headers.</span></figcaption></figure></div><p>The Arduino Uno board contains the following major hardware components:</p><div class="tbl"><table><thead><tr><th>Component</th><th>Description</th><th>Details</th></tr></thead><tbody><tr><td><strong>ATmega328P Microcontroller</strong></td><td>The main processor — the "brain" of the board</td><td>8-bit AVR RISC architecture. 32 KB Flash, 2 KB SRAM, 1 KB EEPROM. 23 general-purpose I/O pins. Runs at 16 MHz.</td></tr><tr><td><strong>ATmega16U2</strong></td><td>USB-to-serial converter IC</td><td>Converts USB signals from the computer into serial TTL signals (TX/RX) that the ATmega328P can understand. Replaces the older FTDI chip used in earlier boards.</td></tr><tr><td><strong>USB Type-B Connector</strong></td><td>Connection port for programming and serial communication</td><td>Connects the board to a computer. Also provides 5V power at up to 500 mA from the USB bus.</td></tr><tr><td><strong>DC Barrel Jack</strong></td><td>External power input</td><td>Accepts 7-12V DC (recommended). Connected through a polarity protection diode and voltage regulator.</td></tr><tr><td><strong>Voltage Regulator (AMS1117 / NCP1117)</strong></td><td>Converts input voltage to stable 5V</td><td>Provides regulated 5V to the microcontroller and 3.3V through a secondary regulator. Protects against input voltage fluctuations.</td></tr><tr><td><strong>Crystal Oscillator (16 MHz)</strong></td><td>Clock source for the microcontroller</td><td>Provides a precise 16 MHz clock signal. Each clock cycle is 62.5 nanoseconds. All instruction execution timing is derived from this clock.</td></tr><tr><td><strong>Reset Button</strong></td><td>Manual reset</td><td>Pressing this button pulls the RESET pin of the ATmega328P low, causing the microcontroller to restart execution from the beginning (bootloader, then <code>setup()</code>).</td></tr><tr><td><strong>ICSP Header (2x3 pins)</strong></td><td>In-Circuit Serial Programming</td><td>Allows direct programming of the microcontroller using an external ISP programmer, bypassing the bootloader. Used for burning bootloaders and advanced programming.</td></tr><tr><td><strong>Power LED (ON)</strong></td><td>Indicates power status</td><td>A green LED that lights up when the board is receiving power. If this LED does not illuminate, the board is not powered.</td></tr><tr><td><strong>Built-in LED (Pin 13 / L)</strong></td><td>Programmable on-board LED</td><td>Connected to digital pin 13 through a 1 K-ohm resistor. Used for basic testing and the classic "Blink" sketch.</td></tr><tr><td><strong>TX/RX LEDs</strong></td><td>Serial communication indicators</td><td>Flash during data transmission (TX) and reception (RX) between the board and computer via USB serial.</td></tr></tbody></table></div><h4>Pin Diagram</h4><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://www.elprocus.com/wp-content/uploads/2013/08/Arduino-Pin-Diagram.jpg" alt="Arduino Uno Pin Diagram" loading="lazy"></div><figcaption><span class="fig-idx">FIG 04</span><span class="fig-cap">Arduino Uno Pin Diagram — showing the complete mapping of all digital I/O pins, analog input pins, power pins, and special-function pins with their alternate functions.</span></figcaption></figure></div><h4>Pin Categories (Detailed)</h4><h5><span class="hn">1</span>Digital I/O Pins (D0 – D13)</h5><p>The Arduino Uno has 14 digital pins, numbered 0 through 13. Each pin can be configured as either an input or an output using the <code>pinMode()</code> function:</p><ul><li>As <strong>OUTPUT</strong>: the pin can source up to 20 mA (absolute max 40 mA) at 5V (HIGH) or 0V (LOW). Used to drive LEDs, relays, transistors.</li><li>As <strong>INPUT</strong>: the pin reads the voltage level — HIGH (above ~3V) or LOW (below ~1.5V). Used to read button presses, switch states, digital sensor outputs.</li><li>As <strong>INPUT_PULLUP</strong>: enables an internal 20K-ohm pull-up resistor, pulling the pin to HIGH by default. When a button connected between the pin and GND is pressed, the pin reads LOW. This eliminates the need for an external pull-up resistor.</li></ul><p><strong>Special digital pins:</strong></p><ul><li><strong>Pins 0 and 1 (RX/TX):</strong> Used for serial communication (UART). These pins are also connected to the ATmega16U2 USB-to-serial chip. Avoid using them for general I/O if serial communication is needed.</li><li><strong>Pins 3, 5, 6, 9, 10, 11 (marked with ~):</strong> PWM-capable pins. Can output analog-like signals using <code>analogWrite()</code>. The PWM frequency is approximately 490 Hz (pins 3, 9, 10, 11) or 980 Hz (pins 5, 6).</li><li><strong>Pins 2 and 3:</strong> External interrupt pins (<code>INT0</code> and <code>INT1</code>). Can trigger interrupt service routines on rising edge, falling edge, or level change.</li><li><strong>Pin 13:</strong> Connected to the built-in LED through a resistor.</li><li><strong>Pins 10, 11, 12, 13 (SS, MOSI, MISO, SCK):</strong> SPI communication interface.</li></ul><h5><span class="hn">2</span>Analog Input Pins (A0 – A5)</h5><p>The Arduino Uno has 6 analog input pins, labeled A0 through A5. These pins are connected to the ATmega328P's built-in 10-bit Analog-to-Digital Converter (ADC):</p><ul><li>The ADC reads the voltage on the pin (0V to 5V) and maps it to an integer value from 0 to 1023 (2<sup>10</sup> = 1024 steps)</li><li>Resolution: 5V / 1024 = approximately 4.88 mV per step</li><li>Read using <code>analogRead(pin)</code>, which returns an integer 0–1023</li><li>Conversion time: approximately 100 microseconds per reading</li><li>Analog pins can also be used as digital I/O pins (addressed as pins 14–19 in code)</li><li><strong>A4 (SDA) and A5 (SCL):</strong> Dedicated I2C communication interface pins</li></ul><h5><span class="hn">3</span>Power Pins</h5><ul><li><strong>VIN:</strong> Input voltage when using an external power source (7-12V recommended). Connected directly to the input of the voltage regulator.</li><li><strong>5V:</strong> Regulated 5V output from the voltage regulator. Can power external components (max ~500 mA from USB, more from barrel jack).</li><li><strong>3.3V:</strong> Regulated 3.3V output (max 50 mA). Used for 3.3V sensors and modules.</li><li><strong>GND:</strong> Ground (0V reference). The board has multiple GND pins — all are interconnected.</li><li><strong>IOREF:</strong> Provides the operating voltage reference for shields to adapt (5V on Uno).</li><li><strong>AREF:</strong> Analog Reference — input for an external reference voltage for the ADC. Used when the default 5V reference is not suitable.</li><li><strong>RESET:</strong> Pulling this pin LOW resets the microcontroller.</li></ul><h4>ATmega328P Internal Architecture</h4><figure class="ascii"><pre style="font-size:8.40pt">+----------------------------------------------------------------+
+|                      ATmega328P (28-pin DIP)                   |
+|                                                                |
+|   +----------+    +----------+    +--------+    +-----------+  |
+|   |  8-bit   |    |  Flash   |    |  SRAM  |    |  EEPROM   |  |
+|   | AVR CPU  |    |  32 KB   |    |  2 KB  |    |   1 KB    |  |
+|   | (RISC)   |    | (Program)|    | (Data) |    |(Persistent)|  |
+|   +----+-----+    +----+-----+    +---+----+    +-----+-----+  |
+|        |               |              |               |        |
+|        +-------+-------+------+-------+-------+-------+        |
+|                |              |               |                |
+|           [8-bit Data Bus]                                     |
+|                |              |               |                |
+|   +------+  +-+----+  +------+----+  +-------+-----+          |
+|   |Timer |  | UART |  |  10-bit   |  |   SPI &amp;     |          |
+|   |0,1,2 |  | (TX/ |  |    ADC    |  |   I2C       |          |
+|   |      |  |  RX) |  | (6 chan.) |  | Interfaces  |          |
+|   +------+  +------+  +----------+  +-------------+           |
+|                                                                |
+|   [23 Programmable I/O Pins]   [Watchdog Timer]   [Interrupts] |
++----------------------------------------------------------------+</pre><figcaption><span class="fig-idx">DIAGRAM</span><span class="fig-cap">Block diagram of the ATmega328P microcontroller showing the CPU, memory subsystem, and peripheral modules connected via the 8-bit data bus</span></figcaption></figure><p>The ATmega328P uses a <strong>Harvard architecture</strong>, which means it has separate memory buses for program memory (Flash) and data memory (SRAM). This allows the CPU to fetch the next instruction from Flash while simultaneously reading or writing data in SRAM, improving execution speed. Most instructions execute in a single clock cycle (62.5 ns at 16 MHz), giving the processor an effective throughput of up to 16 MIPS (Million Instructions Per Second).</p><h3 class="numbered"><span class="hn">4.3</span><span class="ht">Arduino Basics</span></h3><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://assets.skyfilabs.com/images/blog/understanding_arduino_architecture.webp" alt="Understanding Arduino Architecture" loading="lazy"></div><figcaption><span class="fig-idx">FIG 05</span><span class="fig-cap">Understanding Arduino Architecture — a visual overview of how the microcontroller, I/O pins, power system, and communication interfaces work together as an integrated platform.</span></figcaption></figure></div><h4>Signals in Arduino — Digital vs. Analog</h4><h5>Digital Signals</h5><p>A digital signal has only two possible states: <strong>HIGH</strong> (5V, logical 1) or <strong>LOW</strong> (0V, logical 0). Digital signals are used for binary communication — on/off, true/false, pressed/not-pressed. Arduino digital pins can both read and generate digital signals.</p><p>Reading: <code>digitalRead(pin)</code> returns <code>HIGH</code> or <code>LOW</code>. Writing: <code>digitalWrite(pin, HIGH)</code> or <code>digitalWrite(pin, LOW)</code>.</p><h5>Analog Signals</h5><p>An analog signal varies continuously over a range of voltages (0V to 5V on Arduino). Real-world physical quantities — temperature, light intensity, pressure, distance — are inherently analog. The Arduino reads analog signals using its 10-bit ADC, which converts the continuous voltage into a discrete integer between 0 and 1023.</p><p>Reading: <code>int val = analogRead(A0);</code> returns 0–1023. To convert to voltage: <code>float voltage = val * (5.0 / 1023.0);</code></p><h5>PWM (Pulse Width Modulation) — "Analog" Output</h5><p>The Arduino Uno cannot produce true analog voltages on its output pins. Instead, it uses PWM to simulate an analog output. PWM rapidly switches a digital pin between HIGH and LOW at a fixed frequency (~490 Hz or ~980 Hz). The ratio of time spent HIGH versus LOW is called the <strong>duty cycle</strong>:</p><ul><li><code>analogWrite(pin, 0)</code> = 0% duty cycle = always LOW = 0V average</li><li><code>analogWrite(pin, 127)</code> = ~50% duty cycle = 2.5V average</li><li><code>analogWrite(pin, 255)</code> = 100% duty cycle = always HIGH = 5V average</li></ul><p>PWM is used to control LED brightness, motor speed, and servo position — all situations where a variable "strength" of output is needed from a digital-only pin.</p><h4>Memory Types in the ATmega328P</h4><div class="tbl"><table><thead><tr><th>Memory</th><th>Size</th><th>Type</th><th>Purpose</th><th>Survives Power Off?</th></tr></thead><tbody><tr><td><strong>Flash</strong></td><td>32 KB</td><td>Non-volatile</td><td>Stores the compiled program (sketch). Also stores the bootloader (~0.5 KB). Can be read at full speed but written only through the bootloader or ISP programmer. Rated for ~10,000 write/erase cycles.</td><td>Yes</td></tr><tr><td><strong>SRAM</strong></td><td>2 KB</td><td>Volatile</td><td>Stores runtime data: local variables, global variables, the call stack, and dynamically allocated memory (heap). Content is lost when power is removed.</td><td>No</td></tr><tr><td><strong>EEPROM</strong></td><td>1 KB</td><td>Non-volatile</td><td>User-accessible persistent storage for small amounts of data (configuration settings, calibration values). Read/write via the EEPROM library. Rated for ~100,000 write/erase cycles.</td><td>Yes</td></tr></tbody></table></div><h4>Communication Protocols Supported</h4><div class="tbl"><table><thead><tr><th>Protocol</th><th>Pins Used</th><th>Description</th><th>Arduino Library</th></tr></thead><tbody><tr><td><strong>UART (Serial)</strong></td><td>D0 (RX), D1 (TX)</td><td>Asynchronous, point-to-point, full-duplex serial communication. Used for computer-Arduino communication (via USB) and for communicating with GPS modules, Bluetooth modules, etc.</td><td><code>Serial</code> (built-in)</td></tr><tr><td><strong>SPI</strong></td><td>D10 (SS), D11 (MOSI), D12 (MISO), D13 (SCK)</td><td>Synchronous, full-duplex, master-slave protocol. High speed (up to 8 MHz on Uno). Used for SD cards, displays, and high-speed sensors.</td><td><code>SPI</code> library</td></tr><tr><td><strong>I2C (TWI)</strong></td><td>A4 (SDA), A5 (SCL)</td><td>Synchronous, half-duplex, multi-master/multi-slave protocol using only 2 wires. Slower than SPI but supports up to 128 devices on the same bus. Used for sensors, OLED displays, RTCs.</td><td><code>Wire</code> library</td></tr></tbody></table></div><h4>Power Supply Options</h4><p>The Arduino Uno can be powered in three ways:</p><ol><li><strong>USB Cable:</strong> Provides regulated 5V at up to 500 mA from the computer or a USB power adapter. Sufficient for the board and low-power peripherals. This is the most common method during development.</li><li><strong>DC Barrel Jack:</strong> Accepts 7-12V DC from a wall adapter or battery pack. The on-board voltage regulator converts this to stable 5V. Recommended for standalone operation and projects requiring more current than USB can provide.</li><li><strong>VIN Pin:</strong> Same as the barrel jack input, but accessed through the pin header. Useful for powering the board from a battery holder or another circuit board. Accepts 7-12V.</li></ol><div class="box warn"><div class="box-l">Voltage Warning</div><div class="box-b"><p>Never apply more than 5V to any I/O pin — it can permanently damage the ATmega328P. When interfacing with 3.3V devices (like many modern sensors), use a level shifter or voltage divider to avoid sending 5V signals to 3.3V inputs. Similarly, never exceed 20V on the barrel jack input, as the voltage regulator will overheat and may be destroyed.</p></div></div><h3 class="numbered"><span class="hn">4.4</span><span class="ht">Reading from Sensors</span></h3><h4>What is a Sensor?</h4><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p>A <strong>sensor</strong> is a device that detects and measures a physical quantity (temperature, light, pressure, motion, distance, humidity, gas concentration, etc.) and converts it into an electrical signal that can be read by the Arduino. The electrical signal may be analog (a continuously varying voltage) or digital (a discrete HIGH/LOW value, or a sequence of data bits using a communication protocol like I2C or SPI).</p></div></div><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5DUUqQysk9U7w2bNbZbuBSqOSAPONMtCGxCqFLYyZoA0pQTOgGnCFVXwb&amp;s=10" alt="Various Arduino sensors" loading="lazy"></div><figcaption><span class="fig-idx">FIG 06</span><span class="fig-cap">Common sensors used with Arduino — including temperature, light, sound, motion, and distance sensors that convert physical quantities into electrical signals the Arduino can process.</span></figcaption></figure></div><h4>Categories of Sensors</h4><div class="tbl"><table><thead><tr><th>Sensor Type</th><th>Physical Quantity</th><th>Output Type</th><th>Common Examples</th><th>Arduino Read Method</th></tr></thead><tbody><tr><td><strong>Temperature</strong></td><td>Heat / cold</td><td>Analog voltage or digital (I2C/1-Wire)</td><td>LM35 (analog), TMP36 (analog), DHT11 (digital), DS18B20 (1-Wire)</td><td><code>analogRead()</code> for analog; library for digital</td></tr><tr><td><strong>Light</strong></td><td>Luminous intensity</td><td>Analog (resistance change)</td><td>LDR (Light Dependent Resistor), BH1750 (I2C digital lux sensor)</td><td><code>analogRead()</code> via voltage divider</td></tr><tr><td><strong>Distance / Proximity</strong></td><td>Physical distance</td><td>Digital pulse width / analog voltage</td><td>HC-SR04 (ultrasonic), IR proximity sensor, VL53L0X (ToF, I2C)</td><td><code>pulseIn()</code> for ultrasonic; <code>analogRead()</code> for IR</td></tr><tr><td><strong>Motion / Tilt</strong></td><td>Movement / orientation</td><td>Digital trigger / analog / I2C</td><td>PIR sensor (digital), MPU6050 (accelerometer + gyroscope, I2C), tilt switch</td><td><code>digitalRead()</code> for PIR; Wire library for IMU</td></tr><tr><td><strong>Humidity</strong></td><td>Moisture in air</td><td>Digital (proprietary protocol)</td><td>DHT11 (temp + humidity), DHT22 (higher accuracy)</td><td>DHT library</td></tr><tr><td><strong>Pressure / Force</strong></td><td>Mechanical force</td><td>Analog (resistance change)</td><td>FSR (Force Sensitive Resistor), BMP280 (barometric, I2C)</td><td><code>analogRead()</code> for FSR; library for BMP280</td></tr><tr><td><strong>Flex / Bend</strong></td><td>Bending angle</td><td>Analog (resistance change)</td><td>Flex sensor (variable resistor that changes with bend angle)</td><td><code>analogRead()</code> via voltage divider</td></tr><tr><td><strong>Gas / Air Quality</strong></td><td>Gas concentration</td><td>Analog voltage</td><td>MQ-2 (smoke/methane), MQ-135 (air quality), MQ-7 (CO)</td><td><code>analogRead()</code></td></tr><tr><td><strong>Sound</strong></td><td>Sound pressure level</td><td>Analog or digital threshold</td><td>KY-038 (sound sensor module), electret microphone with amplifier</td><td><code>analogRead()</code> or <code>digitalRead()</code></td></tr></tbody></table></div><h4>How Analog Sensors Work with Arduino</h4><p>Most basic sensors produce an analog voltage output that varies proportionally to the physical quantity being measured. The Arduino's 10-bit ADC converts this voltage into a number between 0 and 1023. The general process is:</p><ol><li>The sensor converts a physical quantity to a variable resistance (e.g., an LDR's resistance decreases as light increases) or a variable voltage (e.g., TMP36 outputs a voltage proportional to temperature).</li><li>If the sensor is a variable resistor (LDR, thermistor, FSR, flex sensor), it is connected in a <strong>voltage divider circuit</strong> with a fixed resistor. The junction between the sensor and the fixed resistor is connected to an Arduino analog input pin. The voltage at this junction varies as the sensor's resistance changes.</li><li>The Arduino's ADC reads the voltage and returns a value 0–1023.</li><li>The code maps the ADC value to the desired physical unit using a formula specific to the sensor.</li></ol><h5>Example: Reading a Temperature Sensor (LM35)</h5><figure class="code"><figcaption class="code-lang">Arduino</figcaption><pre><code>// LM35 outputs 10 mV per degree Celsius
+// Connect: LM35 Vcc to 5V, GND to GND, OUT to A0
+
+int sensorPin = A0;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  int sensorValue = analogRead(sensorPin);  // Read ADC value (0-1023)
+
+  // Convert ADC value to voltage
+  float voltage = sensorValue * (5.0 / 1023.0);
+
+  // Convert voltage to temperature (LM35: 10mV per degree C)
+  float temperatureC = voltage / 0.01;  // or voltage * 100
+
+  Serial.print("Temperature: ");
+  Serial.print(temperatureC);
+  Serial.println(" C");
+
+  delay(1000);  // Read once per second
+}</code></pre></figure><h5>Example: Reading a Flex Sensor</h5><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://www.engineersgarage.com/wp-content/uploads/2019/07/Circuit-Diagram-Arduino-Flex-Sensor-Interfacing.png" alt="Flex sensor circuit with Arduino" loading="lazy"></div><figcaption><span class="fig-idx">FIG 07</span><span class="fig-cap">Circuit diagram for interfacing a flex sensor with Arduino — the flex sensor forms a voltage divider with a fixed resistor, and the junction is connected to an analog input pin. As the sensor bends, its resistance changes, altering the voltage read by the ADC.</span></figcaption></figure></div><figure class="code"><figcaption class="code-lang">Arduino</figcaption><pre><code>// Flex sensor in voltage divider with 10K resistor
+// Connect: 5V -&gt; Flex Sensor -&gt; A0 -&gt; 10K Resistor -&gt; GND
+
+int flexPin = A0;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  int flexValue = analogRead(flexPin);    // Raw ADC value
+  float voltage = flexValue * (5.0 / 1023.0);
+
+  // Map ADC value to approximate bend angle (sensor-specific calibration)
+  // Flat: ~750 ADC; Fully bent: ~400 ADC (example values)
+  int angle = map(flexValue, 750, 400, 0, 90);
+  angle = constrain(angle, 0, 90);  // Clamp to 0-90 range
+
+  Serial.print("ADC: ");
+  Serial.print(flexValue);
+  Serial.print("  Voltage: ");
+  Serial.print(voltage);
+  Serial.print("V  Bend Angle: ~");
+  Serial.print(angle);
+  Serial.println(" degrees");
+
+  delay(500);
+}</code></pre></figure><h4>How Digital Sensors Work with Arduino</h4><p>Digital sensors output data in one of two ways:</p><ul><li><strong>Simple digital output (HIGH/LOW):</strong> Some sensors provide a binary output — the PIR motion sensor outputs HIGH when motion is detected and LOW otherwise. Read using <code>digitalRead()</code>.</li><li><strong>Communication protocol output (I2C, SPI, 1-Wire):</strong> More advanced sensors transmit calibrated, multi-byte digital data over a communication bus. The Arduino communicates with these sensors using the appropriate library (Wire for I2C, SPI for SPI, OneWire for 1-Wire). These sensors typically offer higher accuracy, built-in calibration, and the ability to report multiple measurements (e.g., the BME280 reports temperature, humidity, and barometric pressure over I2C).</li></ul><h5>Example: PIR Motion Sensor (Digital)</h5><figure class="code"><figcaption class="code-lang">Arduino</figcaption><pre><code>int pirPin = 2;     // PIR sensor output connected to pin 2
+int ledPin = 13;    // Built-in LED
+
+void setup() {
+  pinMode(pirPin, INPUT);
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+  delay(2000);  // Allow PIR sensor to calibrate (warm-up period)
+}
+
+void loop() {
+  int motion = digitalRead(pirPin);
+
+  if (motion == HIGH) {
+    digitalWrite(ledPin, HIGH);
+    Serial.println("Motion detected!");
+  } else {
+    digitalWrite(ledPin, LOW);
+    Serial.println("No motion.");
+  }
+
+  delay(200);
+}</code></pre></figure><h4>The Voltage Divider — Essential Circuit for Analog Sensors</h4><p>A voltage divider is the most fundamental circuit in sensor interfacing. It consists of two resistors (R1 and R2) connected in series between VCC and GND. The voltage at the junction between R1 and R2 is:</p><figure class="ascii"><pre style="font-size:8.40pt">V_out = V_in x (R2 / (R1 + R2))
+
+       5V (VCC)
+        |
+       [R1]   &lt;-- Fixed resistor or sensor
+        |
+        +------ V_out (to Arduino analog pin)
+        |
+       [R2]   &lt;-- Sensor or fixed resistor
+        |
+       GND</pre><figcaption><span class="fig-idx">DIAGRAM</span><span class="fig-cap">The voltage divider circuit: V_out varies as R1 or R2 changes, allowing variable-resistance sensors to produce a measurable voltage</span></figcaption></figure><p>When the sensor (e.g., LDR, thermistor, FSR, flex sensor) is placed as R1 or R2 in the divider, changes in the physical quantity it measures change the sensor's resistance, which in turn changes V_out. The Arduino reads this varying voltage using <code>analogRead()</code> and converts it into a meaningful measurement through calibration formulas or lookup tables specific to the sensor being used.</p><h4>Sensor Interfacing Best Practices</h4><ul><li><strong>Decoupling capacitor:</strong> Place a 0.1 uF ceramic capacitor between VCC and GND near the sensor to filter high-frequency noise from the power supply.</li><li><strong>Averaging multiple readings:</strong> Take 10-20 readings and average them to reduce noise in analog sensor values. This is especially important for sensors like LDRs and thermistors that are susceptible to electrical noise.</li><li><strong>Debouncing digital inputs:</strong> Mechanical switches and buttons produce multiple rapid transitions (bouncing) when pressed. Use a small delay (20-50 ms) after detecting a state change, or use hardware debouncing with an RC filter.</li><li><strong>Warm-up time:</strong> Gas sensors (MQ series) require a preheat period of 20-60 seconds. PIR sensors need 10-60 seconds to calibrate to the ambient infrared background.</li><li><strong>Voltage level compatibility:</strong> When using 3.3V sensors with the 5V Arduino Uno, use a level shifter on communication lines. Sending a 5V signal into a 3.3V sensor input can damage the sensor.</li><li><strong>Use appropriate pull-up/pull-down resistors:</strong> For I2C (Wire library), the Arduino has built-in pull-ups, but external 4.7K-ohm pull-ups on SDA and SCL are recommended for reliable communication, especially with long wires or multiple devices on the bus.</li><li><strong>Calibration:</strong> Raw ADC values are rarely useful directly. Map them to physical units (degrees Celsius, lux, cm distance) using the sensor's datasheet transfer function or by performing a two-point calibration against known reference values.</li></ul><div class="box note"><div class="box-l">IoT Integration</div><div class="box-b"><p>In a complete IoT deployment, the Arduino reads sensor data, performs local processing (filtering, thresholding, averaging), and transmits the processed data to a gateway or cloud platform via a communication module (Wi-Fi, Bluetooth, LoRa, or wired serial). The Arduino thus acts as the "hands and eyes" of the IoT system — the Perception Layer component that physically interfaces with the real world. The architecture layers, networking protocols, and data management strategies covered in Module 2 come into play once the data leaves the Arduino and enters the wider IoT network.</p></div></div></div></section></main>
+</div>
+
+<!-- vs-foot -->
+<footer class="vs-foot"><div class="in"><div class="c1"><a class="wm" href="../../"><img src="../../assets/img/wordmark-ikb.svg" alt="Vaultscapes"></a><p>An organised collection of academic resources: semester notes, PYQs and interactive labs, built by students for students.</p></div><div class="c2"><span class="lbl">Explore</span><a href="https://mantavyam.gitbook.io/vaultscapes">Vault ↗</a><a href="https://vaultscapes.in/">Website ↗</a><a href="https://github.com/mantavyam/vaultscapesDB">GitHub ↗</a></div><div class="c3"><span class="lbl">Get the app</span><a class="gp" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" width="162" height="48"></a><a class="vs-btn" href="https://mantavyam.gitbook.io/vaultscapes">Open the Vault</a></div></div><div class="base"><span>Vaultscapes</span><span>B.Tech CSE + IT</span></div></footer>
+<!-- /vs-foot -->
+</body></html>

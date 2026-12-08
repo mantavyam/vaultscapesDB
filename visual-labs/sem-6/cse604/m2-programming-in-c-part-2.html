@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CSE604 M2 · Programming in C, Part 2</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Problem Solving Techniques (CSE604) Module 2: Programming in C, Part 2. Semester 6 notes from Vaultscapes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+<style>/* Swiss Internationalism · Klein Blue · adapted from guizang-ppt-skill template-swiss for A4 print */
+:root{
+  --paper:#fafaf8; --paper-rgb:250,250,248;
+  --ink:#0a0a0a; --ink-rgb:10,10,10;
+  --grey-1:#f0f0ee; --grey-2:#d4d4d2; --grey-3:#737373;
+  --accent:#002FA7; --accent-rgb:0,47,167; --accent-on:#ffffff;
+  --text-primary:#0a0a0a; --text-secondary:#525252; --text-helper:#737373;
+  --border-subtle:#e0e0e0; --border-strong:#a3a3a3;
+  --card:#f5f5f4;
+  --sans:"Inter","Helvetica Neue","Helvetica","Arial",system-ui,sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono","SF Mono","Consolas",ui-monospace,monospace;
+  --col:192mm;
+}
+@page{ size:A4; margin:4mm 9mm 9mm 9mm; }
+@page cover{ margin:0; }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:9.6pt; line-height:1.56; font-weight:400;
+  font-feature-settings:"ss01","cv11"; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+strong{font-weight:600}
+em{font-style:italic}
+
+/* ---------- screen preview: A4 sheets ---------- */
+@media print{ :root{--paper:#ffffff} }
+@media screen{
+  body{background:#d4d4d2;padding:10mm 0}
+  .cover,.contents,.sec{width:210mm;margin:0 auto 8mm;background:var(--paper)}
+  .contents,.sec{padding:9mm}
+  .cover{height:297mm}
+}
+
+/* ---------- shared Swiss tokens ---------- */
+.t-cat{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text-helper);line-height:1.3}
+.t-cat.accent{color:var(--accent)}
+.t-meta{font-family:var(--mono);font-size:7.5pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper)}
+.chrome-min{display:flex;justify-content:space-between;gap:6mm;font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper);padding-bottom:3mm;border-bottom:1px solid var(--border-subtle)}
+.card-fill{background:var(--card)}
+.on-accent{color:rgba(255,255,255,.72)!important;border-color:rgba(255,255,255,.22)!important}
+
+/* ---------- S01 cover · IKB full bleed + ASCII field ---------- */
+.cover{page:cover;position:relative;width:210mm;height:296.8mm;background:var(--accent);color:#fff;overflow:hidden}
+.cover canvas.ascii-bg{position:absolute;inset:0;width:100%;height:100%}
+.cover-in{position:relative;z-index:1;height:100%;padding:14mm 12mm 12mm;display:grid;grid-template-rows:auto 1fr auto;gap:10mm}
+.cover-mid{align-self:center;display:flex;flex-direction:column;gap:6mm}
+.cover-title{font-weight:200;font-size:56pt;line-height:.96;letter-spacing:-.035em;color:#fff}
+.cover-title .it{font-style:italic;font-weight:300}
+.cover-foot{display:grid;gap:7mm;border-top:1px solid rgba(255,255,255,.22);padding-top:6mm}
+.cover-kpis{display:grid;grid-template-columns:repeat(3,1fr)}
+.cover-kpis>div{padding:0 6mm;border-left:1px solid rgba(255,255,255,.22)}
+.cover-kpis>div:first-child{padding-left:0;border-left:0}
+.cover-kpis .k{font-weight:200;font-size:34pt;line-height:1;letter-spacing:-.04em;font-feature-settings:"tnum"}
+.cover-kpis .l{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:2mm}
+
+/* ---------- contents · S01 index rows ---------- */
+.contents{margin-bottom:9mm}
+.contents .chrome-min{margin-bottom:9mm}
+.contents-title{font-weight:200;font-size:36pt;line-height:1;letter-spacing:-.035em;margin:2mm 0 7mm}
+.idx{border-top:1px solid var(--ink)}
+.idx-row{display:grid;grid-template-columns:18mm 1fr;gap:4mm;padding:1.9mm 0 2mm;border-bottom:1px solid var(--border-subtle);break-inside:avoid}
+.idx-n{font-weight:200;font-size:19pt;line-height:1;letter-spacing:-.03em;color:var(--accent);font-feature-settings:"tnum"}
+.idx-t{font-weight:400;font-size:11pt;line-height:1.25;letter-spacing:-.01em}
+.idx-s{font-size:7.2pt;line-height:1.45;color:var(--text-secondary);margin-top:1mm}
+.idx-s .sep{color:var(--grey-2);margin:0 1.6mm}
+
+/* ---------- section opener · S03 split adapted ---------- */
+.sec{break-before:auto;margin-top:6mm}
+.contents + main > .sec:first-child,main > .sec:first-child{margin-top:0}
+.open-keep{break-inside:avoid}
+.open-keep > :not(.sec-open){margin-bottom:3.2mm}
+.sec-open{margin-bottom:4mm}
+.sec-open .chrome-min{margin-bottom:3.5mm}
+.open-grid{display:block}
+.open-l{display:grid;grid-template-columns:auto 1fr;gap:5mm;align-items:baseline;margin-bottom:3mm}
+.sec-num{font-weight:200;font-size:34pt;line-height:.9;letter-spacing:-.05em;color:var(--accent);font-feature-settings:"tnum"}
+.sec-title{font-weight:200;font-size:22pt;line-height:1.04;letter-spacing:-.03em}
+.open-r{list-style:none;padding:2.4mm 3.5mm;columns:3;column-gap:6mm}
+.open-r li{display:grid;grid-template-columns:9mm 1fr;font-size:7.2pt;line-height:1.3;font-weight:500;break-inside:avoid;margin-bottom:.8mm}
+.open-r .hn{font-family:var(--mono);font-size:7pt;color:var(--accent);font-weight:600;padding-top:.3mm}
+.open-grid:has(> :only-child){grid-template-columns:1fr}
+
+/* ---------- body typography ---------- */
+.sec-body > *{margin-bottom:3.2mm}
+p{orphans:3;widows:3}
+h3{font-weight:300;font-size:15pt;line-height:1.2;letter-spacing:-.015em;margin:7mm 0 3mm;padding-top:3mm;border-top:1px solid var(--ink)}
+h3 .hn{display:block;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;color:var(--accent);margin-bottom:1.6mm}
+h4{font-weight:600;font-size:10.6pt;line-height:1.3;letter-spacing:-.005em;margin:5mm 0 2mm}
+h4 .hn{font-family:var(--mono);font-size:7.5pt;font-weight:600;color:var(--accent);margin-right:2.4mm;letter-spacing:.08em}
+h5{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary);margin:4mm 0 1.6mm}
+h5 .hn{color:var(--accent);margin-right:2mm}
+.keep{break-inside:avoid}
+.keep > h3,.keep > h4,.keep > h5{margin-top:0}
+.keep{margin-top:6mm}
+.keep:has(> h4),.keep:has(> h5){margin-top:4mm}
+.keep > *:last-child{margin-bottom:0}
+.keep > * + *{margin-top:0}
+h3 + *, h4 + *, h5 + *{margin-top:0}
+
+ul,ol{padding-left:0;list-style:none}
+.sec-body li{position:relative;padding-left:5mm;margin-bottom:1mm}
+.sec-body ul > li::before{content:"";position:absolute;left:.4mm;top:.62em;width:4.4pt;height:4.4pt;background:var(--ink)}
+.sec-body ul ul > li::before{background:var(--grey-2)}
+.sec-body ol{counter-reset:li}
+.sec-body ol > li{counter-increment:li;padding-left:7mm}
+.sec-body ol > li::before{content:counter(li,decimal-leading-zero);position:absolute;left:0;top:.18em;font-family:var(--mono);font-size:7pt;font-weight:600;color:var(--accent)}
+li > ul,li > ol{margin-top:1mm}
+li p{margin:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--grey-1);padding:.2mm 1mm}
+hr{border:0;border-top:1px solid var(--border-subtle);margin:6mm 0}
+
+/* ---------- tables ---------- */
+.tbl{margin:3mm 0 4.5mm}
+table{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.42}
+thead{display:table-header-group}
+th{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--text-secondary);padding:1.6mm 2.4mm 1.6mm 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:1.7mm 2.4mm 1.7mm 0;border-bottom:1px solid var(--border-subtle);vertical-align:top}
+tr{break-inside:avoid}
+td:first-child{font-weight:500}
+td strong{font-weight:600}
+
+/* ---------- blockquotes ---------- */
+blockquote.pyq{border-left:2pt solid var(--accent);padding:1.2mm 0 1.2mm 4mm;margin:1.6mm 0 2.4mm}
+.pyq-meta{display:block;margin:0 0 .6mm}
+.pyq-meta .pyq-tag{display:inline-block;margin-right:2.6mm}
+
+.pyq-meta + ul{margin-bottom:2.2mm}
+blockquote.pyq > :last-child{margin-bottom:0}
+.pyq-tag{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:#fff;background:var(--accent);padding:.5mm 1.6mm}
+.pyq-src{font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+blockquote.pyq li{padding-left:0;font-size:9.2pt;font-weight:500;margin:0}
+blockquote.pyq li::before{display:none}
+blockquote.note{background:var(--card);padding:3.4mm 4mm;margin:3mm 0 4mm;box-decoration-break:clone}
+blockquote.note > :last-child{margin-bottom:0}
+
+/* ---------- figures ---------- */
+figure{margin:4mm 0 5mm}
+figure.img,figure.mermaid,.fig-unit{break-inside:avoid}
+.fig-unit{position:relative;margin:4mm 0 5mm}
+.fig-unit > *{margin-bottom:2.6mm}
+.fig-unit > figure{margin:2mm 0 3mm}
+.fig-unit > :last-child{margin-bottom:0}
+figure.ascii,figure.code{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+figure.img{display:table;margin-left:auto;margin-right:auto;min-width:96mm;max-width:100%}
+figure.img .frame{background:var(--paper);border-top:2pt solid var(--accent);padding-top:3mm;text-align:center}
+figure.img img{display:block;margin:0 auto;max-width:100%;max-height:92mm;width:auto;height:auto;object-fit:contain}
+figcaption{display:grid;grid-template-columns:auto 1fr;gap:3mm;align-items:baseline;margin-top:2mm;padding-top:1.6mm;border-top:1px solid var(--border-subtle)}
+.fig-idx{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:var(--accent)}
+.fig-cap{font-size:7.8pt;line-height:1.45;color:var(--text-secondary)}
+.fig-cap a{color:var(--text-secondary);text-decoration:underline;text-decoration-color:var(--grey-2)}
+figure.mermaid{background:var(--card);padding:5mm 5mm 3mm}
+figure.mermaid svg{display:block;max-width:100%;margin:0 auto}
+figure.mermaid figcaption{margin-top:4mm;border-top-color:var(--grey-2)}
+figure.ascii{background:var(--card);padding:4mm 4.5mm}
+figure.ascii pre{font-family:var(--mono);line-height:1.38;white-space:pre;overflow:visible;color:var(--ink);font-variant-ligatures:none}
+figure.code{border-top:1px solid var(--ink);background:var(--card)}
+.code-lang{display:block;border:0;margin:0;padding:1.6mm 4mm 0;font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+figure.code pre{font-family:var(--mono);font-size:7.8pt;line-height:1.5;padding:2mm 4mm 3.4mm;white-space:pre-wrap;font-variant-ligatures:none}
+
+/* ---------- math ---------- */
+.katex{font-size:1.08em}
+.math-block{margin:3mm 0 4mm;padding:2.6mm 0 2.6mm 4mm;border-left:1px solid var(--grey-2);overflow:hidden}
+.math-block .katex-display{margin:0;text-align:left}
+.math-block .katex-display > .katex{text-align:left}
+
+/* ---------- sources ---------- */
+.sec.sources .sec-body{columns:2;column-gap:8mm}
+.sec.sources li{font-size:7.4pt;line-height:1.45;break-inside:avoid;color:var(--text-secondary)}
+.src-head{margin-bottom:7mm;padding-bottom:3mm;border-bottom:1px solid var(--ink)}
+.src-title{font-weight:200;font-size:28pt;letter-spacing:-.03em;line-height:1.1}
+.sec.sources a{overflow-wrap:break-word}
+
+/* ---------- optimiser markers (invisible, extractable) ---------- */
+figure.img,figure.mermaid,.open-keep,.fig-unit,.keep,.sec-body h3,.sec-body h4,.sec-body h5{position:relative}
+.brk{break-before:page}
+.mk{position:absolute;left:0;top:0;font-size:1pt;line-height:1;color:#ffffff;opacity:.01;pointer-events:none;user-select:none}
+
+/* ---------- contents · indented outline ---------- */
+.contents-title{margin-bottom:5mm}
+.outline{border-top:1px solid var(--ink);padding-top:3mm;columns:2;column-gap:9mm;column-rule:1px solid var(--border-subtle)}
+.outline ul{list-style:none;padding:0;margin:0}
+.outline li{margin:0;padding:0}
+.outline > ul > li.o1{break-inside:avoid;padding:2mm 0 2.4mm 9mm;position:relative;border-bottom:1px solid var(--border-subtle);font-size:11pt;font-weight:500;line-height:1.3;letter-spacing:-.005em}
+.outline .on{position:absolute;left:0;top:2.2mm;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.08em;color:var(--accent)}
+.outline li li{font-size:8.8pt;font-weight:400;color:var(--text-primary);padding-left:4mm;position:relative;line-height:1.4;margin-top:.5mm}
+.outline li li::before{content:"";position:absolute;left:.2mm;top:.55em;width:3pt;height:3pt;background:var(--ink)}
+.outline > ul > li > ul{margin-top:1.2mm}
+.outline li li li{font-size:8pt;color:var(--text-secondary)}
+.outline li li li::before{background:var(--grey-2)}
+.outline li li li li{font-size:7.6pt}
+
+/* ---------- headings reserve room for ~3 lines (Firefox ignores break-after:avoid) ---------- */
+.sec-body h3{break-inside:avoid;padding-bottom:12mm!important;margin-bottom:-9mm!important}
+.sec-body h4{break-inside:avoid;padding-bottom:10mm!important;margin-bottom:-8mm!important}
+.sec-body h5{break-inside:avoid;padding-bottom:9mm!important;margin-bottom:-7.4mm!important}
+.sec-body .keep > h3,.sec-body .keep > h4,.sec-body .keep > h5{padding-bottom:0!important;margin-bottom:3mm!important}
+
+/* ---------- rows of narrow images ---------- */
+.fig-row{display:flex;justify-content:center;align-items:flex-start;gap:6mm;margin:4mm 0 5mm;break-inside:avoid;position:relative}
+.fig-row > .fig-unit{margin:0;flex:0 1 auto}
+.fig-row figure.img{min-width:0;margin:0}
+.fig-row figure.img figcaption{max-width:90mm}
+
+/* ---------- Vaultscapes branding ---------- */
+.flow{padding-top:10mm;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.brand-hdr{position:fixed;top:1mm;right:0;z-index:5;display:flex;align-items:center;gap:3.2mm;font-family:var(--mono);font-size:6.6pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.brand-hdr a{color:var(--text-helper);text-decoration:none}
+.brand-hdr .mk-logo img{display:block;height:6.2mm;width:auto}
+.brand-wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:132mm;opacity:.045;z-index:1;pointer-events:none}
+.cover{z-index:10}
+.cover-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:4mm;border-bottom:1px solid rgba(255,255,255,.22)}
+.cover-wm img{display:block;height:8.5mm;width:auto}
+.cover-code{font-weight:200;font-size:72pt;line-height:.9;letter-spacing:-.045em;color:#fff;font-feature-settings:"tnum"}
+.cover-subject{font-weight:300;font-size:26pt;line-height:1.1;letter-spacing:-.02em;color:#fff;margin-top:4mm}
+.cover-module{font-weight:300;font-style:italic;font-size:19pt;line-height:1.2;letter-spacing:-.01em;color:rgba(255,255,255,.88);margin-top:5mm;max-width:150mm}
+.cover-module .cm-no{display:block;font-style:normal;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:2mm}
+.cover-pitch p{font-size:9.6pt;line-height:1.55;color:rgba(255,255,255,.88);max-width:150mm;font-weight:300}
+.cover-cta{display:flex;align-items:center;gap:6mm;margin-top:4mm}
+.cover-cta .btn{display:inline-block;background:#fff;color:var(--accent);font-family:var(--mono);font-size:8pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:2.6mm 5mm;text-decoration:none}
+.cover-cta .demo{color:#fff;font-size:9.6pt;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(255,255,255,.5)}
+.cover-links{display:flex;gap:6mm}
+.cover-links a{color:rgba(255,255,255,.72);text-decoration:none}
+.cover-foot{gap:6mm}
+@media screen{ .brand-hdr{position:absolute} .brand-wm{display:none} .flow{padding-top:0} }
+
+.fig-unit.full figure.img{display:block;min-width:100%}
+.fig-unit.full figure.img img{width:100%}
+
+/* ---------- Sem-6 component set (Swiss IKB: hairlines, single accent, right angles) ---------- */
+.lede{font-weight:300;font-size:12pt;line-height:1.5;letter-spacing:-.005em;color:var(--text-secondary);max-width:165mm;margin-bottom:5mm!important}
+p.ct{font-weight:600;font-size:10pt;line-height:1.3;margin:3mm 0 1.4mm}
+.box{margin:3mm 0 4.5mm;padding:3.2mm 4mm}
+.box-l{font-family:var(--mono);font-size:7pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);line-height:1.35;margin-bottom:1.6mm}
+.box-b > *{margin-bottom:2mm}
+.box-b > :last-child{margin-bottom:0}
+.box-b .tbl{margin:2mm 0}
+.box.note{background:var(--card)}
+.box.def{border-top:2pt solid var(--accent);border-bottom:1px solid var(--border-subtle);padding:2.6mm 0 3mm}
+.box.def .box-b{font-size:10.2pt;line-height:1.55}
+.box.warn{border-left:2pt solid var(--ink);padding:1.4mm 0 1.4mm 4mm}
+.box.warn .box-l{color:var(--ink)}
+.box.fx{border-left:1px solid var(--accent);padding:2mm 0 2mm 4mm}
+.box.fx.mono .box-b,.cell.fx.mono .box-b{font-family:var(--mono);font-size:8.4pt;line-height:1.6;white-space:pre-line}
+.box.ex{border:1px solid var(--border-subtle);border-top:1px solid var(--ink);padding:3mm 4mm}
+.box.ex .box-l{color:var(--ink)}
+.box.sum{background:var(--ink);color:#fff;padding:4mm 4.6mm}
+.box.sum .box-l{color:rgba(255,255,255,.62)}
+.box.sum a{color:#fff;text-decoration:underline}
+.sec-body .box.sum ul > li::before{background:#fff}
+.box.sum code{background:rgba(255,255,255,.12)}
+.box.algo{border-top:1px solid var(--ink);border-bottom:1px solid var(--border-subtle);padding:0 0 3mm}
+.algo-h{padding:2.6mm 0 2.4mm;margin-bottom:2.4mm;border-bottom:1px solid var(--border-subtle)}
+.algo-h .box-l{display:flex;justify-content:space-between;gap:4mm;margin-bottom:1mm}
+.algo-tag{color:var(--text-helper)}
+.algo-t{font-weight:300;font-size:13pt;line-height:1.22;letter-spacing:-.012em}
+.box.algo .box.ex{margin-top:3mm}
+p.ans{font-weight:500;border-top:1px solid var(--border-subtle);padding-top:2mm;margin-top:2.4mm}
+.cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm;margin:3mm 0 4.5mm}
+.cells.one{grid-template-columns:1fr}
+.cell{background:var(--card);padding:3mm 3.6mm;min-width:0}
+.cell.warn{background:var(--paper);border-left:2pt solid var(--ink)}
+.cell.warn .box-l{color:var(--ink)}
+.cell.fx{background:var(--paper);border-left:1px solid var(--accent);padding:2mm 0 2mm 4mm}
+.rows{border-top:1px solid var(--ink);margin:3mm 0 4.5mm}
+.rows .row{display:grid;grid-template-columns:12mm 1fr;gap:4mm;padding:2mm 0 2.2mm;border-bottom:1px solid var(--border-subtle)}
+.rows .rn{font-family:var(--mono);font-size:8pt;font-weight:600;letter-spacing:.06em;color:var(--accent);padding-top:.4mm}
+.rows .rk{display:block;font-weight:600;margin-bottom:.4mm}
+.fx-i{font-family:var(--mono);font-size:.92em}
+span.math-block{display:block}
+figure.ascii figcaption{border-top-color:var(--grey-2);margin-top:3mm}
+.sec-body figure.ascii pre{line-height:1.36}
+@media screen and (max-width:760px){
+  .cells{grid-template-columns:1fr}
+  .rows .row{grid-template-columns:9mm 1fr;gap:3mm}
+  .lede{font-size:11pt}
+}
+.box.fx .math-block,.cell.fx .math-block{border-left:0;padding-left:0;margin:1.6mm 0}
+</style>
+
+<!-- vs-head -->
+<link rel="stylesheet" href="../../assets/chrome.css">
+<link rel="stylesheet" href="../../assets/notes-web.css">
+<script src="../../assets/site.js" defer></script>
+<!-- /vs-head -->
+</head>
+<body>
+<!-- vs-nav -->
+<nav class="vs-nav" aria-label="Vaultscapes"><div class="in"><div class="g"><a class="brand" href="../../" aria-label="Vaultscapes home"><img src="../../assets/img/wordmark-white.svg" alt="Vaultscapes" width="98" height="17"></a><span class="sep">/</span><a class="crumb" href="../">Sem 6</a><span class="sep">/</span><a class="crumb" href="./">CSE604</a><span class="sep">/</span><span class="crumb">M02</span></div><div class="g r"><a class="h" href="https://drive.google.com/file/d/1_jVfePm-6dPROshwwQykyH1-AurZB1zh/view?usp=drivesdk">PDF ↗</a><a class="h" href="https://drive.google.com/uc?export=download&amp;id=1_jVfePm-6dPROshwwQykyH1-AurZB1zh">⤓</a><a class="pg" href="m1-programming-in-c-part-1.html" title="Programming in C, Part 1">← M01</a><a class="pg" href="m3-object-oriented-programming-in-c.html" title="Object-Oriented Programming in C++">M03 →</a></div></div></nav>
+<!-- /vs-nav -->
+
+<section class="cover">
+  <canvas class="ascii-bg" aria-hidden="true"></canvas>
+  <div class="cover-in">
+    <div class="cover-top">
+      <a class="cover-wm" href="https://vaultscapes.in/"><img src="../../assets/img/wordmark-white.svg" alt="Vaultscapes"></a>
+      <span class="t-meta on-accent">B.Tech Y3 · Semester 6</span>
+    </div>
+    <div class="cover-mid">
+      <div class="cover-code">CSE604</div>
+      <div class="cover-subject">Problem Solving Techniques</div>
+      <div class="cover-module"><span class="cm-no">Module 02</span>Programming in C, Part 2</div>
+    </div>
+    <div class="cover-foot">
+      <div class="cover-kpis">
+        <div><div class="k">08</div><div class="l">Sections</div></div>
+        <div><div class="k">31</div><div class="l">Topics</div></div>
+        <div><div class="k">05</div><div class="l">Figures</div></div>
+      </div>
+      <div class="cover-pitch">
+        <p>From scattered chaos to structured clarity. Vaultscapes is built for how students learn and designed for how institutions scale—curated semester resources, PYQs, and an AI knowledge base, all in one place.</p>
+        <div class="cover-cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">Get it on Android</a><a class="demo" href="https://youtu.be/OgTFFl5Nnuo?si=uig056UwmFmHs_0p">Watch Demo</a></div>
+      </div>
+      <div class="cover-links t-meta on-accent"><a href="https://mantavyam.gitbook.io/vaultscapes/sem-6">Vault</a><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">App</a><a href="https://vaultscapes.in/">Website</a></div>
+    </div>
+  </div>
+</section>
+<div class="flow">
+<section class="contents">
+  <div class="chrome-min"><span>CSE604 · Module 02</span><span>Contents</span></div>
+  <div class="t-cat accent">Index</div>
+  <h2 class="contents-title">Contents</h2>
+  <div class="outline"><ul><li class="o1"><span class="on">01</span>Arrays<ul><li>One-Dimensional Arrays</li><li>Two-Dimensional Arrays and Matrix Computations</li></ul></li><li class="o1"><span class="on">02</span>Functions<ul><li>Concept of Sub-programming</li><li>User-Defined Functions, Prototypes, and Return Values</li><li>Calling Functions and Function Arguments</li><li>Functions with Variable Number of Arguments</li><li>Recursion</li></ul></li><li class="o1"><span class="on">03</span>Pointer Basics<ul><li>Declaring and Using Pointers</li><li>Pointer Arithmetic</li></ul></li><li class="o1"><span class="on">04</span>Relationship Between Arrays and Pointers<ul><li>The Array Name as a Pointer</li><li>Similarities Between Arrays and Pointers</li><li>Differences Between Arrays and Pointers</li><li>Array of Pointers</li><li>Passing Arrays as Arguments to Functions</li><li>Argument Passing Using Pointers (Call by Reference)</li></ul></li><li class="o1"><span class="on">05</span>Strings in C<ul><li>Declaration and Initialization</li><li>String I/O</li><li>C String Library — &lt;string.h&gt;</li></ul></li><li class="o1"><span class="on">06</span>Structures and Unions<ul><li>Structures</li><li>Array of Structures</li><li>Nested Structures</li><li>Passing Structures and Strings to Functions</li><li>Unions</li></ul></li><li class="o1"><span class="on">07</span>File Handling in C<ul><li>Types of Files</li><li>The FILE Pointer</li><li>Opening and Closing Files</li><li>Text File I/O Functions</li><li>Binary File I/O Functions</li><li>fseek() and Random Access</li><li>Complete Text File Example</li><li>Error Handling in File Operations</li></ul></li><li class="o1"><span class="on">08</span>Quick Reference Summary</li></ul></div>
+</section>
+<main><section class="sec" id="s1"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 02 · Programming in C, Part 2</span><span>Section 01 / 08</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">01</div><h2 class="sec-title">Arrays</h2></div><ol class="open-r card-fill"><li><span class="hn">1.1</span><span>One-Dimensional Arrays</span></li><li><span class="hn">1.2</span><span>Two-Dimensional Arrays and Matrix Computations</span></li></ol></div></header></div><div class="sec-body"><div class="box def"><div class="box-l">Array</div><div class="box-b"><p>An array is a collection of a fixed number of elements, all of the <strong>same data type</strong>, stored in <strong>contiguous (adjacent) memory locations</strong>. Elements are accessed using a single name and an <strong>index</strong> (subscript) starting from 0.</p></div></div><p>Without arrays, storing 100 student marks would require 100 separate variables (<code>m1, m2, ..., m100</code>). An array solves this with a single declaration and loop-based access.</p><h3 class="numbered"><span class="hn">1.1</span><span class="ht">One-Dimensional Arrays</span></h3><h4>Declaration and Initialization</h4><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* Declaration: reserves contiguous memory for 'size' elements */
+int   marks[5];          /* 5 integers — uninitialized (garbage values) */
+float prices[10];        /* 10 floats                                   */
+char  letters[26];       /* 26 chars                                    */
+
+/* Initialization at declaration */
+int a[5] = {10, 20, 30, 40, 50};
+
+/* Size inferred from initializer */
+int b[] = {1, 2, 3, 4};  /* compiler sets size = 4 */
+
+/* Partial initialization — remaining elements set to 0 */
+int c[5] = {1, 2};       /* c = {1, 2, 0, 0, 0}    */
+
+/* Initialize all to zero */
+int d[5] = {0};           /* all five elements = 0  */</code></pre></figure><h4>Memory Layout</h4><figure class="ascii"><pre style="font-size:8.40pt">int a[5] = {10, 20, 30, 40, 50};
+
+Index:    [0]    [1]    [2]    [3]    [4]
+Value:     10     20     30     40     50
+Address: 1000   1004   1008   1012   1016   (each int = 4 bytes)
+
+  a[0] is at base address (say 1000)
+  a[i] is at address: base + i * sizeof(int)</pre></figure><h4>Accessing Elements</h4><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>int a[5] = {10, 20, 30, 40, 50};
+
+printf("%d\n", a[0]);  /* 10 — first element    */
+printf("%d\n", a[4]);  /* 50 — last element     */
+a[2] = 99;             /* modify element at index 2 */</code></pre></figure><div class="box warn"><div class="box-l">Bounds — No Automatic Checking</div><div class="box-b"><p>C does NOT check array bounds. Accessing <code>a[5]</code> on a 5-element array (<code>a[0]</code> to <code>a[4]</code>) reads garbage memory beyond the array — this is undefined behavior and a common source of bugs. The programmer is responsible for staying within bounds.</p></div></div><h4>Iterative Programs with 1-D Arrays</h4><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int marks[5];
+    int i, sum = 0;
+    float avg;
+
+    /* Input */
+    printf("Enter 5 marks:\n");
+    for (i = 0; i &lt; 5; i++) {
+        printf("marks[%d]: ", i);
+        scanf("%d", &amp;marks[i]);
+    }
+
+    /* Processing: sum and max */
+    int max = marks[0];
+    for (i = 0; i &lt; 5; i++) {
+        sum += marks[i];
+        if (marks[i] &gt; max) max = marks[i];
+    }
+    avg = (float) sum / 5;
+
+    printf("Sum = %d, Average = %.2f, Max = %d\n", sum, avg, max);
+    return 0;
+}</code></pre></figure><h3 class="numbered"><span class="hn">1.2</span><span class="ht">Two-Dimensional Arrays and Matrix Computations</span></h3><p>A 2-D array is an array of arrays — it represents a table (matrix) with rows and columns.</p><h4>Declaration and Initialization</h4><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* Syntax: type name[rows][cols]; */
+int mat[3][3];   /* 3x3 matrix — 9 integers, 36 bytes */
+
+/* Initialization */
+int A[2][3] = {
+    {1, 2, 3},   /* row 0 */
+    {4, 5, 6}    /* row 1 */
+};
+
+/* Flat initialization (same result) */
+int B[2][3] = {1, 2, 3, 4, 5, 6};</code></pre></figure><h4>Memory Layout of 2-D Arrays</h4><figure class="ascii"><pre style="font-size:8.40pt">int A[2][3]:  stored in ROW-MAJOR order
+
+   A[0][0]  A[0][1]  A[0][2]  A[1][0]  A[1][1]  A[1][2]
+     1        2        3        4        5        6
+   addr:  1000     1004     1008     1012     1016     1020
+
+Element address: base + (row * COLS + col) * sizeof(int)
+A[1][2]: 1000 + (1*3 + 2)*4 = 1000 + 20 = 1020</pre></figure><h4>Matrix Addition Program</h4><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>#include &lt;stdio.h&gt;
+#define R 2
+#define C 3
+
+void inputMatrix(int mat[R][C], char name) {
+    printf("Enter elements of Matrix %c:\n", name);
+    for (int i = 0; i &lt; R; i++)
+        for (int j = 0; j &lt; C; j++)
+            scanf("%d", &amp;mat[i][j]);
+}
+
+void printMatrix(int mat[R][C]) {
+    for (int i = 0; i &lt; R; i++) {
+        for (int j = 0; j &lt; C; j++)
+            printf("%4d", mat[i][j]);
+        printf("\n");
+    }
+}
+
+int main() {
+    int A[R][C], B[R][C], Sum[R][C];
+
+    inputMatrix(A, 'A');
+    inputMatrix(B, 'B');
+
+    /* Matrix addition */
+    for (int i = 0; i &lt; R; i++)
+        for (int j = 0; j &lt; C; j++)
+            Sum[i][j] = A[i][j] + B[i][j];
+
+    printf("\nMatrix A:\n"); printMatrix(A);
+    printf("Matrix B:\n"); printMatrix(B);
+    printf("A + B:\n");     printMatrix(Sum);
+    return 0;
+}</code></pre></figure><h4>Matrix Multiplication Program</h4><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int A[2][3] = {{1,2,3}, {4,5,6}};
+    int B[3][2] = {{7,8}, {9,10}, {11,12}};
+    int C[2][2] = {0};
+
+    /* C[i][j] = sum over k of A[i][k] * B[k][j] */
+    for (int i = 0; i &lt; 2; i++)
+        for (int j = 0; j &lt; 2; j++)
+            for (int k = 0; k &lt; 3; k++)
+                C[i][j] += A[i][k] * B[k][j];
+
+    printf("Product C (2x2):\n");
+    for (int i = 0; i &lt; 2; i++) {
+        for (int j = 0; j &lt; 2; j++)
+            printf("%6d", C[i][j]);
+        printf("\n");
+    }
+    return 0;
+    /* Output:
+        58    64
+       139   154   */
+}</code></pre></figure></div></section>
+<section class="sec" id="s2"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 02 · Programming in C, Part 2</span><span>Section 02 / 08</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">02</div><h2 class="sec-title">Functions</h2></div><ol class="open-r card-fill"><li><span class="hn">2.1</span><span>Concept of Sub-programming</span></li><li><span class="hn">2.2</span><span>User-Defined Functions, Prototypes, and Return Values</span></li><li><span class="hn">2.3</span><span>Calling Functions and Function Arguments</span></li><li><span class="hn">2.4</span><span>Functions with Variable Number of Arguments</span></li><li><span class="hn">2.5</span><span>Recursion</span></li></ol></div></header></div><div class="sec-body"><h3 class="numbered"><span class="hn">2.1</span><span class="ht">Concept of Sub-programming</span></h3><p>A large program that does everything in <code>main()</code> becomes difficult to read, debug, and maintain. <strong>Sub-programming</strong> is the practice of breaking a program into smaller, independent, named units called <strong>functions</strong> (also called subroutines or procedures in other languages).</p><p>Benefits of using functions:</p><ul><li><strong>Modularity:</strong> Each function handles a single, well-defined task. The overall program structure becomes clear.</li><li><strong>Reusability:</strong> A function written once can be called from multiple places without rewriting code.</li><li><strong>Easier Debugging:</strong> Isolate and test individual functions independently.</li><li><strong>Abstraction:</strong> The caller does not need to know how a function works — only what it does and what it returns.</li><li><strong>Reduced Code Length:</strong> Repeated logic is written once and called multiple times.</li></ul><h3 class="numbered"><span class="hn">2.2</span><span class="ht">User-Defined Functions, Prototypes, and Return Values</span></h3><h4>Function Prototype (Declaration)</h4><p>A function prototype tells the compiler the function's <strong>return type</strong>, <strong>name</strong>, and <strong>parameter types</strong> before the function is defined. This allows the function to be called before its full definition appears in the code.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* Prototypes — placed before main() */
+int   add(int, int);          /* parameter names optional in prototype */
+float average(int[], int);    /* array and count */
+void  printLine(void);        /* no parameters, no return value */</code></pre></figure><h4>Function Definition Structure</h4><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>return_type  function_name ( parameter_list ) {
+    /* local variable declarations */
+    /* executable statements */
+    return value;   /* omit if return_type is void */
+}</code></pre></figure><h4>Return Values</h4><ul><li>A function with return type <code>void</code> returns nothing. The <code>return;</code> statement (with no value) is optional.</li><li>A function can return <strong>only one value</strong> directly. To return multiple values, use pointers or structures.</li><li>The returned value's type is automatically converted to the declared return type if they differ (implicit conversion).</li><li>A <code>return</code> statement immediately exits the function, even inside loops.</li></ul><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>#include &lt;stdio.h&gt;
+
+/* Prototype */
+int add(int a, int b);
+int factorial(int n);
+void printStars(int n);
+
+int main() {
+    printf("Sum = %d\n", add(3, 7));       /* 10   */
+    printf("5! = %d\n", factorial(5));    /* 120  */
+    printStars(4);                         /* ****  */
+    return 0;
+}
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int factorial(int n) {
+    int result = 1;
+    for (int i = 2; i &lt;= n; i++) result *= i;
+    return result;
+}
+
+void printStars(int n) {
+    for (int i = 0; i &lt; n; i++) putchar('*');
+    putchar('\n');
+}</code></pre></figure><h3 class="numbered"><span class="hn">2.3</span><span class="ht">Calling Functions and Function Arguments</span></h3><h4>Call by Value (Default in C)</h4><p>When a function is called with variables as arguments, C passes <strong>copies</strong> of the values. Any changes made to the parameters inside the function do NOT affect the original variables in the caller.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>void trySwap(int a, int b) {
+    int temp = a; a = b; b = temp;
+    printf("Inside: a=%d b=%d\n", a, b);  /* 20 10 */
+}
+
+int main() {
+    int x = 10, y = 20;
+    trySwap(x, y);
+    printf("Outside: x=%d y=%d\n", x, y);  /* 10 20 — UNCHANGED */
+    return 0;
+}</code></pre></figure><h4>Call by Reference (Using Pointers)</h4><p>To allow a function to modify the caller's variables, pass the <strong>address</strong> of the variables using pointers. The function then operates directly on the original memory location. This is covered in detail in Section 5.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>void swap(int *a, int *b) {
+    int temp = *a; *a = *b; *b = temp;
+}
+
+int main() {
+    int x = 10, y = 20;
+    swap(&amp;x, &amp;y);   /* pass addresses */
+    printf("x=%d y=%d\n", x, y);  /* x=20 y=10 — SWAPPED */
+    return 0;
+}</code></pre></figure><h3 class="numbered"><span class="hn">2.4</span><span class="ht">Functions with Variable Number of Arguments</span></h3><p>C allows functions that accept a variable (unknown at compile time) number of arguments using the <code>&lt;stdarg.h&gt;</code> library. The <code>printf()</code> function itself is the canonical example.</p><div class="tbl"><table><thead><tr><th>Macro/Type</th><th>Purpose</th></tr></thead><tbody><tr><td>va_list</td><td>Type that holds information about variable arguments</td></tr><tr><td>va_start(ap, last)</td><td>Initializes <code>ap</code>; <code>last</code> is the last named parameter</td></tr><tr><td>va_arg(ap, type)</td><td>Retrieves the next argument of the given type</td></tr><tr><td>va_end(ap)</td><td>Cleans up the <code>va_list</code> (must always be called)</td></tr></tbody></table></div><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdarg.h&gt;
+
+/* Sums 'count' integers passed as variable arguments */
+int sumAll(int count, ...) {
+    va_list ap;
+    va_start(ap, count);    /* initialize after last named param */
+    int total = 0;
+    for (int i = 0; i &lt; count; i++) {
+        total += va_arg(ap, int);  /* fetch next int argument */
+    }
+    va_end(ap);              /* cleanup */
+    return total;
+}
+
+int main() {
+    printf("%d\n", sumAll(3, 10, 20, 30));    /* 60  */
+    printf("%d\n", sumAll(5, 1, 2, 3, 4, 5)); /* 15  */
+    return 0;
+}</code></pre></figure><div class="box note"><div class="box-l">Design Requirement</div><div class="box-b"><p>The function must have at least one fixed (named) parameter. The caller must somehow communicate how many variable arguments are passed — either via a count (as above) or via a sentinel value (e.g., -1 to signal end), since <code>va_arg</code> has no way to detect the end of arguments automatically.</p></div></div><h3 class="numbered"><span class="hn">2.5</span><span class="ht">Recursion</span></h3><div class="box def"><div class="box-l">Recursion</div><div class="box-b"><p>A function is recursive when it <strong>calls itself</strong> as part of its own definition. Every recursive solution requires a <strong>base case</strong> (a condition that stops the recursion) and a <strong>recursive case</strong> (which reduces the problem toward the base case).</p></div></div><h4>How Recursion Works — The Call Stack</h4><figure class="ascii"><pre style="font-size:8.40pt">factorial(4) calls factorial(3)
+  factorial(3) calls factorial(2)
+    factorial(2) calls factorial(1)
+      factorial(1) calls factorial(0)
+        factorial(0) returns 1          &lt;-- BASE CASE
+      factorial(1) returns 1*1 = 1
+    factorial(2) returns 2*1 = 2
+  factorial(3) returns 3*2 = 6
+factorial(4) returns 4*6 = 24</pre></figure><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>#include &lt;stdio.h&gt;
+
+/* Recursive Factorial */
+int factorial(int n) {
+    if (n == 0 || n == 1) return 1;  /* base case */
+    return n * factorial(n - 1);     /* recursive case */
+}
+
+/* Recursive Fibonacci */
+int fibonacci(int n) {
+    if (n &lt;= 0) return 0;
+    if (n == 1) return 1;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+/* Binary Search — Recursive */
+int binarySearch(int arr[], int low, int high, int target) {
+    if (low &gt; high) return -1;  /* not found */
+    int mid = (low + high) / 2;
+    if (arr[mid] == target) return mid;
+    if (arr[mid] &gt; target)  return binarySearch(arr, low, mid-1, target);
+    return binarySearch(arr, mid+1, high, target);
+}
+
+int main() {
+    printf("factorial(5) = %d\n", factorial(5));   /* 120 */
+    printf("fibonacci(7) = %d\n", fibonacci(7));   /* 13  */
+    return 0;
+}</code></pre></figure><div class="tbl"><table><thead><tr><th>Aspect</th><th>Recursion</th><th>Iteration (Loop)</th></tr></thead><tbody><tr><td>Approach</td><td>Function calls itself</td><td>Loop repeats statements</td></tr><tr><td>Termination</td><td>Base case</td><td>Loop condition becomes false</td></tr><tr><td>Memory usage</td><td>Higher (call stack per call)</td><td>Lower (fixed memory)</td></tr><tr><td>Speed</td><td>Slower (function call overhead)</td><td>Faster</td></tr><tr><td>Code clarity</td><td>Elegant for tree/divide-and-conquer</td><td>Simpler for sequential tasks</td></tr><tr><td>Risk</td><td>Stack overflow if base case missing</td><td>Infinite loop if condition wrong</td></tr></tbody></table></div><div class="box warn"><div class="box-l">Stack Overflow Risk</div><div class="box-b"><p>Each recursive call uses stack memory for its local variables and return address. Without a proper base case, recursion continues infinitely until the stack is exhausted, causing a <strong>stack overflow</strong> crash. Always ensure the recursive case moves the problem definitively toward the base case.</p></div></div></div></section>
+<section class="sec" id="s3"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 02 · Programming in C, Part 2</span><span>Section 03 / 08</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">03</div><h2 class="sec-title">Pointer Basics</h2></div><ol class="open-r card-fill"><li><span class="hn">3.1</span><span>Declaring and Using Pointers</span></li><li><span class="hn">3.2</span><span>Pointer Arithmetic</span></li></ol></div></header></div><div class="sec-body"><div class="box def"><div class="box-l">Pointer</div><div class="box-b"><p>A pointer is a variable that stores the <strong>memory address</strong> of another variable. Rather than holding a data value directly, it "points to" a location in memory where a value is stored. Pointers are the most powerful and distinctive feature of C.</p></div></div><h3 class="numbered"><span class="hn">3.1</span><span class="ht">Declaring and Using Pointers</span></h3><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>int  x   = 42;      /* ordinary integer variable    */
+int *ptr = &amp;x;     /* ptr holds the ADDRESS of x   */
+
+printf("Value of x      : %d\n",  x);     /* 42       */
+printf("Address of x    : %p\n", &amp;x);     /* e.g. 0x7ffd... */
+printf("Value of ptr    : %p\n", ptr);     /* same as &amp;x      */
+printf("Value at ptr (*): %d\n", *ptr);   /* 42 — dereferencing */
+
+*ptr = 100;   /* modifies x through the pointer */
+printf("x is now: %d\n", x);              /* 100 */</code></pre></figure><h4>The Two Key Operators</h4><div class="tbl"><table><thead><tr><th>Operator</th><th>Name</th><th>Applied to</th><th>Gives</th></tr></thead><tbody><tr><td>&amp;</td><td>Address-of</td><td>A variable</td><td>The memory address of that variable</td></tr><tr><td>*</td><td>Dereference (Indirection)</td><td>A pointer</td><td>The value stored at the address the pointer holds</td></tr></tbody></table></div><h4>Pointer Declaration Syntax</h4><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>int    *iptr;   /* pointer to int    */
+float  *fptr;   /* pointer to float  */
+char   *cptr;   /* pointer to char   */
+double *dptr;   /* pointer to double */
+void   *vptr;   /* generic pointer — can point to any type, must be cast before dereferencing */</code></pre></figure><div class="box warn"><div class="box-l">NULL Pointer</div><div class="box-b"><p>An uninitialized pointer holds a garbage address. Always initialize pointers to <code>NULL</code> (<code>int *ptr = NULL;</code>) when not immediately assigned. Dereferencing a NULL pointer causes a segmentation fault. Always check <code>if (ptr != NULL)</code> before dereferencing.</p></div></div><h3 class="numbered"><span class="hn">3.2</span><span class="ht">Pointer Arithmetic</span></h3><p>Arithmetic on pointers is scaled by the size of the pointed-to type. Adding 1 to an <code>int *</code> advances the address by <code>sizeof(int)</code> bytes (4 bytes on most systems), not by 1 byte.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>int arr[5] = {10, 20, 30, 40, 50};
+int *p = arr;    /* p points to arr[0] */
+
+printf("%d\n", *p);      /* 10  */
+p++;                    /* p now points to arr[1] (advances by 4 bytes) */
+printf("%d\n", *p);      /* 20  */
+printf("%d\n", *(p+2)); /* 40 — two elements ahead */
+
+/* Pointer subtraction gives element distance */
+int *q = &amp;arr[4];
+printf("%td\n", q - p);  /* 3 (elements between p=arr[1] and q=arr[4]) */</code></pre></figure><p>Valid pointer arithmetic: increment (<code>++</code>), decrement (<code>--</code>), add integer (<code>p + n</code>), subtract integer (<code>p - n</code>), subtract two pointers of same type (<code>p - q</code>). Multiplication, division, and addition of two pointers are not defined.</p></div></section>
+<section class="sec" id="s4"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 02 · Programming in C, Part 2</span><span>Section 04 / 08</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">04</div><h2 class="sec-title">Relationship Between Arrays and Pointers</h2></div><ol class="open-r card-fill"><li><span class="hn">4.1</span><span>The Array Name as a Pointer</span></li><li><span class="hn">4.2</span><span>Similarities Between Arrays and Pointers</span></li><li><span class="hn">4.3</span><span>Differences Between Arrays and Pointers</span></li><li><span class="hn">4.4</span><span>Array of Pointers</span></li><li><span class="hn">4.5</span><span>Passing Arrays as Arguments to Functions</span></li><li><span class="hn">4.6</span><span>Argument Passing Using Pointers (Call by Reference)</span></li></ol></div></header></div><div class="sec-body"><p>Arrays and pointers in C are deeply intertwined. Understanding their relationship is fundamental to mastering C.</p><h3 class="numbered"><span class="hn">4.1</span><span class="ht">The Array Name as a Pointer</span></h3><p>The name of an array, when used in an expression, <strong>decays</strong> into a pointer to its first element. It is a <strong>constant pointer</strong> — its value (the base address) cannot be changed, but you can use it like any pointer for read access.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>int arr[5] = {10, 20, 30, 40, 50};
+
+/* These are ALL equivalent: */
+printf("%d\n", arr[2]);      /* array subscript notation  → 30 */
+printf("%d\n", *(arr + 2));  /* pointer arithmetic        → 30 */
+
+int *p = arr;              /* p points to arr[0] */
+printf("%d\n", p[2]);       /* pointer with subscript    → 30 */
+printf("%d\n", *(p + 2));   /* pointer arithmetic        → 30 */
+
+/* General rule: arr[i]  is  *(arr + i) */
+/* And:          &amp;arr[i] is  (arr + i)  */</code></pre></figure><h3 class="numbered"><span class="hn">4.2</span><span class="ht">Similarities Between Arrays and Pointers</span></h3><ul><li>Both can use subscript notation (<code>p[i]</code>) and pointer arithmetic (<code>*(p+i)</code>) interchangeably.</li><li>Both refer to a sequence of memory locations.</li><li>An array name in most expressions behaves as a pointer to its first element.</li><li>Both can be passed to functions expecting the other form.</li></ul><h3 class="numbered"><span class="hn">4.3</span><span class="ht">Differences Between Arrays and Pointers</span></h3><div class="tbl"><table><thead><tr><th>Aspect</th><th>Array</th><th>Pointer</th></tr></thead><tbody><tr><td>Definition</td><td>Named block of contiguous memory for multiple elements</td><td>Variable that stores a memory address</td></tr><tr><td>Memory allocation</td><td>Compiler allocates memory statically at declaration</td><td>Pointer variable itself is allocated; it may point to separately allocated memory</td></tr><tr><td>Mutability</td><td>Array name is a constant pointer — cannot be reassigned (<code>arr = p</code> is illegal)</td><td>Pointer is a variable — can be reassigned to point anywhere</td></tr><tr><td>sizeof</td><td><code>sizeof(arr)</code> gives total array size in bytes</td><td><code>sizeof(ptr)</code> gives size of the pointer itself (4 or 8 bytes)</td></tr><tr><td>Initialization</td><td>Can be initialized with <code>{}</code> at declaration</td><td>Must be assigned a valid address before use</td></tr><tr><td>Dynamic memory</td><td>Fixed size set at compile time (unless VLA in C99)</td><td>Can point to dynamically allocated memory (malloc)</td></tr><tr><td>String literals</td><td><code>char arr[] = "abc"</code> — modifiable copy on stack</td><td><code>char *p = "abc"</code> — points to read-only string literal</td></tr></tbody></table></div><p>Previous Year Question</p><p>Array and pointer are essentially the same — elaborate on their similarities and differences. With an example, print elements of an array using a pointer variable and illustrate multidimensional arrays with an example program.</p><h5>Similarities and Differences</h5><p>The similarities and differences are covered in Sections 4.2 and 4.3 above. In brief:</p><ul><li><strong>Similarity:</strong> <code>arr[i]</code> and <code>*(arr + i)</code> are identical. A pointer variable can use subscript notation just like an array. An array name decays to a pointer in expressions.</li><li><strong>Difference:</strong> An array name is a <em>constant</em> pointer — its base address cannot change. <code>sizeof</code> differs. Arrays allocate their own storage; pointers do not.</li></ul><h5>Print Array Elements Using a Pointer</h5><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int arr[5] = {11, 22, 33, 44, 55};
+    int *ptr = arr;     /* ptr points to arr[0] */
+    int n = 5;
+
+    printf("Array elements using pointer:\n");
+    for (int i = 0; i &lt; n; i++) {
+        printf("arr[%d] = %d  (address: %p)\n",
+               i, *(ptr + i), (ptr + i));
+    }
+
+    /* Alternatively: move the pointer itself */
+    printf("\nUsing pointer increment:\n");
+    ptr = arr;   /* reset to beginning */
+    for (int i = 0; i &lt; n; i++, ptr++) {
+        printf("%d ", *ptr);
+    }
+    printf("\n");
+    return 0;
+}
+/* Output:
+   arr[0] = 11  (address: 0x...)
+   arr[1] = 22  ...
+   ...
+   11 22 33 44 55   */</code></pre></figure><h5>Multidimensional Arrays — Example Program</h5><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int matrix[3][3] = {
+        {1, 2, 3},
+        {4, 5, 6},
+        {7, 8, 9}
+    };
+
+    printf("Matrix using array notation:\n");
+    for (int i = 0; i &lt; 3; i++) {
+        for (int j = 0; j &lt; 3; j++)
+            printf("%3d", matrix[i][j]);
+        printf("\n");
+    }
+
+    /* Accessing via pointer arithmetic */
+    /* matrix decays to int (*)[3] — pointer to row */
+    printf("\nUsing pointer arithmetic:\n");
+    int *flat = (int *) matrix;  /* treat 2D array as 1D */
+    for (int i = 0; i &lt; 9; i++) {
+        printf("%3d", flat[i]);
+        if ((i + 1) % 3 == 0) printf("\n");
+    }
+    return 0;
+}
+/* Output:
+   Matrix:
+     1  2  3
+     4  5  6
+     7  8  9   */</code></pre></figure><h3 class="numbered"><span class="hn">4.4</span><span class="ht">Array of Pointers</span></h3><p>An array whose elements are pointers. Each element holds an address. This is the standard way to store a collection of strings in C.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* Array of int pointers */
+int a = 10, b = 20, c = 30;
+int *ptrs[3] = {&amp;a, &amp;b, &amp;c};
+for (int i = 0; i &lt; 3; i++)
+    printf("%d\n", *ptrs[i]);  /* 10, 20, 30 */
+
+/* Array of string pointers (most common use) */
+char *days[7] = {
+    "Monday", "Tuesday", "Wednesday", "Thursday",
+    "Friday", "Saturday", "Sunday"
+};
+for (int i = 0; i &lt; 7; i++)
+    printf("%s\n", days[i]);</code></pre></figure><h3 class="numbered"><span class="hn">4.5</span><span class="ht">Passing Arrays as Arguments to Functions</span></h3><p>When an array is passed to a function, it decays to a pointer to its first element. The function receives the base address — this means the function <strong>can modify</strong> the original array (no copy is made). The size is not automatically passed; it must be supplied as a separate argument.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* These three function signatures are equivalent: */
+void printArr(int arr[], int n);      /* array notation */
+void printArr(int arr[5], int n);    /* size ignored */
+void printArr(int *arr, int n);      /* pointer notation (most explicit) */
+
+void doubleAll(int *arr, int n) {
+    for (int i = 0; i &lt; n; i++)
+        arr[i] *= 2;   /* modifies ORIGINAL array */
+}
+
+int main() {
+    int data[4] = {1, 2, 3, 4};
+    doubleAll(data, 4);
+    for (int i = 0; i &lt; 4; i++)
+        printf("%d ", data[i]);  /* 2 4 6 8 */
+    return 0;
+}</code></pre></figure><h3 class="numbered"><span class="hn">4.6</span><span class="ht">Argument Passing Using Pointers (Call by Reference)</span></h3><p>Passing the address of a variable to a function allows the function to directly modify the original variable. This is C's mechanism for "call by reference" — the function works with the address, not a copy.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* Swap two integers via pointers */
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+/* Return multiple values via pointer arguments */
+void minMax(int arr[], int n, int *minOut, int *maxOut) {
+    *minOut = *maxOut = arr[0];
+    for (int i = 1; i &lt; n; i++) {
+        if (arr[i] &lt; *minOut) *minOut = arr[i];
+        if (arr[i] &gt; *maxOut) *maxOut = arr[i];
+    }
+}
+
+int main() {
+    int data[] = {5, 2, 9, 1, 7};
+    int mn, mx;
+    minMax(data, 5, &amp;mn, &amp;mx);
+    printf("Min=%d, Max=%d\n", mn, mx);  /* Min=1, Max=9 */
+    return 0;
+}</code></pre></figure></div></section>
+<section class="sec" id="s5"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 02 · Programming in C, Part 2</span><span>Section 05 / 08</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">05</div><h2 class="sec-title">Strings in C</h2></div><ol class="open-r card-fill"><li><span class="hn">5.1</span><span>Declaration and Initialization</span></li><li><span class="hn">5.2</span><span>String I/O</span></li><li><span class="hn">5.3</span><span>C String Library — &lt;string.h&gt;</span></li></ol></div></header></div><div class="sec-body"><div class="box def"><div class="box-l">String</div><div class="box-b"><p>A string in C is a sequence of characters stored in a <strong>character array</strong>, terminated by a special null character <code>'\0'</code> (ASCII value 0). C has no built-in string type — strings are arrays of <code>char</code> with a null terminator.</p></div></div><h3 class="numbered"><span class="hn">5.1</span><span class="ht">Declaration and Initialization</span></h3><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* Method 1: Character array with explicit size */
+char name[10] = {'A', 'l', 'i', 'c', 'e', '\0'};
+
+/* Method 2: String literal — compiler adds '\0' automatically */
+char name[10] = "Alice";    /* stored as: A l i c e \0 _ _ _ _ */
+
+/* Method 3: Size inferred — compiler calculates needed size */
+char name[] = "Alice";     /* size = 6 (5 chars + null) */
+
+/* Method 4: Pointer to string literal (read-only!) */
+char *ptr = "Alice";       /* Points to read-only memory — cannot modify */</code></pre></figure><h4>Internal Representation</h4><figure class="ascii"><pre style="font-size:8.40pt">char name[] = "Alice";
+
+Index:  [0]  [1]  [2]  [3]  [4]  [5]
+Char:    A    l    i    c    e   \0
+ASCII:  65  108  105   99  101    0
+
+The '\0' is the sentinel that marks the end.
+All standard string functions rely on finding '\0' to know where the string ends.</pre></figure><div class="box warn"><div class="box-l">Buffer Size Must Include the Null Terminator</div><div class="box-b"><p>A string "Alice" has 5 visible characters but requires an array of size <strong>at least 6</strong> to store the null terminator. Allocating <code>char name[5] = "Alice"</code> leaves no room for <code>'\0'</code> and causes undefined behavior in string functions.</p></div></div><h3 class="numbered"><span class="hn">5.2</span><span class="ht">String I/O</span></h3><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>char name[50];
+
+/* Read a word (stops at whitespace) */
+scanf("%s", name);    /* no &amp; needed — name is already a pointer */
+
+/* Read a full line including spaces */
+fgets(name, sizeof(name), stdin);  /* safe: limits input to buffer size */
+
+/* Output */
+printf("%s\n", name);  /* print string */
+puts(name);            /* print string + automatic newline */</code></pre></figure><h3 class="numbered"><span class="hn">5.3</span><span class="ht">C String Library — &lt;string.h&gt;</span></h3><div class="tbl"><table><thead><tr><th>Function</th><th>Prototype</th><th>Purpose</th><th>Example</th></tr></thead><tbody><tr><td>strlen</td><td><code>size_t strlen(const char *s)</code></td><td>Returns the length of string (excluding null)</td><td><code>strlen("Hello") → 5</code></td></tr><tr><td>strcpy</td><td><code>char* strcpy(char *dst, const char *src)</code></td><td>Copies src into dst (including null)</td><td><code>strcpy(b, "Hi")</code></td></tr><tr><td>strncpy</td><td><code>char* strncpy(char *dst, const char *src, size_t n)</code></td><td>Copies at most n characters (safe version)</td><td><code>strncpy(b, a, 10)</code></td></tr><tr><td>strcat</td><td><code>char* strcat(char *dst, const char *src)</code></td><td>Appends src to end of dst</td><td><code>strcat(s, " World")</code></td></tr><tr><td>strncat</td><td><code>char* strncat(char *dst, const char *src, size_t n)</code></td><td>Appends at most n chars (safe version)</td><td></td></tr><tr><td>strcmp</td><td><code>int strcmp(const char *s1, const char *s2)</code></td><td>Compares two strings lexicographically. Returns 0 if equal, negative if s1&lt;s2, positive if s1&gt;s2</td><td><code>strcmp("abc","abc") → 0</code></td></tr><tr><td>strncmp</td><td><code>int strncmp(s1, s2, n)</code></td><td>Compares first n characters</td><td></td></tr><tr><td>strchr</td><td><code>char* strchr(const char *s, int c)</code></td><td>Finds first occurrence of char c in s; returns pointer or NULL</td><td><code>strchr("Hello",'l')</code></td></tr><tr><td>strstr</td><td><code>char* strstr(const char *haystack, const char *needle)</code></td><td>Finds first occurrence of needle in haystack</td><td></td></tr><tr><td>strtok</td><td><code>char* strtok(char *s, const char *delim)</code></td><td>Tokenizes string by delimiter. Subsequent calls pass NULL for s.</td><td><code>strtok(s, ",")</code></td></tr><tr><td>memset</td><td><code>void* memset(void *s, int c, size_t n)</code></td><td>Fills n bytes of memory with value c</td><td><code>memset(buf,0,100)</code></td></tr><tr><td>memcpy</td><td><code>void* memcpy(void *dst, const void *src, size_t n)</code></td><td>Copies n bytes from src to dst</td><td></td></tr></tbody></table></div><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s1[50] = "Hello";
+    char s2[]   = " World";
+
+    printf("Length of s1 : %zu\n", strlen(s1));     /* 5  */
+    strcat(s1, s2);
+    printf("After strcat : %s\n", s1);              /* Hello World */
+
+    char s3[50];
+    strcpy(s3, s1);
+    printf("Copied s3    : %s\n", s3);              /* Hello World */
+    printf("Compare      : %d\n", strcmp(s1, s3));   /* 0 (equal)  */
+
+    /* Tokenize */
+    char csv[] = "Alice,25,Engineering";
+    char *token = strtok(csv, ",");
+    while (token != NULL) {
+        printf("%s\n", token);
+        token = strtok(NULL, ",");
+    }
+    return 0;
+}</code></pre></figure><div class="box note"><div class="box-l">String Comparison — Never Use ==</div><div class="box-b"><p>Comparing strings with <code>==</code> compares <em>pointers</em> (addresses), not the string content. Always use <code>strcmp(s1, s2) == 0</code> to check if two strings are equal.</p></div></div></div></section>
+<section class="sec" id="s6"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 02 · Programming in C, Part 2</span><span>Section 06 / 08</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">06</div><h2 class="sec-title">Structures and Unions</h2></div><ol class="open-r card-fill"><li><span class="hn">6.1</span><span>Structures</span></li><li><span class="hn">6.2</span><span>Array of Structures</span></li><li><span class="hn">6.3</span><span>Nested Structures</span></li><li><span class="hn">6.4</span><span>Passing Structures and Strings to Functions</span></li><li><span class="hn">6.5</span><span>Unions</span></li></ol></div></header></div><div class="sec-body"><h3 class="numbered"><span class="hn">6.1</span><span class="ht">Structures</span></h3><div class="box def"><div class="box-l">Structure</div><div class="box-b"><p>A structure (<code>struct</code>) is a user-defined composite data type that groups together <strong>variables of different types</strong> under a single name. Each variable within the structure is called a <strong>member</strong> (or field). All members have their own distinct memory locations.</p></div></div><h4>Defining and Declaring a Structure</h4><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* Define the structure type */
+struct Student {
+    int   rollNo;
+    char  name[50];
+    float marks;
+};   /* semicolon is REQUIRED after } */
+
+/* Declare structure variables */
+struct Student s1, s2;
+
+/* Or combine definition and declaration */
+struct Point {
+    int x, y;
+} p1, p2;
+
+/* Using typedef for convenience (no 'struct' keyword needed) */
+typedef struct {
+    int   id;
+    char  name[50];
+    float salary;
+} Employee;
+
+Employee e1;   /* no 'struct' keyword needed with typedef */</code></pre></figure><h4>Assigning Values to Members</h4><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>struct Student s1;
+
+/* Member access with dot operator */
+s1.rollNo = 101;
+strcpy(s1.name, "Alice");
+s1.marks = 92.5;
+
+printf("Roll: %d, Name: %s, Marks: %.1f\n",
+       s1.rollNo, s1.name, s1.marks);
+
+/* Initialization at declaration */
+struct Student s2 = {102, "Bob", 85.0};
+
+/* Designated initializers (C99) */
+struct Student s3 = { .rollNo = 103, .marks = 78.5, .name = "Carol" };
+
+/* Structure copy (all members copied at once) */
+struct Student s4 = s2;   /* deep copy of all members */</code></pre></figure><h4>Structure Memory Layout</h4><figure class="ascii"><pre style="font-size:8.40pt">struct Student { int rollNo; char name[50]; float marks; };
+
+Member   | Size  | Offset (typical)
+---------|-------|------------------
+rollNo   | 4B    | 0
+name     | 50B   | 4
+marks    | 4B    | 56 (may be padded)
+---------|-------|------------------
+Total    | 60B   | (padding may add bytes for alignment)</pre></figure><h3 class="numbered"><span class="hn">6.2</span><span class="ht">Array of Structures</span></h3><p>An array where each element is a structure. This is the standard way to store a list of records (like a database of students or employees).</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+struct Student {
+    int   rollNo;
+    char  name[50];
+    float marks;
+};
+
+int main() {
+    struct Student class[3] = {
+        {1, "Alice", 92.0},
+        {2, "Bob",   85.5},
+        {3, "Carol", 78.0}
+    };
+
+    printf("%-5s %-15s %s\n", "Roll", "Name", "Marks");
+    printf("--------------------------------\n");
+
+    for (int i = 0; i &lt; 3; i++) {
+        printf("%-5d %-15s %.1f\n",
+               class[i].rollNo, class[i].name, class[i].marks);
+    }
+    return 0;
+}</code></pre></figure><h3 class="numbered"><span class="hn">6.3</span><span class="ht">Nested Structures</span></h3><p>A structure can contain another structure as a member. The nested structure's members are accessed with chained dot operators.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>struct Date {
+    int day, month, year;
+};
+
+struct Employee {
+    int         id;
+    char        name[50];
+    float       salary;
+    struct Date joiningDate;   /* nested structure */
+};
+
+int main() {
+    struct Employee emp;
+    emp.id     = 1001;
+    strcpy(emp.name, "Alice");
+    emp.salary = 55000.00;
+
+    /* Access nested structure members with chained dot */
+    emp.joiningDate.day   = 15;
+    emp.joiningDate.month = 4;
+    emp.joiningDate.year  = 2024;
+
+    printf("Employee : %s (ID: %d)\n", emp.name, emp.id);
+    printf("Joined   : %02d/%02d/%d\n",
+           emp.joiningDate.day, emp.joiningDate.month, emp.joiningDate.year);
+    return 0;
+}</code></pre></figure><h3 class="numbered"><span class="hn">6.4</span><span class="ht">Passing Structures and Strings to Functions</span></h3><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* Pass by value — function gets a copy */
+void displayStudent(struct Student s) {
+    printf("%d %s %.1f\n", s.rollNo, s.name, s.marks);
+}
+
+/* Pass by pointer — function can modify original */
+void giveBonus(struct Employee *e, float bonus) {
+    e-&gt;salary += bonus;   /* arrow operator: (*e).salary */
+}
+
+/* Arrow operator -&gt; : access member via pointer to struct */
+struct Employee emp = {1, "Alice", 50000};
+struct Employee *ePtr = &amp;emp;
+printf("Salary: %.2f\n", ePtr-&gt;salary);  /* same as (*ePtr).salary */</code></pre></figure><h3 class="numbered"><span class="hn">6.5</span><span class="ht">Unions</span></h3><div class="box def"><div class="box-l">Union</div><div class="box-b"><p>A union is similar to a structure in syntax but differs fundamentally in memory: all members of a union <strong>share the same memory location</strong>. The total size of a union equals the size of its <strong>largest member</strong>. Only one member holds a valid value at any given time.</p></div></div><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>union Data {
+    int   i;      /* 4 bytes */
+    float f;      /* 4 bytes */
+    char  c;      /* 1 byte  */
+};
+/* Total size = 4 bytes (largest member) */
+/* All members share the same 4 bytes of memory */
+
+union Data d;
+d.i = 100;
+printf("i = %d\n", d.i);   /* 100 — valid */
+d.f = 3.14;
+printf("f = %.2f\n", d.f); /* 3.14 — valid */
+printf("i = %d\n", d.i);   /* GARBAGE — overwritten by f */</code></pre></figure><div class="tbl"><table><thead><tr><th>Feature</th><th>Structure</th><th>Union</th></tr></thead><tbody><tr><td>Memory</td><td>Each member has its own memory</td><td>All members share the same memory</td></tr><tr><td>Total size</td><td>Sum of all member sizes (+ padding)</td><td>Size of the largest member</td></tr><tr><td>Active members</td><td>All members valid simultaneously</td><td>Only one member valid at a time</td></tr><tr><td>Use case</td><td>Group related but independent fields</td><td>Store one of several possible types (variant)</td></tr><tr><td>keyword</td><td>struct</td><td>union</td></tr></tbody></table></div><p>Previous Year Question</p><p>Compare structure and class in C++ with an example. Also describe how structures are different in C and C++.</p><h5>Structure in C vs Structure in C++</h5><p>In C, a <code>struct</code> is purely a data container — it holds member variables but cannot contain functions, cannot have access specifiers (<code>public</code>, <code>private</code>), and has no concept of inheritance or constructors.</p><p>In C++, a <code>struct</code> is a full class with one key difference from <code>class</code>: the default access specifier. C++ extends <code>struct</code> to support member functions, constructors, destructors, inheritance, and access control.</p><div class="tbl"><table><thead><tr><th>Feature</th><th>C struct</th><th>C++ struct</th></tr></thead><tbody><tr><td>Member functions</td><td>No</td><td>Yes</td></tr><tr><td>Constructors/Destructors</td><td>No</td><td>Yes</td></tr><tr><td>Access specifiers</td><td>No (all members public by default)</td><td>Yes (default: public)</td></tr><tr><td>Inheritance</td><td>No</td><td>Yes</td></tr><tr><td>typedef needed</td><td>Yes (to avoid writing struct keyword each time)</td><td>No (struct name is a type directly)</td></tr></tbody></table></div><h5>struct vs class in C++</h5><p>In C++, the only technical difference between <code>struct</code> and <code>class</code> is the <strong>default access specifier</strong>:</p><ul><li><code>struct</code>: default access is <strong>public</strong></li><li><code>class</code>: default access is <strong>private</strong></li></ul><p>By convention, <code>struct</code> is used for simple data-only aggregates (Plain Old Data) and <code>class</code> is used for entities with significant behavior and encapsulation.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>// C: Structure — data only, no functions */
+struct Point_C {
+    int x, y;
+};
+
+// C++: struct with member function */
+struct Point_CPP {
+    int x, y;                          // public by default
+    float distance() {                 // member function
+        return sqrt(x*x + y*y);
+    }
+};
+
+// C++: class — same capability, private by default */
+class Point_Class {
+    int x, y;                          // private by default
+public:
+    Point_Class(int px, int py) : x(px), y(py) {}
+    float distance() { return sqrt(x*x + y*y); }
+    void  print()     { printf("(%d,%d)\n", x, y); }
+};
+
+int main() {
+    /* C struct: must use 'struct' keyword in C */
+    struct Point_C pc; pc.x = 3; pc.y = 4;
+
+    /* C++ struct: no 'struct' keyword needed */
+    Point_CPP ps = {3, 4};
+    printf("Distance: %.2f\n", ps.distance());
+
+    /* C++ class */
+    Point_Class obj(3, 4);
+    printf("Distance: %.2f\n", obj.distance());
+    return 0;
+}</code></pre></figure><div class="tbl"><table><thead><tr><th>Feature</th><th>C struct</th><th>C++ struct</th><th>C++ class</th></tr></thead><tbody><tr><td>Default access</td><td>Public (no specifiers)</td><td>Public</td><td>Private</td></tr><tr><td>Member functions</td><td>No</td><td>Yes</td><td>Yes</td></tr><tr><td>Constructor/Destructor</td><td>No</td><td>Yes</td><td>Yes</td></tr><tr><td>Inheritance</td><td>No</td><td>Yes (default: public)</td><td>Yes (default: private)</td></tr><tr><td>Encapsulation</td><td>No</td><td>Possible</td><td>Enforced by convention</td></tr><tr><td>Typical use</td><td>Data grouping</td><td>Simple data types in C++</td><td>Full OOP entities</td></tr></tbody></table></div></div></section>
+<section class="sec" id="s7"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 02 · Programming in C, Part 2</span><span>Section 07 / 08</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">07</div><h2 class="sec-title">File Handling in C</h2></div><ol class="open-r card-fill"><li><span class="hn">7.1</span><span>Types of Files</span></li><li><span class="hn">7.2</span><span>The FILE Pointer</span></li><li><span class="hn">7.3</span><span>Opening and Closing Files</span></li><li><span class="hn">7.4</span><span>Text File I/O Functions</span></li><li><span class="hn">7.5</span><span>Binary File I/O Functions</span></li><li><span class="hn">7.6</span><span>fseek() and Random Access</span></li><li><span class="hn">7.7</span><span>Complete Text File Example</span></li><li><span class="hn">7.8</span><span>Error Handling in File Operations</span></li></ol></div></header></div><div class="sec-body"><div class="box def"><div class="box-l">File Handling</div><div class="box-b"><p>File handling enables a C program to <strong>persistently store</strong> and <strong>retrieve</strong> data on secondary storage (disk). Without file handling, all data is lost when the program terminates. Files allow data to persist across program runs.</p></div></div><h3 class="numbered"><span class="hn">7.1</span><span class="ht">Types of Files</span></h3><div class="tbl"><table><thead><tr><th>Type</th><th>Description</th><th>Human Readable</th><th>Functions Used</th></tr></thead><tbody><tr><td>Text File</td><td>Data stored as ASCII characters. Lines end with newline. Can be opened in a text editor.</td><td>Yes</td><td>fprintf, fscanf, fgets, fputs</td></tr><tr><td>Binary File</td><td>Data stored in the same binary format as in memory. Not human-readable but more compact and faster.</td><td>No</td><td>fread, fwrite</td></tr></tbody></table></div><h3 class="numbered"><span class="hn">7.2</span><span class="ht">The FILE Pointer</span></h3><p>All file operations in C use a <code>FILE *</code> pointer (declared in <code>&lt;stdio.h&gt;</code>). This pointer is a handle to the file — it tracks the current position, mode, and buffer. It is returned by <code>fopen()</code> and passed to all subsequent file operations.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>FILE *fp;   /* declares a file pointer — not yet associated with any file */</code></pre></figure><h3 class="numbered"><span class="hn">7.3</span><span class="ht">Opening and Closing Files</span></h3><h4>fopen()</h4><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>FILE *fopen(const char *filename, const char *mode);</code></pre></figure><p>Returns a <code>FILE *</code> on success, or <code>NULL</code> on failure (file not found, permission denied, etc.). Always check for NULL before proceeding.</p><h4>File Opening Modes</h4><div class="tbl"><table><thead><tr><th>Mode</th><th>Type</th><th>Behavior</th><th>File Must Exist?</th></tr></thead><tbody><tr><td>"r"</td><td>Text Read</td><td>Opens for reading. File must exist.</td><td>Yes (fails if not)</td></tr><tr><td>"w"</td><td>Text Write</td><td>Opens for writing. Creates if not exists; truncates if exists.</td><td>No (creates)</td></tr><tr><td>"a"</td><td>Text Append</td><td>Opens for appending. Creates if not exists; writes at end.</td><td>No (creates)</td></tr><tr><td>"r+"</td><td>Text Read/Write</td><td>Opens for both read and write. File must exist.</td><td>Yes</td></tr><tr><td>"w+"</td><td>Text Read/Write</td><td>Read and write; truncates existing file.</td><td>No (creates)</td></tr><tr><td>"a+"</td><td>Text Read/Append</td><td>Read anywhere; write only at end.</td><td>No (creates)</td></tr><tr><td>"rb", "wb", etc.</td><td>Binary</td><td>Same as above but in binary mode (add 'b')</td><td>Same rules</td></tr></tbody></table></div><h4>fclose()</h4><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>int fclose(FILE *fp);</code></pre></figure><p>Flushes any buffered data to disk, releases the FILE structure, and closes the OS file handle. Always close files when done — failing to do so can result in data loss or resource leaks.</p><h3 class="numbered"><span class="hn">7.4</span><span class="ht">Text File I/O Functions</span></h3><div class="tbl"><table><thead><tr><th>Function</th><th>Purpose</th></tr></thead><tbody><tr><td>fprintf(fp, fmt, ...)</td><td>Write formatted data to file (like printf but to file)</td></tr><tr><td>fscanf(fp, fmt, ...)</td><td>Read formatted data from file (like scanf but from file)</td></tr><tr><td>fgets(buf, n, fp)</td><td>Read a line (up to n-1 chars) from file into buf</td></tr><tr><td>fputs(str, fp)</td><td>Write a string to file (no newline added)</td></tr><tr><td>fgetc(fp)</td><td>Read one character from file; returns EOF at end</td></tr><tr><td>fputc(c, fp)</td><td>Write one character to file</td></tr><tr><td>feof(fp)</td><td>Returns non-zero if end of file reached</td></tr><tr><td>rewind(fp)</td><td>Reset file position to beginning</td></tr><tr><td>fseek(fp, offset, whence)</td><td>Move to a specific position in file</td></tr><tr><td>ftell(fp)</td><td>Return current file position as byte offset</td></tr></tbody></table></div><h3 class="numbered"><span class="hn">7.5</span><span class="ht">Binary File I/O Functions</span></h3><div class="tbl"><table><thead><tr><th>Function</th><th>Purpose</th></tr></thead><tbody><tr><td>fwrite(ptr, size, count, fp)</td><td>Write count blocks of size bytes each from ptr to file</td></tr><tr><td>fread(ptr, size, count, fp)</td><td>Read count blocks of size bytes each from file into ptr</td></tr></tbody></table></div><h3 class="numbered"><span class="hn">7.6</span><span class="ht">fseek() and Random Access</span></h3><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>int fseek(FILE *fp, long offset, int whence);</code></pre></figure><div class="tbl"><table><thead><tr><th>whence constant</th><th>Meaning</th></tr></thead><tbody><tr><td>SEEK_SET</td><td>Offset from beginning of file</td></tr><tr><td>SEEK_CUR</td><td>Offset from current position</td></tr><tr><td>SEEK_END</td><td>Offset from end of file</td></tr></tbody></table></div><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>fseek(fp, 0, SEEK_END);           /* go to end of file   */
+long size = ftell(fp);             /* get file size       */
+fseek(fp, 2 * sizeof(struct Emp), SEEK_SET); /* go to 3rd record */</code></pre></figure><h3 class="numbered"><span class="hn">7.7</span><span class="ht">Complete Text File Example</span></h3><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    FILE *fp;
+    char line[100];
+
+    /* Writing to a file */
+    fp = fopen("notes.txt", "w");
+    if (fp == NULL) {
+        perror("Error opening file");
+        return 1;
+    }
+    fprintf(fp, "Hello, File!\n");
+    fprintf(fp, "Line 2: %d\n", 42);
+    fclose(fp);
+
+    /* Reading back */
+    fp = fopen("notes.txt", "r");
+    if (fp == NULL) { perror("Error"); return 1; }
+    while (fgets(line, sizeof(line), fp) != NULL) {
+        printf("%s", line);
+    }
+    fclose(fp);
+    return 0;
+}</code></pre></figure><p>Previous Year Question</p><p>Write a program to read and store the data of Employee class using file handling in C++. Also write code to read any random employee details. Class: Employee(Emp_id, Emp_name, Salary, Dept)</p><h5>Approach</h5><p>We use binary file I/O with <code>fwrite()</code> and <code>fread()</code>. Each employee record occupies exactly <code>sizeof(Employee)</code> bytes. To read the <em>n</em>-th record, we use <code>fseek()</code> to jump to position <code>n * sizeof(Employee)</code> from the beginning — this is direct (random) access.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+/* Employee structure */
+typedef struct {
+    int   emp_id;
+    char  emp_name[50];
+    float salary;
+    char  dept[30];
+} Employee;
+
+/* Write N employees to binary file */
+void writeEmployees(const char *filename, Employee emp[], int n) {
+    FILE *fp = fopen(filename, "wb");
+    if (fp == NULL) { perror("Cannot open file"); exit(1); }
+
+    int written = (int) fwrite(emp, sizeof(Employee), n, fp);
+    printf("%d employee record(s) written.\n", written);
+    fclose(fp);
+}
+
+/* Display all employees from binary file */
+void readAllEmployees(const char *filename) {
+    FILE *fp = fopen(filename, "rb");
+    if (fp == NULL) { perror("Cannot open file"); exit(1); }
+
+    Employee e;
+    printf("\n%-6s %-20s %-12s %s\n", "ID", "Name", "Salary", "Dept");
+    printf("----------------------------------------------------\n");
+    while (fread(&amp;e, sizeof(Employee), 1, fp) == 1) {
+        printf("%-6d %-20s %-12.2f %s\n",
+               e.emp_id, e.emp_name, e.salary, e.dept);
+    }
+    fclose(fp);
+}
+
+/* Random access: read employee at position 'index' (0-based) */
+void readEmployeeAt(const char *filename, int index) {
+    FILE *fp = fopen(filename, "rb");
+    if (fp == NULL) { perror("Cannot open file"); exit(1); }
+
+    /* Seek to the nth record */
+    long offset = (long) index * (long) sizeof(Employee);
+    if (fseek(fp, offset, SEEK_SET) != 0) {
+        printf("Seek error.\n");
+        fclose(fp);
+        return;
+    }
+
+    Employee e;
+    if (fread(&amp;e, sizeof(Employee), 1, fp) == 1) {
+        printf("\nEmployee at index %d:\n", index);
+        printf("  ID     : %d\n",   e.emp_id);
+        printf("  Name   : %s\n",   e.emp_name);
+        printf("  Salary : %.2f\n", e.salary);
+        printf("  Dept   : %s\n",   e.dept);
+    } else {
+        printf("Record not found at index %d.\n", index);
+    }
+    fclose(fp);
+}
+
+int main() {
+    const char *FILENAME = "employees.dat";
+
+    /* Sample data */
+    Employee employees[4] = {
+        {1001, "Alice Johnson",  72000.00, "Engineering"},
+        {1002, "Bob Smith",     58000.50, "Marketing"},
+        {1003, "Carol Davis",   65000.75, "Finance"},
+        {1004, "David Wilson",  80000.00, "Engineering"}
+    };
+
+    /* Step 1: Write all employees */
+    writeEmployees(FILENAME, employees, 4);
+
+    /* Step 2: Read and display all */
+    readAllEmployees(FILENAME);
+
+    /* Step 3: Random access — fetch 3rd employee (index 2) */
+    readEmployeeAt(FILENAME, 2);
+
+    return 0;
+}
+
+/* Expected Output:
+4 employee record(s) written.
+
+ID     Name                 Salary       Dept
+----------------------------------------------------
+1001   Alice Johnson        72000.00     Engineering
+1002   Bob Smith            58000.50     Marketing
+1003   Carol Davis          65000.75     Finance
+1004   David Wilson         80000.00     Engineering
+
+Employee at index 2:
+  ID     : 1003
+  Name   : Carol Davis
+  Salary : 65000.75
+  Dept   : Finance                          */</code></pre></figure><h5>How Random Access Works</h5><p>Because binary records are fixed size (<code>sizeof(Employee)</code> bytes), each record occupies a predictable offset in the file. To jump to the <em>k</em>-th record (0-based): <code>fseek(fp, k * sizeof(Employee), SEEK_SET)</code> positions the file cursor exactly at the start of that record, and one <code>fread()</code> retrieves it in a single operation — without reading all preceding records.</p><h3 class="numbered"><span class="hn">7.8</span><span class="ht">Error Handling in File Operations</span></h3><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>FILE *fp = fopen("data.txt", "r");
+
+/* Always check if fopen succeeded */
+if (fp == NULL) {
+    perror("fopen failed");  /* prints system error message */
+    return 1;
+}
+
+/* Check for errors during operation */
+if (ferror(fp)) {
+    printf("A file error occurred.\n");
+    clearerr(fp);  /* clear error flags */
+}
+
+/* Always close */
+fclose(fp);</code></pre></figure><div class="box sum"><div class="box-l">File Handling Quick Reference</div><div class="box-b"><ul><li>Include <code>&lt;stdio.h&gt;</code>. Declare a <code>FILE *</code> pointer.</li><li>Open with <code>fopen(name, mode)</code>. Always check for NULL return.</li><li>Text I/O: <code>fprintf</code>, <code>fscanf</code>, <code>fgets</code>, <code>fputs</code>, <code>fgetc</code>, <code>fputc</code>.</li><li>Binary I/O: <code>fwrite(ptr, size, count, fp)</code>, <code>fread(ptr, size, count, fp)</code>.</li><li>Random access: <code>fseek(fp, offset, SEEK_SET/CUR/END)</code>, position query with <code>ftell(fp)</code>.</li><li>Close with <code>fclose(fp)</code> — mandatory to flush buffers and release resources.</li><li>Binary files enable fixed-size record storage and O(1) random access via computed offsets.</li></ul></div></div></div></section>
+<section class="sec" id="s8"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 02 · Programming in C, Part 2</span><span>Section 08 / 08</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">08</div><h2 class="sec-title">Quick Reference Summary</h2></div></div></header></div><div class="sec-body"><div class="box sum"><div class="box-l">Arrays and Functions</div><div class="box-b"><ul><li>Arrays are contiguous blocks of same-type elements; accessed by index starting at 0. C does not check bounds.</li><li>2-D arrays are stored in row-major order; element address = base + (row*cols + col)*sizeof.</li><li>Functions enable modularity, reuse, and abstraction. Every function has a return type, name, parameters, and body.</li><li>Function prototypes declare signature before use; parameter names are optional in prototypes.</li><li>Call by value copies arguments; call by reference passes addresses (pointers) so the function can modify originals.</li><li>Variable argument functions use <code>&lt;stdarg.h&gt;</code>: <code>va_list</code>, <code>va_start</code>, <code>va_arg</code>, <code>va_end</code>.</li><li>Recursion requires a base case and a recursive case that converges toward it. Uses stack memory per call level.</li></ul></div></div><div class="box sum"><div class="box-l">Pointers and Strings</div><div class="box-b"><ul><li>A pointer stores a memory address. Use <code>&amp;</code> to get an address; <code>*</code> to dereference (get the value).</li><li>Pointer arithmetic is scaled by <code>sizeof</code> the pointed-to type. <code>p + n</code> advances by n elements.</li><li><code>arr[i]</code> and <code>*(arr + i)</code> are identical. Array name decays to a pointer to its first element in expressions.</li><li>Difference: array name is a constant pointer; <code>sizeof</code> of array gives total size, not pointer size.</li><li>Arrays passed to functions decay to pointers — functions can modify the original array.</li><li>Call by reference: pass <code>&amp;var</code> to a function taking <code>type *</code> to allow modification of the original.</li><li>Strings in C are null-terminated <code>char</code> arrays. Use <code>&lt;string.h&gt;</code> functions: <code>strlen</code>, <code>strcpy</code>, <code>strcat</code>, <code>strcmp</code>.</li><li>Never compare strings with <code>==</code> — use <code>strcmp()</code>. Use <code>fgets()</code> for safe line input.</li></ul></div></div><div class="box sum"><div class="box-l">Structures and File Handling</div><div class="box-b"><ul><li>Struct groups different-type members under one name. All members have separate memory. Access with <code>.</code> (dot) or <code>-&gt;</code> (via pointer).</li><li>Union shares one memory block among all members; only one valid at a time. Size = largest member.</li><li>In C, structs are data-only. In C++, structs support member functions; default access is public (vs class default: private).</li><li>Array of structures is the standard approach for storing records.</li><li>File handling: <code>fopen</code> → operate (<code>fprintf</code>/<code>fscanf</code>/<code>fread</code>/<code>fwrite</code>) → <code>fclose</code>.</li><li>Binary files with fixed-size structs enable O(1) random access using <code>fseek(fp, index * sizeof(struct), SEEK_SET)</code>.</li><li>Always check <code>fopen</code> return for NULL. Always call <code>fclose</code> to flush buffers and avoid data loss.</li></ul></div></div></div></section></main>
+</div>
+
+<!-- vs-foot -->
+<footer class="vs-foot"><div class="in"><div class="c1"><a class="wm" href="../../"><img src="../../assets/img/wordmark-ikb.svg" alt="Vaultscapes"></a><p>An organised collection of academic resources: semester notes, PYQs and interactive labs, built by students for students.</p></div><div class="c2"><span class="lbl">Explore</span><a href="https://mantavyam.gitbook.io/vaultscapes">Vault ↗</a><a href="https://vaultscapes.in/">Website ↗</a><a href="https://github.com/mantavyam/vaultscapesDB">GitHub ↗</a></div><div class="c3"><span class="lbl">Get the app</span><a class="gp" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" width="162" height="48"></a><a class="vs-btn" href="https://mantavyam.gitbook.io/vaultscapes">Open the Vault</a></div></div><div class="base"><span>Vaultscapes</span><span>B.Tech CSE + IT</span></div></footer>
+<!-- /vs-foot -->
+</body></html>

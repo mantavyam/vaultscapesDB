@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>IT601 M2 · Data Link Layer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Computer Networks (IT601) Module 2: Data Link Layer. Semester 6 notes from Vaultscapes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+<style>/* Swiss Internationalism · Klein Blue · adapted from guizang-ppt-skill template-swiss for A4 print */
+:root{
+  --paper:#fafaf8; --paper-rgb:250,250,248;
+  --ink:#0a0a0a; --ink-rgb:10,10,10;
+  --grey-1:#f0f0ee; --grey-2:#d4d4d2; --grey-3:#737373;
+  --accent:#002FA7; --accent-rgb:0,47,167; --accent-on:#ffffff;
+  --text-primary:#0a0a0a; --text-secondary:#525252; --text-helper:#737373;
+  --border-subtle:#e0e0e0; --border-strong:#a3a3a3;
+  --card:#f5f5f4;
+  --sans:"Inter","Helvetica Neue","Helvetica","Arial",system-ui,sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono","SF Mono","Consolas",ui-monospace,monospace;
+  --col:192mm;
+}
+@page{ size:A4; margin:4mm 9mm 9mm 9mm; }
+@page cover{ margin:0; }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:9.6pt; line-height:1.56; font-weight:400;
+  font-feature-settings:"ss01","cv11"; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+strong{font-weight:600}
+em{font-style:italic}
+
+/* ---------- screen preview: A4 sheets ---------- */
+@media print{ :root{--paper:#ffffff} }
+@media screen{
+  body{background:#d4d4d2;padding:10mm 0}
+  .cover,.contents,.sec{width:210mm;margin:0 auto 8mm;background:var(--paper)}
+  .contents,.sec{padding:9mm}
+  .cover{height:297mm}
+}
+
+/* ---------- shared Swiss tokens ---------- */
+.t-cat{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text-helper);line-height:1.3}
+.t-cat.accent{color:var(--accent)}
+.t-meta{font-family:var(--mono);font-size:7.5pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper)}
+.chrome-min{display:flex;justify-content:space-between;gap:6mm;font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper);padding-bottom:3mm;border-bottom:1px solid var(--border-subtle)}
+.card-fill{background:var(--card)}
+.on-accent{color:rgba(255,255,255,.72)!important;border-color:rgba(255,255,255,.22)!important}
+
+/* ---------- S01 cover · IKB full bleed + ASCII field ---------- */
+.cover{page:cover;position:relative;width:210mm;height:296.8mm;background:var(--accent);color:#fff;overflow:hidden}
+.cover canvas.ascii-bg{position:absolute;inset:0;width:100%;height:100%}
+.cover-in{position:relative;z-index:1;height:100%;padding:14mm 12mm 12mm;display:grid;grid-template-rows:auto 1fr auto;gap:10mm}
+.cover-mid{align-self:center;display:flex;flex-direction:column;gap:6mm}
+.cover-title{font-weight:200;font-size:56pt;line-height:.96;letter-spacing:-.035em;color:#fff}
+.cover-title .it{font-style:italic;font-weight:300}
+.cover-foot{display:grid;gap:7mm;border-top:1px solid rgba(255,255,255,.22);padding-top:6mm}
+.cover-kpis{display:grid;grid-template-columns:repeat(3,1fr)}
+.cover-kpis>div{padding:0 6mm;border-left:1px solid rgba(255,255,255,.22)}
+.cover-kpis>div:first-child{padding-left:0;border-left:0}
+.cover-kpis .k{font-weight:200;font-size:34pt;line-height:1;letter-spacing:-.04em;font-feature-settings:"tnum"}
+.cover-kpis .l{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:2mm}
+
+/* ---------- contents · S01 index rows ---------- */
+.contents{margin-bottom:9mm}
+.contents .chrome-min{margin-bottom:9mm}
+.contents-title{font-weight:200;font-size:36pt;line-height:1;letter-spacing:-.035em;margin:2mm 0 7mm}
+.idx{border-top:1px solid var(--ink)}
+.idx-row{display:grid;grid-template-columns:18mm 1fr;gap:4mm;padding:1.9mm 0 2mm;border-bottom:1px solid var(--border-subtle);break-inside:avoid}
+.idx-n{font-weight:200;font-size:19pt;line-height:1;letter-spacing:-.03em;color:var(--accent);font-feature-settings:"tnum"}
+.idx-t{font-weight:400;font-size:11pt;line-height:1.25;letter-spacing:-.01em}
+.idx-s{font-size:7.2pt;line-height:1.45;color:var(--text-secondary);margin-top:1mm}
+.idx-s .sep{color:var(--grey-2);margin:0 1.6mm}
+
+/* ---------- section opener · S03 split adapted ---------- */
+.sec{break-before:auto;margin-top:6mm}
+.contents + main > .sec:first-child,main > .sec:first-child{margin-top:0}
+.open-keep{break-inside:avoid}
+.open-keep > :not(.sec-open){margin-bottom:3.2mm}
+.sec-open{margin-bottom:4mm}
+.sec-open .chrome-min{margin-bottom:3.5mm}
+.open-grid{display:block}
+.open-l{display:grid;grid-template-columns:auto 1fr;gap:5mm;align-items:baseline;margin-bottom:3mm}
+.sec-num{font-weight:200;font-size:34pt;line-height:.9;letter-spacing:-.05em;color:var(--accent);font-feature-settings:"tnum"}
+.sec-title{font-weight:200;font-size:22pt;line-height:1.04;letter-spacing:-.03em}
+.open-r{list-style:none;padding:2.4mm 3.5mm;columns:3;column-gap:6mm}
+.open-r li{display:grid;grid-template-columns:9mm 1fr;font-size:7.2pt;line-height:1.3;font-weight:500;break-inside:avoid;margin-bottom:.8mm}
+.open-r .hn{font-family:var(--mono);font-size:7pt;color:var(--accent);font-weight:600;padding-top:.3mm}
+.open-grid:has(> :only-child){grid-template-columns:1fr}
+
+/* ---------- body typography ---------- */
+.sec-body > *{margin-bottom:3.2mm}
+p{orphans:3;widows:3}
+h3{font-weight:300;font-size:15pt;line-height:1.2;letter-spacing:-.015em;margin:7mm 0 3mm;padding-top:3mm;border-top:1px solid var(--ink)}
+h3 .hn{display:block;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;color:var(--accent);margin-bottom:1.6mm}
+h4{font-weight:600;font-size:10.6pt;line-height:1.3;letter-spacing:-.005em;margin:5mm 0 2mm}
+h4 .hn{font-family:var(--mono);font-size:7.5pt;font-weight:600;color:var(--accent);margin-right:2.4mm;letter-spacing:.08em}
+h5{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary);margin:4mm 0 1.6mm}
+h5 .hn{color:var(--accent);margin-right:2mm}
+.keep{break-inside:avoid}
+.keep > h3,.keep > h4,.keep > h5{margin-top:0}
+.keep{margin-top:6mm}
+.keep:has(> h4),.keep:has(> h5){margin-top:4mm}
+.keep > *:last-child{margin-bottom:0}
+.keep > * + *{margin-top:0}
+h3 + *, h4 + *, h5 + *{margin-top:0}
+
+ul,ol{padding-left:0;list-style:none}
+.sec-body li{position:relative;padding-left:5mm;margin-bottom:1mm}
+.sec-body ul > li::before{content:"";position:absolute;left:.4mm;top:.62em;width:4.4pt;height:4.4pt;background:var(--ink)}
+.sec-body ul ul > li::before{background:var(--grey-2)}
+.sec-body ol{counter-reset:li}
+.sec-body ol > li{counter-increment:li;padding-left:7mm}
+.sec-body ol > li::before{content:counter(li,decimal-leading-zero);position:absolute;left:0;top:.18em;font-family:var(--mono);font-size:7pt;font-weight:600;color:var(--accent)}
+li > ul,li > ol{margin-top:1mm}
+li p{margin:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--grey-1);padding:.2mm 1mm}
+hr{border:0;border-top:1px solid var(--border-subtle);margin:6mm 0}
+
+/* ---------- tables ---------- */
+.tbl{margin:3mm 0 4.5mm}
+table{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.42}
+thead{display:table-header-group}
+th{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--text-secondary);padding:1.6mm 2.4mm 1.6mm 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:1.7mm 2.4mm 1.7mm 0;border-bottom:1px solid var(--border-subtle);vertical-align:top}
+tr{break-inside:avoid}
+td:first-child{font-weight:500}
+td strong{font-weight:600}
+
+/* ---------- blockquotes ---------- */
+blockquote.pyq{border-left:2pt solid var(--accent);padding:1.2mm 0 1.2mm 4mm;margin:1.6mm 0 2.4mm}
+.pyq-meta{display:block;margin:0 0 .6mm}
+.pyq-meta .pyq-tag{display:inline-block;margin-right:2.6mm}
+
+.pyq-meta + ul{margin-bottom:2.2mm}
+blockquote.pyq > :last-child{margin-bottom:0}
+.pyq-tag{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:#fff;background:var(--accent);padding:.5mm 1.6mm}
+.pyq-src{font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+blockquote.pyq li{padding-left:0;font-size:9.2pt;font-weight:500;margin:0}
+blockquote.pyq li::before{display:none}
+blockquote.note{background:var(--card);padding:3.4mm 4mm;margin:3mm 0 4mm;box-decoration-break:clone}
+blockquote.note > :last-child{margin-bottom:0}
+
+/* ---------- figures ---------- */
+figure{margin:4mm 0 5mm}
+figure.img,figure.mermaid,.fig-unit{break-inside:avoid}
+.fig-unit{position:relative;margin:4mm 0 5mm}
+.fig-unit > *{margin-bottom:2.6mm}
+.fig-unit > figure{margin:2mm 0 3mm}
+.fig-unit > :last-child{margin-bottom:0}
+figure.ascii,figure.code{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+figure.img{display:table;margin-left:auto;margin-right:auto;min-width:96mm;max-width:100%}
+figure.img .frame{background:var(--paper);border-top:2pt solid var(--accent);padding-top:3mm;text-align:center}
+figure.img img{display:block;margin:0 auto;max-width:100%;max-height:92mm;width:auto;height:auto;object-fit:contain}
+figcaption{display:grid;grid-template-columns:auto 1fr;gap:3mm;align-items:baseline;margin-top:2mm;padding-top:1.6mm;border-top:1px solid var(--border-subtle)}
+.fig-idx{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:var(--accent)}
+.fig-cap{font-size:7.8pt;line-height:1.45;color:var(--text-secondary)}
+.fig-cap a{color:var(--text-secondary);text-decoration:underline;text-decoration-color:var(--grey-2)}
+figure.mermaid{background:var(--card);padding:5mm 5mm 3mm}
+figure.mermaid svg{display:block;max-width:100%;margin:0 auto}
+figure.mermaid figcaption{margin-top:4mm;border-top-color:var(--grey-2)}
+figure.ascii{background:var(--card);padding:4mm 4.5mm}
+figure.ascii pre{font-family:var(--mono);line-height:1.38;white-space:pre;overflow:visible;color:var(--ink);font-variant-ligatures:none}
+figure.code{border-top:1px solid var(--ink);background:var(--card)}
+.code-lang{display:block;border:0;margin:0;padding:1.6mm 4mm 0;font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+figure.code pre{font-family:var(--mono);font-size:7.8pt;line-height:1.5;padding:2mm 4mm 3.4mm;white-space:pre-wrap;font-variant-ligatures:none}
+
+/* ---------- math ---------- */
+.katex{font-size:1.08em}
+.math-block{margin:3mm 0 4mm;padding:2.6mm 0 2.6mm 4mm;border-left:1px solid var(--grey-2);overflow:hidden}
+.math-block .katex-display{margin:0;text-align:left}
+.math-block .katex-display > .katex{text-align:left}
+
+/* ---------- sources ---------- */
+.sec.sources .sec-body{columns:2;column-gap:8mm}
+.sec.sources li{font-size:7.4pt;line-height:1.45;break-inside:avoid;color:var(--text-secondary)}
+.src-head{margin-bottom:7mm;padding-bottom:3mm;border-bottom:1px solid var(--ink)}
+.src-title{font-weight:200;font-size:28pt;letter-spacing:-.03em;line-height:1.1}
+.sec.sources a{overflow-wrap:break-word}
+
+/* ---------- optimiser markers (invisible, extractable) ---------- */
+figure.img,figure.mermaid,.open-keep,.fig-unit,.keep,.sec-body h3,.sec-body h4,.sec-body h5{position:relative}
+.brk{break-before:page}
+.mk{position:absolute;left:0;top:0;font-size:1pt;line-height:1;color:#ffffff;opacity:.01;pointer-events:none;user-select:none}
+
+/* ---------- contents · indented outline ---------- */
+.contents-title{margin-bottom:5mm}
+.outline{border-top:1px solid var(--ink);padding-top:3mm;columns:2;column-gap:9mm;column-rule:1px solid var(--border-subtle)}
+.outline ul{list-style:none;padding:0;margin:0}
+.outline li{margin:0;padding:0}
+.outline > ul > li.o1{break-inside:avoid;padding:2mm 0 2.4mm 9mm;position:relative;border-bottom:1px solid var(--border-subtle);font-size:11pt;font-weight:500;line-height:1.3;letter-spacing:-.005em}
+.outline .on{position:absolute;left:0;top:2.2mm;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.08em;color:var(--accent)}
+.outline li li{font-size:8.8pt;font-weight:400;color:var(--text-primary);padding-left:4mm;position:relative;line-height:1.4;margin-top:.5mm}
+.outline li li::before{content:"";position:absolute;left:.2mm;top:.55em;width:3pt;height:3pt;background:var(--ink)}
+.outline > ul > li > ul{margin-top:1.2mm}
+.outline li li li{font-size:8pt;color:var(--text-secondary)}
+.outline li li li::before{background:var(--grey-2)}
+.outline li li li li{font-size:7.6pt}
+
+/* ---------- headings reserve room for ~3 lines (Firefox ignores break-after:avoid) ---------- */
+.sec-body h3{break-inside:avoid;padding-bottom:12mm!important;margin-bottom:-9mm!important}
+.sec-body h4{break-inside:avoid;padding-bottom:10mm!important;margin-bottom:-8mm!important}
+.sec-body h5{break-inside:avoid;padding-bottom:9mm!important;margin-bottom:-7.4mm!important}
+.sec-body .keep > h3,.sec-body .keep > h4,.sec-body .keep > h5{padding-bottom:0!important;margin-bottom:3mm!important}
+
+/* ---------- rows of narrow images ---------- */
+.fig-row{display:flex;justify-content:center;align-items:flex-start;gap:6mm;margin:4mm 0 5mm;break-inside:avoid;position:relative}
+.fig-row > .fig-unit{margin:0;flex:0 1 auto}
+.fig-row figure.img{min-width:0;margin:0}
+.fig-row figure.img figcaption{max-width:90mm}
+
+/* ---------- Vaultscapes branding ---------- */
+.flow{padding-top:10mm;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.brand-hdr{position:fixed;top:1mm;right:0;z-index:5;display:flex;align-items:center;gap:3.2mm;font-family:var(--mono);font-size:6.6pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.brand-hdr a{color:var(--text-helper);text-decoration:none}
+.brand-hdr .mk-logo img{display:block;height:6.2mm;width:auto}
+.brand-wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:132mm;opacity:.045;z-index:1;pointer-events:none}
+.cover{z-index:10}
+.cover-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:4mm;border-bottom:1px solid rgba(255,255,255,.22)}
+.cover-wm img{display:block;height:8.5mm;width:auto}
+.cover-code{font-weight:200;font-size:72pt;line-height:.9;letter-spacing:-.045em;color:#fff;font-feature-settings:"tnum"}
+.cover-subject{font-weight:300;font-size:26pt;line-height:1.1;letter-spacing:-.02em;color:#fff;margin-top:4mm}
+.cover-module{font-weight:300;font-style:italic;font-size:19pt;line-height:1.2;letter-spacing:-.01em;color:rgba(255,255,255,.88);margin-top:5mm;max-width:150mm}
+.cover-module .cm-no{display:block;font-style:normal;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:2mm}
+.cover-pitch p{font-size:9.6pt;line-height:1.55;color:rgba(255,255,255,.88);max-width:150mm;font-weight:300}
+.cover-cta{display:flex;align-items:center;gap:6mm;margin-top:4mm}
+.cover-cta .btn{display:inline-block;background:#fff;color:var(--accent);font-family:var(--mono);font-size:8pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:2.6mm 5mm;text-decoration:none}
+.cover-cta .demo{color:#fff;font-size:9.6pt;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(255,255,255,.5)}
+.cover-links{display:flex;gap:6mm}
+.cover-links a{color:rgba(255,255,255,.72);text-decoration:none}
+.cover-foot{gap:6mm}
+@media screen{ .brand-hdr{position:absolute} .brand-wm{display:none} .flow{padding-top:0} }
+
+.fig-unit.full figure.img{display:block;min-width:100%}
+.fig-unit.full figure.img img{width:100%}
+
+/* ---------- Sem-6 component set (Swiss IKB: hairlines, single accent, right angles) ---------- */
+.lede{font-weight:300;font-size:12pt;line-height:1.5;letter-spacing:-.005em;color:var(--text-secondary);max-width:165mm;margin-bottom:5mm!important}
+p.ct{font-weight:600;font-size:10pt;line-height:1.3;margin:3mm 0 1.4mm}
+.box{margin:3mm 0 4.5mm;padding:3.2mm 4mm}
+.box-l{font-family:var(--mono);font-size:7pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);line-height:1.35;margin-bottom:1.6mm}
+.box-b > *{margin-bottom:2mm}
+.box-b > :last-child{margin-bottom:0}
+.box-b .tbl{margin:2mm 0}
+.box.note{background:var(--card)}
+.box.def{border-top:2pt solid var(--accent);border-bottom:1px solid var(--border-subtle);padding:2.6mm 0 3mm}
+.box.def .box-b{font-size:10.2pt;line-height:1.55}
+.box.warn{border-left:2pt solid var(--ink);padding:1.4mm 0 1.4mm 4mm}
+.box.warn .box-l{color:var(--ink)}
+.box.fx{border-left:1px solid var(--accent);padding:2mm 0 2mm 4mm}
+.box.fx.mono .box-b,.cell.fx.mono .box-b{font-family:var(--mono);font-size:8.4pt;line-height:1.6;white-space:pre-line}
+.box.ex{border:1px solid var(--border-subtle);border-top:1px solid var(--ink);padding:3mm 4mm}
+.box.ex .box-l{color:var(--ink)}
+.box.sum{background:var(--ink);color:#fff;padding:4mm 4.6mm}
+.box.sum .box-l{color:rgba(255,255,255,.62)}
+.box.sum a{color:#fff;text-decoration:underline}
+.sec-body .box.sum ul > li::before{background:#fff}
+.box.sum code{background:rgba(255,255,255,.12)}
+.box.algo{border-top:1px solid var(--ink);border-bottom:1px solid var(--border-subtle);padding:0 0 3mm}
+.algo-h{padding:2.6mm 0 2.4mm;margin-bottom:2.4mm;border-bottom:1px solid var(--border-subtle)}
+.algo-h .box-l{display:flex;justify-content:space-between;gap:4mm;margin-bottom:1mm}
+.algo-tag{color:var(--text-helper)}
+.algo-t{font-weight:300;font-size:13pt;line-height:1.22;letter-spacing:-.012em}
+.box.algo .box.ex{margin-top:3mm}
+p.ans{font-weight:500;border-top:1px solid var(--border-subtle);padding-top:2mm;margin-top:2.4mm}
+.cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm;margin:3mm 0 4.5mm}
+.cells.one{grid-template-columns:1fr}
+.cell{background:var(--card);padding:3mm 3.6mm;min-width:0}
+.cell.warn{background:var(--paper);border-left:2pt solid var(--ink)}
+.cell.warn .box-l{color:var(--ink)}
+.cell.fx{background:var(--paper);border-left:1px solid var(--accent);padding:2mm 0 2mm 4mm}
+.rows{border-top:1px solid var(--ink);margin:3mm 0 4.5mm}
+.rows .row{display:grid;grid-template-columns:12mm 1fr;gap:4mm;padding:2mm 0 2.2mm;border-bottom:1px solid var(--border-subtle)}
+.rows .rn{font-family:var(--mono);font-size:8pt;font-weight:600;letter-spacing:.06em;color:var(--accent);padding-top:.4mm}
+.rows .rk{display:block;font-weight:600;margin-bottom:.4mm}
+.fx-i{font-family:var(--mono);font-size:.92em}
+span.math-block{display:block}
+figure.ascii figcaption{border-top-color:var(--grey-2);margin-top:3mm}
+.sec-body figure.ascii pre{line-height:1.36}
+@media screen and (max-width:760px){
+  .cells{grid-template-columns:1fr}
+  .rows .row{grid-template-columns:9mm 1fr;gap:3mm}
+  .lede{font-size:11pt}
+}
+.box.fx .math-block,.cell.fx .math-block{border-left:0;padding-left:0;margin:1.6mm 0}
+</style>
+
+<!-- vs-head -->
+<link rel="stylesheet" href="../../assets/chrome.css">
+<link rel="stylesheet" href="../../assets/notes-web.css">
+<script src="../../assets/site.js" defer></script>
+<!-- /vs-head -->
+</head>
+<body>
+<!-- vs-nav -->
+<nav class="vs-nav" aria-label="Vaultscapes"><div class="in"><div class="g"><a class="brand" href="../../" aria-label="Vaultscapes home"><img src="../../assets/img/wordmark-white.svg" alt="Vaultscapes" width="98" height="17"></a><span class="sep">/</span><a class="crumb" href="../">Sem 6</a><span class="sep">/</span><a class="crumb" href="./">IT601</a><span class="sep">/</span><span class="crumb">M02</span></div><div class="g r"><a class="h" href="https://drive.google.com/file/d/18a6GY5yShctMhxHqKet0AvLSokjVLc6C/view?usp=drivesdk">PDF ↗</a><a class="h" href="https://drive.google.com/uc?export=download&amp;id=18a6GY5yShctMhxHqKet0AvLSokjVLc6C">⤓</a><a class="pg" href="m1-introduction-to-data-communications.html" title="Introduction to Data Communications">← M01</a><span class="pg x">Next →</span></div></div></nav>
+<!-- /vs-nav -->
+
+<section class="cover">
+  <canvas class="ascii-bg" aria-hidden="true"></canvas>
+  <div class="cover-in">
+    <div class="cover-top">
+      <a class="cover-wm" href="https://vaultscapes.in/"><img src="../../assets/img/wordmark-white.svg" alt="Vaultscapes"></a>
+      <span class="t-meta on-accent">B.Tech Y3 · Semester 6</span>
+    </div>
+    <div class="cover-mid">
+      <div class="cover-code">IT601</div>
+      <div class="cover-subject">Computer Networks</div>
+      <div class="cover-module"><span class="cm-no">Module 02</span>Data Link Layer</div>
+    </div>
+    <div class="cover-foot">
+      <div class="cover-kpis">
+        <div><div class="k">05</div><div class="l">Sections</div></div>
+        <div><div class="k">27</div><div class="l">Topics</div></div>
+        <div><div class="k">31</div><div class="l">Figures</div></div>
+      </div>
+      <div class="cover-pitch">
+        <p>From scattered chaos to structured clarity. Vaultscapes is built for how students learn and designed for how institutions scale—curated semester resources, PYQs, and an AI knowledge base, all in one place.</p>
+        <div class="cover-cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">Get it on Android</a><a class="demo" href="https://youtu.be/OgTFFl5Nnuo?si=uig056UwmFmHs_0p">Watch Demo</a></div>
+      </div>
+      <div class="cover-links t-meta on-accent"><a href="https://mantavyam.gitbook.io/vaultscapes/sem-6">Vault</a><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">App</a><a href="https://vaultscapes.in/">Website</a></div>
+    </div>
+  </div>
+</section>
+<div class="flow">
+<section class="contents">
+  <div class="chrome-min"><span>IT601 · Module 02</span><span>Contents</span></div>
+  <div class="t-cat accent">Index</div>
+  <h2 class="contents-title">Contents</h2>
+  <div class="outline"><ul><li class="o1"><span class="on">01</span>Fundamentals of the Data Link Layer<ul><li>Framing</li><li>Line Discipline</li></ul></li><li class="o1"><span class="on">02</span>Error Handling<ul><li>Types of Errors</li><li>Error Detection and Correction Concepts</li><li>Vertical Redundancy Check (VRC)</li><li>Longitudinal Redundancy Check (LRC)</li><li>Cyclic Redundancy Check (CRC)</li><li>Checksum</li><li>Hamming Code</li></ul></li><li class="o1"><span class="on">03</span>Flow and Error Control Protocols<ul><li>Flow Control</li><li>Stop-and-Wait Protocol (Basic Flow Control)</li><li>Sliding Window Protocol</li><li>ARQ (Automatic Repeat Request) Protocols — Error Control</li><li>Stop-and-Wait ARQ</li><li>Go-Back-N ARQ (Sliding Window ARQ)</li><li>Selective-Reject (Selective Repeat) ARQ</li></ul></li><li class="o1"><span class="on">04</span>MAC and LAN Standards<ul><li>CSMA/CD (Carrier Sense Multiple Access with Collision Detection)</li><li>Project 802 — IEEE Standards</li><li>IEEE 802.3 — Ethernet</li><li>IEEE 802.4 — Token Bus</li><li>IEEE 802.5 — Token Ring</li><li>Comparison of IEEE 802.3, 802.4, and 802.5</li></ul></li><li class="o1"><span class="on">05</span>Internetworking Devices: Introduction to Bridges<ul><li>Introduction and the Need for Bridges</li><li>How Bridges Work</li><li>Types of Bridges</li><li>Spanning Tree Algorithm (STP — IEEE 802.1D)</li><li>Advantages and Limitations of Bridges</li></ul></li></ul></div>
+</section>
+<main><section class="sec" id="s1"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>IT601 · Module 02 · Data Link Layer</span><span>Section 01 / 05</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">01</div><h2 class="sec-title">Fundamentals of the Data Link Layer</h2></div><ol class="open-r card-fill"><li><span class="hn">1.1</span><span>Framing</span></li><li><span class="hn">1.2</span><span>Line Discipline</span></li></ol></div></header></div><div class="sec-body"><p>The <strong>Data Link Layer</strong> is Layer 2 of the OSI (Open Systems Interconnection) reference model. It sits between the Physical Layer (Layer 1) and the Network Layer (Layer 3). The physical layer delivers a raw stream of bits across a medium; these bits may be corrupted, arrive out of order, or arrive without any sense of boundaries. The Data Link Layer takes this raw bit stream and transforms it into a <em>reliable</em>, <em>structured</em> communication service for the Network Layer.</p><p>The primary responsibilities of the Data Link Layer are:</p><ul><li><strong>Framing</strong> — packaging the raw bit stream into discrete, identifiable units called frames.</li><li><strong>Physical Addressing</strong> — using MAC (Media Access Control) addresses to identify source and destination on a single link.</li><li><strong>Error Detection and Correction</strong> — detecting (and sometimes correcting) errors that occur during transmission.</li><li><strong>Flow Control</strong> — preventing a fast sender from overwhelming a slow receiver.</li><li><strong>Access Control</strong> — determining which device has the right to use a shared medium at a given moment.</li><li><strong>Line Discipline</strong> — managing who may initiate communication and when.</li></ul><p>The DLL is often split into two sublayers:</p><ul><li><strong>LLC (Logical Link Control)</strong> — handles multiplexing, flow control, and error control between end-to-end nodes.</li><li><strong>MAC (Medium Access Control)</strong> — handles how devices on the shared medium gain access to transmit data.</li></ul><h3 class="numbered"><span class="hn">1.1</span><span class="ht">Framing</span></h3><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p><strong>Framing</strong> is the process by which the Data Link Layer divides the outgoing bit stream (received from the Network Layer) into discrete units called <em>frames</em>, and at the receiving end, identifies the boundaries of each incoming frame from the incoming bit stream.</p></div></div><p>Without framing, a receiver would receive a continuous river of bits and have no way of knowing where one logical data unit ends and the next begins. Each frame contains the actual payload (data from the Network Layer) along with control information: source and destination addresses, sequence numbers, and error-detection bits.</p><h4>Why Framing Is Necessary</h4><ul><li>It imposes structure on the raw bit stream coming from the physical layer.</li><li>Error detection and correction operate on one frame at a time; without frame boundaries, these mechanisms are impossible to apply.</li><li>Flow and error control are exercised at the frame level (acknowledgements are sent per frame).</li></ul><h4>Framing Techniques</h4><p>There are four main approaches to solving the framing problem, each with a different strategy for marking the boundaries of a frame.</p><p><strong>1. Character Count</strong></p><p>The first field in the frame header contains the total number of characters (bytes) in the frame, including the count field itself. The receiver reads this count and knows exactly where the current frame ends and the next begins.</p><figure class="ascii"><pre style="font-size:8.40pt">Frame: [ Count=5 | D | A | T | A ]
+                             ^--- tells receiver: this frame is 5 bytes long</pre></figure><p><em>Drawback:</em> If the count field is corrupted during transmission, the receiver loses synchronisation entirely. It cannot recover the start of the next frame, leading to cascading errors. This technique is rarely used in practice.</p><p><strong>2. Flag Bytes with Byte Stuffing (Character-Oriented Framing)</strong></p><p>A special byte value called a <em>flag</em> is used to mark both the start and end of a frame. A widely used flag byte is <code>01111110</code> (0x7E in HDLC, or 0x7E in PPP). The problem arises when this special byte value appears naturally within the data payload. The solution is <em>byte stuffing</em> (also called character stuffing):</p><ul><li>Before transmission, the sender scans the payload and inserts an <em>escape byte</em> (ESC, typically <code>0x7D</code>) before any occurrence of the flag byte or the escape byte itself within the data.</li><li>At the receiver, whenever an ESC byte is seen, the next byte is interpreted as data (not a delimiter), and the ESC byte is discarded.</li></ul><figure class="ascii"><pre style="font-size:8.40pt">Original data:  ... FLAG ESC DATA ...
+After stuffing: ... ESC FLAG ESC ESC DATA ...
+                          ^^^         ^^^
+                         stuffed     stuffed</pre></figure><p><em>Drawback:</em> If binary data (not text) is being transmitted, the flag byte can appear very frequently, increasing the size of the frame. Also, this method is tied to 8-bit characters (bytes).</p><p><strong>3. Flag Bits with Bit Stuffing (Bit-Oriented Framing)</strong></p><p>This is the modern approach used in protocols like HDLC (High-Level Data Link Control). The flag pattern is a specific bit sequence: <code>01111110</code> (six consecutive 1-bits between two 0-bits). The frame begins and ends with this flag pattern.</p><p>To prevent the flag pattern from appearing in the data, the sender uses <em>bit stuffing</em>:</p><ul><li><strong>Sender:</strong> After every five consecutive 1-bits in the data, it automatically inserts a 0-bit.</li><li><strong>Receiver:</strong> After receiving five consecutive 1-bits, if the next bit is 0, it removes (de-stuffs) that 0. If the next bit is 1 and the bit after that is 0, it recognises the end-of-frame flag. If two 1-bits follow five 1-bits, it signals an error.</li></ul><figure class="ascii"><pre style="font-size:8.40pt">Original data: 0 1 1 1 1 1 1 0 1 1 1 1 1 0
+                                         ^ ^ ^ ^ ^         ^ ^ ^ ^ ^
+                                     (5 ones here)     (5 ones here)
+
+After bit stuffing (0 inserted after every 5 ones):
+0 1 1 1 1 1 [0] 1 0 1 1 1 1 1 [0] 0
+               ^inserted           ^inserted</pre></figure><p>Bit stuffing is protocol-independent and works at the bit level, making it suitable for any kind of payload, including binary data.</p><p><strong>4. Physical Layer Coding Violations</strong></p><p>Some encoding schemes used at the physical layer use redundancy. For example, in Manchester encoding, every bit period has a transition in the middle (0 = high-to-low, 1 = low-to-high). A signal with no mid-transition is therefore invalid (a coding violation) and can be used deliberately to signal the start or end of a frame. This approach exploits the physical layer's properties and requires no data stuffing.</p><div class="box note"><div class="box-l">Key Point</div><div class="box-b"><p>HDLC uses bit stuffing with the flag <code>01111110</code>. PPP (Point-to-Point Protocol) uses byte stuffing with flag <code>0x7E</code> and escape <code>0x7D</code>. Both are widely deployed in real networks.</p></div></div><h4>General Frame Structure</h4><figure class="ascii"><pre style="font-size:8.40pt">+----------+----------+----------+-------------+----------+----------+
+|   Flag   |  Address |  Control |   Payload   |    FCS   |   Flag   |
+| (1 byte) | (1+ byte)| (1 byte) | (variable)  | (2-4 B)  | (1 byte) |
++----------+----------+----------+-------------+----------+----------+</pre></figure><ul><li><strong>Flag:</strong> Marks start and end of frame.</li><li><strong>Address:</strong> Identifies the destination (and sometimes source) station.</li><li><strong>Control:</strong> Contains sequence numbers, frame type (I-frame, S-frame), and flow/error control information.</li><li><strong>Payload:</strong> The actual data from the Network Layer (varies in length).</li><li><strong>FCS (Frame Check Sequence):</strong> Error-detection bits, typically a CRC value.</li></ul><h3 class="numbered"><span class="hn">1.2</span><span class="ht">Line Discipline</span></h3><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p><strong>Line discipline</strong> (also called link management or data link control) defines the rules that govern who may transmit at any given time, how a communication session is initiated, maintained, and terminated between two communicating entities on a link.</p></div></div><p>Even if framing is solved, two nodes cannot simply start transmitting simultaneously without coordination. Line discipline answers: "Who speaks first? How does a station get permission to send? What happens when a session is over?"</p><h4>Two Models of Line Discipline</h4><p><strong>1. ENQ/ACK (Enquiry/Acknowledgement) — Used in Point-to-Point Links</strong></p><p>One station (the primary or master) sends an ENQ (enquiry) control character to ask whether the other station (secondary) is ready to receive data. The secondary responds with an ACK (acknowledgement) if it is ready, or a NAK (negative acknowledgement) if it is busy. Data transfer then begins and ends with appropriate control sequences.</p><figure class="ascii"><pre style="font-size:8.40pt">Primary                    Secondary
+   |                           |
+   |-------- ENQ -------------&gt;|  "Are you ready?"
+   |&lt;-------- ACK -------------|  "Yes, I'm ready."
+   |-------- Data Frame 1 ----&gt;|
+   |&lt;-------- ACK -------------|
+   |-------- Data Frame 2 ----&gt;|
+   |&lt;-------- ACK -------------|
+   |-------- EOT -------------&gt;|  "End of transmission"</pre></figure><p><strong>2. Poll/Select — Used in Multi-Point Links (Primary-Secondary Architecture)</strong></p><p>A single primary station controls multiple secondary stations on a shared medium. Line discipline is enforced via two mechanisms:</p><ul><li><strong>Polling:</strong> The primary station asks each secondary station in turn, "Do you have any data to send?" This is called a poll. If the secondary has data, it sends it; otherwise it responds with a "nothing to send" signal. The primary sequentially polls each station (roll-call polling) or asks the station most recently active (hub polling).</li><li><strong>Selecting:</strong> When the primary has data to send to a particular secondary, it first sends a select frame addressing that secondary, asking if it is ready to receive. The secondary replies with RDY (ready) or BSY (busy). If ready, the primary transmits the data.</li></ul><figure class="ascii"><pre style="font-size:8.40pt">Primary            Secondary A       Secondary B       Secondary C
+   |                    |                 |                 |
+   |---Poll A----------&gt;|                 |                 |
+   |&lt;--Data Frame A-----|                 |                 |
+   |---ACK A-----------&gt;|                 |                 |
+   |---Poll B----------------------------&gt;|                 |
+   |&lt;--NAK (no data)---------------------|                 |
+   |---Select C------------------------------------------&gt;  |
+   |&lt;--RDY (ready)--------------------------------------- |
+   |---Data Frame to C---------------------------------&gt;  |</pre></figure><p>Line discipline ensures orderly, collision-free use of a communication link by establishing a clear protocol for turn-taking. It is particularly important in half-duplex systems where the channel allows communication in both directions, but only one direction at a time.</p></div></section>
+<section class="sec" id="s2"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>IT601 · Module 02 · Data Link Layer</span><span>Section 02 / 05</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">02</div><h2 class="sec-title">Error Handling</h2></div><ol class="open-r card-fill"><li><span class="hn">2.1</span><span>Types of Errors</span></li><li><span class="hn">2.2</span><span>Error Detection and Correction Concepts</span></li><li><span class="hn">2.3</span><span>Vertical Redundancy Check (VRC)</span></li><li><span class="hn">2.4</span><span>Longitudinal Redundancy Check (LRC)</span></li><li><span class="hn">2.5</span><span>Cyclic Redundancy Check (CRC)</span></li><li><span class="hn">2.6</span><span>Checksum</span></li><li><span class="hn">2.7</span><span>Hamming Code</span></li></ol></div></header></div><div class="sec-body"><p>During transmission over a physical medium, bits can be altered due to noise, interference, distortion, or signal attenuation. Error handling is the process of detecting these corrupted bits and, where possible, correcting them.</p><h3 class="numbered"><span class="hn">2.1</span><span class="ht">Types of Errors</span></h3><p>Errors in data transmission are broadly classified by how many bits are affected and whether they occur in isolation or as a cluster.</p><div class="tbl"><table><thead><tr><th>Error Type</th><th>Description</th><th>Cause</th><th>Detection Complexity</th></tr></thead><tbody><tr><td><strong>Single-Bit Error</strong></td><td>Only one bit in the entire data unit (character, byte, or frame) is flipped from 0 to 1 or vice versa.</td><td>White noise, thermal noise</td><td>Detectable with simple parity</td></tr><tr><td><strong>Burst Error</strong></td><td>Two or more consecutive bits in the data unit are corrupted. The length of the burst is measured from the first corrupted bit to the last, inclusive. All bits in between may or may not be corrupted.</td><td>Impulse noise, electromagnetic interference, fading</td><td>Requires stronger codes (CRC, LRC)</td></tr><tr><td><strong>Multiple-Bit Error</strong></td><td>More than one bit is corrupted, but they are scattered (non-consecutive) throughout the data unit.</td><td>Multiple independent noise events</td><td>Harder; needs high Hamming-distance codes</td></tr></tbody></table></div><figure class="ascii"><pre style="font-size:8.40pt">Single-Bit Error:
+Original:  1 0 0 1 0 1 1 0
+Received:  1 0 0 1 0 0 1 0
+                       ^--- one bit flipped (1-&gt;0)
+
+Burst Error (length 5):
+Original:  1 0 1 0 1 1 0 0 1 1
+Received:  1 0 1 1 0 0 1 1 1 1
+                 |_______| ---- 5-bit burst (bits 4-8)</pre></figure><p>In practice, burst errors are more common than single-bit errors on physical media, especially wireless and long-distance links. This is because noise events tend to last for a duration that corrupts multiple consecutive bits rather than single isolated bits.</p><h3 class="numbered"><span class="hn">2.2</span><span class="ht">Error Detection and Correction Concepts</span></h3><p>The fundamental idea behind all error handling is <strong>redundancy</strong>: adding extra bits to the data so that the receiver can verify (or reconstruct) the original data. There are two broad strategies:</p><ul><li><strong>Error Detection:</strong> The receiver can determine that an error has occurred but cannot identify which bits are wrong or what the correct values are. It must request retransmission. (Examples: parity, checksum, CRC.)</li><li><strong>Error Correction (Forward Error Correction, FEC):</strong> The receiver has enough redundancy to not only detect the error but also correct it without requesting retransmission. (Example: Hamming code.) This is necessary for real-time applications or one-way channels.</li></ul><h4>Hamming Distance — The Foundation of Error Coding</h4><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p>The <strong>Hamming distance</strong> between two bit strings of equal length is the number of bit positions in which they differ. It is computed by XOR-ing the two strings and counting the number of 1-bits in the result.</p></div></div><figure class="ascii"><pre style="font-size:8.40pt">Example:
+  String A: 1 0 1 1 0 0 1
+  String B: 1 1 1 0 0 1 1
+  XOR:      0 1 0 1 0 1 0  -&gt; three 1-bits -&gt; Hamming Distance = 3</pre></figure><p>The <strong>minimum Hamming distance</strong> of a code is the smallest Hamming distance between any two valid codewords. This value determines the power of the code:</p><ul><li>To <strong>detect</strong> up to <em>d</em> errors, the minimum Hamming distance must be at least <strong>d + 1</strong>.</li><li>To <strong>correct</strong> up to <em>t</em> errors, the minimum Hamming distance must be at least <strong>2t + 1</strong>.</li></ul><h4>Redundancy Requirement</h4><p>For a code with <em>m</em> data bits and <em>r</em> check bits, the total codeword length is <em>n = m + r</em>. To be able to correct single-bit errors, we need the r check bits to be sufficient to identify any one of the <em>n</em> bit positions as the erroneous position (plus the case of no error). This gives the condition:</p><p><span class="fx-i">2<sup>r</sup> ≥ m + r + 1</span></p><p>This inequality gives the minimum number of redundant bits required for single-bit error correction.</p><h3 class="numbered"><span class="hn">2.3</span><span class="ht">Vertical Redundancy Check (VRC)</span></h3><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p><strong>VRC</strong>, also known as <em>simple parity check</em> or <em>one-dimensional parity</em>, appends a single extra bit (the parity bit) to each data unit (usually a byte/character) such that the total number of 1-bits in the extended unit is either always even (even parity) or always odd (odd parity).</p></div></div><h4>How VRC Works — Step by Step</h4><ol><li><strong>Count 1-bits</strong> in the original data character.</li><li><strong>Choose parity scheme</strong> (even or odd; both sender and receiver agree in advance).</li><li><strong>Set parity bit:</strong> For even parity, set the parity bit to 0 if the number of 1-bits is already even; set it to 1 if odd. This makes the total count even.</li><li><strong>Transmit</strong> the data bits plus the parity bit.</li><li><strong>Receiver checks:</strong> Counts all 1-bits (including the received parity bit). If the count matches the parity scheme (e.g., even), the frame is accepted. If not, an error is flagged.</li></ol><figure class="ascii"><pre style="font-size:8.40pt">Example (Even Parity):
+Data:       1 0 1 1 0 0 1   (four 1-bits, count is even)
+Parity bit: 0               (add 0 to keep count even)
+Sent:       1 0 1 1 0 0 1 0
+
+Data:       1 0 1 1 0 1 1   (five 1-bits, count is odd)
+Parity bit: 1               (add 1 to make count even = 6)
+Sent:       1 0 1 1 0 1 1 1</pre></figure><h4>Properties of VRC</h4><ul><li><strong>Detects</strong> all single-bit errors and any odd number of bit errors within the same data unit.</li><li><strong>Cannot detect</strong> even numbers of bit errors (e.g., two bits flipped: the parity count remains unchanged).</li><li><strong>Cannot correct</strong> any errors (it only tells you <em>that</em> an error occurred, not <em>where</em>).</li><li>Has a minimum Hamming distance of 2.</li><li>Overhead: exactly 1 bit per character, making it extremely efficient.</li></ul><h3 class="numbered"><span class="hn">2.4</span><span class="ht">Longitudinal Redundancy Check (LRC)</span></h3><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p><strong>LRC</strong>, also called <em>two-dimensional parity</em> or <em>block parity</em>, arranges a block of data as a two-dimensional matrix (rows and columns) and computes a parity bit for each column as well as for each row. The result is a parity row appended at the end of the block.</p></div></div><h4>How LRC Works</h4><p>Consider a block of data organised as a matrix where each row is one character (7 data bits + 1 VRC bit) and the final row is the LRC row (one parity bit per column across all data rows).</p><ol><li>Arrange the data bytes into a matrix with each byte as a row.</li><li>Compute a VRC (parity bit) for each row — this gives per-character parity.</li><li>Compute a parity bit for each column across all rows — this gives the LRC byte.</li><li>Transmit all data rows along with the VRC bits and the LRC row.</li><li>The receiver recomputes both VRC and LRC and compares. Mismatches indicate errors.</li></ol><figure class="ascii"><pre style="font-size:8.40pt">Data block (4 characters, 7 bits each):
+
+           Bit 7  Bit 6  Bit 5  Bit 4  Bit 3  Bit 2  Bit 1  VRC
+Char 1:      1      0      1      1      0      0      1      0
+Char 2:      0      1      0      1      1      0      1      0
+Char 3:      1      1      0      0      1      1      0      0
+Char 4:      0      0      1      0      1      0      0      0
+LRC:         0      0      0      0      1      1      0      0   &lt;-- parity per column
+             ^--- computed as XOR (even parity) of each column</pre></figure><h4>Capability of LRC</h4><ul><li>Detects <strong>all single-bit errors</strong>.</li><li>Detects <strong>any number of errors in a single row</strong> (caught by column parity).</li><li>Detects <strong>any number of errors in a single column</strong> (caught by row parity).</li><li>In most cases detects burst errors affecting multiple rows and columns.</li><li>Can <strong>correct single-bit errors</strong> by using both the row and column parity bits to pinpoint the exact location (the erroneous bit lies at the intersection of the failing row and column).</li><li>Overhead: one extra character (the LRC byte) per block.</li></ul><div class="box note"><div class="box-l">Limitation</div><div class="box-b"><p>LRC can fail to detect some specific multi-bit error patterns. For example, if two bits in the same row and two bits in the same column all fail, the parity check in that row and column may not catch the compound error.</p></div></div><h3 class="numbered"><span class="hn">2.5</span><span class="ht">Cyclic Redundancy Check (CRC)</span></h3><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p><strong>CRC</strong> is a powerful error-detection technique based on polynomial division in modulo-2 arithmetic. A frame of <em>m</em> bits is treated as the coefficients of a polynomial M(x). It is divided by a pre-agreed generator polynomial G(x) of degree <em>r</em>. The remainder of this division (a polynomial of degree less than <em>r</em>), known as the FCS (Frame Check Sequence), is appended to the frame. The receiver performs the same division; if the remainder is zero, no error is detected.</p></div></div><h4>Modulo-2 Arithmetic</h4><p>CRC uses modulo-2 arithmetic, where addition and subtraction are both equivalent to XOR (exclusive OR). There are no carries or borrows.</p><figure class="ascii"><pre style="font-size:8.40pt">1 XOR 1 = 0     (1 + 1 = 0, no carry)
+1 XOR 0 = 1
+0 XOR 1 = 1
+0 XOR 0 = 0</pre></figure><h4>CRC Generation at the Sender — Step by Step</h4><ol><li><strong>Choose a generator polynomial G(x)</strong> of degree <em>r</em>. Both sender and receiver know G(x) in advance. The polynomial must have both the highest-order and lowest-order coefficients set to 1 (i.e., start and end with 1). Standard generators: CRC-16 = x<sup>16</sup>+x<sup>15</sup>+x<sup>2</sup>+1; CRC-32 (used in Ethernet) = x<sup>32</sup>+x<sup>26</sup>+...+x+1.</li><li><strong>Append r zero-bits</strong> to the right of the original message <em>M</em>. This creates M', a message of length <em>m + r</em> bits, representing M(x) × x<sup>r</sup>.</li><li><strong>Divide M'</strong> by G(x) using modulo-2 long division.</li><li><strong>The remainder</strong> from step 3 is the CRC (FCS). It is exactly <em>r</em> bits long.</li><li><strong>Replace the appended zeros</strong> in M' with the remainder. This gives the transmitted frame T = M ⊕ remainder.</li></ol><h4>Verification at the Receiver</h4><ol><li>Receive the frame T'.</li><li>Divide T' by the same G(x) using modulo-2 division.</li><li>If the remainder is <strong>zero</strong>, no error is detected — accept the frame.</li><li>If the remainder is <strong>non-zero</strong>, an error has occurred — discard or request retransmission.</li></ol><h4>Worked Example</h4><figure class="ascii"><pre style="font-size:8.40pt">Message M:          1 1 0 1 0 1 1 0 1 1   (10 bits)
+Generator G(x):     1 0 0 1 1               (degree r=4, corresponds to x^4+x+1)
+
+Step 1: Append 4 zeros to M:
+M' = 1 1 0 1 0 1 1 0 1 1 0 0 0 0
+
+Step 2: Divide M' by G using modulo-2 (XOR) long division:
+
+1 1 0 1 0 1 1 0 1 1 0 0 0 0   (M')
+1 0 0 1 1                      (G, aligned to leading bit)
+--------------
+  1 1 0 1 1 1 1 0 1 1 0 0 0 0
+  1 0 0 1 1
+  ----------
+    1 0 1 0 1 1 0 1 1 0 0 0 0
+    1 0 0 1 1
+    ----------
+      1 0 1 0 0 0 1 1 0 0 0 0
+      ...
+      (continue until quotient fully computed)
+
+Remainder (CRC) = 1 1 1 0   (4 bits)
+
+Step 3: Transmitted frame T = M + CRC = 1 1 0 1 0 1 1 0 1 1 1 1 1 0</pre></figure><h4>Error-Detection Capability of CRC</h4><div class="tbl"><table><thead><tr><th>Error Type</th><th>Detectability with CRC</th></tr></thead><tbody><tr><td>All single-bit errors</td><td>Always detected (if G(x) has at least two terms)</td></tr><tr><td>All double-bit errors</td><td>Detected if G(x) has a factor with at least three terms</td></tr><tr><td>All odd-number bit errors</td><td>Detected if G(x) includes the factor (x+1)</td></tr><tr><td>All burst errors of length ≤ r</td><td>Always detected (the burst is shorter than the generator)</td></tr><tr><td>Burst errors of length r+1</td><td>Detected with probability (1 − 1/2<sup>r−1</sup>)</td></tr><tr><td>Burst errors of length &gt; r+1</td><td>Detected with probability (1 − 1/2<sup>r</sup>)</td></tr></tbody></table></div><p>CRC is the most widely used error detection scheme in data communications because it is both very powerful (especially against burst errors) and very efficient to implement in hardware using shift registers.</p><h3 class="numbered"><span class="hn">2.6</span><span class="ht">Checksum</span></h3><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p>A <strong>checksum</strong> is an error-detection value computed by treating the data as a series of numbers (typically 16-bit words) and summing them in one's complement arithmetic. The resulting sum (complemented) is appended to the data. The receiver performs the same computation; if the result is all 1s (or 0, depending on the variant), no error is detected.</p></div></div><h4>Checksum Algorithm — Step by Step (One's Complement Checksum, as used in TCP/IP)</h4><ol><li><strong>Divide</strong> the data into 16-bit (2-byte) segments.</li><li><strong>Sum all segments</strong> using one's complement addition. In one's complement arithmetic, any carry out of the most significant bit is wrapped around and added back to the least significant bit (end-around carry).</li><li><strong>Take the one's complement</strong> (bit-wise invert) of the final sum. This is the checksum value.</li><li><strong>Append</strong> the checksum to the data and transmit.</li><li><strong>Receiver:</strong> Sums all 16-bit segments including the received checksum. If the result is all 1s (i.e., <code>FFFF</code> hex), no error. Otherwise, error detected.</li></ol><figure class="ascii"><pre style="font-size:8.40pt">Example:
+Data segment 1: 1001 1100 0110 0110  = 0x9C66
+Data segment 2: 0110 1100 0101 1011  = 0x6C5B
+
+Sum:            1 0000 1001 1100 0001  (17-bit result, carry = 1)
+End-around:     0000 1001 1100 0010   = 0x09C2
+One's complement: 1111 0110 0011 1101 = 0xF63D  &lt;-- Checksum
+
+Transmitted: [segment 1] [segment 2] [0xF63D]
+
+Receiver sums all three:
+0x9C66 + 0x6C5B + 0xF63D = 0x1FFFE -&gt; carry wrap -&gt; 0xFFFF (all 1s) -&gt; No error detected</pre></figure><h4>Properties of Checksum</h4><ul><li>Stronger than simple parity for detecting multi-bit errors.</li><li>Used extensively at higher layers: TCP, UDP, IP all use checksums.</li><li>Cannot detect errors where two different data words cancel each other out (e.g., two errors that preserve the sum).</li><li>Weaker than CRC for burst error detection, but simpler to compute in software.</li></ul><h3 class="numbered"><span class="hn">2.7</span><span class="ht">Hamming Code</span></h3><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p><strong>Hamming code</strong> is a family of linear error-correcting codes developed by Richard W. Hamming in 1950. It adds redundant (check) bits at specific positions in the data to enable the receiver to detect and correct single-bit errors, and detect (but not correct) double-bit errors (with an extra overall parity bit).</p></div></div><h4>Key Idea</h4><p>In a Hamming code, the bit positions in the codeword are numbered starting from 1. Positions that are exact powers of 2 (1, 2, 4, 8, 16, ...) are reserved for <em>check bits</em> (also called parity bits). All other positions carry <em>data bits</em>. Each check bit is the parity bit for a specific subset of positions determined by the binary representation of that position number.</p><h4>Placement of Check Bits</h4><figure class="ascii"><pre style="font-size:8.40pt">Position:  1  2  3  4  5  6  7  8  9  10 11 ...
+Bit type:  C  C  D  C  D  D  D  C  D   D   D  ...
+           ^  ^     ^              ^
+         Check bits are at powers-of-2 positions: 1,2,4,8,...</pre></figure><h4>Which Bits Does Each Check Bit Cover?</h4><p>Check bit at position <em>p</em> (where p is a power of 2) covers all positions whose binary representation has a 1 in the same bit position as <em>p</em>.</p><ul><li><strong>Check bit r<sub>1</sub> (position 1, binary 0001)</strong> covers positions: 1, 3, 5, 7, 9, 11, ... (all positions with bit-0 set in binary)</li><li><strong>Check bit r<sub>2</sub> (position 2, binary 0010)</strong> covers positions: 2, 3, 6, 7, 10, 11, ... (all positions with bit-1 set)</li><li><strong>Check bit r<sub>4</sub> (position 4, binary 0100)</strong> covers positions: 4, 5, 6, 7, 12, 13, ... (all positions with bit-2 set)</li><li><strong>Check bit r<sub>8</sub> (position 8, binary 1000)</strong> covers positions: 8, 9, 10, 11, 12, 13, 14, 15, ... (all positions with bit-3 set)</li></ul><h4>Encoding Example: 4-bit data word D = 1011</h4><ol><li>Calculate the number of check bits needed: we need <em>r</em> such that 2<sup>r</sup> ≥ m + r + 1. For m = 4: r = 3 (since 2<sup>3</sup> = 8 ≥ 4 + 3 + 1 = 8). So we need 3 check bits, and total codeword length = 4 + 3 = 7 bits.</li><li>Place data bits in non-power-of-2 positions; reserve positions 1, 2, 4 for check bits:<figure class="ascii"><pre style="font-size:8.40pt">Pos: 1 2 3 4 5 6 7 Bit: r1 r2 D1 r4 D2 D3 D4 (1) (0) (1) (1) &lt;-- Data bits from D = 1011</pre></figure></li><li>Calculate each check bit (using even parity):<ul><li>r1 covers positions 1, 3, 5, 7 → bits: r1, 1, 0, 1 → three 1s → r1 = 1 (to make even)</li><li>r2 covers positions 2, 3, 6, 7 → bits: r2, 1, 1, 1 → three 1s → r2 = 1</li><li>r4 covers positions 4, 5, 6, 7 → bits: r4, 0, 1, 1 → two 1s → r4 = 0</li></ul></li><li>Final codeword: <code>1 1 1 0 0 1 1</code></li></ol><h4>Error Detection at the Receiver</h4><p>The receiver recomputes all check bits using the received codeword. If all recomputed check bits match the received check bits, there is no error. If any check bits do not match, the positions of the failing checks are added together to give the position of the erroneous bit.</p><figure class="ascii"><pre style="font-size:7.16pt">Example: Suppose bit at position 5 is flipped: received = 1 1 1 0 1 1 1
+                                                                               ^-- pos 5 flipped
+
+Receiver recomputes:
+  r1 covers 1,3,5,7 -&gt; bits 1,1,1,1 -&gt; four 1s -&gt; even -&gt; r1 checks OK? No, original r1=1, computed r1=0 -&gt; FAIL
+  r2 covers 2,3,6,7 -&gt; bits 1,1,1,1 -&gt; even -&gt; OK (r2=1 and computed=1 -&gt; PASS)
+  Wait, let me re-check: actually r1 is at position 1, value=1. Positions 1,3,5,7 = 1,1,1,1 -&gt; even -&gt; PASS
+  Hmm: Checking syndrome approach:
+  Check r1 (pos 1,3,5,7): 1+1+1+1=4 (even) -&gt; syndrome bit 0 = 0 (no error here)
+  Check r2 (pos 2,3,6,7): 1+1+1+1=4 (even) -&gt; syndrome bit 1 = 0
+  Check r4 (pos 4,5,6,7): 0+1+1+1=3 (odd)  -&gt; syndrome bit 2 = 1
+
+  Syndrome = 1 0 1 (binary) = 5 -&gt; Error at position 5. Flip bit 5 to correct.</pre></figure><h4>Properties and Limitations of Hamming Code</h4><ul><li>Can <strong>detect and correct single-bit errors</strong>.</li><li>With an additional overall parity bit (making it SEC-DED: Single Error Correcting, Double Error Detecting), it can detect all double-bit errors.</li><li>For large data words, the overhead ratio of check bits decreases (e.g., 4 check bits for 11 data bits = codeword of 15 bits).</li><li>Computationally simple and widely used in RAM (ECC memory) and satellite communications.</li><li>Cannot correct double-bit errors (only detect them, with the extended version).</li></ul></div></section>
+<section class="sec" id="s3"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>IT601 · Module 02 · Data Link Layer</span><span>Section 03 / 05</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">03</div><h2 class="sec-title">Flow and Error Control Protocols</h2></div><ol class="open-r card-fill"><li><span class="hn">3.1</span><span>Flow Control</span></li><li><span class="hn">3.2</span><span>Stop-and-Wait Protocol (Basic Flow Control)</span></li><li><span class="hn">3.3</span><span>Sliding Window Protocol</span></li><li><span class="hn">3.4</span><span>ARQ (Automatic Repeat Request) Protocols — Error Control</span></li><li><span class="hn">3.5</span><span>Stop-and-Wait ARQ</span></li><li><span class="hn">3.6</span><span>Go-Back-N ARQ (Sliding Window ARQ)</span></li><li><span class="hn">3.7</span><span>Selective-Reject (Selective Repeat) ARQ</span></li></ol></div></header></div><div class="sec-body"><h3 class="numbered"><span class="hn">3.1</span><span class="ht">Flow Control</span></h3><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p><strong>Flow control</strong> refers to a set of procedures that regulate the amount of data a sender can transmit before receiving acknowledgement from the receiver. Its purpose is to prevent a fast sender from overwhelming a slow receiver, which would cause the receiver's buffer to overflow and result in data loss.</p></div></div><p>Without flow control, a high-speed sender continuously transmitting frames to a slow receiver would cause the receiver's input buffer to fill up. Subsequent frames would arrive with nowhere to be stored and would be silently dropped. The sender, unaware of the loss, would continue sending useless data. Flow control prevents this scenario by giving the receiver a mechanism to signal to the sender how much buffer space it has available.</p><p>The two fundamental approaches to flow control at the Data Link Layer are:</p><ul><li><strong>Stop-and-Wait</strong> — the simplest; only one frame in transit at a time.</li><li><strong>Sliding Window</strong> — allows multiple frames in transit simultaneously, greatly improving efficiency.</li></ul><h3 class="numbered"><span class="hn">3.2</span><span class="ht">Stop-and-Wait Protocol (Basic Flow Control)</span></h3><p>In Stop-and-Wait, the sender transmits exactly one frame and then <em>stops</em> and waits for an acknowledgement (ACK) from the receiver before sending the next frame. The receiver, upon successfully receiving a frame, sends an ACK to tell the sender it may send the next frame.</p><figure class="ascii"><pre style="font-size:8.40pt">Stop-and-Wait Timeline:
+
+Sender                          Receiver
+  |------- Frame 0 -----------&gt;|
+  |                            | (processing)
+  |&lt;------- ACK 0 ------------|
+  |------- Frame 1 -----------&gt;|
+  |                            |
+  |&lt;------- ACK 1 ------------|
+  |------- Frame 2 -----------&gt;|
+  ...
+
+Time --&gt;
+  [Frame 0][wait...wait...wait][Frame 1][wait...wait...][Frame 2]</pre></figure><h4>Efficiency of Stop-and-Wait</h4><p>Let T<sub>t</sub> = frame transmission time, T<sub>p</sub> = propagation delay (one way), T<sub>proc</sub> = processing time at receiver (often negligible). The cycle for one frame is approximately 2T<sub>p</sub> + T<sub>t</sub> (send, propagate, receive, propagate ACK back). Define the <em>bandwidth-delay product parameter</em>:</p><p><span class="fx-i">a = T<sub>p</sub> / T<sub>t</sub></span><span class="fx-i">Efficiency (Stop-and-Wait) = 1 / (1 + 2a)</span></p><p>When a is large (high propagation delay relative to transmission time, as in satellite links), efficiency is very poor. For example, if a = 5, efficiency = 1/11 ≈ 9%. The sender is idle most of the time waiting for acknowledgements.</p><h4>Key Limitations</h4><ul><li>Extremely inefficient on high-bandwidth-delay product links (long-distance or high-speed networks).</li><li>The channel is idle during propagation and waiting periods.</li><li>This inefficiency motivated the development of sliding window protocols.</li></ul><h3 class="numbered"><span class="hn">3.3</span><span class="ht">Sliding Window Protocol</span></h3><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p>A <strong>sliding window protocol</strong> allows the sender to transmit multiple frames before receiving an acknowledgement, up to a maximum number W (the <em>window size</em>). The "window" is the set of frames the sender may have outstanding (sent but not yet acknowledged) at any time. As acknowledgements arrive, the window slides forward.</p></div></div><h4>Mechanism</h4><p>Both the sender and receiver maintain a window. Frames are assigned sequence numbers. The sequence number space is finite, cycling modulo 2<sup>k</sup> where k is the number of bits used for the sequence number.</p><figure class="ascii"><pre style="font-size:8.40pt">Sliding Window Concept (window size W = 4, sequence numbers 0-7):
+
+Initially:
+Sender window: [0 1 2 3] 4 5 6 7 0 1 ...   (can send frames 0,1,2,3)
+                ^       ^
+               Sf      Sn
+
+After sending frame 0 and receiving ACK 0:
+Sender window: 0 [1 2 3 4] 5 6 7 0 1 ...  (window slides by 1)
+
+After sending all of {1,2,3,4} and receiving ACK 1,2:
+Sender window: 0 1 2 [3 4 5 6] 7 0 1 ...  (window slid by 2 more)</pre></figure><h4>Efficiency of Sliding Window</h4><p><span class="fx-i">Efficiency = W / (1 + 2a) when W &lt; (1 + 2a)</span><span class="fx-i">Efficiency = 1 when W ≥ (1 + 2a)</span></p><p>By choosing the window size W ≥ 1 + 2a, we achieve 100% channel utilisation: the sender always has new frames to send while waiting for acknowledgements. This is the principle behind pipelining in modern networks.</p><h4>Sequence Numbers</h4><p>Because frames are numbered in a cyclic space, the window size must be chosen carefully to avoid ambiguity. If the same sequence number can be reused while old frames with that number might still be in transit or buffered, the receiver cannot distinguish old frames from new ones. This constraint leads to different maximum window sizes for Go-Back-N and Selective Repeat protocols.</p><h3 class="numbered"><span class="hn">3.4</span><span class="ht">ARQ (Automatic Repeat Request) Protocols — Error Control</span></h3><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p><strong>ARQ</strong> (Automatic Repeat reQuest) is an error-control mechanism in which the receiver automatically requests the sender to retransmit a frame when it detects an error (via a negative acknowledgement, NAK or NACK) or when the sender's timer expires without receiving an ACK. ARQ combines error detection with flow control to provide reliable data transfer.</p></div></div><p>The three main components of any ARQ mechanism are:</p><ul><li><strong>Error Detection:</strong> The sender attaches a CRC or checksum to each frame. The receiver detects errors using this code.</li><li><strong>Acknowledgements:</strong> Positive ACK (frame received correctly) and Negative ACK / NAK (frame received with errors, or frame missing).</li><li><strong>Timeout and Retransmission:</strong> The sender starts a timer when it sends a frame. If no ACK arrives before the timer expires, the sender assumes the frame (or its ACK) was lost and retransmits.</li></ul><p>There are three ARQ protocols, corresponding to the three window configurations:</p><h3 class="numbered"><span class="hn">3.5</span><span class="ht">Stop-and-Wait ARQ</span></h3><p>Stop-and-Wait ARQ extends the basic Stop-and-Wait flow control protocol by handling lost frames and lost acknowledgements through timeouts and sequence numbers.</p><h4>Working</h4><ol><li><strong>Sender transmits</strong> frame 0 and starts a timer.</li><li><strong>Receiver checks</strong> the frame using its error-detection code.<ul><li>If the frame is error-free, receiver sends <strong>ACK 1</strong> (indicating it expects frame 1 next) and delivers data to upper layer.</li><li>If the frame has errors, receiver sends <strong>NAK 0</strong> (or simply discards and waits).</li></ul></li><li><strong>Sender receives ACK 1:</strong> Advances to frame 1 and repeats the process.</li><li><strong>Sender receives NAK or timer expires:</strong> Retransmits frame 0.</li></ol><h4>Sequence Numbers in Stop-and-Wait ARQ</h4><p>Only two sequence numbers (0 and 1) are needed. The alternating use of 0 and 1 allows the receiver to detect duplicate frames (if an ACK is lost, the sender retransmits frame 0; the receiver, already having accepted frame 0 and sent ACK 1, recognises the duplicate and discards it, resending ACK 1).</p><figure class="ascii"><pre style="font-size:8.40pt">Case 1: Frame lost
+Sender          Receiver
+  |--Frame 0--&gt;|
+               | Frame 0 lost (never arrives)
+  | (timer expires)
+  |--Frame 0--&gt;|  (retransmit)
+  |&lt;-- ACK 1--|
+  |--Frame 1--&gt;|
+
+Case 2: ACK lost
+Sender          Receiver
+  |--Frame 0--&gt;|
+  |&lt;-- ACK 1--| ACK 1 lost
+  | (timer expires)
+  |--Frame 0--&gt;|  (retransmit - duplicate)
+               |  Receiver: "I already have frame 0" -&gt; discard, resend ACK 1
+  |&lt;-- ACK 1--|
+  |--Frame 1--&gt;|</pre></figure><h4>Efficiency</h4><p>Same as basic Stop-and-Wait: 1/(1+2a). Suitable only for low-latency or low-bandwidth links where the waiting time is not a major concern.</p><h3 class="numbered"><span class="hn">3.6</span><span class="ht">Go-Back-N ARQ (Sliding Window ARQ)</span></h3><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p>In <strong>Go-Back-N (GBN)</strong>, the sender can transmit up to N frames without waiting for an individual ACK. However, if any frame is in error or lost, the receiver <em>discards that frame and all subsequent frames</em>. The sender must go back and retransmit the erroneous frame and all frames that followed it within the window.</p></div></div><h4>Window Sizes</h4><ul><li><strong>Sender window size:</strong> up to N (where N ≤ 2<sup>k</sup> − 1, and k is the number of bits in the sequence number field).</li><li><strong>Receiver window size:</strong> always 1 (the receiver only accepts the next expected frame in order; all other frames are discarded).</li></ul><h4>Why Sender Window Size ≤ 2 k − 1?</h4><p>If the sender window size were 2<sup>k</sup> (equal to the full sequence number space), an ambiguity would arise. After the sender transmits all 2<sup>k</sup> frames and all ACKs are lost, the sender retransmits frame 0. The receiver, which has slid its window forward by 2<sup>k</sup> positions, would now be expecting the new frame 0 but cannot distinguish it from the old unacknowledged frame 0. To prevent this, the window is limited to 2<sup>k</sup> − 1.</p><h4>Step-by-Step Working</h4><ol><li>Sender transmits frames 0, 1, 2, ..., N-1 continuously (pipelining).</li><li>Receiver accepts frames in order. For each correctly received in-order frame, it sends a cumulative ACK (e.g., ACK 3 means "I have correctly received frames 0, 1, 2 and expect frame 3 next").</li><li>If a frame is received with an error or if an out-of-order frame arrives, the receiver discards it and all subsequent frames, continuing to send ACK for the last correctly received in-order frame.</li><li>The sender, upon receiving a NAK or upon timeout, retransmits that frame and all frames that came after it within the current window.</li></ol><figure class="ascii"><pre style="font-size:8.40pt">Go-Back-N Example (window W=4, frame 2 lost):
+
+Sender:   0    1    2    3    4    5    6    7
+          |----|----|----|----|----|----|----|---&gt;
+
+          Frame 2 lost in transmission
+
+Receiver: 0    1    X    3    4    ...
+Receiver accepts 0,1; frame 2 lost; frames 3,4 arrive but are discarded (out of order)
+Receiver keeps sending ACK 2 (cumulative, expects frame 2)
+
+Sender timer for frame 2 expires -&gt; Retransmit: 2  3  4  5  (go back to frame 2, resend all)
+
+Timeline:
+Sender:   [0][1][2][3][4] ... [timeout] ... [2][3][4][5][6]...
+                    ^--- lost                 ^--- retransmission starts here</pre></figure><h4>Efficiency</h4><p><span class="fx-i">Efficiency (GBN) = N / (1 + 2a) for N &lt; (1 + 2a)</span></p><p>GBN is highly efficient when error rates are low. Under high error rates, however, many correctly-received frames are unnecessarily retransmitted, wasting bandwidth.</p><h4>Key Characteristics</h4><ul><li>Simple receiver (no buffering of out-of-order frames).</li><li>Wasteful on noisy links (retransmits all frames from the erroneous one).</li><li>Cumulative acknowledgements (one ACK covers all frames up to that point).</li><li>Sequence number space: 0 to 2<sup>k</sup> − 1; sender window: at most 2<sup>k</sup> − 1.</li></ul><h3 class="numbered"><span class="hn">3.7</span><span class="ht">Selective-Reject (Selective Repeat) ARQ</span></h3><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p>In <strong>Selective Repeat (SR)</strong>, only the specific frame that was lost or corrupted is retransmitted. The receiver <em>accepts and buffers</em> out-of-order frames that arrive correctly and delivers them to the upper layer in order once the missing frame is received and all gaps are filled.</p></div></div><h4>Window Sizes</h4><ul><li><strong>Sender window size:</strong> at most 2<sup>k−1</sup> (half the sequence number space).</li><li><strong>Receiver window size:</strong> also at most 2<sup>k−1</sup> (receiver must buffer out-of-order frames).</li></ul><h4>Why Sender and Receiver Windows ≤ 2 k−1 ?</h4><p>Consider the sequence number space of size 2<sup>k</sup>. If the sender window were larger than 2<sup>k−1</sup>, after transmitting a full window of frames and all ACKs being lost, the sender would retransmit frame 0. The receiver's window, now partially advanced, might overlap with the new frame 0 (expecting it as a new frame) when in fact it is a retransmission of the old frame 0. Limiting both windows to 2<sup>k−1</sup> ensures no overlap.</p><h4>Step-by-Step Working</h4><ol><li>Sender transmits frames within its window, pipelining up to 2<sup>k−1</sup> frames.</li><li>Receiver accepts frames within its receiver window, whether in-order or out-of-order (as long as within the window). Out-of-order frames are buffered.</li><li>If a frame arrives with an error or is missing (detected by a gap in sequence numbers), the receiver sends a <strong>NAK</strong> (or SREJ, Selective Reject) with the sequence number of the missing/corrupted frame.</li><li>Upon receiving a NAK, the sender retransmits <em>only</em> that specific frame.</li><li>Individual (non-cumulative) ACKs are sent for each correctly received frame.</li><li>Once the receiver has all frames in order (including the retransmitted one), it delivers them in sequence to the upper layer.</li></ol><figure class="ascii"><pre style="font-size:8.40pt">Selective Repeat Example (window W=4, frame 2 lost):
+
+Sender:   0    1    2    3    4    5    ...
+          |----|----| X  |----|----|----
+                    lost
+
+Receiver: Accepts 0, 1; frame 2 missing; accepts and BUFFERS 3, 4
+          Sends: ACK1, ACK2 (where ACK2 = NAK for frame 2), indiv ACKs for 3,4
+
+Sender receives NAK for frame 2 -&gt; Retransmit ONLY frame 2
+
+Receiver: Receives retransmitted frame 2; now has 0,1,2,3,4 all in buffer
+          Delivers 0,1,2,3,4 in order to upper layer
+          Sends ACK for frame 2; window advances
+
+Sender:   [0][1][ 2 lost ][3][4]  ...  [2 retransmit]
+                                            ^--- only this one</pre></figure><h4>Comparison: Go-Back-N vs Selective Repeat</h4><div class="tbl"><table><thead><tr><th>Aspect</th><th>Go-Back-N ARQ</th><th>Selective Repeat ARQ</th></tr></thead><tbody><tr><td>Retransmission on error</td><td>Retransmits erroneous frame and ALL subsequent frames</td><td>Retransmits ONLY the erroneous frame</td></tr><tr><td>Receiver window size</td><td>1 (only accepts next expected frame)</td><td>N/2 (buffers out-of-order frames)</td></tr><tr><td>Sender window size max</td><td>2<sup>k</sup> − 1</td><td>2<sup>k−1</sup></td></tr><tr><td>Receiver buffer requirement</td><td>Minimal (no out-of-order buffering)</td><td>Large (must buffer out-of-order frames)</td></tr><tr><td>ACK type</td><td>Cumulative (ACK n means frames 0 to n-1 received)</td><td>Individual (one ACK per frame)</td></tr><tr><td>Bandwidth efficiency on noisy links</td><td>Low (unnecessary retransmissions)</td><td>High (only bad frames retransmitted)</td></tr><tr><td>Implementation complexity</td><td>Simpler receiver logic</td><td>More complex receiver logic</td></tr><tr><td>Best suited for</td><td>Low-error-rate, high-bandwidth links</td><td>High-error-rate or satellite links</td></tr></tbody></table></div><h4>Summary: All Three ARQ Protocols at a Glance</h4><div class="tbl"><table><thead><tr><th>Feature</th><th>Stop-and-Wait ARQ</th><th>Go-Back-N ARQ</th><th>Selective Repeat ARQ</th></tr></thead><tbody><tr><td>Sender window</td><td>1</td><td>N (up to 2<sup>k</sup>−1)</td><td>N (up to 2<sup>k−1</sup>)</td></tr><tr><td>Receiver window</td><td>1</td><td>1</td><td>N (up to 2<sup>k−1</sup>)</td></tr><tr><td>Sequence numbers needed</td><td>2 (0 and 1)</td><td>2<sup>k</sup></td><td>2<sup>k</sup></td></tr><tr><td>Retransmit on error</td><td>The one frame</td><td>Error frame + all after</td><td>Only error frame</td></tr><tr><td>Pipelining</td><td>No</td><td>Yes</td><td>Yes</td></tr><tr><td>Efficiency formula</td><td>1/(1+2a)</td><td>N/(1+2a) if N&lt;1+2a</td><td>N/(1+2a) if N&lt;1+2a</td></tr></tbody></table></div></div></section>
+<section class="sec" id="s4"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>IT601 · Module 02 · Data Link Layer</span><span>Section 04 / 05</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">04</div><h2 class="sec-title">MAC and LAN Standards</h2></div><ol class="open-r card-fill"><li><span class="hn">4.1</span><span>CSMA/CD (Carrier Sense Multiple Access with Collision Detection)</span></li><li><span class="hn">4.2</span><span>Project 802 — IEEE Standards</span></li><li><span class="hn">4.3</span><span>IEEE 802.3 — Ethernet</span></li><li><span class="hn">4.4</span><span>IEEE 802.4 — Token Bus</span></li><li><span class="hn">4.5</span><span>IEEE 802.5 — Token Ring</span></li><li><span class="hn">4.6</span><span>Comparison of IEEE 802.3, 802.4, and 802.5</span></li></ol></div></header></div><div class="sec-body"><h3 class="numbered"><span class="hn">4.1</span><span class="ht">CSMA/CD (Carrier Sense Multiple Access with Collision Detection)</span></h3><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p><strong>CSMA/CD</strong> is a Media Access Control (MAC) protocol used in bus-topology Ethernet networks. It allows multiple stations to share a common transmission medium by listening before transmitting (carrier sense) and handling collisions that occur when two stations transmit simultaneously.</p></div></div><h4>Why CSMA/CD Is Needed</h4><p>In a shared bus LAN, any station can attempt to transmit at any time. If two stations transmit simultaneously, their signals overlap on the medium, creating a <em>collision</em>. The resulting garbled signal is unintelligible to any receiver. CSMA/CD is the protocol that manages access to prevent collisions where possible and recover from them when they do occur.</p><h4>Operating Principles — Step by Step</h4><ol><li><strong>Carrier Sense (CS):</strong> Before transmitting, a station listens to the medium. If the medium is busy (another station is transmitting), the station defers (waits). If the medium is idle, the station may begin transmitting.</li><li><strong>Multiple Access (MA):</strong> All stations have equal right to access the medium — there is no central controller. Any station that senses the medium idle may attempt to transmit.</li><li><strong>Collision Detection (CD):</strong> While transmitting, a station continuously monitors the medium. If it detects that the received signal differs from the transmitted signal (due to the superposition of two simultaneous transmissions), it concludes that a collision has occurred.</li><li><strong>Jam Signal:</strong> Upon detecting a collision, the transmitting station immediately stops sending data and instead transmits a special <em>jam signal</em> (32-bit jam pattern) to ensure all other stations are aware of the collision.</li><li><strong>Backoff Algorithm (Binary Exponential Backoff):</strong> After a collision, each involved station waits for a random backoff time before attempting retransmission. The backoff time is chosen uniformly at random from the interval [0, 2<sup>n</sup>], where n is the number of collisions that have occurred for this particular frame (capped at 10, and abandoned after 16 attempts). This random delay reduces the probability of repeated collisions.</li><li><strong>Retransmission:</strong> After the backoff period, the station returns to step 1 (sense the medium again).</li></ol><figure class="ascii"><pre style="font-size:8.40pt">CSMA/CD Collision and Recovery:
+
+Station A:  [ SENSE ] [ TRANSMIT... COLLISION DETECTED ] [ JAM ] [backoff] [retransmit]
+Station B:  [ SENSE ] [ TRANSMIT... COLLISION DETECTED ] [ JAM ] [backoff]  [retransmit]
+Medium:     -----idle-----[ A+B collide - garbage signal ]-----------
+
+Binary Exponential Backoff:
+  After 1st collision: wait random k * slot_time, k in {0, 1}        (2^1 = 2 choices)
+  After 2nd collision: wait random k * slot_time, k in {0,1,2,3}     (2^2 = 4 choices)
+  After nth collision: wait random k * slot_time, k in {0,...,2^n-1} (2^n choices, n&lt;=10)
+  After 16th collision: give up, report error to upper layer</pre></figure><h4>Minimum Frame Size Constraint</h4><p>CSMA/CD requires that a frame be long enough for the transmitting station to detect a collision before it finishes transmitting. The worst-case scenario is when two stations at the far ends of the network transmit simultaneously. The collision signal must propagate back to the original sender while it is still transmitting. This gives the constraint:</p><p><span class="fx-i">Minimum frame size = 2 × T<sub>p</sub> × Bandwidth</span></p><p>For 10 Mbps Ethernet with a 2.5 km cable (round-trip propagation delay ~51.2 μs), this gives a minimum frame size of 512 bits = 64 bytes. This is why the IEEE 802.3 minimum frame size is 64 bytes.</p><h4>Limitations of CSMA/CD</h4><ul><li>Performance degrades significantly under heavy load (more collisions).</li><li>Not suitable for real-time or time-sensitive applications (non-deterministic delay).</li><li>Cannot be used in wireless networks (a station transmitting cannot simultaneously receive and detect collisions on the same channel).</li><li>Maximum cable length is limited by the collision window requirement.</li></ul><h3 class="numbered"><span class="hn">4.2</span><span class="ht">Project 802 — IEEE Standards</span></h3><p>The <strong>IEEE 802 Project</strong> (also called Project 802) was initiated in February 1980 by the IEEE (Institute of Electrical and Electronics Engineers). Its goal was to define standards for Local Area Networks (LANs) and Metropolitan Area Networks (MANs). The name "802" comes from the year and month of the committee's first meeting (1980, February).</p><p>At the time of formation, three competing LAN approaches existed: Ethernet (from DEC, Intel, and Xerox), Token Bus (from the factory automation community), and Token Ring (from IBM). Since the committee could not agree on a single approach, three separate working groups were formed to standardise all three, resulting in IEEE 802.3, 802.4, and 802.5 respectively.</p><h4>IEEE 802 Architecture</h4><p>The IEEE 802 standards map onto the lower two layers of the OSI model. Crucially, the IEEE 802 architecture splits the Data Link Layer into two sublayers:</p><ul><li><strong>LLC (Logical Link Control) — IEEE 802.2:</strong> Common to all 802 standards. Provides a uniform interface to the Network Layer, hiding the details of the specific MAC protocol below. Handles multiplexing, flow control, and error notification.</li><li><strong>MAC (Medium Access Control):</strong> Specific to each network technology (802.3, 802.4, 802.5). Handles how a device gains access to the shared medium.</li></ul><figure class="ascii"><pre style="font-size:8.40pt">OSI Reference Model        IEEE 802 Model
++-------------------+     +-------------------+
+|  Network Layer    |     |  Network Layer    |
++-------------------+     +-------------------+
+|                   |     | LLC (802.2)       | &lt;-- Common sublayer
+| Data Link Layer   |     +-------------------+
+|                   |     | MAC (802.3/4/5)   | &lt;-- Medium-specific
++-------------------+     +-------------------+
+|  Physical Layer   |     |  Physical Layer   |
++-------------------+     +-------------------+</pre></figure><h4>IEEE 802 Working Groups (Selected)</h4><div class="tbl"><table><thead><tr><th>Standard</th><th>Technology</th><th>Status</th></tr></thead><tbody><tr><td>IEEE 802.1</td><td>Bridging, Network Management, Spanning Tree</td><td>Active</td></tr><tr><td>IEEE 802.2</td><td>Logical Link Control (LLC)</td><td>Active</td></tr><tr><td>IEEE 802.3</td><td>CSMA/CD (Ethernet)</td><td>Active (dominant)</td></tr><tr><td>IEEE 802.4</td><td>Token Bus</td><td>Withdrawn (obsolete)</td></tr><tr><td>IEEE 802.5</td><td>Token Ring</td><td>Disbanded (obsolete)</td></tr><tr><td>IEEE 802.11</td><td>Wireless LAN (Wi-Fi)</td><td>Active (dominant)</td></tr><tr><td>IEEE 802.15</td><td>Wireless Personal Area Networks (Bluetooth, ZigBee)</td><td>Active</td></tr></tbody></table></div><h3 class="numbered"><span class="hn">4.3</span><span class="ht">IEEE 802.3 — Ethernet</span></h3><p>IEEE 802.3 defines CSMA/CD as the MAC method and specifies the physical layer for Ethernet networks. First standardised in the early 1980s, Ethernet has evolved from 10 Mbps over coaxial cable to today's multi-gigabit standards over twisted pair and optical fibre. It is the dominant wired LAN technology worldwide.</p><h4>Ethernet Frame Format (IEEE 802.3)</h4><figure class="ascii"><pre style="font-size:8.40pt">+----------+-----+--------+--------+--------+--------+-----------+----------+
+|PREAMBLE  | SFD |  DEST  |  SRC   | LENGTH |  PAD   |   DATA    |   FCS    |
+| 7 bytes  |1 Byte|6 Bytes |6 Bytes |2 Bytes |Variable|46-1500 B  |  4 Bytes |
++----------+-----+--------+--------+--------+--------+-----------+----------+</pre></figure><div class="tbl"><table><thead><tr><th>Field</th><th>Size</th><th>Purpose</th></tr></thead><tbody><tr><td>Preamble</td><td>7 bytes</td><td>Alternating 1s and 0s (10101010...) used for clock synchronisation between sender and receiver. Allows the receiver's clock to lock onto the sender's clock before actual data begins.</td></tr><tr><td>SFD (Start Frame Delimiter)</td><td>1 byte</td><td>The byte <code>10101011</code>. The final two 1-bits mark the definitive end of the preamble and the start of actual frame content. Warns the receiver that the next field is the destination address.</td></tr><tr><td>Destination Address</td><td>6 bytes (48 bits)</td><td>MAC address of the intended recipient. Can be unicast (single station), multicast (group), or broadcast (all stations: FF:FF:FF:FF:FF:FF).</td></tr><tr><td>Source Address</td><td>6 bytes (48 bits)</td><td>MAC address of the sending station. Always a unicast address.</td></tr><tr><td>Length / Type</td><td>2 bytes</td><td>In original 802.3: indicates the number of data bytes in the payload. In Ethernet II (DIX): indicates the protocol type of the payload (e.g., 0x0800 = IPv4).</td></tr><tr><td>Data + Padding</td><td>46 to 1500 bytes</td><td>The actual payload from the LLC / Network Layer. If data is less than 46 bytes, padding bytes (zeros) are appended to meet the minimum frame size requirement for CSMA/CD collision detection.</td></tr><tr><td>FCS (Frame Check Sequence)</td><td>4 bytes</td><td>CRC-32 value computed over all fields from Destination Address to Data. The receiver recomputes the CRC; if it does not match, the frame is discarded.</td></tr></tbody></table></div><h4>Key Parameters of 10 Mbps Ethernet (10Base5)</h4><ul><li>Speed: 10 Mbps</li><li>Medium: Thick coaxial cable (10Base5), thin coaxial (10Base2), UTP (10BaseT), fibre (10BaseF)</li><li>Topology: Bus (physical), but star (with hubs) in 10BaseT</li><li>Maximum segment length: 500 m (10Base5)</li><li>Minimum frame size: 64 bytes; Maximum: 1518 bytes (including FCS)</li><li>MAC method: CSMA/CD with binary exponential backoff</li></ul><h3 class="numbered"><span class="hn">4.4</span><span class="ht">IEEE 802.4 — Token Bus</span></h3><p>IEEE 802.4 defines a token-passing MAC method over a physical bus topology. It was designed primarily for industrial and factory automation environments (the Manufacturing Automation Protocol, MAP) where deterministic access to the medium is essential — unlike CSMA/CD, which has unpredictable collision-induced delays.</p><h4>Concept of Token Bus</h4><ul><li><strong>Physical topology:</strong> A bus or tree (physically, all stations are attached to the same cable).</li><li><strong>Logical topology:</strong> A ring. Stations are ordered in a logical ring by their station address. The token circulates around this logical ring in a defined sequence (either ascending or descending address order), regardless of where the stations are physically located on the bus.</li><li><strong>Token:</strong> A special control frame that grants permission to transmit. Only the station holding the token may transmit data. After transmitting (or if it has nothing to send), it passes the token to the next station in the logical ring.</li></ul><figure class="ascii"><pre style="font-size:8.40pt">Physical Bus:
+[Station A]---[Station C]---[Station B]---[Station D]---bus
+
+Logical Ring (by address, e.g., A=1, B=2, C=3, D=4):
+A (1) --&gt; B (2) --&gt; C (3) --&gt; D (4) --&gt; A (1) --&gt; ...
+token flows in this logical order regardless of physical position</pre></figure><h4>Token Bus Frame Format (IEEE 802.4)</h4><figure class="ascii"><pre style="font-size:8.40pt">+----------+------+--------+--------+------+---------+----------+------+
+| PREAMBLE |  SD  |  FC    |  DEST  |  SRC | DATA    |   FCS    |  ED  |
+| (variable)|1 B  | 1 B    | 2-6 B  | 2-6 B|variable | 4 B      | 1 B  |
++----------+------+--------+--------+------+---------+----------+------+</pre></figure><div class="tbl"><table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td>Preamble</td><td>Used for clock synchronisation.</td></tr><tr><td>SD (Start Delimiter)</td><td>1-byte field marking the start of the frame; uses Manchester encoding violations to guarantee uniqueness.</td></tr><tr><td>FC (Frame Control)</td><td>Indicates frame type: data frame, token frame, or management frame (for ring maintenance). Also carries priority information.</td></tr><tr><td>Destination Address</td><td>2 or 6 bytes; identifies the intended recipient.</td></tr><tr><td>Source Address</td><td>2 or 6 bytes; identifies the sender.</td></tr><tr><td>Data</td><td>Variable-length payload; no minimum frame size restriction (unlike Ethernet).</td></tr><tr><td>FCS</td><td>4-byte CRC-32 for error detection.</td></tr><tr><td>ED (End Delimiter)</td><td>1-byte field marking the end of the frame.</td></tr></tbody></table></div><h4>Priority Mechanism</h4><p>IEEE 802.4 supports four priority levels (0 to 3, where 3 is highest). Each station maintains four queues, one per priority. When a station has the token, it first transmits all frames at the highest priority before moving to lower priorities. The protocol also supports a maximum token holding time (THT) to ensure fairness.</p><h4>Ring Maintenance</h4><p>Token Bus must handle special situations not present in CSMA/CD:</p><ul><li><strong>Lost Token:</strong> If a station waits too long without receiving the token, it assumes the token is lost and a special timer-based protocol initiates token regeneration.</li><li><strong>Duplicate Token:</strong> If two tokens accidentally exist, the higher-addressed station holding the extra token detects the collision and discards it.</li><li><strong>Adding a Station:</strong> A response window mechanism allows new stations to be inserted into the logical ring.</li><li><strong>Removing a Station:</strong> A station wishing to leave passes the token directly to its successor and informs its predecessor.</li></ul><h4>Characteristics</h4><ul><li><strong>Deterministic:</strong> Maximum access delay is bounded — a station knows the worst-case waiting time for the token. Essential for real-time industrial control.</li><li>No collisions (only one station transmits at a time).</li><li>More complex than CSMA/CD due to token management.</li><li>Uses highly reliable cable TV (CATV) coaxial hardware.</li><li>Now largely obsolete, replaced by Ethernet and PROFIBUS in industrial environments.</li></ul><h3 class="numbered"><span class="hn">4.5</span><span class="ht">IEEE 802.5 — Token Ring</span></h3><p>IEEE 802.5 defines a token-passing MAC method over a physical ring topology. Developed by IBM and introduced commercially in 1985, standardised by IEEE in 1989. In Token Ring, stations are physically connected in a ring, and a special 3-byte token frame circulates continuously around the ring.</p><h4>Concept of Token Ring</h4><ul><li><strong>Physical topology:</strong> A ring (each station connects to exactly two neighbours: one upstream, one downstream), though in practice a star-wired ring using MSAUs (Multi-Station Access Units) is common.</li><li><strong>Token:</strong> A special small frame (3 bytes) that circulates around the ring. Only the station that captures the token is permitted to transmit.</li><li>Data flows <strong>unidirectionally</strong> around the ring.</li></ul><h4>Token Ring Operation — Step by Step</h4><ol><li>A free token circulates around the ring. Each station checks the token as it passes through.</li><li>When a station has data to send and it receives the free token, it <em>seizes</em> the token by changing one bit (the T bit) from 0 (free) to 1 (busy), converting it into a "busy token" or start-of-frame sequence.</li><li>The station appends its data frame to the busy token and transmits the complete frame onto the ring.</li><li>The frame travels around the ring. <strong>Each intermediate station acts as a repeater</strong> in Listen Mode, regenerating and forwarding the bits.</li><li>The <strong>destination station</strong> recognises its address, copies the frame, sets the "frame copied" (C) bit and "address recognised" (A) bit in the frame, and continues forwarding the frame.</li><li>The frame completes the full loop and returns to the <strong>originating station</strong>. The originator recognises it as the sender, checks that the frame was received (A and C bits set), and removes the frame from the ring.</li><li>The originator then releases a new free token onto the ring for the next station to use.</li></ol><figure class="ascii"><pre style="font-size:8.40pt">Token Ring Layout:
+
+     [Station A] --------&gt; [Station B]
+          ^                     |
+          |                     v
+     [Station D] &lt;------- [Station C]
+
+Token circulates: A -&gt; B -&gt; C -&gt; D -&gt; A -&gt; ...
+
+Station B wants to transmit to Station D:
+1. B waits for free token
+2. B seizes token, sends: [Busy token | Frame | Data | FCS | End]
+3. C repeats (Listen Mode), D copies frame and sets A,C bits
+4. Frame returns to B, B removes it, releases free token</pre></figure><h4>Station Modes</h4><ul><li><strong>Listen Mode:</strong> The station receives bits on its input, introduces a one-bit delay, and retransmits them on its output. This is the normal (non-transmitting) mode.</li><li><strong>Transmit Mode:</strong> The station replaces the bit stream (the token / data it was repeating) with its own frame data. It discards incoming bits and replaces them with its own transmission.</li><li><strong>Bypass Mode:</strong> A station that is powered off or faulty is bypassed by the MSAU, so it does not break the ring.</li></ul><h4>Token Ring Frame Format</h4><figure class="ascii"><pre style="font-size:8.40pt">+-----+-----+-----+--------+--------+------+---------+-----+-----+
+| SD  | AC  | FC  |  DEST  |  SRC   | DATA |  FCS    | ED  | FS  |
+|1 B  |1 B  |1 B  | 6 B    |  6 B   |Var.  | 4 B     |1 B  |1 B  |
++-----+-----+-----+--------+--------+------+---------+-----+-----+
+
+Token frame:
++-----+-----+-----+
+| SD  | AC  | ED  |
+| 1 B | 1 B | 1 B |
++-----+-----+-----+</pre></figure><div class="tbl"><table><thead><tr><th>Field</th><th>Size</th><th>Description</th></tr></thead><tbody><tr><td>SD (Start Delimiter)</td><td>1 byte</td><td>Uses Manchester code violations (J and K symbols) to uniquely mark the frame start without ambiguity.</td></tr><tr><td>AC (Access Control)</td><td>1 byte</td><td>Contains: Priority bits (PPP), Token bit (T: 0=free token, 1=busy), Monitor bit (M), Reservation bits (RRR). The T bit distinguishes a free token from a data frame.</td></tr><tr><td>FC (Frame Control)</td><td>1 byte</td><td>Indicates LLC frame (data) or MAC control frame, and specifies the type of MAC frame.</td></tr><tr><td>Destination Address</td><td>6 bytes</td><td>Physical (MAC) address of the destination station. Supports unicast, multicast, and broadcast.</td></tr><tr><td>Source Address</td><td>6 bytes</td><td>Physical address of the source. The MSB (RII bit) is used for source routing.</td></tr><tr><td>Data</td><td>Variable (up to 4500 bytes at 4 Mbps, 18000 bytes at 16 Mbps)</td><td>Upper-layer data payload.</td></tr><tr><td>FCS</td><td>4 bytes</td><td>CRC-32 computed from FC through Data.</td></tr><tr><td>ED (End Delimiter)</td><td>1 byte</td><td>Uses Manchester code violations. Also contains the Intermediate Frame (I) bit and Error Detected (E) bit.</td></tr><tr><td>FS (Frame Status)</td><td>1 byte</td><td>Contains the Address Recognised (A) bit and Frame Copied (C) bit, set by the destination station to indicate successful receipt.</td></tr></tbody></table></div><h4>Priority and Reservation</h4><p>Token Ring supports eight priority levels (0 to 7). A station wishing to transmit at a higher priority can place a reservation request in the Reservation (RRR) bits of a busy token passing through it. When the current holder releases the token, it sets the Priority (PPP) bits to the highest reserved priority, and only stations with that priority or higher can seize the new token.</p><h4>Active Monitor</h4><p>One station on the ring is designated the <strong>Active Monitor</strong> (the station with the highest MAC address becomes the monitor through a claiming process). The Active Monitor performs ring maintenance:</p><ul><li>Detects and removes continuously circulating frames (using the Monitor bit M in the AC byte).</li><li>Regenerates a new free token if the ring is idle for too long (token lost).</li><li>Ensures the ring's integrity.</li></ul><h4>Speeds and Media</h4><ul><li>Original standard: 4 Mbps over shielded twisted pair (STP).</li><li>Extended: 16 Mbps (1988 standard).</li><li>100 Mbps standardised but never widely deployed; Gigabit Token Ring (1 Gbps) standardised in 2001 but no products shipped.</li></ul><h3 class="numbered"><span class="hn">4.6</span><span class="ht">Comparison of IEEE 802.3, 802.4, and 802.5</span></h3><div class="tbl"><table><thead><tr><th>Parameter</th><th>IEEE 802.3 (Ethernet)</th><th>IEEE 802.4 (Token Bus)</th><th>IEEE 802.5 (Token Ring)</th></tr></thead><tbody><tr><td>MAC Method</td><td>CSMA/CD (contention)</td><td>Token Passing</td><td>Token Passing</td></tr><tr><td>Physical Topology</td><td>Bus or Star</td><td>Bus or Tree</td><td>Ring (or star-wired ring)</td></tr><tr><td>Logical Topology</td><td>Bus</td><td>Ring (logical)</td><td>Ring</td></tr><tr><td>Deterministic</td><td>No (collisions introduce variability)</td><td>Yes (bounded token wait time)</td><td>Yes (bounded token wait time)</td></tr><tr><td>Collisions</td><td>Yes (managed by backoff)</td><td>No</td><td>No</td></tr><tr><td>Speed (Original)</td><td>10 Mbps</td><td>1, 5, 10 Mbps</td><td>4 Mbps (later 16 Mbps)</td></tr><tr><td>Minimum Frame Size</td><td>64 bytes (due to collision window)</td><td>No minimum</td><td>No fixed minimum</td></tr><tr><td>Priority Support</td><td>No (all stations equal)</td><td>Yes (4 levels)</td><td>Yes (8 levels)</td></tr><tr><td>Media</td><td>Coax, UTP, Fibre</td><td>CATV coaxial cable</td><td>STP, UTP, Fibre</td></tr><tr><td>Performance under load</td><td>Degrades with collisions</td><td>Stable (deterministic)</td><td>Stable (deterministic)</td></tr><tr><td>Complexity</td><td>Simple</td><td>High (ring management)</td><td>Moderate-high</td></tr><tr><td>Current Status</td><td>Dominant (Gigabit, 10GbE, etc.)</td><td>Obsolete</td><td>Obsolete</td></tr><tr><td>Primary Application</td><td>General office, data centre, home</td><td>Factory automation (MAP)</td><td>Enterprise LANs (1980s-90s)</td></tr></tbody></table></div></div></section>
+<section class="sec" id="s5"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>IT601 · Module 02 · Data Link Layer</span><span>Section 05 / 05</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">05</div><h2 class="sec-title">Internetworking Devices: Introduction to Bridges</h2></div><ol class="open-r card-fill"><li><span class="hn">5.1</span><span>Introduction and the Need for Bridges</span></li><li><span class="hn">5.2</span><span>How Bridges Work</span></li><li><span class="hn">5.3</span><span>Types of Bridges</span></li><li><span class="hn">5.4</span><span>Spanning Tree Algorithm (STP — IEEE 802.1D)</span></li><li><span class="hn">5.5</span><span>Advantages and Limitations of Bridges</span></li></ol></div></header></div><div class="sec-body"><h3 class="numbered"><span class="hn">5.1</span><span class="ht">Introduction and the Need for Bridges</span></h3><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p>A <strong>bridge</strong> is a network device that operates at Layer 2 (the Data Link Layer) of the OSI model to connect two or more individual LAN segments into a single extended network. It uses MAC addresses to make forwarding decisions, selectively forwarding frames between segments based on their destination address.</p></div></div><p>As networks grow, a single LAN segment becomes inadequate for several reasons:</p><ul><li><strong>Distance limitations:</strong> Each LAN technology has a maximum cable length (e.g., 500 m for 10Base5). Larger buildings or campuses cannot be served by a single segment.</li><li><strong>Traffic overload:</strong> On a shared medium like Ethernet, every frame is broadcast to all stations. As the number of stations increases, collisions and contention increase, degrading performance.</li><li><strong>Departmental isolation:</strong> Different departments may need some separation to protect sensitive data or reduce unnecessary traffic.</li></ul><p>Repeaters, which simply amplify signals at the physical layer, extend distances but do not address traffic overload (they forward all traffic to all segments). Bridges solve this by filtering traffic intelligently at Layer 2.</p><h4>Bridge vs Repeater vs Router</h4><div class="tbl"><table><thead><tr><th>Device</th><th>OSI Layer</th><th>Forwarding Basis</th><th>Filters Traffic?</th><th>Broadcast Domain</th></tr></thead><tbody><tr><td>Repeater</td><td>Layer 1 (Physical)</td><td>All bits (signal regeneration)</td><td>No</td><td>Extended (same domain)</td></tr><tr><td>Bridge</td><td>Layer 2 (Data Link)</td><td>MAC address</td><td>Yes (by segment)</td><td>Not separated (bridges same broadcast domain)</td></tr><tr><td>Router</td><td>Layer 3 (Network)</td><td>IP address</td><td>Yes (by network)</td><td>Separated (different domain per interface)</td></tr></tbody></table></div><h3 class="numbered"><span class="hn">5.2</span><span class="ht">How Bridges Work</span></h3><p>A bridge performs three key operations to intelligently manage traffic between segments:</p><h4><span class="hn">1</span>Frame Forwarding and Filtering</h4><p>When a frame arrives at a bridge port, the bridge examines the <em>destination MAC address</em> of the frame and looks it up in its forwarding table (also called the filtering database or MAC table).</p><ul><li>If the destination is known to be on the <em>same segment</em> as the source, the bridge <em>filters</em> (drops) the frame — there is no need to forward it to other segments, and doing so would only waste bandwidth on those segments.</li><li>If the destination is known to be on a <em>different segment</em>, the bridge <em>forwards</em> the frame only to the port leading to that segment.</li><li>If the destination is <em>unknown</em> (not in the forwarding table), the bridge <em>floods</em> the frame to all ports except the incoming port (this is similar to how an initial broadcast works). This ensures the frame reaches its destination even if the bridge does not yet know where it is.</li><li><strong>Broadcast frames</strong> (destination = FF:FF:FF:FF:FF:FF) are always flooded to all ports.</li></ul><figure class="ascii"><pre style="font-size:8.40pt">Bridge with two segments:
+
+Segment A                Bridge                Segment B
+[A1][A2][A3] ---port1---[Bridge]---port2--- [B1][B2][B3]
+
+Forwarding Table:
+  MAC of A1 -&gt; port 1
+  MAC of A2 -&gt; port 1
+  MAC of B1 -&gt; port 2
+  ...
+
+Frame from A1 to A2: Bridge filters (both on port 1; does not forward to port 2)
+Frame from A1 to B2: Bridge forwards to port 2 (B2 is on port 2)
+Frame from A1 to unknown: Bridge floods to port 2</pre></figure><h4><span class="hn">2</span>Address Learning</h4><p>Bridges build their forwarding table dynamically — they do not require manual configuration. This is the key advantage of <em>transparent bridging</em>. The learning process works as follows:</p><ol><li>Initially, the forwarding table is empty.</li><li>When a frame arrives at a port, the bridge records the <em>source MAC address</em> of the frame and the <em>port on which it arrived</em>. It enters this pair into the forwarding table with a timestamp.</li><li>Over time, as stations transmit, the bridge learns the location (port) of every active station on the network.</li><li>Entries are aged out (removed) after a timeout period (typically 300 seconds) if no frame from that station is seen. This handles stations that are moved or removed from the network.</li></ol><figure class="ascii"><pre style="font-size:8.40pt">Learning process:
+
+1. Frame from A1 arrives on port 1:
+   Bridge learns: A1 is on port 1
+   Bridge does not know where to send (destination unknown) -&gt; flood
+
+2. Response frame from B1 arrives on port 2:
+   Bridge learns: B1 is on port 2
+   Destination (A1) now known to be on port 1 -&gt; forward only to port 1
+
+3. Subsequent A1&lt;-&gt;B1 communication: bridge forwards intelligently, no flooding</pre></figure><h4><span class="hn">3</span>Loop Resolution (Spanning Tree Protocol)</h4><p>In real networks, multiple bridges may be connected between segments to provide redundancy. This creates loops in the network topology. Loops cause frames to circulate indefinitely (since bridges flood unknown destinations), quickly consuming all available bandwidth and causing network failure — this is a <em>broadcast storm</em>.</p><p>The <strong>Spanning Tree Protocol (STP, IEEE 802.1D)</strong> is the solution. It automatically detects loops and places redundant bridge ports into a "blocking" state, creating a loop-free logical tree topology. If an active path fails, STP recalculates and activates a previously blocked path, providing fault tolerance.</p><h3 class="numbered"><span class="hn">5.3</span><span class="ht">Types of Bridges</span></h3><div class="tbl"><table><thead><tr><th>Type</th><th>Description</th><th>Used In</th></tr></thead><tbody><tr><td><strong>Transparent Bridge</strong></td><td>The most common type. Stations on the network are completely unaware of the bridge's presence — it is transparent to them. No configuration changes are needed on end devices. The bridge learns MAC addresses dynamically and uses STP for loop prevention. Adding or removing a transparent bridge does not require modifying any station's software.</td><td>Ethernet (IEEE 802.3) networks</td></tr><tr><td><strong>Source Routing Bridge</strong></td><td>Developed by IBM for Token Ring. The routing path a frame should take is embedded in the frame itself by the source station (not determined by the bridge). The source station must first discover the route (via a route discovery process using special explorer frames). Subsequent frames carry the complete path as a Routing Information Field (RIF) in the frame header. Bridges simply follow the pre-specified route; they do not need to maintain a forwarding table.</td><td>Token Ring (IEEE 802.5) networks</td></tr><tr><td><strong>Translational Bridge</strong></td><td>Connects two LANs that use <em>different</em> technologies (e.g., Ethernet and Token Ring). Since these networks have different frame formats, frame sizes, and bit ordering, the translational bridge must convert frames from one format to the other. This is complex and never entirely seamless because features present in one format may not have equivalents in the other.</td><td>Connecting Ethernet and Token Ring networks</td></tr><tr><td><strong>Source-Route Transparent (SRT) Bridge</strong></td><td>A hybrid that combines transparent bridging and source routing. Uses a single bit in the source address field (the RII — Routing Information Indicator bit) to determine which algorithm to apply. If RII = 0, transparent bridging logic is used. If RII = 1, source routing logic is used. Allows a single bridge to serve both Token Ring stations using source routing and other stations that do not.</td><td>Mixed Ethernet/Token Ring environments</td></tr><tr><td><strong>Local Bridge</strong></td><td>Connects LAN segments in the same geographic area (e.g., within a building) directly via LAN cables.</td><td>In-building networking</td></tr><tr><td><strong>Remote Bridge</strong></td><td>Connects LAN segments in different geographic locations (e.g., different buildings or cities) via WAN links (leased lines, ISDN, etc.). Remote bridges typically include buffering to handle the speed mismatch between LAN and WAN.</td><td>Campus or inter-building networking</td></tr></tbody></table></div><h3 class="numbered"><span class="hn">5.4</span><span class="ht">Spanning Tree Algorithm (STP — IEEE 802.1D)</span></h3><p>The Spanning Tree Protocol prevents the network loops that arise when multiple bridges provide redundant connections between segments. It automatically computes a spanning tree — a connected, loop-free subset of the full topology — and disables (blocks) ports that would create loops.</p><h4>Key Concepts in STP</h4><ul><li><strong>Root Bridge:</strong> The bridge with the lowest Bridge ID (a combination of an administrator-assigned priority and the bridge's MAC address) is elected as the root of the spanning tree. All other bridges calculate paths relative to the root.</li><li><strong>Root Port:</strong> On each non-root bridge, the port with the lowest-cost path to the root bridge. Each non-root bridge has exactly one root port.</li><li><strong>Designated Port:</strong> On each network segment, the port with the lowest-cost path to the root bridge (from the segment's perspective). Each segment has exactly one designated port. The root bridge's ports are always designated.</li><li><strong>Blocked Port:</strong> Any port that is not a root port or a designated port is placed in the blocking state. It does not forward data frames but continues to listen for BPDUs to detect topology changes.</li><li><strong>BPDU (Bridge Protocol Data Unit):</strong> Special control frames exchanged between bridges to share topology information and elect the root bridge. BPDUs are sent periodically (every 2 seconds by default).</li></ul><figure class="ascii"><pre style="font-size:8.40pt">Example: Three bridges, redundant connections
+
+      [Bridge A]
+      /         \
+   [Bridge B]--[Bridge C]
+
+Step 1: Elect Root Bridge (lowest Bridge ID). Suppose A wins.
+Step 2: Each non-root bridge identifies its Root Port (closest to A):
+        B's root port -&gt; port facing A
+        C's root port -&gt; port facing A
+Step 3: Identify Designated Port per segment:
+        Segment A-B: A's port (it's the root)
+        Segment A-C: A's port (it's the root)
+        Segment B-C: Compare B and C's cost to root; say B wins -&gt; B's port is designated
+Step 4: Block remaining ports:
+        C's port on segment B-C is BLOCKED
+
+Resulting spanning tree:
+      [Bridge A]
+      /         \
+   [Bridge B]   [Bridge C]
+   (B-C link is blocked, loop eliminated)</pre></figure><h3 class="numbered"><span class="hn">5.5</span><span class="ht">Advantages and Limitations of Bridges</span></h3><h4>Advantages</h4><ul><li><strong>Traffic isolation:</strong> Bridges reduce traffic on each segment by filtering frames that do not need to cross segments. This reduces collisions on Ethernet and improves overall performance.</li><li><strong>Extended reach:</strong> By connecting multiple segments, a bridge extends the overall network diameter beyond what a single segment allows.</li><li><strong>Protocol transparency:</strong> Bridges are transparent to Network Layer (Layer 3) protocols. A bridge can forward frames carrying IPv4, IPv6, AppleTalk, IPX, or any other network layer protocol simultaneously without any awareness of which protocol is in use.</li><li><strong>Simple to install:</strong> Transparent bridges require no configuration of end stations (plug-and-play due to address learning).</li><li><strong>Cost-effective:</strong> Less expensive than routers, suitable for small- to medium-scale network extension.</li></ul><h4>Limitations</h4><ul><li><strong>Broadcast traffic:</strong> Bridges do not separate broadcast domains. A broadcast or multicast frame is forwarded to all segments. In large networks, excessive broadcasts create a <em>broadcast storm</em> that consumes bandwidth.</li><li><strong>No path optimisation:</strong> Bridges use the spanning tree algorithm, which disables redundant paths to prevent loops. This means only one path is active at a time even if multiple paths exist; it does not provide load balancing across multiple active paths.</li><li><strong>Limited scalability:</strong> As the number of stations grows, the MAC address table becomes very large, and flooding of unknown addresses increases. Bridge performance degrades in very large networks.</li><li><strong>Slower than switches:</strong> Traditional bridges process each frame in software; modern network switches perform the same function in hardware at much higher speeds (bridges are effectively the software predecessor of switches).</li><li><strong>Same protocol required:</strong> Standard transparent bridges can only connect networks using the same Data Link Layer protocol. Connecting different protocol networks requires translational bridges, which are complex and imperfect.</li></ul><div class="box note"><div class="box-l">Historical Note</div><div class="box-b"><p>In modern networks, bridges have largely been replaced by network <em>switches</em>, which are multiport bridges implemented entirely in hardware (using ASICs), enabling wire-speed forwarding across many ports simultaneously. The concepts of address learning, MAC-based forwarding, and spanning tree are identical in switches and bridges. A switch is essentially a high-speed, multi-port bridge.</p></div></div></div></section></main>
+</div>
+
+<!-- vs-foot -->
+<footer class="vs-foot"><div class="in"><div class="c1"><a class="wm" href="../../"><img src="../../assets/img/wordmark-ikb.svg" alt="Vaultscapes"></a><p>An organised collection of academic resources: semester notes, PYQs and interactive labs, built by students for students.</p></div><div class="c2"><span class="lbl">Explore</span><a href="https://mantavyam.gitbook.io/vaultscapes">Vault ↗</a><a href="https://vaultscapes.in/">Website ↗</a><a href="https://github.com/mantavyam/vaultscapesDB">GitHub ↗</a></div><div class="c3"><span class="lbl">Get the app</span><a class="gp" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" width="162" height="48"></a><a class="vs-btn" href="https://mantavyam.gitbook.io/vaultscapes">Open the Vault</a></div></div><div class="base"><span>Vaultscapes</span><span>B.Tech CSE + IT</span></div></footer>
+<!-- /vs-foot -->
+</body></html>

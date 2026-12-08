@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CSE604 M1 · Programming in C, Part 1</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Problem Solving Techniques (CSE604) Module 1: Programming in C, Part 1. Semester 6 notes from Vaultscapes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+<style>/* Swiss Internationalism · Klein Blue · adapted from guizang-ppt-skill template-swiss for A4 print */
+:root{
+  --paper:#fafaf8; --paper-rgb:250,250,248;
+  --ink:#0a0a0a; --ink-rgb:10,10,10;
+  --grey-1:#f0f0ee; --grey-2:#d4d4d2; --grey-3:#737373;
+  --accent:#002FA7; --accent-rgb:0,47,167; --accent-on:#ffffff;
+  --text-primary:#0a0a0a; --text-secondary:#525252; --text-helper:#737373;
+  --border-subtle:#e0e0e0; --border-strong:#a3a3a3;
+  --card:#f5f5f4;
+  --sans:"Inter","Helvetica Neue","Helvetica","Arial",system-ui,sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono","SF Mono","Consolas",ui-monospace,monospace;
+  --col:192mm;
+}
+@page{ size:A4; margin:4mm 9mm 9mm 9mm; }
+@page cover{ margin:0; }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:9.6pt; line-height:1.56; font-weight:400;
+  font-feature-settings:"ss01","cv11"; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+strong{font-weight:600}
+em{font-style:italic}
+
+/* ---------- screen preview: A4 sheets ---------- */
+@media print{ :root{--paper:#ffffff} }
+@media screen{
+  body{background:#d4d4d2;padding:10mm 0}
+  .cover,.contents,.sec{width:210mm;margin:0 auto 8mm;background:var(--paper)}
+  .contents,.sec{padding:9mm}
+  .cover{height:297mm}
+}
+
+/* ---------- shared Swiss tokens ---------- */
+.t-cat{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text-helper);line-height:1.3}
+.t-cat.accent{color:var(--accent)}
+.t-meta{font-family:var(--mono);font-size:7.5pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper)}
+.chrome-min{display:flex;justify-content:space-between;gap:6mm;font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper);padding-bottom:3mm;border-bottom:1px solid var(--border-subtle)}
+.card-fill{background:var(--card)}
+.on-accent{color:rgba(255,255,255,.72)!important;border-color:rgba(255,255,255,.22)!important}
+
+/* ---------- S01 cover · IKB full bleed + ASCII field ---------- */
+.cover{page:cover;position:relative;width:210mm;height:296.8mm;background:var(--accent);color:#fff;overflow:hidden}
+.cover canvas.ascii-bg{position:absolute;inset:0;width:100%;height:100%}
+.cover-in{position:relative;z-index:1;height:100%;padding:14mm 12mm 12mm;display:grid;grid-template-rows:auto 1fr auto;gap:10mm}
+.cover-mid{align-self:center;display:flex;flex-direction:column;gap:6mm}
+.cover-title{font-weight:200;font-size:56pt;line-height:.96;letter-spacing:-.035em;color:#fff}
+.cover-title .it{font-style:italic;font-weight:300}
+.cover-foot{display:grid;gap:7mm;border-top:1px solid rgba(255,255,255,.22);padding-top:6mm}
+.cover-kpis{display:grid;grid-template-columns:repeat(3,1fr)}
+.cover-kpis>div{padding:0 6mm;border-left:1px solid rgba(255,255,255,.22)}
+.cover-kpis>div:first-child{padding-left:0;border-left:0}
+.cover-kpis .k{font-weight:200;font-size:34pt;line-height:1;letter-spacing:-.04em;font-feature-settings:"tnum"}
+.cover-kpis .l{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:2mm}
+
+/* ---------- contents · S01 index rows ---------- */
+.contents{margin-bottom:9mm}
+.contents .chrome-min{margin-bottom:9mm}
+.contents-title{font-weight:200;font-size:36pt;line-height:1;letter-spacing:-.035em;margin:2mm 0 7mm}
+.idx{border-top:1px solid var(--ink)}
+.idx-row{display:grid;grid-template-columns:18mm 1fr;gap:4mm;padding:1.9mm 0 2mm;border-bottom:1px solid var(--border-subtle);break-inside:avoid}
+.idx-n{font-weight:200;font-size:19pt;line-height:1;letter-spacing:-.03em;color:var(--accent);font-feature-settings:"tnum"}
+.idx-t{font-weight:400;font-size:11pt;line-height:1.25;letter-spacing:-.01em}
+.idx-s{font-size:7.2pt;line-height:1.45;color:var(--text-secondary);margin-top:1mm}
+.idx-s .sep{color:var(--grey-2);margin:0 1.6mm}
+
+/* ---------- section opener · S03 split adapted ---------- */
+.sec{break-before:auto;margin-top:6mm}
+.contents + main > .sec:first-child,main > .sec:first-child{margin-top:0}
+.open-keep{break-inside:avoid}
+.open-keep > :not(.sec-open){margin-bottom:3.2mm}
+.sec-open{margin-bottom:4mm}
+.sec-open .chrome-min{margin-bottom:3.5mm}
+.open-grid{display:block}
+.open-l{display:grid;grid-template-columns:auto 1fr;gap:5mm;align-items:baseline;margin-bottom:3mm}
+.sec-num{font-weight:200;font-size:34pt;line-height:.9;letter-spacing:-.05em;color:var(--accent);font-feature-settings:"tnum"}
+.sec-title{font-weight:200;font-size:22pt;line-height:1.04;letter-spacing:-.03em}
+.open-r{list-style:none;padding:2.4mm 3.5mm;columns:3;column-gap:6mm}
+.open-r li{display:grid;grid-template-columns:9mm 1fr;font-size:7.2pt;line-height:1.3;font-weight:500;break-inside:avoid;margin-bottom:.8mm}
+.open-r .hn{font-family:var(--mono);font-size:7pt;color:var(--accent);font-weight:600;padding-top:.3mm}
+.open-grid:has(> :only-child){grid-template-columns:1fr}
+
+/* ---------- body typography ---------- */
+.sec-body > *{margin-bottom:3.2mm}
+p{orphans:3;widows:3}
+h3{font-weight:300;font-size:15pt;line-height:1.2;letter-spacing:-.015em;margin:7mm 0 3mm;padding-top:3mm;border-top:1px solid var(--ink)}
+h3 .hn{display:block;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;color:var(--accent);margin-bottom:1.6mm}
+h4{font-weight:600;font-size:10.6pt;line-height:1.3;letter-spacing:-.005em;margin:5mm 0 2mm}
+h4 .hn{font-family:var(--mono);font-size:7.5pt;font-weight:600;color:var(--accent);margin-right:2.4mm;letter-spacing:.08em}
+h5{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary);margin:4mm 0 1.6mm}
+h5 .hn{color:var(--accent);margin-right:2mm}
+.keep{break-inside:avoid}
+.keep > h3,.keep > h4,.keep > h5{margin-top:0}
+.keep{margin-top:6mm}
+.keep:has(> h4),.keep:has(> h5){margin-top:4mm}
+.keep > *:last-child{margin-bottom:0}
+.keep > * + *{margin-top:0}
+h3 + *, h4 + *, h5 + *{margin-top:0}
+
+ul,ol{padding-left:0;list-style:none}
+.sec-body li{position:relative;padding-left:5mm;margin-bottom:1mm}
+.sec-body ul > li::before{content:"";position:absolute;left:.4mm;top:.62em;width:4.4pt;height:4.4pt;background:var(--ink)}
+.sec-body ul ul > li::before{background:var(--grey-2)}
+.sec-body ol{counter-reset:li}
+.sec-body ol > li{counter-increment:li;padding-left:7mm}
+.sec-body ol > li::before{content:counter(li,decimal-leading-zero);position:absolute;left:0;top:.18em;font-family:var(--mono);font-size:7pt;font-weight:600;color:var(--accent)}
+li > ul,li > ol{margin-top:1mm}
+li p{margin:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--grey-1);padding:.2mm 1mm}
+hr{border:0;border-top:1px solid var(--border-subtle);margin:6mm 0}
+
+/* ---------- tables ---------- */
+.tbl{margin:3mm 0 4.5mm}
+table{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.42}
+thead{display:table-header-group}
+th{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--text-secondary);padding:1.6mm 2.4mm 1.6mm 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:1.7mm 2.4mm 1.7mm 0;border-bottom:1px solid var(--border-subtle);vertical-align:top}
+tr{break-inside:avoid}
+td:first-child{font-weight:500}
+td strong{font-weight:600}
+
+/* ---------- blockquotes ---------- */
+blockquote.pyq{border-left:2pt solid var(--accent);padding:1.2mm 0 1.2mm 4mm;margin:1.6mm 0 2.4mm}
+.pyq-meta{display:block;margin:0 0 .6mm}
+.pyq-meta .pyq-tag{display:inline-block;margin-right:2.6mm}
+
+.pyq-meta + ul{margin-bottom:2.2mm}
+blockquote.pyq > :last-child{margin-bottom:0}
+.pyq-tag{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:#fff;background:var(--accent);padding:.5mm 1.6mm}
+.pyq-src{font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+blockquote.pyq li{padding-left:0;font-size:9.2pt;font-weight:500;margin:0}
+blockquote.pyq li::before{display:none}
+blockquote.note{background:var(--card);padding:3.4mm 4mm;margin:3mm 0 4mm;box-decoration-break:clone}
+blockquote.note > :last-child{margin-bottom:0}
+
+/* ---------- figures ---------- */
+figure{margin:4mm 0 5mm}
+figure.img,figure.mermaid,.fig-unit{break-inside:avoid}
+.fig-unit{position:relative;margin:4mm 0 5mm}
+.fig-unit > *{margin-bottom:2.6mm}
+.fig-unit > figure{margin:2mm 0 3mm}
+.fig-unit > :last-child{margin-bottom:0}
+figure.ascii,figure.code{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+figure.img{display:table;margin-left:auto;margin-right:auto;min-width:96mm;max-width:100%}
+figure.img .frame{background:var(--paper);border-top:2pt solid var(--accent);padding-top:3mm;text-align:center}
+figure.img img{display:block;margin:0 auto;max-width:100%;max-height:92mm;width:auto;height:auto;object-fit:contain}
+figcaption{display:grid;grid-template-columns:auto 1fr;gap:3mm;align-items:baseline;margin-top:2mm;padding-top:1.6mm;border-top:1px solid var(--border-subtle)}
+.fig-idx{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:var(--accent)}
+.fig-cap{font-size:7.8pt;line-height:1.45;color:var(--text-secondary)}
+.fig-cap a{color:var(--text-secondary);text-decoration:underline;text-decoration-color:var(--grey-2)}
+figure.mermaid{background:var(--card);padding:5mm 5mm 3mm}
+figure.mermaid svg{display:block;max-width:100%;margin:0 auto}
+figure.mermaid figcaption{margin-top:4mm;border-top-color:var(--grey-2)}
+figure.ascii{background:var(--card);padding:4mm 4.5mm}
+figure.ascii pre{font-family:var(--mono);line-height:1.38;white-space:pre;overflow:visible;color:var(--ink);font-variant-ligatures:none}
+figure.code{border-top:1px solid var(--ink);background:var(--card)}
+.code-lang{display:block;border:0;margin:0;padding:1.6mm 4mm 0;font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+figure.code pre{font-family:var(--mono);font-size:7.8pt;line-height:1.5;padding:2mm 4mm 3.4mm;white-space:pre-wrap;font-variant-ligatures:none}
+
+/* ---------- math ---------- */
+.katex{font-size:1.08em}
+.math-block{margin:3mm 0 4mm;padding:2.6mm 0 2.6mm 4mm;border-left:1px solid var(--grey-2);overflow:hidden}
+.math-block .katex-display{margin:0;text-align:left}
+.math-block .katex-display > .katex{text-align:left}
+
+/* ---------- sources ---------- */
+.sec.sources .sec-body{columns:2;column-gap:8mm}
+.sec.sources li{font-size:7.4pt;line-height:1.45;break-inside:avoid;color:var(--text-secondary)}
+.src-head{margin-bottom:7mm;padding-bottom:3mm;border-bottom:1px solid var(--ink)}
+.src-title{font-weight:200;font-size:28pt;letter-spacing:-.03em;line-height:1.1}
+.sec.sources a{overflow-wrap:break-word}
+
+/* ---------- optimiser markers (invisible, extractable) ---------- */
+figure.img,figure.mermaid,.open-keep,.fig-unit,.keep,.sec-body h3,.sec-body h4,.sec-body h5{position:relative}
+.brk{break-before:page}
+.mk{position:absolute;left:0;top:0;font-size:1pt;line-height:1;color:#ffffff;opacity:.01;pointer-events:none;user-select:none}
+
+/* ---------- contents · indented outline ---------- */
+.contents-title{margin-bottom:5mm}
+.outline{border-top:1px solid var(--ink);padding-top:3mm;columns:2;column-gap:9mm;column-rule:1px solid var(--border-subtle)}
+.outline ul{list-style:none;padding:0;margin:0}
+.outline li{margin:0;padding:0}
+.outline > ul > li.o1{break-inside:avoid;padding:2mm 0 2.4mm 9mm;position:relative;border-bottom:1px solid var(--border-subtle);font-size:11pt;font-weight:500;line-height:1.3;letter-spacing:-.005em}
+.outline .on{position:absolute;left:0;top:2.2mm;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.08em;color:var(--accent)}
+.outline li li{font-size:8.8pt;font-weight:400;color:var(--text-primary);padding-left:4mm;position:relative;line-height:1.4;margin-top:.5mm}
+.outline li li::before{content:"";position:absolute;left:.2mm;top:.55em;width:3pt;height:3pt;background:var(--ink)}
+.outline > ul > li > ul{margin-top:1.2mm}
+.outline li li li{font-size:8pt;color:var(--text-secondary)}
+.outline li li li::before{background:var(--grey-2)}
+.outline li li li li{font-size:7.6pt}
+
+/* ---------- headings reserve room for ~3 lines (Firefox ignores break-after:avoid) ---------- */
+.sec-body h3{break-inside:avoid;padding-bottom:12mm!important;margin-bottom:-9mm!important}
+.sec-body h4{break-inside:avoid;padding-bottom:10mm!important;margin-bottom:-8mm!important}
+.sec-body h5{break-inside:avoid;padding-bottom:9mm!important;margin-bottom:-7.4mm!important}
+.sec-body .keep > h3,.sec-body .keep > h4,.sec-body .keep > h5{padding-bottom:0!important;margin-bottom:3mm!important}
+
+/* ---------- rows of narrow images ---------- */
+.fig-row{display:flex;justify-content:center;align-items:flex-start;gap:6mm;margin:4mm 0 5mm;break-inside:avoid;position:relative}
+.fig-row > .fig-unit{margin:0;flex:0 1 auto}
+.fig-row figure.img{min-width:0;margin:0}
+.fig-row figure.img figcaption{max-width:90mm}
+
+/* ---------- Vaultscapes branding ---------- */
+.flow{padding-top:10mm;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.brand-hdr{position:fixed;top:1mm;right:0;z-index:5;display:flex;align-items:center;gap:3.2mm;font-family:var(--mono);font-size:6.6pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.brand-hdr a{color:var(--text-helper);text-decoration:none}
+.brand-hdr .mk-logo img{display:block;height:6.2mm;width:auto}
+.brand-wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:132mm;opacity:.045;z-index:1;pointer-events:none}
+.cover{z-index:10}
+.cover-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:4mm;border-bottom:1px solid rgba(255,255,255,.22)}
+.cover-wm img{display:block;height:8.5mm;width:auto}
+.cover-code{font-weight:200;font-size:72pt;line-height:.9;letter-spacing:-.045em;color:#fff;font-feature-settings:"tnum"}
+.cover-subject{font-weight:300;font-size:26pt;line-height:1.1;letter-spacing:-.02em;color:#fff;margin-top:4mm}
+.cover-module{font-weight:300;font-style:italic;font-size:19pt;line-height:1.2;letter-spacing:-.01em;color:rgba(255,255,255,.88);margin-top:5mm;max-width:150mm}
+.cover-module .cm-no{display:block;font-style:normal;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:2mm}
+.cover-pitch p{font-size:9.6pt;line-height:1.55;color:rgba(255,255,255,.88);max-width:150mm;font-weight:300}
+.cover-cta{display:flex;align-items:center;gap:6mm;margin-top:4mm}
+.cover-cta .btn{display:inline-block;background:#fff;color:var(--accent);font-family:var(--mono);font-size:8pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:2.6mm 5mm;text-decoration:none}
+.cover-cta .demo{color:#fff;font-size:9.6pt;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(255,255,255,.5)}
+.cover-links{display:flex;gap:6mm}
+.cover-links a{color:rgba(255,255,255,.72);text-decoration:none}
+.cover-foot{gap:6mm}
+@media screen{ .brand-hdr{position:absolute} .brand-wm{display:none} .flow{padding-top:0} }
+
+.fig-unit.full figure.img{display:block;min-width:100%}
+.fig-unit.full figure.img img{width:100%}
+
+/* ---------- Sem-6 component set (Swiss IKB: hairlines, single accent, right angles) ---------- */
+.lede{font-weight:300;font-size:12pt;line-height:1.5;letter-spacing:-.005em;color:var(--text-secondary);max-width:165mm;margin-bottom:5mm!important}
+p.ct{font-weight:600;font-size:10pt;line-height:1.3;margin:3mm 0 1.4mm}
+.box{margin:3mm 0 4.5mm;padding:3.2mm 4mm}
+.box-l{font-family:var(--mono);font-size:7pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);line-height:1.35;margin-bottom:1.6mm}
+.box-b > *{margin-bottom:2mm}
+.box-b > :last-child{margin-bottom:0}
+.box-b .tbl{margin:2mm 0}
+.box.note{background:var(--card)}
+.box.def{border-top:2pt solid var(--accent);border-bottom:1px solid var(--border-subtle);padding:2.6mm 0 3mm}
+.box.def .box-b{font-size:10.2pt;line-height:1.55}
+.box.warn{border-left:2pt solid var(--ink);padding:1.4mm 0 1.4mm 4mm}
+.box.warn .box-l{color:var(--ink)}
+.box.fx{border-left:1px solid var(--accent);padding:2mm 0 2mm 4mm}
+.box.fx.mono .box-b,.cell.fx.mono .box-b{font-family:var(--mono);font-size:8.4pt;line-height:1.6;white-space:pre-line}
+.box.ex{border:1px solid var(--border-subtle);border-top:1px solid var(--ink);padding:3mm 4mm}
+.box.ex .box-l{color:var(--ink)}
+.box.sum{background:var(--ink);color:#fff;padding:4mm 4.6mm}
+.box.sum .box-l{color:rgba(255,255,255,.62)}
+.box.sum a{color:#fff;text-decoration:underline}
+.sec-body .box.sum ul > li::before{background:#fff}
+.box.sum code{background:rgba(255,255,255,.12)}
+.box.algo{border-top:1px solid var(--ink);border-bottom:1px solid var(--border-subtle);padding:0 0 3mm}
+.algo-h{padding:2.6mm 0 2.4mm;margin-bottom:2.4mm;border-bottom:1px solid var(--border-subtle)}
+.algo-h .box-l{display:flex;justify-content:space-between;gap:4mm;margin-bottom:1mm}
+.algo-tag{color:var(--text-helper)}
+.algo-t{font-weight:300;font-size:13pt;line-height:1.22;letter-spacing:-.012em}
+.box.algo .box.ex{margin-top:3mm}
+p.ans{font-weight:500;border-top:1px solid var(--border-subtle);padding-top:2mm;margin-top:2.4mm}
+.cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm;margin:3mm 0 4.5mm}
+.cells.one{grid-template-columns:1fr}
+.cell{background:var(--card);padding:3mm 3.6mm;min-width:0}
+.cell.warn{background:var(--paper);border-left:2pt solid var(--ink)}
+.cell.warn .box-l{color:var(--ink)}
+.cell.fx{background:var(--paper);border-left:1px solid var(--accent);padding:2mm 0 2mm 4mm}
+.rows{border-top:1px solid var(--ink);margin:3mm 0 4.5mm}
+.rows .row{display:grid;grid-template-columns:12mm 1fr;gap:4mm;padding:2mm 0 2.2mm;border-bottom:1px solid var(--border-subtle)}
+.rows .rn{font-family:var(--mono);font-size:8pt;font-weight:600;letter-spacing:.06em;color:var(--accent);padding-top:.4mm}
+.rows .rk{display:block;font-weight:600;margin-bottom:.4mm}
+.fx-i{font-family:var(--mono);font-size:.92em}
+span.math-block{display:block}
+figure.ascii figcaption{border-top-color:var(--grey-2);margin-top:3mm}
+.sec-body figure.ascii pre{line-height:1.36}
+@media screen and (max-width:760px){
+  .cells{grid-template-columns:1fr}
+  .rows .row{grid-template-columns:9mm 1fr;gap:3mm}
+  .lede{font-size:11pt}
+}
+.box.fx .math-block,.cell.fx .math-block{border-left:0;padding-left:0;margin:1.6mm 0}
+</style>
+
+<!-- vs-head -->
+<link rel="stylesheet" href="../../assets/chrome.css">
+<link rel="stylesheet" href="../../assets/notes-web.css">
+<script src="../../assets/site.js" defer></script>
+<!-- /vs-head -->
+</head>
+<body>
+<!-- vs-nav -->
+<nav class="vs-nav" aria-label="Vaultscapes"><div class="in"><div class="g"><a class="brand" href="../../" aria-label="Vaultscapes home"><img src="../../assets/img/wordmark-white.svg" alt="Vaultscapes" width="98" height="17"></a><span class="sep">/</span><a class="crumb" href="../">Sem 6</a><span class="sep">/</span><a class="crumb" href="./">CSE604</a><span class="sep">/</span><span class="crumb">M01</span></div><div class="g r"><a class="h" href="https://drive.google.com/file/d/1lPxMVWnlaNITPpzK6uBruuz74a5K7pdV/view?usp=drivesdk">PDF ↗</a><a class="h" href="https://drive.google.com/uc?export=download&amp;id=1lPxMVWnlaNITPpzK6uBruuz74a5K7pdV">⤓</a><span class="pg x">← Prev</span><a class="pg" href="m2-programming-in-c-part-2.html" title="Programming in C, Part 2">M02 →</a></div></div></nav>
+<!-- /vs-nav -->
+
+<section class="cover">
+  <canvas class="ascii-bg" aria-hidden="true"></canvas>
+  <div class="cover-in">
+    <div class="cover-top">
+      <a class="cover-wm" href="https://vaultscapes.in/"><img src="../../assets/img/wordmark-white.svg" alt="Vaultscapes"></a>
+      <span class="t-meta on-accent">B.Tech Y3 · Semester 6</span>
+    </div>
+    <div class="cover-mid">
+      <div class="cover-code">CSE604</div>
+      <div class="cover-subject">Problem Solving Techniques</div>
+      <div class="cover-module"><span class="cm-no">Module 01</span>Programming in C, Part 1</div>
+    </div>
+    <div class="cover-foot">
+      <div class="cover-kpis">
+        <div><div class="k">11</div><div class="l">Sections</div></div>
+        <div><div class="k">42</div><div class="l">Topics</div></div>
+        <div><div class="k">06</div><div class="l">Figures</div></div>
+      </div>
+      <div class="cover-pitch">
+        <p>From scattered chaos to structured clarity. Vaultscapes is built for how students learn and designed for how institutions scale—curated semester resources, PYQs, and an AI knowledge base, all in one place.</p>
+        <div class="cover-cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">Get it on Android</a><a class="demo" href="https://youtu.be/OgTFFl5Nnuo?si=uig056UwmFmHs_0p">Watch Demo</a></div>
+      </div>
+      <div class="cover-links t-meta on-accent"><a href="https://mantavyam.gitbook.io/vaultscapes/sem-6">Vault</a><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">App</a><a href="https://vaultscapes.in/">Website</a></div>
+    </div>
+  </div>
+</section>
+<div class="flow">
+<section class="contents">
+  <div class="chrome-min"><span>CSE604 · Module 01</span><span>Contents</span></div>
+  <div class="t-cat accent">Index</div>
+  <h2 class="contents-title">Contents</h2>
+  <div class="outline"><ul><li class="o1"><span class="on">01</span>Introduction to C<ul><li>History and Origin</li><li>Why C? Features of the C Language</li></ul></li><li class="o1"><span class="on">02</span>Basic Structure of a C Program<ul><li>The Standard Template</li><li>Anatomy of the Structure — Section by Section</li><li>The Compilation Process</li></ul></li><li class="o1"><span class="on">03</span>Variables, Constants, and Data Types<ul><li>Variables</li><li>Constants</li><li>Data Types</li><li>Type Conversion</li></ul></li><li class="o1"><span class="on">04</span>Operators and Expressions<ul><li>Types of Operators</li><li>Operator Precedence and Associativity</li></ul></li><li class="o1"><span class="on">05</span>Input and Output Operations<ul><li>Formatted Output — printf()</li><li>Format Specifiers</li><li>Formatting I/O — Width, Precision, Flags</li><li>Formatted Input — scanf()</li><li>Character and String I/O Functions</li><li>Escape Sequences</li></ul></li><li class="o1"><span class="on">06</span>Control Structures — C Statements and Conditional Execution<ul><li>Types of C Statements</li><li>The if Statement</li><li>The if-else Statement</li><li>Nesting of if — The else-if Ladder</li><li>The switch Statement</li></ul></li><li class="o1"><span class="on">07</span>Loops — Iteration in C<ul><li>The for Loop</li><li>The while Loop</li><li>The do-while Loop</li><li>Comparison of Loop Types</li><li>The break Statement</li><li>The continue Statement</li><li>Nested Loops</li></ul></li><li class="o1"><span class="on">08</span>Storage Types (Storage Classes)<ul><li>The Four Storage Classes</li><li>Comprehensive Comparison</li></ul></li><li class="o1"><span class="on">09</span>Predefined Processors (Preprocessor Directives)<ul><li>File Inclusion — #include</li><li>Macro Definitions — #define</li><li>Conditional Compilation</li><li>Predefined Macros</li><li>The #pragma Directive</li></ul></li><li class="o1"><span class="on">10</span>Command Line Arguments<ul><li>What Are Command Line Arguments?</li><li>The main() Function with Arguments</li><li>Complete Example Program</li><li>Iterating Over All Arguments</li><li>Conversion Functions from &lt;stdlib.h&gt;</li><li>Use Cases for Command Line Arguments</li></ul></li><li class="o1"><span class="on">11</span>Quick Reference Summary</li></ul></div>
+</section>
+<main><section class="sec" id="s1"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 01 · Programming in C, Part 1</span><span>Section 01 / 11</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">01</div><h2 class="sec-title">Introduction to C</h2></div><ol class="open-r card-fill"><li><span class="hn">1.1</span><span>History and Origin</span></li><li><span class="hn">1.2</span><span>Why C? Features of the C Language</span></li></ol></div></header></div><div class="sec-body"><h3 class="numbered"><span class="hn">1.1</span><span class="ht">History and Origin</span></h3><p>The C programming language was developed by <strong>Dennis Ritchie</strong> at Bell Laboratories (AT&amp;T) between 1969 and 1973. It evolved from an earlier language called <strong>B</strong> (developed by Ken Thompson), which itself was derived from <strong>BCPL</strong> (Basic Combined Programming Language). C was originally designed to write the <strong>UNIX operating system</strong>, which made it one of the most influential languages in computing history.</p><p>In 1978, Brian Kernighan and Dennis Ritchie published <em>The C Programming Language</em> (commonly called K&amp;R C), which became the de facto standard. In 1989, the American National Standards Institute (ANSI) formalized the language as <strong>ANSI C (C89/C90)</strong>. Later revisions produced <strong>C99</strong> and <strong>C11</strong>, adding features like inline functions, variable-length arrays, and improved type support.</p><h3 class="numbered"><span class="hn">1.2</span><span class="ht">Why C? Features of the C Language</span></h3><p>Understanding why C is still foundational to engineering education requires examining its core characteristics:</p><ul><li><strong>Procedural Language:</strong> C follows a top-down, step-by-step execution model. Programs are organized into functions (procedures), making logic traceable and manageable.</li><li><strong>Low-level Access:</strong> C allows direct manipulation of memory through pointers. This gives programmers control close to assembly language while retaining high-level readability.</li><li><strong>Portability:</strong> A C program written on one machine can be compiled and run on another with minimal or no changes, provided a compatible compiler exists.</li><li><strong>Efficiency and Speed:</strong> C produces compact, fast-running code. It is the language of choice for system software, embedded systems, and performance-critical applications.</li><li><strong>Rich Library Support:</strong> The C Standard Library provides a wide range of built-in functions for I/O, string manipulation, mathematics, memory management, and more.</li><li><strong>Modularity:</strong> C supports splitting code into multiple files and functions, promoting code reuse and maintainability.</li><li><strong>Foundation for Other Languages:</strong> C++ is a superset of C. Java, C#, Python, and many other languages borrow syntax heavily from C.</li><li><strong>Structured Programming:</strong> C enforces clean program structure using functions, conditionals, and loops — avoiding the chaos of unstructured "goto"-heavy code.</li></ul><div class="box note"><div class="box-l">Key Takeaway</div><div class="box-b"><p>C is described as a "middle-level" language — it combines the productivity of high-level languages with the efficiency and control of low-level languages. It is not purely high-level (like Python) nor purely low-level (like assembly).</p></div></div></div></section>
+<section class="sec" id="s2"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 01 · Programming in C, Part 1</span><span>Section 02 / 11</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">02</div><h2 class="sec-title">Basic Structure of a C Program</h2></div><ol class="open-r card-fill"><li><span class="hn">2.1</span><span>The Standard Template</span></li><li><span class="hn">2.2</span><span>Anatomy of the Structure — Section by Section</span></li><li><span class="hn">2.3</span><span>The Compilation Process</span></li></ol></div></header></div><div class="sec-body"><p>Every C program, regardless of its complexity, follows a fixed structural template. Understanding this structure is essential before writing a single line of code.</p><h3 class="numbered"><span class="hn">2.1</span><span class="ht">The Standard Template</span></h3><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* Section 1: Documentation / Comments */
+/* Program Name: Hello World
+   Purpose     : Demonstrate basic C structure
+   Author      : Student Name                  */
+
+/* Section 2: Preprocessor Directives */
+#include &lt;stdio.h&gt;    /* standard input/output library */
+#include &lt;stdlib.h&gt;   /* standard library                */
+#define  PI  3.14159  /* symbolic constant               */
+
+/* Section 3: Global Declarations (if any) */
+int globalVar = 0;
+
+/* Section 4: Function Prototypes (if any) */
+void greet(void);
+
+/* Section 5: main() Function — Entry Point */
+int main(void) {
+
+    /* Section 6: Local Declarations */
+    int number;
+    float area;
+
+    /* Section 7: Executable Statements */
+    greet();
+    number = 5;
+    area = PI * number * number;
+    printf("Area = %.2f\n", area);
+
+    return 0;  /* return 0 signals successful execution */
+}
+
+/* Section 8: User-defined Function Definitions */
+void greet(void) {
+    printf("Hello, World!\n");
+}</code></pre></figure><h3 class="numbered"><span class="hn">2.2</span><span class="ht">Anatomy of the Structure — Section by Section</span></h3><h4>Documentation / Comment Section</h4><p>Comments are non-executable text that explain the purpose of the program. The compiler ignores them entirely. In C, comments are written in two ways:</p><ul><li><code>/* Multi-line comment */</code> — spans one or more lines (C89 style, works in all standards)</li><li><code>// Single-line comment</code> — introduced in C99, spans only one line</li></ul><p>Good documentation practice includes the program name, purpose, author, and date at the top of every file.</p><h4>Preprocessor Directives</h4><p>Lines beginning with <code>#</code> are handled by the <strong>preprocessor</strong>, which runs before compilation. The most common directives are:</p><ul><li><code>#include &lt;filename.h&gt;</code> — instructs the preprocessor to insert the contents of the specified header file into the source code before compilation.</li><li><code>#define NAME value</code> — creates a symbolic constant or macro. Every occurrence of <code>NAME</code> in the code is replaced by <code>value</code> before compilation.</li></ul><h4>Global Declarations</h4><p>Variables and constants declared outside all functions are called <strong>global variables</strong>. They are accessible from any function within the program. Their lifetime spans the entire execution of the program.</p><h4>Function Prototypes</h4><p>A <strong>function prototype</strong> declares a function's return type and parameter types before its definition. This tells the compiler what to expect when the function is called, enabling type-checking before the definition appears.</p><h4>The main() Function</h4><p>Every C program must have exactly one <code>main()</code> function. It is the <strong>entry point</strong> of execution — the OS calls <code>main()</code> when the program starts. The return type <code>int</code> signals the exit status to the operating system: <code>return 0</code> means success; any non-zero value signals an error.</p><h4>Local Declarations</h4><p>Variables declared inside a function (including <code>main</code>) are <strong>local variables</strong>. They exist only during the function's execution and cannot be accessed by other functions.</p><h4>Executable Statements</h4><p>These are the actual instructions — assignments, function calls, loops, conditionals — that the CPU executes at runtime.</p><h4>User-defined Functions</h4><p>After <code>main()</code>, or in separate files, programmer-defined functions can be placed. These are called by name from <code>main()</code> or other functions.</p><h3 class="numbered"><span class="hn">2.3</span><span class="ht">The Compilation Process</span></h3><p>Understanding what happens between writing a program and running it is fundamental:</p><figure class="ascii"><pre style="font-size:8.40pt">Source Code (.c)
+       |
+       v
+[Preprocessor]  -- Handles #include, #define, macros
+       |
+       v
+Expanded Source Code
+       |
+       v
+[Compiler]      -- Translates C to assembly language
+       |
+       v
+Assembly Code (.s)
+       |
+       v
+[Assembler]     -- Translates assembly to machine code
+       |
+       v
+Object Code (.o / .obj)
+       |
+       v
+[Linker]        -- Links object code with library files
+       |
+       v
+Executable (.exe / a.out)</pre></figure><ul><li><strong>Preprocessor:</strong> Processes directives (<code>#include</code>, <code>#define</code>), expands macros, removes comments.</li><li><strong>Compiler:</strong> Converts preprocessed C source into assembly code, performing syntax and semantic checks.</li><li><strong>Assembler:</strong> Converts assembly into binary object code.</li><li><strong>Linker:</strong> Combines object files and resolves references to library functions (like <code>printf</code>), producing the final executable.</li></ul></div></section>
+<section class="sec" id="s3"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 01 · Programming in C, Part 1</span><span>Section 03 / 11</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">03</div><h2 class="sec-title">Variables, Constants, and Data Types</h2></div><ol class="open-r card-fill"><li><span class="hn">3.1</span><span>Variables</span></li><li><span class="hn">3.2</span><span>Constants</span></li><li><span class="hn">3.3</span><span>Data Types</span></li><li><span class="hn">3.4</span><span>Type Conversion</span></li></ol></div></header></div><div class="sec-body"><h3 class="numbered"><span class="hn">3.1</span><span class="ht">Variables</span></h3><div class="box def"><div class="box-l">Variable</div><div class="box-b"><p>A variable is a named storage location in memory whose value can change during program execution. Every variable has a <strong>name</strong> (identifier), a <strong>data type</strong>, and a <strong>value</strong>.</p></div></div><h4>Rules for Naming Variables (Identifiers)</h4><ul><li>Must begin with a letter (a–z, A–Z) or an underscore (<code>_</code>). Cannot begin with a digit.</li><li>Can contain letters, digits (0–9), and underscores. No spaces or special characters.</li><li>C is <strong>case-sensitive</strong>: <code>count</code>, <code>Count</code>, and <code>COUNT</code> are three different identifiers.</li><li>Cannot be a C reserved keyword (e.g., <code>int</code>, <code>for</code>, <code>return</code> are not valid variable names).</li><li>No theoretical length limit (ANSI C: first 31 characters are significant).</li></ul><h4>Variable Declaration and Initialization</h4><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* Declaration: reserves memory, does NOT assign a value */
+int age;
+float salary;
+
+/* Initialization: declaration + assignment of initial value */
+int age = 20;
+float salary = 45000.50;
+
+/* Multiple declarations on one line */
+int a, b, c;
+int x = 1, y = 2, z = 3;</code></pre></figure><div class="box warn"><div class="box-l">Important Warning</div><div class="box-b"><p>An uninitialized local variable in C contains a <strong>garbage value</strong> (whatever random data happened to be in that memory location). Always initialize variables before use to avoid unpredictable behavior.</p></div></div><h3 class="numbered"><span class="hn">3.2</span><span class="ht">Constants</span></h3><p>A constant is a value that <strong>cannot be changed</strong> during program execution. C provides multiple ways to define constants:</p><h4>Literal Constants</h4><p>Values written directly in code: <code>42</code> (integer), <code>3.14</code> (float), <code>'A'</code> (character), <code>"Hello"</code> (string).</p><h4>The #define Preprocessor Directive</h4><figure class="code"><figcaption class="code-lang">Text</figcaption><pre><code>#define  MAX_SIZE   100
+#define  PI         3.14159
+#define  NEWLINE    '\n'
+#define  GREETING   "Hello, World!"</code></pre></figure><p>The preprocessor performs a textual substitution — every occurrence of <code>PI</code> is replaced by <code>3.14159</code> before compilation. No memory is allocated; it is purely a text replacement. No semicolon at end of <code>#define</code>.</p><h4>The const Keyword (C89 and later)</h4><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>const int   MAX_SIZE = 100;
+const float PI       = 3.14159;</code></pre></figure><p>Unlike <code>#define</code>, <code>const</code> variables have a type, occupy memory, and are handled by the compiler (not the preprocessor). They offer better type safety.</p><div class="tbl"><table><thead><tr><th>Aspect</th><th>#define</th><th>const</th></tr></thead><tbody><tr><td>Handled by</td><td>Preprocessor (text substitution)</td><td>Compiler (type-checked)</td></tr><tr><td>Memory allocation</td><td>No (pure substitution)</td><td>Yes (stored in memory)</td></tr><tr><td>Type checking</td><td>None</td><td>Yes, full type checking</td></tr><tr><td>Debuggable</td><td>Harder (no symbol table entry)</td><td>Yes (visible in debugger)</td></tr><tr><td>Scope</td><td>From definition to end of file</td><td>Follows block scope rules</td></tr></tbody></table></div><h3 class="numbered"><span class="hn">3.3</span><span class="ht">Data Types</span></h3><p>A data type specifies the kind of data a variable can hold, the amount of memory it occupies, and the range of values it can store.</p><h4>Primary (Fundamental) Data Types</h4><div class="tbl"><table><thead><tr><th>Data Type</th><th>Keyword</th><th>Size (Typical)</th><th>Range</th><th>Format Specifier</th></tr></thead><tbody><tr><td>Integer</td><td><code>int</code></td><td>4 bytes</td><td>-2,147,483,648 to 2,147,483,647</td><td><code>%d</code></td></tr><tr><td>Short Integer</td><td><code>short</code></td><td>2 bytes</td><td>-32,768 to 32,767</td><td><code>%hd</code></td></tr><tr><td>Long Integer</td><td><code>long</code></td><td>4 or 8 bytes</td><td>-2^31 to 2^31-1 (32-bit)</td><td><code>%ld</code></td></tr><tr><td>Long Long</td><td><code>long long</code></td><td>8 bytes</td><td>-2^63 to 2^63-1</td><td><code>%lld</code></td></tr><tr><td>Unsigned Integer</td><td><code>unsigned int</code></td><td>4 bytes</td><td>0 to 4,294,967,295</td><td><code>%u</code></td></tr><tr><td>Float</td><td><code>float</code></td><td>4 bytes</td><td>~1.2E-38 to 3.4E+38 (6 decimal digits)</td><td><code>%f</code></td></tr><tr><td>Double</td><td><code>double</code></td><td>8 bytes</td><td>~2.3E-308 to 1.7E+308 (15 decimal digits)</td><td><code>%lf</code></td></tr><tr><td>Long Double</td><td><code>long double</code></td><td>12 or 16 bytes</td><td>Higher precision</td><td><code>%Lf</code></td></tr><tr><td>Character</td><td><code>char</code></td><td>1 byte</td><td>-128 to 127 (signed) / 0 to 255 (unsigned)</td><td><code>%c</code></td></tr><tr><td>Void</td><td><code>void</code></td><td>0 (no storage)</td><td>Represents absence of type</td><td>N/A</td></tr></tbody></table></div><div class="box note"><div class="box-l">Note on Size</div><div class="box-b"><p>Exact sizes are platform-dependent. The C standard only guarantees minimum sizes. Use <code>sizeof(type)</code> to find the exact size on your system: <code>printf("%zu", sizeof(int));</code></p></div></div><h4>Derived Data Types</h4><p>Built from primary types: <strong>Arrays</strong> (collection of same type), <strong>Pointers</strong> (stores memory addresses), <strong>Structures</strong> (groups different types), <strong>Unions</strong> (share memory among types), <strong>Functions</strong>.</p><h4>User-defined Data Types</h4><p><code>typedef</code> allows creating aliases for existing types. <code>enum</code> defines enumerated types (named integer constants).</p><h3 class="numbered"><span class="hn">3.4</span><span class="ht">Type Conversion</span></h3><p>Type conversion refers to changing a value from one data type to another. This is necessary because C operations often involve operands of mixed types, and the language must determine a consistent type for computation.</p><h4>Why is Type Conversion Needed?</h4><ul><li>C does not allow direct operations between incompatible types without resolving them to a common type.</li><li>When mixing <code>int</code> and <code>float</code> in arithmetic, C must decide what type the result should be.</li><li>Functions may require arguments of a specific type — data must be converted to match.</li><li>Prevents data loss in some operations, or intentionally causes it (truncation) in others.</li></ul><h4>Type 1: Implicit Type Conversion (Automatic / Widening)</h4><p>The compiler automatically converts a lower-type operand to a higher type before performing an operation. This is also called <strong>type promotion</strong> or <strong>coercion</strong>. It always goes from a narrower to a wider type, so <strong>no data is lost</strong>.</p><p>The type promotion hierarchy (from lowest to highest):</p><figure class="ascii"><pre style="font-size:8.40pt">char  --&gt;  short  --&gt;  int  --&gt;  unsigned int  --&gt;  long
+--&gt; unsigned long  --&gt;  long long  --&gt;  float  --&gt;  double  --&gt;  long double</pre></figure><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>int   a = 5;
+float b = 2.0;
+float c = a + b;  /* 'a' is automatically converted to float (5.0) before addition */
+                   /* Result: c = 7.0  (no data lost)                                 */
+
+int x = 10;
+int y = 3;
+float result = x / y; /* CAUTION: division is done as int/int = 3 (integer division) */
+                       /* result = 3.0, NOT 3.333... */</code></pre></figure><div class="box warn"><div class="box-l">Common Pitfall — Integer Division</div><div class="box-b"><p>When both operands of <code>/</code> are integers, C performs <strong>integer division</strong> and discards the fractional part. The result is stored as float only after the integer division is complete. To get a decimal result, at least one operand must be a <code>float</code> or cast explicitly.</p></div></div><h4>Type 2: Explicit Type Conversion (Type Casting / Narrowing)</h4><p>The programmer manually converts a value to a desired type using a <strong>cast operator</strong>. This can go from a wider type to a narrower type (<strong>narrowing conversion</strong>), but data may be lost.</p><p>Syntax: <code>(type) expression</code></p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>int   a = 10, b = 3;
+
+/* Without cast: integer division gives 3 */
+float r1 = a / b;               /* r1 = 3.0 (wrong if decimal needed) */
+
+/* With explicit cast: converts 'a' to float before division */
+float r2 = (float) a / b;      /* r2 = 3.333... (correct)            */
+
+/* Narrowing: float to int loses fractional part */
+float pi = 3.14159;
+int   n  = (int) pi;            /* n = 3 (decimal part truncated)     */
+
+/* char arithmetic */
+char ch = 'A';                  /* ASCII value: 65                    */
+int  code = (int) ch;            /* code = 65                          */</code></pre></figure><div class="tbl"><table><thead><tr><th>Property</th><th>Implicit Conversion</th><th>Explicit Conversion (Cast)</th></tr></thead><tbody><tr><td>Who initiates</td><td>Compiler automatically</td><td>Programmer explicitly</td></tr><tr><td>Direction</td><td>Always narrower to wider (safe)</td><td>Any direction (can be unsafe)</td></tr><tr><td>Data loss</td><td>Never</td><td>Possible (e.g., float to int)</td></tr><tr><td>Syntax</td><td>No special syntax</td><td><code>(type) expression</code></td></tr><tr><td>Also called</td><td>Type promotion / coercion</td><td>Type casting</td></tr></tbody></table></div></div></section>
+<section class="sec" id="s4"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 01 · Programming in C, Part 1</span><span>Section 04 / 11</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">04</div><h2 class="sec-title">Operators and Expressions</h2></div><ol class="open-r card-fill"><li><span class="hn">4.1</span><span>Types of Operators</span></li><li><span class="hn">4.2</span><span>Operator Precedence and Associativity</span></li></ol></div></header></div><div class="sec-body"><div class="box def"><div class="box-l">Operator</div><div class="box-b"><p>An operator is a symbol that tells the compiler to perform a specific mathematical or logical operation on one or more operands. An <strong>expression</strong> is a combination of operands and operators that evaluates to a single value.</p></div></div><h3 class="numbered"><span class="hn">4.1</span><span class="ht">Types of Operators</span></h3><h4><span class="hn">1</span>Arithmetic Operators</h4><p>Used for mathematical calculations on numeric operands.</p><div class="tbl"><table><thead><tr><th>Operator</th><th>Name</th><th>Example</th><th>Result (a=10, b=3)</th></tr></thead><tbody><tr><td>+</td><td>Addition</td><td><code>a + b</code></td><td>13</td></tr><tr><td>-</td><td>Subtraction</td><td><code>a - b</code></td><td>7</td></tr><tr><td>*</td><td>Multiplication</td><td><code>a * b</code></td><td>30</td></tr><tr><td>/</td><td>Division</td><td><code>a / b</code></td><td>3 (integer division)</td></tr><tr><td>%</td><td>Modulus (remainder)</td><td><code>a % b</code></td><td>1</td></tr></tbody></table></div><div class="box note"><div class="box-l">Modulus</div><div class="box-b"><p>The <code>%</code> operator works only with <strong>integer</strong> operands and gives the remainder. <code>10 % 3 = 1</code> because 10 = 3 × 3 + 1. It cannot be applied to float or double.</p></div></div><h4><span class="hn">2</span>Relational (Comparison) Operators</h4><p>Compare two values and return <code>1</code> (true) or <code>0</code> (false). Used primarily in conditions.</p><div class="tbl"><table><thead><tr><th>Operator</th><th>Meaning</th><th>Example (a=5, b=3)</th><th>Result</th></tr></thead><tbody><tr><td>==</td><td>Equal to</td><td><code>a == b</code></td><td>0 (false)</td></tr><tr><td>!=</td><td>Not equal to</td><td><code>a != b</code></td><td>1 (true)</td></tr><tr><td>&gt;</td><td>Greater than</td><td><code>a &gt; b</code></td><td>1 (true)</td></tr><tr><td>&lt;</td><td>Less than</td><td><code>a &lt; b</code></td><td>0 (false)</td></tr><tr><td>&gt;=</td><td>Greater than or equal to</td><td><code>a &gt;= b</code></td><td>1 (true)</td></tr><tr><td>&lt;=</td><td>Less than or equal to</td><td><code>a &lt;= b</code></td><td>0 (false)</td></tr></tbody></table></div><div class="box warn"><div class="box-l">== vs =</div><div class="box-b"><p><code>==</code> is the comparison (equality) operator. <code>=</code> is the assignment operator. Writing <code>if (x = 5)</code> instead of <code>if (x == 5)</code> is a very common bug — it assigns 5 to x and always evaluates to true (non-zero).</p></div></div><h4><span class="hn">3</span>Logical Operators</h4><p>Combine or negate relational expressions. Return <code>1</code> (true) or <code>0</code> (false).</p><div class="tbl"><table><thead><tr><th>Operator</th><th>Name</th><th>Description</th><th>Example</th><th>Result (a=5, b=0)</th></tr></thead><tbody><tr><td>&amp;&amp;</td><td>Logical AND</td><td>True if BOTH operands are true</td><td><code>a &amp;&amp; b</code></td><td>0 (false, because b=0)</td></tr><tr><td>||</td><td>Logical OR</td><td>True if AT LEAST ONE is true</td><td><code>a || b</code></td><td>1 (true, because a=5)</td></tr><tr><td>!</td><td>Logical NOT</td><td>Inverts the truth value (unary)</td><td><code>!a</code></td><td>0 (5 is true, !true = false)</td></tr></tbody></table></div><p><strong>Short-circuit evaluation:</strong> In <code>&amp;&amp;</code>, if the left operand is false, the right operand is NOT evaluated. In <code>||</code>, if the left operand is true, the right operand is NOT evaluated. This is important when the right side has side effects (like function calls).</p><h4><span class="hn">4</span>Assignment Operators</h4><p>Assign a value to a variable. C provides compound assignment operators that combine arithmetic with assignment.</p><div class="tbl"><table><thead><tr><th>Operator</th><th>Equivalent to</th><th>Example (x=10)</th><th>Result</th></tr></thead><tbody><tr><td>=</td><td>Simple assignment</td><td><code>x = 5</code></td><td>x = 5</td></tr><tr><td>+=</td><td><code>x = x + val</code></td><td><code>x += 3</code></td><td>x = 13</td></tr><tr><td>-=</td><td><code>x = x - val</code></td><td><code>x -= 3</code></td><td>x = 7</td></tr><tr><td>*=</td><td><code>x = x * val</code></td><td><code>x *= 3</code></td><td>x = 30</td></tr><tr><td>/=</td><td><code>x = x / val</code></td><td><code>x /= 3</code></td><td>x = 3</td></tr><tr><td>%=</td><td><code>x = x % val</code></td><td><code>x %= 3</code></td><td>x = 1</td></tr><tr><td>&amp;=</td><td><code>x = x &amp; val</code></td><td><code>x &amp;= 3</code></td><td>Bitwise AND assign</td></tr><tr><td>|=</td><td><code>x = x | val</code></td><td><code>x |= 3</code></td><td>Bitwise OR assign</td></tr><tr><td>^=</td><td><code>x = x ^ val</code></td><td><code>x ^= 3</code></td><td>Bitwise XOR assign</td></tr><tr><td>&lt;&lt;=</td><td><code>x = x &lt;&lt; val</code></td><td><code>x &lt;&lt;= 1</code></td><td>Left shift assign</td></tr><tr><td>&gt;&gt;=</td><td><code>x = x &gt;&gt; val</code></td><td><code>x &gt;&gt;= 1</code></td><td>Right shift assign</td></tr></tbody></table></div><h4><span class="hn">5</span>Increment and Decrement Operators</h4><p>Unary operators that increase or decrease a variable's value by 1.</p><div class="tbl"><table><thead><tr><th>Operator</th><th>Name</th><th>Description</th></tr></thead><tbody><tr><td>++x</td><td>Pre-increment</td><td>Increment x first, then use the new value in the expression</td></tr><tr><td>x++</td><td>Post-increment</td><td>Use the current value of x in the expression, then increment x</td></tr><tr><td>--x</td><td>Pre-decrement</td><td>Decrement x first, then use the new value in the expression</td></tr><tr><td>x--</td><td>Post-decrement</td><td>Use the current value of x in the expression, then decrement x</td></tr></tbody></table></div><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>int x = 5;
+int a = ++x;  /* x becomes 6 first, then a = 6   (pre-increment)  */
+int b = x++;  /* b = 6 (current x), then x becomes 7 (post-increment) */
+/* Now: x = 7, a = 6, b = 6 */</code></pre></figure><h4><span class="hn">6</span>Bitwise Operators</h4><p>Operate on individual bits of integer operands. Used in low-level programming, device drivers, and embedded systems.</p><div class="tbl"><table><thead><tr><th>Operator</th><th>Name</th><th>Operation</th><th>Example (a=5=0101b, b=3=0011b)</th></tr></thead><tbody><tr><td>&amp;</td><td>Bitwise AND</td><td>1 only if both bits are 1</td><td><code>5 &amp; 3 = 0001 = 1</code></td></tr><tr><td>|</td><td>Bitwise OR</td><td>1 if at least one bit is 1</td><td><code>5 | 3 = 0111 = 7</code></td></tr><tr><td>^</td><td>Bitwise XOR</td><td>1 if bits are different</td><td><code>5 ^ 3 = 0110 = 6</code></td></tr><tr><td>~</td><td>Bitwise NOT</td><td>Inverts all bits (unary)</td><td><code>~5 = ...11111010 = -6</code></td></tr><tr><td>&lt;&lt;</td><td>Left Shift</td><td>Shifts bits left, fills with 0</td><td><code>5 &lt;&lt; 1 = 1010 = 10</code></td></tr><tr><td>&gt;&gt;</td><td>Right Shift</td><td>Shifts bits right</td><td><code>5 &gt;&gt; 1 = 0010 = 2</code></td></tr></tbody></table></div><p>Left shift by n is equivalent to multiplying by 2^n. Right shift by n is equivalent to dividing by 2^n (for unsigned integers).</p><h4><span class="hn">7</span>Conditional (Ternary) Operator</h4><p>The only operator in C that takes three operands. It is a compact form of <code>if-else</code>.</p><p>Syntax: <code>condition ? expression_if_true : expression_if_false</code></p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>int a = 10, b = 20;
+int max = (a &gt; b) ? a : b;  /* max = 20 */
+
+/* Equivalent if-else: */
+if (a &gt; b)
+    max = a;
+else
+    max = b;</code></pre></figure><h4><span class="hn">8</span>Special Operators</h4><div class="tbl"><table><thead><tr><th>Operator</th><th>Name</th><th>Purpose</th><th>Example</th></tr></thead><tbody><tr><td>sizeof</td><td>Size of</td><td>Returns size of a type or variable in bytes</td><td><code>sizeof(int)</code> → 4</td></tr><tr><td>&amp;</td><td>Address of</td><td>Returns the memory address of a variable</td><td><code>&amp;x</code> → address of x</td></tr><tr><td>*</td><td>Dereference</td><td>Accesses value at a pointer's address</td><td><code>*ptr</code></td></tr><tr><td>,</td><td>Comma</td><td>Evaluates multiple expressions, yields last</td><td><code>a = (b=3, b+2)</code> → a=5</td></tr><tr><td>(type)</td><td>Cast</td><td>Explicit type conversion</td><td><code>(float) x</code></td></tr><tr><td>[ ]</td><td>Array subscript</td><td>Accesses array element</td><td><code>arr[2]</code></td></tr><tr><td>.</td><td>Member access</td><td>Accesses structure member</td><td><code>s.name</code></td></tr><tr><td>-&gt;</td><td>Pointer member</td><td>Accesses member via pointer to struct</td><td><code>ptr-&gt;name</code></td></tr></tbody></table></div><h3 class="numbered"><span class="hn">4.2</span><span class="ht">Operator Precedence and Associativity</span></h3><p>When an expression contains multiple operators, the compiler uses <strong>precedence</strong> to determine which operation to perform first. If two operators have the same precedence, <strong>associativity</strong> determines the direction of evaluation (left-to-right or right-to-left).</p><div class="tbl"><table><thead><tr><th>Precedence</th><th>Operator(s)</th><th>Category</th><th>Associativity</th></tr></thead><tbody><tr><td>1 (Highest)</td><td><code>() [] . -&gt; ++ --</code> (postfix)</td><td>Postfix / Function call / Subscript</td><td>Left to Right</td></tr><tr><td>2</td><td><code>++ -- + - ! ~ (type) * &amp; sizeof</code> (unary)</td><td>Unary operators</td><td>Right to Left</td></tr><tr><td>3</td><td><code>* / %</code></td><td>Multiplicative</td><td>Left to Right</td></tr><tr><td>4</td><td><code>+ -</code></td><td>Additive</td><td>Left to Right</td></tr><tr><td>5</td><td><code>&lt;&lt; &gt;&gt;</code></td><td>Bitwise shift</td><td>Left to Right</td></tr><tr><td>6</td><td><code>&lt; &lt;= &gt; &gt;=</code></td><td>Relational</td><td>Left to Right</td></tr><tr><td>7</td><td><code>== !=</code></td><td>Equality</td><td>Left to Right</td></tr><tr><td>8</td><td><code>&amp;</code></td><td>Bitwise AND</td><td>Left to Right</td></tr><tr><td>9</td><td><code>^</code></td><td>Bitwise XOR</td><td>Left to Right</td></tr><tr><td>10</td><td><code>|</code></td><td>Bitwise OR</td><td>Left to Right</td></tr><tr><td>11</td><td><code>&amp;&amp;</code></td><td>Logical AND</td><td>Left to Right</td></tr><tr><td>12</td><td><code>||</code></td><td>Logical OR</td><td>Left to Right</td></tr><tr><td>13</td><td><code>?:</code></td><td>Conditional (ternary)</td><td>Right to Left</td></tr><tr><td>14</td><td><code>= += -= *= /= %= &amp;= |= ^= &lt;&lt;= &gt;&gt;=</code></td><td>Assignment</td><td>Right to Left</td></tr><tr><td>15 (Lowest)</td><td><code>,</code></td><td>Comma</td><td>Left to Right</td></tr></tbody></table></div><h4>Worked Examples</h4><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* Example 1: Precedence */
+int result = 2 + 3 * 4;
+/* * has higher precedence than +             */
+/* = 2 + (3 * 4) = 2 + 12 = 14               */
+
+/* Example 2: Associativity */
+int x = 10 - 5 - 2;
+/* - is left-associative: (10 - 5) - 2 = 3   */
+
+/* Example 3: Mixed */
+int a = 5, b = 2, c = 3;
+int y = a + b * c - a / b;
+/* = 5 + (2*3) - (5/2)                        */
+/* = 5 + 6 - 2  (integer division: 5/2 = 2)   */
+/* = 9                                         */</code></pre></figure><div class="box note"><div class="box-l">Best Practice</div><div class="box-b"><p>Use parentheses liberally to make intent explicit. Writing <code>(a + b) * c</code> is always clearer than relying on precedence. Parentheses have the highest precedence and eliminate ambiguity.</p></div></div></div></section>
+<section class="sec" id="s5"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 01 · Programming in C, Part 1</span><span>Section 05 / 11</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">05</div><h2 class="sec-title">Input and Output Operations</h2></div><ol class="open-r card-fill"><li><span class="hn">5.1</span><span>Formatted Output — printf()</span></li><li><span class="hn">5.2</span><span>Format Specifiers</span></li><li><span class="hn">5.3</span><span>Formatting I/O — Width, Precision, Flags</span></li><li><span class="hn">5.4</span><span>Formatted Input — scanf()</span></li><li><span class="hn">5.5</span><span>Character and String I/O Functions</span></li><li><span class="hn">5.6</span><span>Escape Sequences</span></li></ol></div></header></div><div class="sec-body"><p>C does not have built-in I/O statements — input and output are performed through functions defined in the Standard I/O Library (<code>&lt;stdio.h&gt;</code>). Including this header is mandatory for any program that uses I/O.</p><h3 class="numbered"><span class="hn">5.1</span><span class="ht">Formatted Output — printf()</span></h3><div class="box def"><div class="box-l">printf()</div><div class="box-b"><p>Stands for "print formatted." Sends formatted output to the standard output device (usually the monitor/console). Returns the number of characters printed.</p></div></div><p><strong>Syntax:</strong> <code>printf("format_string", argument_list);</code></p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>int   age    = 20;
+float salary = 45000.50;
+char  grade  = 'A';
+
+/* Basic usage */
+printf("Age: %d\n", age);
+printf("Salary: %f\n", salary);
+printf("Grade: %c\n", grade);
+
+/* Multiple arguments */
+printf("Name: %s, Age: %d, Salary: %.2f\n", "Alice", age, salary);</code></pre></figure><h3 class="numbered"><span class="hn">5.2</span><span class="ht">Format Specifiers</span></h3><p>Format specifiers inside the format string begin with <code>%</code> and tell <code>printf</code>/<code>scanf</code> the type and format of data to print/read.</p><div class="tbl"><table><thead><tr><th>Specifier</th><th>Type</th><th>Example Output</th></tr></thead><tbody><tr><td>%d or %i</td><td>Signed decimal integer</td><td><code>42</code></td></tr><tr><td>%u</td><td>Unsigned decimal integer</td><td><code>42</code></td></tr><tr><td>%o</td><td>Octal integer</td><td><code>52</code> (42 in octal)</td></tr><tr><td>%x / %X</td><td>Hexadecimal integer (lower/upper)</td><td><code>2a</code> / <code>2A</code></td></tr><tr><td>%f</td><td>Decimal floating-point</td><td><code>3.141590</code></td></tr><tr><td>%e / %E</td><td>Scientific notation (lower/upper)</td><td><code>3.141590e+00</code></td></tr><tr><td>%g / %G</td><td>Shorter of %f or %e</td><td><code>3.14159</code></td></tr><tr><td>%c</td><td>Single character</td><td><code>A</code></td></tr><tr><td>%s</td><td>String (char array)</td><td><code>Hello</code></td></tr><tr><td>%p</td><td>Pointer address (hex)</td><td><code>0x7ffd...</code></td></tr><tr><td>%%</td><td>Literal percent sign</td><td><code>%</code></td></tr><tr><td>%ld</td><td>Long integer</td><td><code>1234567890</code></td></tr><tr><td>%lf</td><td>Double (in scanf)</td><td></td></tr></tbody></table></div><h3 class="numbered"><span class="hn">5.3</span><span class="ht">Formatting I/O — Width, Precision, Flags</span></h3><p>The full format specifier syntax is: <code>%[flags][width][.precision]type</code></p><h4>Width</h4><p>Specifies the minimum number of characters to print. If the value is shorter, it is padded with spaces (default) or zeros.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>printf("%8d\n",  42);     /* Output: "      42"  (right-aligned in 8 chars)    */
+printf("%-8d|\n", 42);     /* Output: "42      |" (left-aligned with - flag)    */
+printf("%08d\n", 42);     /* Output: "00000042"  (zero-padded)                */</code></pre></figure><h4>Precision</h4><p>For floating-point: specifies the number of decimal places. For strings: specifies the maximum number of characters to print.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>printf("%.2f\n",  3.14159);  /* Output: "3.14"      (2 decimal places)   */
+printf("%8.2f\n", 3.14159);  /* Output: "    3.14"  (width 8, 2 decimal) */
+printf("%.4s\n",  "Hello");  /* Output: "Hell"      (first 4 chars)      */</code></pre></figure><h4>Flags</h4><div class="tbl"><table><thead><tr><th>Flag</th><th>Effect</th><th>Example</th></tr></thead><tbody><tr><td>-</td><td>Left-align within field width</td><td><code>%-10d</code></td></tr><tr><td>+</td><td>Always print sign (+ or -)</td><td><code>%+d</code> → <code>+42</code></td></tr><tr><td>0</td><td>Pad with zeros instead of spaces</td><td><code>%05d</code> → <code>00042</code></td></tr><tr><td>(space)</td><td>Print space before positive numbers</td><td><code>% d</code></td></tr><tr><td>#</td><td>Alternate form (0 for octal, 0x for hex)</td><td><code>%#x</code> → <code>0x2a</code></td></tr></tbody></table></div><h3 class="numbered"><span class="hn">5.4</span><span class="ht">Formatted Input — scanf()</span></h3><div class="box def"><div class="box-l">scanf()</div><div class="box-b"><p>Reads formatted input from the standard input device (keyboard). It parses data according to the format string and stores results at the provided addresses. Returns the number of items successfully read.</p></div></div><p><strong>Syntax:</strong> <code>scanf("format_string", &amp;variable1, &amp;variable2, ...);</code></p><div class="box warn"><div class="box-l">The &amp; Operator is Mandatory</div><div class="box-b"><p>The <code>&amp;</code> (address-of) operator must precede each variable name in <code>scanf()</code> (except arrays/strings). This passes the memory address where the input should be stored. Forgetting <code>&amp;</code> causes undefined behavior — typically a program crash.</p></div></div><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>int   age;
+float salary;
+char  name[50];
+
+scanf("%d", &amp;age);              /* Read an integer into age            */
+scanf("%f", &amp;salary);           /* Read a float into salary            */
+scanf("%s", name);              /* Read a string (no &amp; needed: array)  */
+scanf("%d %f", &amp;age, &amp;salary); /* Read two values in one call         */</code></pre></figure><div class="box note"><div class="box-l">scanf and Strings with Spaces</div><div class="box-b"><p><code>scanf("%s", name)</code> stops reading at whitespace. To read a full line including spaces, use <code>fgets(name, sizeof(name), stdin)</code> instead.</p></div></div><h3 class="numbered"><span class="hn">5.5</span><span class="ht">Character and String I/O Functions</span></h3><div class="tbl"><table><thead><tr><th>Function</th><th>Header</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>getchar()</code></td><td>stdio.h</td><td>Reads a single character from stdin</td><td><code>char c = getchar();</code></td></tr><tr><td><code>putchar()</code></td><td>stdio.h</td><td>Writes a single character to stdout</td><td><code>putchar('A');</code></td></tr><tr><td><code>gets()</code></td><td>stdio.h</td><td>Reads a line (unsafe — no bounds check)</td><td>Avoid — use fgets instead</td></tr><tr><td><code>puts()</code></td><td>stdio.h</td><td>Writes a string + newline to stdout</td><td><code>puts("Hello");</code></td></tr><tr><td><code>fgets()</code></td><td>stdio.h</td><td>Safe line read with buffer size limit</td><td><code>fgets(buf, n, stdin);</code></td></tr></tbody></table></div><h3 class="numbered"><span class="hn">5.6</span><span class="ht">Escape Sequences</span></h3><div class="tbl"><table><thead><tr><th>Sequence</th><th>Meaning</th><th>ASCII</th></tr></thead><tbody><tr><td>\n</td><td>Newline (line feed)</td><td>10</td></tr><tr><td>\t</td><td>Horizontal tab</td><td>9</td></tr><tr><td>\r</td><td>Carriage return</td><td>13</td></tr><tr><td>\\</td><td>Backslash</td><td>92</td></tr><tr><td>\'</td><td>Single quote</td><td>39</td></tr><tr><td>\"</td><td>Double quote</td><td>34</td></tr><tr><td>\0</td><td>Null character (string terminator)</td><td>0</td></tr><tr><td>\a</td><td>Alert / bell</td><td>7</td></tr><tr><td>\b</td><td>Backspace</td><td>8</td></tr><tr><td>\f</td><td>Form feed</td><td>12</td></tr></tbody></table></div></div></section>
+<section class="sec" id="s6"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 01 · Programming in C, Part 1</span><span>Section 06 / 11</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">06</div><h2 class="sec-title">Control Structures — C Statements and Conditional Execution</h2></div><ol class="open-r card-fill"><li><span class="hn">6.1</span><span>Types of C Statements</span></li><li><span class="hn">6.2</span><span>The if Statement</span></li><li><span class="hn">6.3</span><span>The if-else Statement</span></li><li><span class="hn">6.4</span><span>Nesting of if — The else-if Ladder</span></li><li><span class="hn">6.5</span><span>The switch Statement</span></li></ol></div></header></div><div class="sec-body"><h3 class="numbered"><span class="hn">6.1</span><span class="ht">Types of C Statements</span></h3><p>A statement is a complete instruction to the computer. C recognizes the following categories:</p><div class="tbl"><table><thead><tr><th>Type</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td>Expression Statement</td><td>An expression followed by a semicolon. The semicolon is what makes it a statement.</td><td><code>x = 5; a + b;</code></td></tr><tr><td>Compound Statement (Block)</td><td>A group of statements enclosed in <code>{ }</code>. Treated as a single unit.</td><td><code>{ int x = 1; x++; }</code></td></tr><tr><td>Declaration Statement</td><td>Declares a variable or function.</td><td><code>int age;</code></td></tr><tr><td>Selection Statement</td><td>Chooses between alternatives based on a condition.</td><td><code>if, if-else, switch</code></td></tr><tr><td>Iteration Statement</td><td>Repeats a block of code.</td><td><code>for, while, do-while</code></td></tr><tr><td>Jump Statement</td><td>Transfers control unconditionally.</td><td><code>break, continue, goto, return</code></td></tr><tr><td>Null Statement</td><td>A lone semicolon — does nothing. Used where syntax requires a statement but no action is needed.</td><td><code>;</code></td></tr></tbody></table></div><h3 class="numbered"><span class="hn">6.2</span><span class="ht">The if Statement</span></h3><p>Executes a block of code only when a specified condition is true.</p><p><strong>Syntax:</strong></p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>if (condition) {
+    /* statements executed only if condition is non-zero (true) */
+}</code></pre></figure><div class="box note"><div class="box-l">Truth in C</div><div class="box-b"><p>C does not have a boolean type (before C99/stdbool.h). Any non-zero value is considered <strong>true</strong>; zero is considered <strong>false</strong>. The condition in <code>if</code> is simply an expression evaluated for its integer value.</p></div></div><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>int marks = 75;
+
+if (marks &gt;= 40) {
+    printf("Pass\n");
+}
+/* If marks &lt; 40, nothing happens — no output */</code></pre></figure><h3 class="numbered"><span class="hn">6.3</span><span class="ht">The if-else Statement</span></h3><p>Provides two paths: one for when the condition is true, and one for when it is false.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>if (condition) {
+    /* executed when condition is true */
+} else {
+    /* executed when condition is false */
+}</code></pre></figure><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>int n = 7;
+
+if (n % 2 == 0) {
+    printf("%d is Even\n", n);
+} else {
+    printf("%d is Odd\n", n);
+}
+/* Output: 7 is Odd */</code></pre></figure><h3 class="numbered"><span class="hn">6.4</span><span class="ht">Nesting of if — The else-if Ladder</span></h3><p>Multiple conditions can be chained using <code>else if</code>. Each condition is tested in order; the first true one executes its block, and the rest are skipped.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>int marks = 82;
+
+if (marks &gt;= 90) {
+    printf("Grade: A+\n");
+} else if (marks &gt;= 80) {
+    printf("Grade: A\n");   /* This executes */
+} else if (marks &gt;= 70) {
+    printf("Grade: B\n");
+} else if (marks &gt;= 60) {
+    printf("Grade: C\n");
+} else {
+    printf("Grade: F\n");
+}</code></pre></figure><h4>Nested if (True Nesting)</h4><p>An <code>if</code> or <code>if-else</code> statement placed inside another <code>if</code> or <code>else</code> block.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>int a = 10, b = 20, c = 15;
+
+if (a &gt; b) {
+    if (a &gt; c) {
+        printf("a is largest\n");
+    } else {
+        printf("c is largest\n");
+    }
+} else {
+    if (b &gt; c) {
+        printf("b is largest\n");   /* This executes: b=20 &gt; c=15 */
+    } else {
+        printf("c is largest\n");
+    }
+}</code></pre></figure><div class="box warn"><div class="box-l">The Dangling Else Problem</div><div class="box-b"><p>In nested <code>if-else</code> without braces, the <code>else</code> binds to the nearest preceding unmatched <code>if</code>. Always use curly braces <code>{ }</code> to make intent clear and avoid this ambiguity.</p></div></div><h3 class="numbered"><span class="hn">6.5</span><span class="ht">The switch Statement</span></h3><p>An elegant alternative to a long <code>else-if</code> ladder when testing a single integer or character variable against multiple constant values.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>switch (expression) {
+    case constant1:
+        /* statements */
+        break;
+    case constant2:
+        /* statements */
+        break;
+    default:
+        /* executed if no case matches */
+}</code></pre></figure><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>int day = 3;
+
+switch (day) {
+    case 1: printf("Monday\n");    break;
+    case 2: printf("Tuesday\n");   break;
+    case 3: printf("Wednesday\n"); break; /* This executes */
+    case 4: printf("Thursday\n");  break;
+    default: printf("Invalid\n");
+}</code></pre></figure><p><strong>Fall-through:</strong> If <code>break</code> is omitted, execution continues into the next case. This can be intentional (to share code among cases) or a bug.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>switch (grade) {
+    case 'A':
+    case 'B':
+        printf("Excellent\n"); break; /* Both 'A' and 'B' share this */
+    case 'C':
+        printf("Average\n");   break;
+    default:
+        printf("Below Average\n");
+}</code></pre></figure><div class="tbl"><table><thead><tr><th>Feature</th><th>if-else</th><th>switch</th></tr></thead><tbody><tr><td>Condition type</td><td>Any boolean expression</td><td>Integer or character value only</td></tr><tr><td>Range checks</td><td>Yes (e.g., x &gt; 10)</td><td>No (only exact constant match)</td></tr><tr><td>Float conditions</td><td>Yes</td><td>No</td></tr><tr><td>Readability</td><td>Better for complex logic</td><td>Better for menu/option selection</td></tr><tr><td>Default handling</td><td>final else</td><td>default case</td></tr></tbody></table></div></div></section>
+<section class="sec" id="s7"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 01 · Programming in C, Part 1</span><span>Section 07 / 11</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">07</div><h2 class="sec-title">Loops — Iteration in C</h2></div><ol class="open-r card-fill"><li><span class="hn">7.1</span><span>The for Loop</span></li><li><span class="hn">7.2</span><span>The while Loop</span></li><li><span class="hn">7.3</span><span>The do-while Loop</span></li><li><span class="hn">7.4</span><span>Comparison of Loop Types</span></li><li><span class="hn">7.5</span><span>The break Statement</span></li><li><span class="hn">7.6</span><span>The continue Statement</span></li><li><span class="hn">7.7</span><span>Nested Loops</span></li></ol></div></header></div><div class="sec-body"><p>Loops allow a block of code to be executed repeatedly, either a fixed number of times or as long as a condition remains true. C provides three loop constructs.</p><h3 class="numbered"><span class="hn">7.1</span><span class="ht">The for Loop</span></h3><p>The most commonly used loop when the number of iterations is known in advance. All three loop-control components (initialization, condition, update) are written in a single line.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>for (initialization; condition; update) {
+    /* loop body */
+}</code></pre></figure><p><strong>Execution flow:</strong></p><figure class="ascii"><pre style="font-size:8.40pt">1. Initialization  --&gt; executed ONCE before the loop starts
+2. Condition check --&gt; evaluated BEFORE each iteration
+      |-- if TRUE  --&gt; execute body, then go to step 3
+      |-- if FALSE --&gt; exit loop
+3. Update          --&gt; executed AFTER each iteration body
+4. Go to step 2</pre></figure><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* Print 1 to 10 */
+int i;
+for (i = 1; i &lt;= 10; i++) {
+    printf("%d ", i);
+}
+/* Output: 1 2 3 4 5 6 7 8 9 10 */
+
+/* Sum of first n natural numbers */
+int n = 5, sum = 0;
+for (i = 1; i &lt;= n; i++) {
+    sum += i;  /* sum = sum + i */
+}
+printf("Sum = %d\n", sum); /* Output: Sum = 15 */
+
+/* Any or all parts can be omitted (but semicolons required) */
+for (; ;) {   /* Infinite loop — no condition means always true */
+    /* use break to exit */
+}</code></pre></figure><h3 class="numbered"><span class="hn">7.2</span><span class="ht">The while Loop</span></h3><p>A condition-controlled loop that tests the condition <strong>before</strong> executing the body. If the condition is false from the start, the body never executes (zero or more iterations).</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>while (condition) {
+    /* loop body */
+    /* update must be inside the body */
+}</code></pre></figure><p><strong>Execution flow:</strong></p><figure class="ascii"><pre style="font-size:8.40pt">1. Check condition
+      |-- if FALSE --&gt; exit loop (body may never run)
+      |-- if TRUE  --&gt; execute body
+2. Go to step 1</pre></figure><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* Print digits of a number in reverse */
+int num = 12345;
+
+while (num &gt; 0) {
+    printf("%d\n", num % 10); /* print last digit */
+    num = num / 10;             /* remove last digit */
+}
+/* Output: 5, 4, 3, 2, 1 */
+
+/* User input validation (loop until valid input) */
+int age;
+printf("Enter age (1-120): ");
+scanf("%d", &amp;age);
+while (age &lt; 1 || age &gt; 120) {
+    printf("Invalid! Enter again: ");
+    scanf("%d", &amp;age);
+}</code></pre></figure><h3 class="numbered"><span class="hn">7.3</span><span class="ht">The do-while Loop</span></h3><p>Executes the body <strong>first</strong>, then checks the condition. This guarantees the body executes <strong>at least once</strong>, regardless of the condition (one or more iterations).</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>do {
+    /* loop body — always executed at least once */
+} while (condition);  /* semicolon is REQUIRED here */</code></pre></figure><p><strong>Execution flow:</strong></p><figure class="ascii"><pre style="font-size:8.40pt">1. Execute body
+2. Check condition
+      |-- if TRUE  --&gt; go to step 1
+      |-- if FALSE --&gt; exit loop</pre></figure><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* Menu-driven program (classic use of do-while) */
+int choice;
+do {
+    printf("\n1. Add\n2. Subtract\n3. Exit\nChoice: ");
+    scanf("%d", &amp;choice);
+
+    switch (choice) {
+        case 1: printf("Adding...\n");      break;
+        case 2: printf("Subtracting...\n"); break;
+        case 3: printf("Exiting.\n");       break;
+        default: printf("Invalid choice.\n");
+    }
+} while (choice != 3);
+/* The menu always shows at least once */</code></pre></figure><h3 class="numbered"><span class="hn">7.4</span><span class="ht">Comparison of Loop Types</span></h3><div class="tbl"><table><thead><tr><th>Feature</th><th>for</th><th>while</th><th>do-while</th></tr></thead><tbody><tr><td>Condition test</td><td>Before body (entry-controlled)</td><td>Before body (entry-controlled)</td><td>After body (exit-controlled)</td></tr><tr><td>Minimum iterations</td><td>0 (if condition false initially)</td><td>0 (if condition false initially)</td><td>1 (body always runs once)</td></tr><tr><td>Best used when</td><td>Number of iterations known</td><td>Number of iterations unknown; condition-based</td><td>Body must execute at least once (menus, validation)</td></tr><tr><td>Update location</td><td>In the loop header</td><td>Manually in loop body</td><td>Manually in loop body</td></tr><tr><td>Semicolon after while</td><td>N/A</td><td>No</td><td>Yes (required)</td></tr></tbody></table></div><h3 class="numbered"><span class="hn">7.5</span><span class="ht">The break Statement</span></h3><p>Immediately terminates the nearest enclosing loop (<code>for</code>, <code>while</code>, <code>do-while</code>) or <code>switch</code> statement. Control passes to the statement following the loop/switch.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* Search for a value and stop when found */
+int arr[] = {4, 7, 2, 9, 1};
+int target = 2;
+int found = 0;
+
+for (int i = 0; i &lt; 5; i++) {
+    if (arr[i] == target) {
+        found = 1;
+        break;   /* exit loop immediately */
+    }
+}
+
+if (found) printf("Found!\n");
+else        printf("Not found.\n");</code></pre></figure><h3 class="numbered"><span class="hn">7.6</span><span class="ht">The continue Statement</span></h3><p>Skips the rest of the current iteration's loop body and jumps to the update step (<code>for</code>) or condition check (<code>while</code>/<code>do-while</code>). Does not exit the loop — only skips the current iteration.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* Print all numbers 1-10 except multiples of 3 */
+for (int i = 1; i &lt;= 10; i++) {
+    if (i % 3 == 0) {
+        continue;   /* skip 3, 6, 9 */
+    }
+    printf("%d ", i);
+}
+/* Output: 1 2 4 5 7 8 10 */</code></pre></figure><div class="tbl"><table><thead><tr><th>Statement</th><th>Effect</th><th>Works in</th></tr></thead><tbody><tr><td>break</td><td>Exits the loop or switch entirely. Remaining iterations are skipped.</td><td>for, while, do-while, switch</td></tr><tr><td>continue</td><td>Skips current iteration only. Loop continues with next iteration.</td><td>for, while, do-while</td></tr></tbody></table></div><h3 class="numbered"><span class="hn">7.7</span><span class="ht">Nested Loops</span></h3><p>A loop inside another loop. The inner loop completes all its iterations for each single iteration of the outer loop.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* Multiplication table using nested loops */
+for (int i = 1; i &lt;= 3; i++) {
+    for (int j = 1; j &lt;= 3; j++) {
+        printf("%d\t", i * j);
+    }
+    printf("\n");
+}
+/* Output:
+   1   2   3
+   2   4   6
+   3   6   9   */</code></pre></figure></div></section>
+<section class="sec" id="s8"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 01 · Programming in C, Part 1</span><span>Section 08 / 11</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">08</div><h2 class="sec-title">Storage Types (Storage Classes)</h2></div><ol class="open-r card-fill"><li><span class="hn">8.1</span><span>The Four Storage Classes</span></li><li><span class="hn">8.2</span><span>Comprehensive Comparison</span></li></ol></div></header></div><div class="sec-body"><p>Every variable in C has not just a type (like <code>int</code> or <code>float</code>) but also a <strong>storage class</strong> that determines:</p><ul><li><strong>Scope:</strong> Where the variable is accessible (which parts of the program can see it)</li><li><strong>Lifetime:</strong> How long the variable exists in memory</li><li><strong>Default initial value:</strong> The value assigned automatically if not explicitly initialized</li><li><strong>Storage location:</strong> Where in memory the variable is stored (stack, data segment, registers)</li></ul><h3 class="numbered"><span class="hn">8.1</span><span class="ht">The Four Storage Classes</span></h3><h4><span class="hn">1</span>Automatic ( auto )</h4><p>The default storage class for all local variables. If no storage class is specified for a local variable, it is <code>auto</code> by default.</p><div class="tbl"><table><thead><tr><th>Property</th><th>Detail</th></tr></thead><tbody><tr><td>Keyword</td><td><code>auto</code></td></tr><tr><td>Scope</td><td>Local — visible only within the block/function where declared</td></tr><tr><td>Lifetime</td><td>Created when block is entered; destroyed when block exits</td></tr><tr><td>Default value</td><td>Garbage (undefined)</td></tr><tr><td>Storage location</td><td>Stack memory</td></tr></tbody></table></div><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>void demo() {
+    auto int x = 10;  /* same as: int x = 10; */
+    printf("%d\n", x);
+}  /* x is destroyed here */</code></pre></figure><h4><span class="hn">2</span>Register ( register )</h4><p>A <strong>hint</strong> to the compiler that this variable should be stored in a CPU register rather than RAM for faster access. Used for variables accessed very frequently (e.g., loop counters). The compiler may ignore this hint.</p><div class="tbl"><table><thead><tr><th>Property</th><th>Detail</th></tr></thead><tbody><tr><td>Keyword</td><td><code>register</code></td></tr><tr><td>Scope</td><td>Local (same as auto)</td></tr><tr><td>Lifetime</td><td>Same as auto</td></tr><tr><td>Default value</td><td>Garbage</td></tr><tr><td>Storage location</td><td>CPU register (if available), else RAM</td></tr><tr><td>Restriction</td><td>Cannot use <code>&amp;</code> (address-of) on register variables — they may have no memory address</td></tr></tbody></table></div><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>for (register int i = 0; i &lt; 1000000; i++) {
+    /* i accessed millions of times — good candidate for register */
+}</code></pre></figure><div class="box note"><div class="box-l">Modern Compilers</div><div class="box-b"><p>Modern optimizing compilers (GCC, Clang) automatically decide which variables to place in registers. The <code>register</code> keyword is largely obsolete but still valid C.</p></div></div><h4><span class="hn">3</span>Static ( static )</h4><p>Static variables persist across function calls. Unlike auto variables, a static local variable is <strong>not destroyed</strong> when the function returns — it retains its value.</p><div class="tbl"><table><thead><tr><th>Property</th><th>For Static Local</th><th>For Static Global</th></tr></thead><tbody><tr><td>Scope</td><td>Local to the block</td><td>Local to the file (not visible to other files)</td></tr><tr><td>Lifetime</td><td>Entire program duration</td><td>Entire program duration</td></tr><tr><td>Default value</td><td>0 (zero)</td><td>0 (zero)</td></tr><tr><td>Storage location</td><td>Data segment (BSS/initialized)</td><td>Data segment</td></tr><tr><td>Initialized when</td><td>First function call only</td><td>Program start</td></tr></tbody></table></div><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>void counter() {
+    static int count = 0;  /* initialized only once */
+    count++;
+    printf("Called %d times\n", count);
+}
+
+int main() {
+    counter();  /* Called 1 times */
+    counter();  /* Called 2 times */
+    counter();  /* Called 3 times */
+    return 0;
+}
+/* If count were auto (not static), it would reset to 0 every call */</code></pre></figure><h4><span class="hn">4</span>External ( extern )</h4><p>Declares a variable that is defined in another file (or elsewhere in the same file). It tells the compiler "this variable exists somewhere — don't allocate memory for it here, just use it." Used to share global variables across multiple source files.</p><div class="tbl"><table><thead><tr><th>Property</th><th>Detail</th></tr></thead><tbody><tr><td>Keyword</td><td><code>extern</code></td></tr><tr><td>Scope</td><td>Global — visible across files</td></tr><tr><td>Lifetime</td><td>Entire program duration</td></tr><tr><td>Default value</td><td>0 (at definition location)</td></tr><tr><td>Memory</td><td>Allocated only at definition, not at extern declaration</td></tr></tbody></table></div><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* file1.c */
+int globalCount = 0;  /* DEFINITION — memory allocated here */
+
+/* file2.c */
+extern int globalCount;  /* DECLARATION — refers to variable in file1.c */
+void increment() { globalCount++; }  /* can use globalCount */</code></pre></figure><h3 class="numbered"><span class="hn">8.2</span><span class="ht">Comprehensive Comparison</span></h3><div class="tbl"><table><thead><tr><th>Class</th><th>Keyword</th><th>Scope</th><th>Lifetime</th><th>Default Value</th><th>Storage</th></tr></thead><tbody><tr><td>Automatic</td><td><code>auto</code></td><td>Block</td><td>Block duration</td><td>Garbage</td><td>Stack</td></tr><tr><td>Register</td><td><code>register</code></td><td>Block</td><td>Block duration</td><td>Garbage</td><td>CPU Register / Stack</td></tr><tr><td>Static (local)</td><td><code>static</code></td><td>Block</td><td>Entire program</td><td>0</td><td>Data Segment</td></tr><tr><td>Static (global)</td><td><code>static</code></td><td>File</td><td>Entire program</td><td>0</td><td>Data Segment</td></tr><tr><td>External</td><td><code>extern</code></td><td>Program (multi-file)</td><td>Entire program</td><td>0</td><td>Data Segment</td></tr></tbody></table></div></div></section>
+<section class="sec" id="s9"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 01 · Programming in C, Part 1</span><span>Section 09 / 11</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">09</div><h2 class="sec-title">Predefined Processors (Preprocessor Directives)</h2></div><ol class="open-r card-fill"><li><span class="hn">9.1</span><span>File Inclusion — #include</span></li><li><span class="hn">9.2</span><span>Macro Definitions — #define</span></li><li><span class="hn">9.3</span><span>Conditional Compilation</span></li><li><span class="hn">9.4</span><span>Predefined Macros</span></li><li><span class="hn">9.5</span><span>The #pragma Directive</span></li></ol></div></header></div><div class="sec-body"><p>The C preprocessor is a text-processing tool that runs <strong>before</strong> the compiler. It handles lines beginning with <code>#</code>. Preprocessor directives are not C statements — they do not end with semicolons and are processed entirely before compilation begins.</p><h3 class="numbered"><span class="hn">9.1</span><span class="ht">File Inclusion — #include</span></h3><p>Inserts the contents of another file (header file) into the current source file at the point of the directive. This brings in function declarations, macros, and type definitions from libraries.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>#include &lt;stdio.h&gt;    /* Standard library header — searches system include directories */
+#include &lt;math.h&gt;     /* Math functions: sqrt, pow, sin, cos, etc. */
+#include &lt;string.h&gt;   /* String functions: strlen, strcpy, strcmp, etc. */
+#include &lt;stdlib.h&gt;   /* Memory management, conversions, process control */
+#include &lt;ctype.h&gt;    /* Character classification: isalpha, isdigit, toupper, etc. */
+
+#include "myheader.h" /* User-defined header — searches current directory first */</code></pre></figure><p>The difference between <code>&lt;...&gt;</code> and <code>"..."</code>:</p><ul><li><code>&lt;filename&gt;</code>: Searches system/compiler include directories only. Used for standard library headers.</li><li><code>"filename"</code>: Searches the current directory first, then system directories. Used for programmer-written headers.</li></ul><h3 class="numbered"><span class="hn">9.2</span><span class="ht">Macro Definitions — #define</span></h3><h4>Object-like Macros (Symbolic Constants)</h4><figure class="code"><figcaption class="code-lang">Text</figcaption><pre><code>#define PI        3.14159265
+#define MAX_SIZE  100
+#define TRUE      1
+#define FALSE     0
+#define NEWLINE   '\n'</code></pre></figure><h4>Function-like Macros</h4><p>Macros that accept parameters and perform an operation. They look like function calls but are expanded inline — no actual function call overhead.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>#define SQUARE(x)      ((x) * (x))
+#define MAX(a, b)      ((a) &gt; (b) ? (a) : (b))
+#define ABS(x)         ((x) &lt; 0 ? -(x) : (x))
+#define IS_EVEN(n)     ((n) % 2 == 0)
+
+/* Usage: */
+int a = 5;
+printf("%d\n", SQUARE(a));    /* expands to: ((a) * (a)) = 25 */
+printf("%d\n", MAX(3, 7));    /* expands to: ((3) &gt; (7) ? (3) : (7)) = 7 */</code></pre></figure><div class="box warn"><div class="box-l">Always Parenthesize Macro Arguments</div><div class="box-b"><p>Without parentheses around arguments, macros can produce incorrect results due to operator precedence. <code>#define SQUARE(x) x*x</code> with <code>SQUARE(2+3)</code> expands to <code>2+3*2+3 = 11</code>, not 25. The correct form <code>((x)*(x))</code> gives <code>(2+3)*(2+3) = 25</code>.</p></div></div><h4>Undefining a Macro — #undef</h4><figure class="code"><figcaption class="code-lang">Text</figcaption><pre><code>#define TEMP 100
+/* ... use TEMP ... */
+#undef  TEMP
+/* TEMP no longer defined from this point */</code></pre></figure><h3 class="numbered"><span class="hn">9.3</span><span class="ht">Conditional Compilation</span></h3><p>Allows sections of code to be compiled or excluded based on conditions evaluated at preprocessing time. Extremely useful for platform-specific code, debugging, and feature flags.</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* #ifdef — compile if macro is defined */
+#ifdef DEBUG
+    printf("Debug mode: x = %d\n", x);
+#endif
+
+/* #ifndef — compile if macro is NOT defined */
+#ifndef MAX_SIZE
+    #define MAX_SIZE 100
+#endif
+
+/* #if / #elif / #else / #endif — generalized conditional */
+#if defined(_WIN32)
+    printf("Windows system\n");
+#elif defined(__linux__)
+    printf("Linux system\n");
+#else
+    printf("Other system\n");
+#endif</code></pre></figure><h4>Header Guard Pattern</h4><p>Uses conditional compilation to prevent a header file from being included multiple times (which would cause redeclaration errors):</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>/* myheader.h */
+#ifndef MYHEADER_H
+#define MYHEADER_H
+
+/* ... all declarations in the header ... */
+void myFunction(void);
+
+#endif  /* MYHEADER_H */</code></pre></figure><h3 class="numbered"><span class="hn">9.4</span><span class="ht">Predefined Macros</span></h3><p>The C standard provides several macros that the preprocessor defines automatically:</p><div class="tbl"><table><thead><tr><th>Macro</th><th>Expands to</th><th>Example</th></tr></thead><tbody><tr><td>__FILE__</td><td>Current source filename (string)</td><td><code>"main.c"</code></td></tr><tr><td>__LINE__</td><td>Current line number (integer)</td><td><code>42</code></td></tr><tr><td>__DATE__</td><td>Compilation date (string)</td><td><code>"Apr 15 2026"</code></td></tr><tr><td>__TIME__</td><td>Compilation time (string)</td><td><code>"10:30:00"</code></td></tr><tr><td>__STDC__</td><td>1 if compiler conforms to ANSI C</td><td><code>1</code></td></tr><tr><td>__func__</td><td>Current function name (C99)</td><td><code>"main"</code></td></tr></tbody></table></div><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>printf("Error in file %s at line %d\n", __FILE__, __LINE__);</code></pre></figure><h3 class="numbered"><span class="hn">9.5</span><span class="ht">The #pragma Directive</span></h3><p>Provides compiler-specific instructions. Behavior varies by compiler and is not part of the C standard per se. Common uses:</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>#pragma once          /* Non-standard but widely supported header guard */
+#pragma warning(disable:4996)  /* Disable a specific compiler warning (MSVC) */
+#pragma pack(1)       /* Set structure alignment to 1 byte */</code></pre></figure></div></section>
+<section class="sec" id="s10"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 01 · Programming in C, Part 1</span><span>Section 10 / 11</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">10</div><h2 class="sec-title">Command Line Arguments</h2></div><ol class="open-r card-fill"><li><span class="hn">10.1</span><span>What Are Command Line Arguments?</span></li><li><span class="hn">10.2</span><span>The main() Function with Arguments</span></li><li><span class="hn">10.3</span><span>Complete Example Program</span></li><li><span class="hn">10.4</span><span>Iterating Over All Arguments</span></li><li><span class="hn">10.5</span><span>Conversion Functions from &lt;stdlib.h&gt;</span></li><li><span class="hn">10.6</span><span>Use Cases for Command Line Arguments</span></li></ol></div></header></div><div class="sec-body"><h3 class="numbered"><span class="hn">10.1</span><span class="ht">What Are Command Line Arguments?</span></h3><p>Command line arguments allow a user to pass information to a C program at the time of execution, directly from the operating system's command prompt or terminal, without requiring the program to use <code>scanf()</code> interactively.</p><p>Example (in a terminal):</p><figure class="ascii"><pre style="font-size:8.40pt">$ ./myprogram Alice 25 3.14
+
+Here:
+  ./myprogram  = the program name (argv[0])
+  Alice        = first argument (argv[1])
+  25           = second argument (argv[2])
+  3.14         = third argument (argv[3])</pre></figure><h3 class="numbered"><span class="hn">10.2</span><span class="ht">The main() Function with Arguments</span></h3><p>To accept command line arguments, <code>main()</code> must be declared with two parameters:</p><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>int main(int argc, char *argv[]) {
+    /* argc: argument count (number of arguments including program name) */
+    /* argv: argument vector (array of strings — char pointers)          */
+    return 0;
+}</code></pre></figure><h4>Parameters Explained</h4><div class="tbl"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th><th>Example (./prog Alice 25)</th></tr></thead><tbody><tr><td><code>argc</code></td><td><code>int</code></td><td>Count of command line arguments. Always at least 1 (the program name itself).</td><td><code>argc = 3</code></td></tr><tr><td><code>argv</code></td><td><code>char *[]</code></td><td>Array of C strings. Each element is one argument. <code>argv[argc]</code> is always NULL.</td><td><code>argv[0]="./prog"</code>, <code>argv[1]="Alice"</code>, <code>argv[2]="25"</code></td></tr></tbody></table></div><div class="box note"><div class="box-l">Arguments are Always Strings</div><div class="box-b"><p>All command line arguments arrive as strings (<code>char *</code>). To use them as numbers, you must convert them using functions like <code>atoi()</code> (string to int), <code>atof()</code> (string to float), or <code>strtol()</code> (string to long, with error checking). These are declared in <code>&lt;stdlib.h&gt;</code>.</p></div></div><h3 class="numbered"><span class="hn">10.3</span><span class="ht">Complete Example Program</span></h3><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;  /* for atoi(), atof() */
+
+int main(int argc, char *argv[]) {
+
+    /* Check correct number of arguments */
+    if (argc != 4) {
+        printf("Usage: %s &lt;name&gt; &lt;age&gt; &lt;salary&gt;\n", argv[0]);
+        return 1;  /* non-zero = error */
+    }
+
+    /* argv[0] is always the program name */
+    printf("Program name : %s\n", argv[0]);
+
+    /* argv[1] is the name (already a string) */
+    printf("Name         : %s\n", argv[1]);
+
+    /* argv[2] is age — convert string to int */
+    int age = atoi(argv[2]);
+    printf("Age          : %d\n", age);
+
+    /* argv[3] is salary — convert string to float */
+    float salary = (float) atof(argv[3]);
+    printf("Salary       : %.2f\n", salary);
+
+    return 0;
+}
+
+/* Compile: gcc program.c -o program
+   Run:     ./program Alice 22 55000.50
+   Output:
+     Program name : ./program
+     Name         : Alice
+     Age          : 22
+     Salary       : 55000.50                */</code></pre></figure><h3 class="numbered"><span class="hn">10.4</span><span class="ht">Iterating Over All Arguments</span></h3><figure class="code"><figcaption class="code-lang">C</figcaption><pre><code>int main(int argc, char *argv[]) {
+    printf("Total arguments: %d\n", argc);
+
+    for (int i = 0; i &lt; argc; i++) {
+        printf("argv[%d] = %s\n", i, argv[i]);
+    }
+    return 0;
+}
+
+/* Run: ./calc 10 + 20
+   Output:
+     Total arguments: 4
+     argv[0] = ./calc
+     argv[1] = 10
+     argv[2] = +
+     argv[3] = 20      */</code></pre></figure><h3 class="numbered"><span class="hn">10.5</span><span class="ht">Conversion Functions from &lt;stdlib.h&gt;</span></h3><div class="tbl"><table><thead><tr><th>Function</th><th>Converts</th><th>Example</th><th>Note</th></tr></thead><tbody><tr><td><code>atoi(str)</code></td><td>String to int</td><td><code>atoi("42")</code> → 42</td><td>No error checking</td></tr><tr><td><code>atof(str)</code></td><td>String to double</td><td><code>atof("3.14")</code> → 3.14</td><td>No error checking</td></tr><tr><td><code>atol(str)</code></td><td>String to long</td><td><code>atol("123456")</code> → 123456L</td><td>No error checking</td></tr><tr><td><code>strtol(str, end, base)</code></td><td>String to long (with base)</td><td><code>strtol("FF", NULL, 16)</code> → 255</td><td>Has error handling</td></tr><tr><td><code>strtod(str, end)</code></td><td>String to double</td><td><code>strtod("3.14e2", NULL)</code> → 314.0</td><td>Has error handling</td></tr></tbody></table></div><div class="box note"><div class="box-l">Robustness Tip</div><div class="box-b"><p><code>atoi()</code> and <code>atof()</code> return 0 for invalid input without signaling an error. For production code, prefer <code>strtol()</code> and <code>strtod()</code>, which set <code>errno</code> and provide an end pointer to detect where parsing stopped.</p></div></div><h3 class="numbered"><span class="hn">10.6</span><span class="ht">Use Cases for Command Line Arguments</span></h3><ul><li>Specifying input/output filenames: <code>./processor input.txt output.txt</code></li><li>Passing configuration flags: <code>./server -p 8080 -v</code></li><li>Batch processing: running the same program with different parameters in a script</li><li>Utility programs (like Unix tools: <code>ls -la</code>, <code>grep pattern file.txt</code>)</li></ul></div></section>
+<section class="sec" id="s11"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 01 · Programming in C, Part 1</span><span>Section 11 / 11</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">11</div><h2 class="sec-title">Quick Reference Summary</h2></div></div></header></div><div class="sec-body"><div class="box sum"><div class="box-l">Part A — Introduction to C</div><div class="box-b"><ul><li>C is a structured, middle-level, compiled, portable language developed by Dennis Ritchie (1969–73) at Bell Labs.</li><li>A C program has a fixed structure: documentation, preprocessor directives, global declarations, function prototypes, <code>main()</code>, and user-defined functions.</li><li>Compilation pipeline: Source → Preprocessor → Compiler → Assembler → Linker → Executable.</li><li>Variables are named memory locations; data types (<code>int</code>, <code>float</code>, <code>char</code>, <code>double</code>) define size, range, and valid operations.</li><li>Type conversion: Implicit (automatic, widening, no data loss) vs. Explicit casting (manual, can narrow, may lose data).</li><li>Integer division truncates the decimal — cast to float for decimal results.</li><li>Operators: Arithmetic, Relational, Logical, Assignment, Bitwise, Increment/Decrement, Ternary, Special.</li><li>Operator precedence determines evaluation order; use parentheses to override.</li><li><code>printf()</code> for output with format specifiers (<code>%d, %f, %s, %c</code>); width and precision for formatting.</li><li><code>scanf()</code> for input; <code>&amp;</code> required before variable names (except arrays).</li></ul></div></div><div class="box sum"><div class="box-l">Part B — Control Structures and Looping</div><div class="box-b"><ul><li>C statement types: expression, compound (block), declaration, selection, iteration, jump, and null.</li><li><code>if</code>: executes block if condition is non-zero. <code>if-else</code>: two-path selection. <code>else-if</code> ladder: multiple conditions tested in sequence.</li><li><code>switch</code>: efficient multi-way branch on integer/character; requires <code>break</code> to prevent fall-through; <code>default</code> for unmatched values.</li><li><code>for</code>: best when iteration count is known; all three parts (init, condition, update) in one header.</li><li><code>while</code>: entry-controlled; 0 or more iterations; condition tested before body.</li><li><code>do-while</code>: exit-controlled; always executes at least once; condition tested after body.</li><li><code>break</code>: exits the nearest enclosing loop or switch immediately.</li><li><code>continue</code>: skips the current iteration and moves to the next.</li><li>Storage classes: <code>auto</code> (local, stack, garbage), <code>register</code> (fast access, no address), <code>static</code> (persistent, zero-initialized), <code>extern</code> (multi-file global).</li><li>Preprocessor directives (<code>#include</code>, <code>#define</code>, <code>#ifdef</code>, <code>#ifndef</code>, <code>#endif</code>) run before compilation. Macros are text substitutions.</li><li>Command line arguments: <code>main(int argc, char *argv[])</code>; <code>argc</code> = count, <code>argv</code> = string array; use <code>atoi()</code>/<code>atof()</code> for numeric conversion.</li></ul></div></div></div></section></main>
+</div>
+
+<!-- vs-foot -->
+<footer class="vs-foot"><div class="in"><div class="c1"><a class="wm" href="../../"><img src="../../assets/img/wordmark-ikb.svg" alt="Vaultscapes"></a><p>An organised collection of academic resources: semester notes, PYQs and interactive labs, built by students for students.</p></div><div class="c2"><span class="lbl">Explore</span><a href="https://mantavyam.gitbook.io/vaultscapes">Vault ↗</a><a href="https://vaultscapes.in/">Website ↗</a><a href="https://github.com/mantavyam/vaultscapesDB">GitHub ↗</a></div><div class="c3"><span class="lbl">Get the app</span><a class="gp" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" width="162" height="48"></a><a class="vs-btn" href="https://mantavyam.gitbook.io/vaultscapes">Open the Vault</a></div></div><div class="base"><span>Vaultscapes</span><span>B.Tech CSE + IT</span></div></footer>
+<!-- /vs-foot -->
+</body></html>

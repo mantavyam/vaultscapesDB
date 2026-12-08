@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CSE604 M3 · Object-Oriented Programming in C++</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Problem Solving Techniques (CSE604) Module 3: Object-Oriented Programming in C++. Semester 6 notes from Vaultscapes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+<style>/* Swiss Internationalism · Klein Blue · adapted from guizang-ppt-skill template-swiss for A4 print */
+:root{
+  --paper:#fafaf8; --paper-rgb:250,250,248;
+  --ink:#0a0a0a; --ink-rgb:10,10,10;
+  --grey-1:#f0f0ee; --grey-2:#d4d4d2; --grey-3:#737373;
+  --accent:#002FA7; --accent-rgb:0,47,167; --accent-on:#ffffff;
+  --text-primary:#0a0a0a; --text-secondary:#525252; --text-helper:#737373;
+  --border-subtle:#e0e0e0; --border-strong:#a3a3a3;
+  --card:#f5f5f4;
+  --sans:"Inter","Helvetica Neue","Helvetica","Arial",system-ui,sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono","SF Mono","Consolas",ui-monospace,monospace;
+  --col:192mm;
+}
+@page{ size:A4; margin:4mm 9mm 9mm 9mm; }
+@page cover{ margin:0; }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:9.6pt; line-height:1.56; font-weight:400;
+  font-feature-settings:"ss01","cv11"; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+strong{font-weight:600}
+em{font-style:italic}
+
+/* ---------- screen preview: A4 sheets ---------- */
+@media print{ :root{--paper:#ffffff} }
+@media screen{
+  body{background:#d4d4d2;padding:10mm 0}
+  .cover,.contents,.sec{width:210mm;margin:0 auto 8mm;background:var(--paper)}
+  .contents,.sec{padding:9mm}
+  .cover{height:297mm}
+}
+
+/* ---------- shared Swiss tokens ---------- */
+.t-cat{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text-helper);line-height:1.3}
+.t-cat.accent{color:var(--accent)}
+.t-meta{font-family:var(--mono);font-size:7.5pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper)}
+.chrome-min{display:flex;justify-content:space-between;gap:6mm;font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper);padding-bottom:3mm;border-bottom:1px solid var(--border-subtle)}
+.card-fill{background:var(--card)}
+.on-accent{color:rgba(255,255,255,.72)!important;border-color:rgba(255,255,255,.22)!important}
+
+/* ---------- S01 cover · IKB full bleed + ASCII field ---------- */
+.cover{page:cover;position:relative;width:210mm;height:296.8mm;background:var(--accent);color:#fff;overflow:hidden}
+.cover canvas.ascii-bg{position:absolute;inset:0;width:100%;height:100%}
+.cover-in{position:relative;z-index:1;height:100%;padding:14mm 12mm 12mm;display:grid;grid-template-rows:auto 1fr auto;gap:10mm}
+.cover-mid{align-self:center;display:flex;flex-direction:column;gap:6mm}
+.cover-title{font-weight:200;font-size:56pt;line-height:.96;letter-spacing:-.035em;color:#fff}
+.cover-title .it{font-style:italic;font-weight:300}
+.cover-foot{display:grid;gap:7mm;border-top:1px solid rgba(255,255,255,.22);padding-top:6mm}
+.cover-kpis{display:grid;grid-template-columns:repeat(3,1fr)}
+.cover-kpis>div{padding:0 6mm;border-left:1px solid rgba(255,255,255,.22)}
+.cover-kpis>div:first-child{padding-left:0;border-left:0}
+.cover-kpis .k{font-weight:200;font-size:34pt;line-height:1;letter-spacing:-.04em;font-feature-settings:"tnum"}
+.cover-kpis .l{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:2mm}
+
+/* ---------- contents · S01 index rows ---------- */
+.contents{margin-bottom:9mm}
+.contents .chrome-min{margin-bottom:9mm}
+.contents-title{font-weight:200;font-size:36pt;line-height:1;letter-spacing:-.035em;margin:2mm 0 7mm}
+.idx{border-top:1px solid var(--ink)}
+.idx-row{display:grid;grid-template-columns:18mm 1fr;gap:4mm;padding:1.9mm 0 2mm;border-bottom:1px solid var(--border-subtle);break-inside:avoid}
+.idx-n{font-weight:200;font-size:19pt;line-height:1;letter-spacing:-.03em;color:var(--accent);font-feature-settings:"tnum"}
+.idx-t{font-weight:400;font-size:11pt;line-height:1.25;letter-spacing:-.01em}
+.idx-s{font-size:7.2pt;line-height:1.45;color:var(--text-secondary);margin-top:1mm}
+.idx-s .sep{color:var(--grey-2);margin:0 1.6mm}
+
+/* ---------- section opener · S03 split adapted ---------- */
+.sec{break-before:auto;margin-top:6mm}
+.contents + main > .sec:first-child,main > .sec:first-child{margin-top:0}
+.open-keep{break-inside:avoid}
+.open-keep > :not(.sec-open){margin-bottom:3.2mm}
+.sec-open{margin-bottom:4mm}
+.sec-open .chrome-min{margin-bottom:3.5mm}
+.open-grid{display:block}
+.open-l{display:grid;grid-template-columns:auto 1fr;gap:5mm;align-items:baseline;margin-bottom:3mm}
+.sec-num{font-weight:200;font-size:34pt;line-height:.9;letter-spacing:-.05em;color:var(--accent);font-feature-settings:"tnum"}
+.sec-title{font-weight:200;font-size:22pt;line-height:1.04;letter-spacing:-.03em}
+.open-r{list-style:none;padding:2.4mm 3.5mm;columns:3;column-gap:6mm}
+.open-r li{display:grid;grid-template-columns:9mm 1fr;font-size:7.2pt;line-height:1.3;font-weight:500;break-inside:avoid;margin-bottom:.8mm}
+.open-r .hn{font-family:var(--mono);font-size:7pt;color:var(--accent);font-weight:600;padding-top:.3mm}
+.open-grid:has(> :only-child){grid-template-columns:1fr}
+
+/* ---------- body typography ---------- */
+.sec-body > *{margin-bottom:3.2mm}
+p{orphans:3;widows:3}
+h3{font-weight:300;font-size:15pt;line-height:1.2;letter-spacing:-.015em;margin:7mm 0 3mm;padding-top:3mm;border-top:1px solid var(--ink)}
+h3 .hn{display:block;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;color:var(--accent);margin-bottom:1.6mm}
+h4{font-weight:600;font-size:10.6pt;line-height:1.3;letter-spacing:-.005em;margin:5mm 0 2mm}
+h4 .hn{font-family:var(--mono);font-size:7.5pt;font-weight:600;color:var(--accent);margin-right:2.4mm;letter-spacing:.08em}
+h5{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary);margin:4mm 0 1.6mm}
+h5 .hn{color:var(--accent);margin-right:2mm}
+.keep{break-inside:avoid}
+.keep > h3,.keep > h4,.keep > h5{margin-top:0}
+.keep{margin-top:6mm}
+.keep:has(> h4),.keep:has(> h5){margin-top:4mm}
+.keep > *:last-child{margin-bottom:0}
+.keep > * + *{margin-top:0}
+h3 + *, h4 + *, h5 + *{margin-top:0}
+
+ul,ol{padding-left:0;list-style:none}
+.sec-body li{position:relative;padding-left:5mm;margin-bottom:1mm}
+.sec-body ul > li::before{content:"";position:absolute;left:.4mm;top:.62em;width:4.4pt;height:4.4pt;background:var(--ink)}
+.sec-body ul ul > li::before{background:var(--grey-2)}
+.sec-body ol{counter-reset:li}
+.sec-body ol > li{counter-increment:li;padding-left:7mm}
+.sec-body ol > li::before{content:counter(li,decimal-leading-zero);position:absolute;left:0;top:.18em;font-family:var(--mono);font-size:7pt;font-weight:600;color:var(--accent)}
+li > ul,li > ol{margin-top:1mm}
+li p{margin:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--grey-1);padding:.2mm 1mm}
+hr{border:0;border-top:1px solid var(--border-subtle);margin:6mm 0}
+
+/* ---------- tables ---------- */
+.tbl{margin:3mm 0 4.5mm}
+table{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.42}
+thead{display:table-header-group}
+th{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--text-secondary);padding:1.6mm 2.4mm 1.6mm 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:1.7mm 2.4mm 1.7mm 0;border-bottom:1px solid var(--border-subtle);vertical-align:top}
+tr{break-inside:avoid}
+td:first-child{font-weight:500}
+td strong{font-weight:600}
+
+/* ---------- blockquotes ---------- */
+blockquote.pyq{border-left:2pt solid var(--accent);padding:1.2mm 0 1.2mm 4mm;margin:1.6mm 0 2.4mm}
+.pyq-meta{display:block;margin:0 0 .6mm}
+.pyq-meta .pyq-tag{display:inline-block;margin-right:2.6mm}
+
+.pyq-meta + ul{margin-bottom:2.2mm}
+blockquote.pyq > :last-child{margin-bottom:0}
+.pyq-tag{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:#fff;background:var(--accent);padding:.5mm 1.6mm}
+.pyq-src{font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+blockquote.pyq li{padding-left:0;font-size:9.2pt;font-weight:500;margin:0}
+blockquote.pyq li::before{display:none}
+blockquote.note{background:var(--card);padding:3.4mm 4mm;margin:3mm 0 4mm;box-decoration-break:clone}
+blockquote.note > :last-child{margin-bottom:0}
+
+/* ---------- figures ---------- */
+figure{margin:4mm 0 5mm}
+figure.img,figure.mermaid,.fig-unit{break-inside:avoid}
+.fig-unit{position:relative;margin:4mm 0 5mm}
+.fig-unit > *{margin-bottom:2.6mm}
+.fig-unit > figure{margin:2mm 0 3mm}
+.fig-unit > :last-child{margin-bottom:0}
+figure.ascii,figure.code{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+figure.img{display:table;margin-left:auto;margin-right:auto;min-width:96mm;max-width:100%}
+figure.img .frame{background:var(--paper);border-top:2pt solid var(--accent);padding-top:3mm;text-align:center}
+figure.img img{display:block;margin:0 auto;max-width:100%;max-height:92mm;width:auto;height:auto;object-fit:contain}
+figcaption{display:grid;grid-template-columns:auto 1fr;gap:3mm;align-items:baseline;margin-top:2mm;padding-top:1.6mm;border-top:1px solid var(--border-subtle)}
+.fig-idx{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:var(--accent)}
+.fig-cap{font-size:7.8pt;line-height:1.45;color:var(--text-secondary)}
+.fig-cap a{color:var(--text-secondary);text-decoration:underline;text-decoration-color:var(--grey-2)}
+figure.mermaid{background:var(--card);padding:5mm 5mm 3mm}
+figure.mermaid svg{display:block;max-width:100%;margin:0 auto}
+figure.mermaid figcaption{margin-top:4mm;border-top-color:var(--grey-2)}
+figure.ascii{background:var(--card);padding:4mm 4.5mm}
+figure.ascii pre{font-family:var(--mono);line-height:1.38;white-space:pre;overflow:visible;color:var(--ink);font-variant-ligatures:none}
+figure.code{border-top:1px solid var(--ink);background:var(--card)}
+.code-lang{display:block;border:0;margin:0;padding:1.6mm 4mm 0;font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+figure.code pre{font-family:var(--mono);font-size:7.8pt;line-height:1.5;padding:2mm 4mm 3.4mm;white-space:pre-wrap;font-variant-ligatures:none}
+
+/* ---------- math ---------- */
+.katex{font-size:1.08em}
+.math-block{margin:3mm 0 4mm;padding:2.6mm 0 2.6mm 4mm;border-left:1px solid var(--grey-2);overflow:hidden}
+.math-block .katex-display{margin:0;text-align:left}
+.math-block .katex-display > .katex{text-align:left}
+
+/* ---------- sources ---------- */
+.sec.sources .sec-body{columns:2;column-gap:8mm}
+.sec.sources li{font-size:7.4pt;line-height:1.45;break-inside:avoid;color:var(--text-secondary)}
+.src-head{margin-bottom:7mm;padding-bottom:3mm;border-bottom:1px solid var(--ink)}
+.src-title{font-weight:200;font-size:28pt;letter-spacing:-.03em;line-height:1.1}
+.sec.sources a{overflow-wrap:break-word}
+
+/* ---------- optimiser markers (invisible, extractable) ---------- */
+figure.img,figure.mermaid,.open-keep,.fig-unit,.keep,.sec-body h3,.sec-body h4,.sec-body h5{position:relative}
+.brk{break-before:page}
+.mk{position:absolute;left:0;top:0;font-size:1pt;line-height:1;color:#ffffff;opacity:.01;pointer-events:none;user-select:none}
+
+/* ---------- contents · indented outline ---------- */
+.contents-title{margin-bottom:5mm}
+.outline{border-top:1px solid var(--ink);padding-top:3mm;columns:2;column-gap:9mm;column-rule:1px solid var(--border-subtle)}
+.outline ul{list-style:none;padding:0;margin:0}
+.outline li{margin:0;padding:0}
+.outline > ul > li.o1{break-inside:avoid;padding:2mm 0 2.4mm 9mm;position:relative;border-bottom:1px solid var(--border-subtle);font-size:11pt;font-weight:500;line-height:1.3;letter-spacing:-.005em}
+.outline .on{position:absolute;left:0;top:2.2mm;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.08em;color:var(--accent)}
+.outline li li{font-size:8.8pt;font-weight:400;color:var(--text-primary);padding-left:4mm;position:relative;line-height:1.4;margin-top:.5mm}
+.outline li li::before{content:"";position:absolute;left:.2mm;top:.55em;width:3pt;height:3pt;background:var(--ink)}
+.outline > ul > li > ul{margin-top:1.2mm}
+.outline li li li{font-size:8pt;color:var(--text-secondary)}
+.outline li li li::before{background:var(--grey-2)}
+.outline li li li li{font-size:7.6pt}
+
+/* ---------- headings reserve room for ~3 lines (Firefox ignores break-after:avoid) ---------- */
+.sec-body h3{break-inside:avoid;padding-bottom:12mm!important;margin-bottom:-9mm!important}
+.sec-body h4{break-inside:avoid;padding-bottom:10mm!important;margin-bottom:-8mm!important}
+.sec-body h5{break-inside:avoid;padding-bottom:9mm!important;margin-bottom:-7.4mm!important}
+.sec-body .keep > h3,.sec-body .keep > h4,.sec-body .keep > h5{padding-bottom:0!important;margin-bottom:3mm!important}
+
+/* ---------- rows of narrow images ---------- */
+.fig-row{display:flex;justify-content:center;align-items:flex-start;gap:6mm;margin:4mm 0 5mm;break-inside:avoid;position:relative}
+.fig-row > .fig-unit{margin:0;flex:0 1 auto}
+.fig-row figure.img{min-width:0;margin:0}
+.fig-row figure.img figcaption{max-width:90mm}
+
+/* ---------- Vaultscapes branding ---------- */
+.flow{padding-top:10mm;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.brand-hdr{position:fixed;top:1mm;right:0;z-index:5;display:flex;align-items:center;gap:3.2mm;font-family:var(--mono);font-size:6.6pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.brand-hdr a{color:var(--text-helper);text-decoration:none}
+.brand-hdr .mk-logo img{display:block;height:6.2mm;width:auto}
+.brand-wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:132mm;opacity:.045;z-index:1;pointer-events:none}
+.cover{z-index:10}
+.cover-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:4mm;border-bottom:1px solid rgba(255,255,255,.22)}
+.cover-wm img{display:block;height:8.5mm;width:auto}
+.cover-code{font-weight:200;font-size:72pt;line-height:.9;letter-spacing:-.045em;color:#fff;font-feature-settings:"tnum"}
+.cover-subject{font-weight:300;font-size:26pt;line-height:1.1;letter-spacing:-.02em;color:#fff;margin-top:4mm}
+.cover-module{font-weight:300;font-style:italic;font-size:19pt;line-height:1.2;letter-spacing:-.01em;color:rgba(255,255,255,.88);margin-top:5mm;max-width:150mm}
+.cover-module .cm-no{display:block;font-style:normal;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:2mm}
+.cover-pitch p{font-size:9.6pt;line-height:1.55;color:rgba(255,255,255,.88);max-width:150mm;font-weight:300}
+.cover-cta{display:flex;align-items:center;gap:6mm;margin-top:4mm}
+.cover-cta .btn{display:inline-block;background:#fff;color:var(--accent);font-family:var(--mono);font-size:8pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:2.6mm 5mm;text-decoration:none}
+.cover-cta .demo{color:#fff;font-size:9.6pt;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(255,255,255,.5)}
+.cover-links{display:flex;gap:6mm}
+.cover-links a{color:rgba(255,255,255,.72);text-decoration:none}
+.cover-foot{gap:6mm}
+@media screen{ .brand-hdr{position:absolute} .brand-wm{display:none} .flow{padding-top:0} }
+
+.fig-unit.full figure.img{display:block;min-width:100%}
+.fig-unit.full figure.img img{width:100%}
+
+/* ---------- Sem-6 component set (Swiss IKB: hairlines, single accent, right angles) ---------- */
+.lede{font-weight:300;font-size:12pt;line-height:1.5;letter-spacing:-.005em;color:var(--text-secondary);max-width:165mm;margin-bottom:5mm!important}
+p.ct{font-weight:600;font-size:10pt;line-height:1.3;margin:3mm 0 1.4mm}
+.box{margin:3mm 0 4.5mm;padding:3.2mm 4mm}
+.box-l{font-family:var(--mono);font-size:7pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);line-height:1.35;margin-bottom:1.6mm}
+.box-b > *{margin-bottom:2mm}
+.box-b > :last-child{margin-bottom:0}
+.box-b .tbl{margin:2mm 0}
+.box.note{background:var(--card)}
+.box.def{border-top:2pt solid var(--accent);border-bottom:1px solid var(--border-subtle);padding:2.6mm 0 3mm}
+.box.def .box-b{font-size:10.2pt;line-height:1.55}
+.box.warn{border-left:2pt solid var(--ink);padding:1.4mm 0 1.4mm 4mm}
+.box.warn .box-l{color:var(--ink)}
+.box.fx{border-left:1px solid var(--accent);padding:2mm 0 2mm 4mm}
+.box.fx.mono .box-b,.cell.fx.mono .box-b{font-family:var(--mono);font-size:8.4pt;line-height:1.6;white-space:pre-line}
+.box.ex{border:1px solid var(--border-subtle);border-top:1px solid var(--ink);padding:3mm 4mm}
+.box.ex .box-l{color:var(--ink)}
+.box.sum{background:var(--ink);color:#fff;padding:4mm 4.6mm}
+.box.sum .box-l{color:rgba(255,255,255,.62)}
+.box.sum a{color:#fff;text-decoration:underline}
+.sec-body .box.sum ul > li::before{background:#fff}
+.box.sum code{background:rgba(255,255,255,.12)}
+.box.algo{border-top:1px solid var(--ink);border-bottom:1px solid var(--border-subtle);padding:0 0 3mm}
+.algo-h{padding:2.6mm 0 2.4mm;margin-bottom:2.4mm;border-bottom:1px solid var(--border-subtle)}
+.algo-h .box-l{display:flex;justify-content:space-between;gap:4mm;margin-bottom:1mm}
+.algo-tag{color:var(--text-helper)}
+.algo-t{font-weight:300;font-size:13pt;line-height:1.22;letter-spacing:-.012em}
+.box.algo .box.ex{margin-top:3mm}
+p.ans{font-weight:500;border-top:1px solid var(--border-subtle);padding-top:2mm;margin-top:2.4mm}
+.cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm;margin:3mm 0 4.5mm}
+.cells.one{grid-template-columns:1fr}
+.cell{background:var(--card);padding:3mm 3.6mm;min-width:0}
+.cell.warn{background:var(--paper);border-left:2pt solid var(--ink)}
+.cell.warn .box-l{color:var(--ink)}
+.cell.fx{background:var(--paper);border-left:1px solid var(--accent);padding:2mm 0 2mm 4mm}
+.rows{border-top:1px solid var(--ink);margin:3mm 0 4.5mm}
+.rows .row{display:grid;grid-template-columns:12mm 1fr;gap:4mm;padding:2mm 0 2.2mm;border-bottom:1px solid var(--border-subtle)}
+.rows .rn{font-family:var(--mono);font-size:8pt;font-weight:600;letter-spacing:.06em;color:var(--accent);padding-top:.4mm}
+.rows .rk{display:block;font-weight:600;margin-bottom:.4mm}
+.fx-i{font-family:var(--mono);font-size:.92em}
+span.math-block{display:block}
+figure.ascii figcaption{border-top-color:var(--grey-2);margin-top:3mm}
+.sec-body figure.ascii pre{line-height:1.36}
+@media screen and (max-width:760px){
+  .cells{grid-template-columns:1fr}
+  .rows .row{grid-template-columns:9mm 1fr;gap:3mm}
+  .lede{font-size:11pt}
+}
+.box.fx .math-block,.cell.fx .math-block{border-left:0;padding-left:0;margin:1.6mm 0}
+</style>
+
+<!-- vs-head -->
+<link rel="stylesheet" href="../../assets/chrome.css">
+<link rel="stylesheet" href="../../assets/notes-web.css">
+<script src="../../assets/site.js" defer></script>
+<!-- /vs-head -->
+</head>
+<body>
+<!-- vs-nav -->
+<nav class="vs-nav" aria-label="Vaultscapes"><div class="in"><div class="g"><a class="brand" href="../../" aria-label="Vaultscapes home"><img src="../../assets/img/wordmark-white.svg" alt="Vaultscapes" width="98" height="17"></a><span class="sep">/</span><a class="crumb" href="../">Sem 6</a><span class="sep">/</span><a class="crumb" href="./">CSE604</a><span class="sep">/</span><span class="crumb">M03</span></div><div class="g r"><a class="h" href="https://drive.google.com/file/d/1nWFGZRBxz7-8RF6QYhrSzs4AMjSUaOBh/view?usp=drivesdk">PDF ↗</a><a class="h" href="https://drive.google.com/uc?export=download&amp;id=1nWFGZRBxz7-8RF6QYhrSzs4AMjSUaOBh">⤓</a><a class="pg" href="m2-programming-in-c-part-2.html" title="Programming in C, Part 2">← M02</a><span class="pg x">Next →</span></div></div></nav>
+<!-- /vs-nav -->
+
+<section class="cover">
+  <canvas class="ascii-bg" aria-hidden="true"></canvas>
+  <div class="cover-in">
+    <div class="cover-top">
+      <a class="cover-wm" href="https://vaultscapes.in/"><img src="../../assets/img/wordmark-white.svg" alt="Vaultscapes"></a>
+      <span class="t-meta on-accent">B.Tech Y3 · Semester 6</span>
+    </div>
+    <div class="cover-mid">
+      <div class="cover-code">CSE604</div>
+      <div class="cover-subject">Problem Solving Techniques</div>
+      <div class="cover-module"><span class="cm-no">Module 03</span>Object-Oriented Programming in C++</div>
+    </div>
+    <div class="cover-foot">
+      <div class="cover-kpis">
+        <div><div class="k">05</div><div class="l">Sections</div></div>
+        <div><div class="k">28</div><div class="l">Topics</div></div>
+        <div><div class="k">08</div><div class="l">Figures</div></div>
+      </div>
+      <div class="cover-pitch">
+        <p>From scattered chaos to structured clarity. Vaultscapes is built for how students learn and designed for how institutions scale—curated semester resources, PYQs, and an AI knowledge base, all in one place.</p>
+        <div class="cover-cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">Get it on Android</a><a class="demo" href="https://youtu.be/OgTFFl5Nnuo?si=uig056UwmFmHs_0p">Watch Demo</a></div>
+      </div>
+      <div class="cover-links t-meta on-accent"><a href="https://mantavyam.gitbook.io/vaultscapes/sem-6">Vault</a><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">App</a><a href="https://vaultscapes.in/">Website</a></div>
+    </div>
+  </div>
+</section>
+<div class="flow">
+<section class="contents">
+  <div class="chrome-min"><span>CSE604 · Module 03</span><span>Contents</span></div>
+  <div class="t-cat accent">Index</div>
+  <h2 class="contents-title">Contents</h2>
+  <div class="outline"><ul><li class="o1"><span class="on">01</span>Introduction to Object-Oriented Programming<ul><li>Difference Between C and C++</li><li>Procedure-Oriented vs Object-Oriented Approach</li><li>Characteristics of Object-Oriented Languages</li></ul></li><li class="o1"><span class="on">02</span>Classes and Objects<ul><li>Abstract Data Types</li><li>Objects and Classes — Attributes and Methods</li><li>Local and Global Classes and Objects</li><li>State, Identity, and Behaviour of an Object</li><li>Scope Resolution Operator (::)</li><li>Friend Functions and Inline Functions</li><li>Constructors and Destructors</li><li>Static Class Data</li><li>Array of Objects</li><li>Constant Member Functions and Objects</li><li>Memory Management Operators — new and delete</li></ul></li><li class="o1"><span class="on">03</span>Inheritance<ul><li>Types of Inheritance</li><li>Access Modes in Inheritance</li><li>Abstract Classes</li><li>Ambiguity Resolution</li><li>Aggregation, Composition, and Classification</li><li>Overriding Inherited Methods</li><li>Constructors in Derived Classes</li><li>Nesting of Classes</li></ul></li><li class="o1"><span class="on">04</span>Polymorphism<ul><li>Types of Polymorphism</li><li>Function Overloading</li><li>Operator Overloading</li><li>Polymorphism by Parameter (Default Arguments)</li><li>Pointers to Objects and the this Pointer</li><li>Virtual Functions and Pure Virtual Functions</li></ul></li><li class="o1"><span class="on">05</span>Quick Reference Summary</li></ul></div>
+</section>
+<main><section class="sec" id="s1"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 03 · Object-Oriented Programming in C++</span><span>Section 01 / 05</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">01</div><h2 class="sec-title">Introduction to Object-Oriented Programming</h2></div><ol class="open-r card-fill"><li><span class="hn">1.1</span><span>Difference Between C and C++</span></li><li><span class="hn">1.2</span><span>Procedure-Oriented vs Object-Oriented Approach</span></li><li><span class="hn">1.3</span><span>Characteristics of Object-Oriented Languages</span></li></ol></div></header></div><div class="sec-body"><h3 class="numbered"><span class="hn">1.1</span><span class="ht">Difference Between C and C++</span></h3><p>C++ was developed by <strong>Bjarne Stroustrup</strong> at Bell Labs starting in 1979, originally called "C with Classes." It was designed as a superset of C that adds object-oriented capabilities while retaining full backward compatibility with C code.</p><div class="tbl"><table><thead><tr><th>Feature</th><th>C</th><th>C++</th></tr></thead><tbody><tr><td>Paradigm</td><td>Procedural / Structured</td><td>Multi-paradigm: Procedural + Object-Oriented + Generic</td></tr><tr><td>Data and functions</td><td>Separate — data and functions are independent</td><td>Encapsulated together in classes</td></tr><tr><td>Data hiding</td><td>Not supported</td><td>Supported via access specifiers (private, protected)</td></tr><tr><td>Classes and objects</td><td>Not available</td><td>Core feature</td></tr><tr><td>Inheritance</td><td>Not supported</td><td>Fully supported — single, multiple, multilevel, etc.</td></tr><tr><td>Polymorphism</td><td>Not supported</td><td>Supported via overloading and virtual functions</td></tr><tr><td>Function overloading</td><td>Not supported</td><td>Supported</td></tr><tr><td>Operator overloading</td><td>Not supported</td><td>Supported</td></tr><tr><td>References</td><td>Not available</td><td>Reference variables (&amp;) available</td></tr><tr><td>Default arguments</td><td>Not supported</td><td>Supported in functions</td></tr><tr><td>Memory management</td><td>malloc / free</td><td>new / delete (plus malloc/free for compatibility)</td></tr><tr><td>Namespaces</td><td>Not available</td><td>Supported (e.g., std::)</td></tr><tr><td>Exception handling</td><td>Not built-in</td><td>try / catch / throw</td></tr><tr><td>I/O</td><td>printf / scanf</td><td>cin / cout (plus printf/scanf)</td></tr><tr><td>Header files</td><td>.h files</td><td>.h and headless (e.g., &lt;iostream&gt;)</td></tr><tr><td>struct default access</td><td>Public (no access specifiers)</td><td>Public (but can add private/protected)</td></tr><tr><td>bool type</td><td>Not native (use int; stdbool.h in C99)</td><td>Native bool type</td></tr></tbody></table></div><h3 class="numbered"><span class="hn">1.2</span><span class="ht">Procedure-Oriented vs Object-Oriented Approach</span></h3><h4>Procedure-Oriented Programming (POP)</h4><p>In POP, a program is a list of instructions (procedures/functions) that execute sequentially. The focus is on <strong>what to do</strong> — functions are the primary building blocks and data is secondary, often shared globally between functions.</p><ul><li>Program is divided into functions. Each function performs a specific task.</li><li>Data is separate from functions and flows between them as parameters.</li><li>Global data can be accessed and modified by any function — poor data security.</li><li>Adding new data or operations requires modifying existing functions throughout the code.</li><li>Top-down design approach: problem broken into sub-problems, each handled by a function.</li><li>Examples: C, Pascal, FORTRAN.</li></ul><h4>Object-Oriented Programming (OOP)</h4><p>In OOP, a program is modeled as a collection of <strong>objects</strong> — self-contained units that combine data (attributes) and behavior (methods). The focus shifts to <strong>who owns the data</strong> and how objects interact. Real-world entities are mapped naturally to objects.</p><ul><li>Program is divided into objects, not functions.</li><li>Data and the functions that operate on that data are bundled together (encapsulation).</li><li>Data is hidden from the outside world — access only through defined interfaces.</li><li>Objects communicate through function calls (messages).</li><li>New types can be added by extending existing ones (inheritance) without modifying old code.</li><li>Bottom-up design approach.</li><li>Examples: C++, Java, Python, C#.</li></ul><figure class="ascii"><pre style="font-size:8.40pt">Procedure-Oriented                    Object-Oriented
+====================                   ================
+  main()                                 BankAccount object
+   |-- readData()                          |-- attributes: balance, owner
+   |-- calculate()    Data flows           |-- deposit()     Data is
+   |-- display()      between            |-- withdraw()    hidden inside
+                      functions          |-- getBalance()   the object
+
+Global Data accessible                 Data accessible only
+by all functions                       through methods</pre></figure><div class="tbl"><table><thead><tr><th>Aspect</th><th>Procedure-Oriented (POP)</th><th>Object-Oriented (OOP)</th></tr></thead><tbody><tr><td>Focus</td><td>Functions / algorithms</td><td>Objects and data</td></tr><tr><td>Program structure</td><td>List of functions</td><td>Collection of interacting objects</td></tr><tr><td>Data access</td><td>Freely shared (global data)</td><td>Hidden inside objects (encapsulated)</td></tr><tr><td>Approach</td><td>Top-down</td><td>Bottom-up</td></tr><tr><td>Data security</td><td>Poor — any function can modify</td><td>Good — access via controlled interfaces</td></tr><tr><td>Reusability</td><td>Limited (function libraries)</td><td>High (inheritance, polymorphism)</td></tr><tr><td>Modifiability</td><td>Low — changes ripple across functions</td><td>High — change one class without affecting others</td></tr><tr><td>Real-world mapping</td><td>Indirect</td><td>Direct (objects model real entities)</td></tr></tbody></table></div><h3 class="numbered"><span class="hn">1.3</span><span class="ht">Characteristics of Object-Oriented Languages</span></h3><h4><span class="hn">1</span>Encapsulation</h4><p>The bundling of <strong>data (attributes)</strong> and the <strong>functions (methods)</strong> that operate on that data into a single unit called a class. Encapsulation enforces data hiding — internal implementation details are hidden from the outside. The outside world can only interact with an object through its public interface. This reduces complexity and prevents unauthorized or accidental modification of data.</p><h4><span class="hn">2</span>Data Abstraction</h4><p>Abstraction means exposing only the <strong>essential features</strong> of an object while hiding unnecessary implementation details. A user of a class knows <em>what</em> it does, but not <em>how</em> it does it. For example, when you call <code>sort()</code>, you don't need to know the algorithm used internally. Abstraction is achieved in C++ through abstract classes and interfaces (pure virtual functions).</p><h4><span class="hn">3</span>Inheritance</h4><p>The ability of a new class (<strong>derived class</strong>) to acquire the properties and behaviors of an existing class (<strong>base class</strong>). Inheritance promotes code reuse — the derived class inherits all non-private members of the base class and can add new members or override existing ones. It models the "is-a" relationship: a <code>Dog</code> is-an <code>Animal</code>.</p><h4><span class="hn">4</span>Polymorphism</h4><p>Greek for "many forms." The ability of a single interface to represent different underlying data types or behaviors. In C++, polymorphism takes two forms: <strong>compile-time</strong> (function/operator overloading) and <strong>runtime</strong> (virtual functions). A pointer to a base class can call overridden functions in a derived class at runtime.</p><h4><span class="hn">5</span>Message Passing</h4><p>Objects communicate by sending messages to each other — in practice, this means calling a method on another object. The sender specifies the object, the method name, and any required parameters. The object decides how to respond based on its implementation.</p><h4><span class="hn">6</span>Dynamic Binding</h4><p>The linking of a function call to the code that implements it is done at <strong>runtime</strong> rather than compile time. This is what enables runtime polymorphism — the correct overridden function is selected based on the actual type of the object at the moment of the call, not the type of the pointer.</p></div></section>
+<section class="sec" id="s2"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 03 · Object-Oriented Programming in C++</span><span>Section 02 / 05</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">02</div><h2 class="sec-title">Classes and Objects</h2></div><ol class="open-r card-fill"><li><span class="hn">2.1</span><span>Abstract Data Types</span></li><li><span class="hn">2.2</span><span>Objects and Classes — Attributes and Methods</span></li><li><span class="hn">2.3</span><span>Local and Global Classes and Objects</span></li><li><span class="hn">2.4</span><span>State, Identity, and Behaviour of an Object</span></li><li><span class="hn">2.5</span><span>Scope Resolution Operator (::)</span></li><li><span class="hn">2.6</span><span>Friend Functions and Inline Functions</span></li><li><span class="hn">2.7</span><span>Constructors and Destructors</span></li><li><span class="hn">2.8</span><span>Static Class Data</span></li><li><span class="hn">2.9</span><span>Array of Objects</span></li><li><span class="hn">2.10</span><span>Constant Member Functions and Objects</span></li><li><span class="hn">2.11</span><span>Memory Management Operators — new and delete</span></li></ol></div></header></div><div class="sec-body"><h3 class="numbered"><span class="hn">2.1</span><span class="ht">Abstract Data Types</span></h3><div class="box def"><div class="box-l">Abstract Data Type (ADT)</div><div class="box-b"><p>An ADT is a mathematical model for a data type defined by its <strong>behavior</strong> (operations) from the user's perspective, rather than its implementation. It specifies <em>what</em> operations are available without specifying <em>how</em> they are implemented. A <strong>class</strong> in C++ is the language mechanism for implementing ADTs.</p></div></div><p>For example, a Stack ADT is defined by operations: push, pop, peek, isEmpty — regardless of whether it is implemented with an array or a linked list. Users interact only with these operations; the internal storage is hidden.</p><h3 class="numbered"><span class="hn">2.2</span><span class="ht">Objects and Classes — Attributes and Methods</span></h3><div class="box def"><div class="box-l">Class</div><div class="box-b"><p>A class is a <strong>user-defined blueprint or template</strong> from which objects are created. It defines a set of attributes (data members) and behaviors (member functions / methods). A class is a type; it does not occupy memory by itself — only objects (instances) of a class occupy memory.</p></div></div><div class="box def"><div class="box-l">Object</div><div class="box-b"><p>An object is a specific <strong>instance</strong> of a class. When a class is instantiated (an object is created), memory is allocated for its data members. Each object has its own copy of data members but shares the class's method code.</p></div></div><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class BankAccount {
+private:                         // data members — hidden
+    int    accNumber;
+    string owner;
+    double balance;
+
+public:                          // member functions — interface
+    // Constructor
+    BankAccount(int no, string name, double bal) {
+        accNumber = no;
+        owner     = name;
+        balance   = bal;
+    }
+
+    void deposit(double amount) {
+        if (amount &gt; 0) balance += amount;
+    }
+
+    bool withdraw(double amount) {
+        if (amount &gt; 0 &amp;&amp; amount &lt;= balance) {
+            balance -= amount; return true;
+        }
+        return false;
+    }
+
+    void display() const {
+        cout &lt;&lt; "Account: " &lt;&lt; accNumber
+             &lt;&lt; "  Owner: "   &lt;&lt; owner
+             &lt;&lt; "  Balance: " &lt;&lt; balance &lt;&lt; endl;
+    }
+};
+
+int main() {
+    BankAccount acc1(1001, "Alice", 5000.0);  // object 1
+    BankAccount acc2(1002, "Bob",   3000.0);  // object 2
+    acc1.deposit(1000);
+    acc1.display();  // Account: 1001  Owner: Alice  Balance: 6000
+    acc2.display();  // Account: 1002  Owner: Bob    Balance: 3000
+    return 0;
+}</code></pre></figure><h4>Access Specifiers</h4><div class="tbl"><table><thead><tr><th>Specifier</th><th>Accessible within class</th><th>Accessible in derived class</th><th>Accessible outside class</th></tr></thead><tbody><tr><td>public</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>protected</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>private</td><td>Yes</td><td>No</td><td>No</td></tr></tbody></table></div><h3 class="numbered"><span class="hn">2.3</span><span class="ht">Local and Global Classes and Objects</span></h3><p>A <strong>local class</strong> is a class defined inside a function. It can only be used within that function. Local classes cannot have static data members and cannot access non-static local variables of the enclosing function (they can access static local variables and global data).</p><p>A <strong>global class</strong> is defined at file scope (outside all functions) and can be used anywhere in the file (or in other files if declared via a header). Most classes in real programs are global classes.</p><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>int globalVar = 100;
+
+class GlobalClass {          // global — usable everywhere in file
+public:
+    int x;
+    GlobalClass(int v) : x(v) {}
+};
+
+void demo() {
+    class LocalClass {       // local — only usable inside demo()
+    public:
+        void print() { cout &lt;&lt; globalVar &lt;&lt; endl; } // global OK
+    };
+    LocalClass lc;
+    lc.print();
+}
+
+int main() {
+    GlobalClass gc(42);   // fine — GlobalClass is global
+    demo();
+    return 0;
+}</code></pre></figure><h3 class="numbered"><span class="hn">2.4</span><span class="ht">State, Identity, and Behaviour of an Object</span></h3><p>Every object in OOP is characterized by three fundamental properties:</p><ul><li><strong>State:</strong> The current values of an object's data members (attributes) at any point in time. The state of a <code>BankAccount</code> object is the current balance and owner name. State changes when mutator methods are called.</li><li><strong>Behaviour:</strong> The actions that an object can perform — defined by its methods (member functions). The behaviour of a <code>BankAccount</code> includes deposit, withdraw, and display. Behaviour can examine or modify state.</li><li><strong>Identity:</strong> A property that uniquely distinguishes one object from another, even if their states are identical. In C++, identity is the object's memory address. Two different objects with the same state are still distinct entities (different identities).</li></ul><figure class="ascii"><pre style="font-size:8.40pt">Object: acc1 (BankAccount)
++---------------------------------+
+| IDENTITY:  memory address 0x... |
+| STATE:     accNumber = 1001     |
+|            owner    = "Alice"   |
+|            balance  = 6000.0    |
+| BEHAVIOUR: deposit()            |
+|            withdraw()           |
+|            display()            |
++---------------------------------+</pre></figure><h3 class="numbered"><span class="hn">2.5</span><span class="ht">Scope Resolution Operator (::)</span></h3><p>The scope resolution operator <code>::</code> is used to define a member function <strong>outside</strong> the class body after it has been declared inside. It also resolves ambiguity between global variables and local variables of the same name, and accesses class-level (static) members.</p><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class Rectangle {
+private:
+    float length, width;
+public:
+    void setDimensions(float l, float w);  // declared inside
+    float area();
+    float perimeter();
+};
+
+// Defined OUTSIDE using :: operator
+void Rectangle::setDimensions(float l, float w) {
+    length = l; width = w;
+}
+
+float Rectangle::area() {
+    return length * width;
+}
+
+float Rectangle::perimeter() {
+    return 2 * (length + width);
+}
+
+// Resolving global vs local name collision
+int x = 50;   // global x
+void test() {
+    int x = 10;          // local x
+    cout &lt;&lt; x &lt;&lt; endl;    // 10 — local
+    cout &lt;&lt; ::x &lt;&lt; endl;  // 50 — global
+}</code></pre></figure><h3 class="numbered"><span class="hn">2.6</span><span class="ht">Friend Functions and Inline Functions</span></h3><h4>Friend Functions</h4><div class="box def"><div class="box-l">Friend Function</div><div class="box-b"><p>A friend function is a non-member function that is granted access to the <strong>private and protected members</strong> of a class. It is declared inside the class using the <code>friend</code> keyword but is defined outside the class like a regular function. It is not a member of the class and has no <code>this</code> pointer.</p></div></div><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class Distance {
+private:
+    float metres;
+public:
+    Distance(float m) : metres(m) {}
+    friend Distance addDistances(Distance d1, Distance d2);
+    void show() { cout &lt;&lt; metres &lt;&lt; "m\n"; }
+};
+
+// NOT a member — no Distance:: prefix
+// But CAN access private 'metres'
+Distance addDistances(Distance d1, Distance d2) {
+    return Distance(d1.metres + d2.metres);  // accesses private!
+}
+
+int main() {
+    Distance a(3.5), b(2.5);
+    Distance c = addDistances(a, b);
+    c.show();  // 6m
+    return 0;
+}</code></pre></figure><p>Friendship is not mutual — if A declares B as a friend, B can access A's private members but A cannot access B's private members. Friendship is also not inherited.</p><h4>Inline Functions</h4><div class="box def"><div class="box-l">Inline Function</div><div class="box-b"><p>A function preceded by the <code>inline</code> keyword is a <strong>request</strong> to the compiler to replace each function call with the function's body code, eliminating the overhead of a function call (stack frame setup, jump, return). Member functions defined entirely inside a class body are implicitly inline.</p></div></div><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>// Explicit inline (outside class)
+inline int square(int x) { return x * x; }
+
+class Circle {
+private: float r;
+public:
+    Circle(float radius) : r(radius) {}
+    float area() { return 3.14159f * r * r; }  // implicitly inline
+    float circumference();   // NOT inline (defined outside)
+};
+
+float Circle::circumference() { return 2 * 3.14159f * r; }
+// Not inline — defined outside class body without 'inline' keyword</code></pre></figure><div class="box note"><div class="box-l">When to Use Inline</div><div class="box-b"><p>Inline is beneficial for small, frequently-called functions (1–3 lines). It is a suggestion, not a command — the compiler may ignore it for large functions, recursive functions, or when optimization is off. Over-using inline can increase code size (code bloat).</p></div></div><h3 class="numbered"><span class="hn">2.7</span><span class="ht">Constructors and Destructors</span></h3><div class="box def"><div class="box-l">Constructor</div><div class="box-b"><p>A special member function that is <strong>automatically called when an object is created</strong> (instantiated). It has the same name as the class, no return type (not even void), and is used to initialize the object's data members to valid starting values.</p></div></div><div class="box def"><div class="box-l">Destructor</div><div class="box-b"><p>A special member function that is <strong>automatically called when an object is destroyed</strong> (goes out of scope or is deleted). It has the same name as the class preceded by a tilde (<code>~</code>), no parameters, no return type, and is used to release resources (memory, file handles, etc.) acquired by the object.</p></div></div><h4>Types of Constructors</h4><h5><span class="hn">1</span>Default Constructor</h5><p>A constructor with no parameters (or all parameters have default values). If no constructor is defined, the compiler generates a default constructor implicitly that does nothing. Once any user-defined constructor is defined, the implicit default constructor is no longer generated.</p><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class Point {
+public:
+    int x, y;
+    Point() {        // default constructor
+        x = 0; y = 0;
+        cout &lt;&lt; "Default constructor called\n";
+    }
+};
+Point p;          // calls default constructor → x=0, y=0</code></pre></figure><h5><span class="hn">2</span>Parameterized Constructor</h5><p>A constructor that accepts arguments to initialize the object with specific values at creation time.</p><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class Point {
+public:
+    int x, y;
+    Point(int px, int py) {   // parameterized constructor
+        x = px; y = py;
+    }
+};
+Point p1(3, 4);     // p1.x = 3, p1.y = 4
+Point p2 = Point(5, 6);  // alternative syntax</code></pre></figure><h5><span class="hn">3</span>Copy Constructor</h5><p>A constructor that creates a new object as a copy of an existing object. It takes a reference to an object of the same class as its argument. If not defined, the compiler provides a default copy constructor that performs a member-wise (shallow) copy, which can be problematic for classes with pointer data members.</p><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class Point {
+public:
+    int x, y;
+    Point(int px, int py) : x(px), y(py) {}
+    Point(const Point &amp;p) {  // copy constructor
+        x = p.x; y = p.y;
+        cout &lt;&lt; "Copy constructor called\n";
+    }
+};
+Point p1(3, 4);
+Point p2(p1);          // copy constructor called
+Point p3 = p1;         // copy constructor called</code></pre></figure><h5><span class="hn">4</span>Constructor with Default Arguments</h5><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class Box {
+public:
+    float l, w, h;
+    Box(float length = 1.0, float width = 1.0, float height = 1.0)
+        : l(length), w(width), h(height) {}
+};
+Box b1;              // 1x1x1
+Box b2(3.0);          // 3x1x1
+Box b3(2.0, 3.0, 4.0); // 2x3x4</code></pre></figure><h5><span class="hn">5</span>Initializer List Constructor</h5><p>A more efficient way to initialize members, especially for <code>const</code> members and references which must be initialized, not assigned.</p><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>Point(int px, int py) : x(px), y(py) {}
+// : x(px) initializes x directly — more efficient than x = px inside body</code></pre></figure><h4>Destructor</h4><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class DynArray {
+private:
+    int *arr;
+    int  size;
+public:
+    DynArray(int n) : size(n) {
+        arr = new int[n];
+        cout &lt;&lt; "Constructor: allocated " &lt;&lt; n &lt;&lt; " ints\n";
+    }
+    ~DynArray() {              // destructor
+        delete[] arr;            // release memory
+        cout &lt;&lt; "Destructor: memory freed\n";
+    }
+};
+
+int main() {
+    DynArray d(5);             // constructor called
+    // use d ...
+    return 0;                  // destructor called automatically here
+}</code></pre></figure><h3 class="numbered"><span class="hn">2.8</span><span class="ht">Static Class Data</span></h3><p>A <strong>static data member</strong> is shared by all objects of a class — there is only one copy regardless of how many objects exist. It belongs to the class itself, not to any particular instance. It is declared with <code>static</code> inside the class and <strong>must be defined</strong> (and optionally initialized) outside the class at file scope.</p><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class Counter {
+private:
+    static int count;   // declaration — shared by all objects
+public:
+    Counter()  { count++; }
+    ~Counter() { count--; }
+    static int getCount() { return count; }  // static member function
+};
+
+int Counter::count = 0;  // definition at file scope — REQUIRED
+
+int main() {
+    cout &lt;&lt; Counter::getCount() &lt;&lt; endl;  // 0 — call via class name
+    Counter a, b, c;
+    cout &lt;&lt; Counter::getCount() &lt;&lt; endl;  // 3
+    {
+        Counter d;
+        cout &lt;&lt; Counter::getCount() &lt;&lt; endl;  // 4
+    }  // d destroyed here
+    cout &lt;&lt; Counter::getCount() &lt;&lt; endl;  // 3
+    return 0;
+}</code></pre></figure><div class="box note"><div class="box-l">Static Member Functions</div><div class="box-b"><p>A static member function can only access static data members and other static member functions. It has no <code>this</code> pointer. It can be called using the class name: <code>ClassName::function()</code>, without needing any object.</p></div></div><h3 class="numbered"><span class="hn">2.9</span><span class="ht">Array of Objects</span></h3><p>An array where each element is an object of a class. The default constructor is called for each element (or you use brace initialization).</p><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class Student {
+public:
+    string name;
+    int    marks;
+    Student() : name(""), marks(0) {}
+    Student(string n, int m) : name(n), marks(m) {}
+    void display() { cout &lt;&lt; name &lt;&lt; ": " &lt;&lt; marks &lt;&lt; endl; }
+};
+
+int main() {
+    Student batch[3] = {      // array of objects
+        Student("Alice", 92),
+        Student("Bob",   85),
+        Student("Carol", 78)
+    };
+    for (int i = 0; i &lt; 3; i++)
+        batch[i].display();
+    return 0;
+}</code></pre></figure><h3 class="numbered"><span class="hn">2.10</span><span class="ht">Constant Member Functions and Objects</span></h3><p>A <strong>const member function</strong> guarantees that it will not modify any data member of the object. It is declared with <code>const</code> after the parameter list. A <strong>const object</strong> can only call const member functions.</p><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class Circle {
+private: float r;
+public:
+    Circle(float radius) : r(radius) {}
+    float area() const {       // const member function
+        return 3.14159f * r * r;
+        // r = 5; would be a compile error inside const function
+    }
+    void setRadius(float radius) { r = radius; }  // non-const
+};
+
+const Circle c(5.0);   // const object
+cout &lt;&lt; c.area() &lt;&lt; endl;   // OK — area() is const
+// c.setRadius(7); — ERROR: cannot call non-const on const object</code></pre></figure><h3 class="numbered"><span class="hn">2.11</span><span class="ht">Memory Management Operators — new and delete</span></h3><p>C++ provides <code>new</code> and <code>delete</code> as type-safe replacements for C's <code>malloc</code> and <code>free</code>. <code>new</code> allocates memory on the heap AND calls the constructor. <code>delete</code> calls the destructor AND frees memory.</p><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>// Allocate a single object
+Student *sp = new Student("Alice", 92);  // constructor called
+sp-&gt;display();
+delete sp;                               // destructor called + memory freed
+sp = nullptr;                            // good practice
+
+// Allocate an array of objects
+Student *arr = new Student[5];          // default constructor x5
+delete[] arr;                            // MUST use delete[] for arrays
+
+// Allocate primitive types
+int *p = new int(42);   // initialized to 42
+delete p;
+
+// Check allocation failure
+int *bigArr = new(std::nothrow) int[100000000];
+if (bigArr == nullptr) cout &lt;&lt; "Allocation failed\n";</code></pre></figure><div class="box warn"><div class="box-l">delete[] vs delete</div><div class="box-b"><p>Using <code>delete</code> (without <code>[]</code>) on an array allocated with <code>new[]</code> causes undefined behavior — only the first element's destructor is called and only partial memory may be freed. Always match <code>new[]</code> with <code>delete[]</code> and <code>new</code> with <code>delete</code>.</p></div></div></div></section>
+<section class="sec" id="s3"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 03 · Object-Oriented Programming in C++</span><span>Section 03 / 05</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">03</div><h2 class="sec-title">Inheritance</h2></div><ol class="open-r card-fill"><li><span class="hn">3.1</span><span>Types of Inheritance</span></li><li><span class="hn">3.2</span><span>Access Modes in Inheritance</span></li><li><span class="hn">3.3</span><span>Abstract Classes</span></li><li><span class="hn">3.4</span><span>Ambiguity Resolution</span></li><li><span class="hn">3.5</span><span>Aggregation, Composition, and Classification</span></li><li><span class="hn">3.6</span><span>Overriding Inherited Methods</span></li><li><span class="hn">3.7</span><span>Constructors in Derived Classes</span></li><li><span class="hn">3.8</span><span>Nesting of Classes</span></li></ol></div></header></div><div class="sec-body"><div class="box def"><div class="box-l">Inheritance</div><div class="box-b"><p>Inheritance is the mechanism by which a new class (<strong>derived class</strong> / child class) automatically acquires the properties and behaviors of an existing class (<strong>base class</strong> / parent class). It models the "is-a" relationship and promotes code reuse. The derived class can add new members and override existing ones.</p></div></div><h3 class="numbered"><span class="hn">3.1</span><span class="ht">Types of Inheritance</span></h3><h4><span class="hn">1</span>Single Inheritance</h4><p>A derived class inherits from exactly one base class.</p><figure class="ascii"><pre style="font-size:8.40pt">Base --&gt; Derived</pre></figure><h4><span class="hn">2</span>Multiple Inheritance</h4><p>A derived class inherits from two or more base classes.</p><figure class="ascii"><pre style="font-size:8.40pt">BaseA --+
+         +--&gt; Derived
+BaseB --+</pre></figure><h4><span class="hn">3</span>Multilevel Inheritance</h4><p>A derived class is itself a base class for another class — forming a chain.</p><figure class="ascii"><pre style="font-size:8.40pt">Base --&gt; Derived1 --&gt; Derived2</pre></figure><h4><span class="hn">4</span>Hierarchical Inheritance</h4><p>Multiple derived classes inherit from a single base class.</p><figure class="ascii"><pre style="font-size:8.40pt">      Base
+     /    \
+Derived1  Derived2</pre></figure><h4><span class="hn">5</span>Hybrid Inheritance</h4><p>A combination of two or more types of inheritance. Often involves the diamond problem.</p><figure class="ascii"><pre style="font-size:8.40pt">      Base
+     /    \
+Child1   Child2
+     \    /
+     GrandChild      (diamond problem — Base inherited twice)</pre></figure><h4>Syntax of Inheritance</h4><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class Animal {       // Base class
+public:
+    string name;
+    void eat() { cout &lt;&lt; name &lt;&lt; " eats.\n"; }
+    void breathe() { cout &lt;&lt; name &lt;&lt; " breathes.\n"; }
+};
+
+class Dog : public Animal {  // Single inheritance, public mode
+public:
+    void bark() { cout &lt;&lt; name &lt;&lt; " barks.\n"; }
+};
+
+int main() {
+    Dog d;
+    d.name = "Rex";
+    d.eat();      // inherited from Animal
+    d.breathe();  // inherited from Animal
+    d.bark();     // Dog's own method
+    return 0;
+}</code></pre></figure><h3 class="numbered"><span class="hn">3.2</span><span class="ht">Access Modes in Inheritance</span></h3><p>The access mode specified in the derived class declaration determines how inherited members are accessible in the derived class and further down the hierarchy.</p><div class="tbl"><table><thead><tr><th>Base Member Access</th><th>public inheritance</th><th>protected inheritance</th><th>private inheritance</th></tr></thead><tbody><tr><td>public</td><td>public in derived</td><td>protected in derived</td><td>private in derived</td></tr><tr><td>protected</td><td>protected in derived</td><td>protected in derived</td><td>private in derived</td></tr><tr><td>private</td><td>Not accessible</td><td>Not accessible</td><td>Not accessible</td></tr></tbody></table></div><ul><li><strong>Public inheritance</strong> ("is-a"): The derived class is a specialized version of the base. The public interface of the base remains public. Most common and represents true OOP inheritance.</li><li><strong>Protected inheritance:</strong> Base's public members become protected — accessible in the derived class but hidden from outside. Represents "implemented-in-terms-of."</li><li><strong>Private inheritance:</strong> All inherited members become private. The base's interface is completely hidden. The derived class uses the base purely as an implementation detail.</li></ul><h3 class="numbered"><span class="hn">3.3</span><span class="ht">Abstract Classes</span></h3><div class="box def"><div class="box-l">Abstract Class</div><div class="box-b"><p>A class that contains at least one <strong>pure virtual function</strong>. It cannot be instantiated directly — objects of abstract classes cannot be created. Abstract classes serve as interfaces or incomplete blueprints that derived classes must complete by providing implementations for all pure virtual functions.</p></div></div><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class Shape {              // Abstract class
+public:
+    virtual float area()      = 0;  // pure virtual
+    virtual float perimeter() = 0;  // pure virtual
+    virtual void  describe() {
+        cout &lt;&lt; "I am a shape with area " &lt;&lt; area() &lt;&lt; endl;
+    }
+    virtual ~Shape() {}
+};
+
+class Circle : public Shape {
+    float r;
+public:
+    Circle(float radius) : r(radius) {}
+    float area()      override { return 3.14159f * r * r; }
+    float perimeter() override { return 2 * 3.14159f * r; }
+};
+
+// Shape s; — ERROR: cannot instantiate abstract class
+Circle c(5.0f);   // OK
+Shape *sp = &amp;c;   // pointer to abstract base — OK
+sp-&gt;describe();   // calls Circle::area() at runtime</code></pre></figure><h3 class="numbered"><span class="hn">3.4</span><span class="ht">Ambiguity Resolution</span></h3><h4>Ambiguity with Scope Resolution Operator</h4><p>In multiple inheritance, if two base classes have a member with the same name, accessing it without qualification is ambiguous. The scope resolution operator <code>::</code> resolves this.</p><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class A { public: void show() { cout &lt;&lt; "A::show\n"; } };
+class B { public: void show() { cout &lt;&lt; "B::show\n"; } };
+
+class C : public A, public B {
+public:
+    void callBoth() {
+        A::show();   // explicitly calls A's version
+        B::show();   // explicitly calls B's version
+    }
+};
+C obj;
+// obj.show(); — ERROR: ambiguous
+obj.callBoth();   // OK</code></pre></figure><h4>Virtual Base Class</h4><p>In hybrid (diamond) inheritance, a class may inherit from a base class through two different paths, causing the base class to be included twice. The <code>virtual</code> keyword on the base class inheritance ensures only <strong>one shared copy</strong> of the base subobject exists in the derived class, eliminating ambiguity and redundancy.</p><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class Base  { public: int data; };
+
+class Child1 : virtual public Base {};  // virtual inheritance
+class Child2 : virtual public Base {};  // virtual inheritance
+
+class GrandChild : public Child1, public Child2 {};
+// Without virtual: GrandChild would have TWO copies of Base::data
+// With virtual:    GrandChild has only ONE shared copy of Base::data
+
+GrandChild gc;
+gc.data = 42;    // unambiguous — only one Base subobject</code></pre></figure><h3 class="numbered"><span class="hn">3.5</span><span class="ht">Aggregation, Composition, and Classification</span></h3><p>Relationships between classes can be modeled in two fundamental ways:</p><ul><li><strong>Classification Hierarchy (Inheritance / "is-a"):</strong> Used when one class is a specialization of another. A <code>Dog</code> is-an <code>Animal</code>. Implemented with <code>:</code> inheritance. Changes to the base propagate to all derived classes.</li><li><strong>Aggregation ("has-a" / "uses-a"):</strong> One class contains a reference or pointer to another as a member, but the contained object can exist independently. A <code>Department</code> has <code>Employee</code> objects, but employees exist independently of the department. Loosely coupled.</li><li><strong>Composition ("part-of"):</strong> A stronger form of aggregation where the contained object cannot exist independently — its lifetime is controlled by the container. A <code>House</code> is composed of <code>Room</code> objects; rooms don't exist without the house. Implemented with member objects (not pointers).</li></ul><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>// Composition: Engine is part of Car — Car owns Engine
+class Engine { public: void start() { cout &lt;&lt; "Engine started\n"; } };
+
+class Car {
+    Engine engine;   // Engine OBJECT — destroyed with Car
+public:
+    void drive() { engine.start(); cout &lt;&lt; "Car moving\n"; }
+};
+
+// Aggregation: Department uses Employee — Employee exists independently
+class Employee { public: string name; };
+
+class Department {
+    Employee *emp;   // pointer — Employee can outlive Department
+public:
+    Department(Employee *e) : emp(e) {}
+};</code></pre></figure><h3 class="numbered"><span class="hn">3.6</span><span class="ht">Overriding Inherited Methods</span></h3><p>A derived class can redefine a base class method with the same name and signature. With <code>virtual</code> on the base method, this enables runtime polymorphism. The <code>override</code> keyword (C++11) makes the intent explicit and causes a compile error if no matching virtual function exists in the base.</p><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class Animal {
+public:
+    virtual void sound() { cout &lt;&lt; "Generic animal sound\n"; }
+};
+
+class Dog : public Animal {
+public:
+    void sound() override { cout &lt;&lt; "Woof!\n"; }
+};
+
+class Cat : public Animal {
+public:
+    void sound() override { cout &lt;&lt; "Meow!\n"; }
+};
+
+int main() {
+    Animal *a1 = new Dog();
+    Animal *a2 = new Cat();
+    a1-&gt;sound();   // Woof! — runtime dispatch
+    a2-&gt;sound();   // Meow! — runtime dispatch
+    delete a1; delete a2;
+    return 0;
+}</code></pre></figure><h3 class="numbered"><span class="hn">3.7</span><span class="ht">Constructors in Derived Classes</span></h3><p>When a derived class object is created, constructors are called in order: <strong>base class constructor first</strong>, then derived class constructor. When the object is destroyed, destructors are called in <strong>reverse order</strong>: derived destructor first, then base destructor.</p><p>The base class constructor is invoked from the derived class constructor's initializer list. If not specified, the base's default constructor is called automatically.</p><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class Base {
+protected:
+    int x;
+public:
+    Base(int val) : x(val) {
+        cout &lt;&lt; "Base constructor: x = " &lt;&lt; x &lt;&lt; endl;
+    }
+    virtual ~Base() { cout &lt;&lt; "Base destructor\n"; }
+};
+
+class Derived : public Base {
+    int y;
+public:
+    Derived(int vx, int vy) : Base(vx), y(vy) {  // Base ctor called first
+        cout &lt;&lt; "Derived constructor: y = " &lt;&lt; y &lt;&lt; endl;
+    }
+    ~Derived() { cout &lt;&lt; "Derived destructor\n"; }
+};
+
+int main() {
+    Derived d(10, 20);
+    return 0;
+}
+/* Output:
+   Base constructor: x = 10
+   Derived constructor: y = 20
+   Derived destructor
+   Base destructor                */</code></pre></figure><h3 class="numbered"><span class="hn">3.8</span><span class="ht">Nesting of Classes</span></h3><p>A class can be defined inside another class. The inner class is then a member of the outer class. The inner class can access private members of the outer class (in C++, a nested class is a member and has access). Objects of the inner class can be created inside the outer class's methods.</p><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class LinkedList {
+public:
+    class Node {         // nested class
+    public:
+        int   data;
+        Node *next;
+        Node(int val) : data(val), next(nullptr) {}
+    };
+
+private:
+    Node *head;
+public:
+    LinkedList() : head(nullptr) {}
+    void insert(int val) {
+        Node *newNode = new Node(val);  // uses nested Node
+        newNode-&gt;next = head;
+        head = newNode;
+    }
+};</code></pre></figure></div></section>
+<section class="sec" id="s4"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 03 · Object-Oriented Programming in C++</span><span>Section 04 / 05</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">04</div><h2 class="sec-title">Polymorphism</h2></div><ol class="open-r card-fill"><li><span class="hn">4.1</span><span>Types of Polymorphism</span></li><li><span class="hn">4.2</span><span>Function Overloading</span></li><li><span class="hn">4.3</span><span>Operator Overloading</span></li><li><span class="hn">4.4</span><span>Polymorphism by Parameter (Default Arguments)</span></li><li><span class="hn">4.5</span><span>Pointers to Objects and the this Pointer</span></li><li><span class="hn">4.6</span><span>Virtual Functions and Pure Virtual Functions</span></li></ol></div></header></div><div class="sec-body"><div class="box def"><div class="box-l">Polymorphism</div><div class="box-b"><p>The ability of a single entity (function, operator, or class) to behave differently based on the context — specifically, based on the types of arguments, operands, or the actual runtime type of an object. Polymorphism is a cornerstone of OOP that enables flexible and extensible code.</p></div></div><h3 class="numbered"><span class="hn">4.1</span><span class="ht">Types of Polymorphism</span></h3><div class="tbl"><table><thead><tr><th>Type</th><th>When resolved</th><th>Mechanism</th><th>Also called</th></tr></thead><tbody><tr><td>Compile-Time Polymorphism</td><td>At compile time</td><td>Function overloading, Operator overloading, Templates</td><td>Static polymorphism, Early binding</td></tr><tr><td>Runtime Polymorphism</td><td>At program execution (runtime)</td><td>Virtual functions, Function overriding</td><td>Dynamic polymorphism, Late binding</td></tr></tbody></table></div><h4>Compile-Time Polymorphism</h4><p>The compiler determines which function to call at compile time based on the number and types of arguments. The binding is done early — before the program runs. It is faster because no runtime lookup is needed.</p><h4>Runtime Polymorphism</h4><p>The function to call is determined at runtime using virtual function tables (vtable). A base class pointer or reference can hold a derived class object; the correct overridden function is called based on the actual object type, not the pointer type. This is the heart of OOP flexibility.</p><h3 class="numbered"><span class="hn">4.2</span><span class="ht">Function Overloading</span></h3><div class="box def"><div class="box-l">Function Overloading</div><div class="box-b"><p>Defining multiple functions with the <strong>same name</strong> but different <strong>parameter lists</strong> (different number, types, or order of parameters). The compiler selects the correct version based on the arguments at the call site. The return type alone cannot distinguish overloaded functions.</p></div></div><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+// Three overloads of 'add'
+int    add(int a, int b)             { return a + b; }
+double add(double a, double b)       { return a + b; }
+int    add(int a, int b, int c)      { return a + b + c; }
+string add(string a, string b)      { return a + b; }
+
+int main() {
+    cout &lt;&lt; add(3, 4)           &lt;&lt; endl;  // 7 (int version)
+    cout &lt;&lt; add(1.5, 2.5)       &lt;&lt; endl;  // 4.0 (double version)
+    cout &lt;&lt; add(1, 2, 3)        &lt;&lt; endl;  // 6 (three-param version)
+    cout &lt;&lt; add("Hello, ", "World") &lt;&lt; endl; // Hello, World
+    return 0;
+}</code></pre></figure><div class="box note"><div class="box-l">How the Compiler Resolves Overloads</div><div class="box-b"><p>The compiler performs overload resolution using a set of rules: exact match is preferred, then promotions (char to int), then standard conversions (int to double), then user-defined conversions. If two overloads are equally good matches, the call is ambiguous and results in a compile error.</p></div></div><h3 class="numbered"><span class="hn">4.3</span><span class="ht">Operator Overloading</span></h3><div class="box def"><div class="box-l">Operator Overloading</div><div class="box-b"><p>Defining custom behavior for C++ operators when applied to user-defined types (objects). This allows natural syntax like <code>v1 + v2</code> for adding two Vector objects. The operator function is named <code>operator@</code> where <code>@</code> is the operator symbol.</p></div></div><p>Operators that can be overloaded include: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>, <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>[]</code>, <code>()</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code>, <code>++</code>, <code>--</code>, etc.</p><p>Operators that <strong>cannot</strong> be overloaded: <code>::</code>, <code>.*</code>, <code>.</code>, <code>?:</code>, <code>sizeof</code>.</p><h4>Overloading Unary Operators</h4><p>Unary operators act on a single operand. When overloaded as a member function, they take no parameters (the object itself is the operand).</p><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class Counter {
+private: int count;
+public:
+    Counter(int c = 0) : count(c) {}
+
+    // Prefix ++ : ++obj
+    Counter operator++() {
+        count++;
+        return *this;
+    }
+
+    // Postfix ++ : obj++ (dummy int parameter distinguishes it)
+    Counter operator++(int) {
+        Counter old = *this;
+        count++;
+        return old;   // return old value
+    }
+
+    // Unary minus
+    Counter operator-() {
+        return Counter(-count);
+    }
+
+    void show() { cout &lt;&lt; count &lt;&lt; endl; }
+};
+
+int main() {
+    Counter c(5);
+    (++c).show();  // 6
+    (c++).show();  // 6 (old value returned)
+    c.show();      // 7
+    (-c).show();   // -7
+    return 0;
+}</code></pre></figure><h4>Overloading Binary Operators</h4><p>Binary operators take two operands. As a member function, the left operand is the calling object and the right operand is the parameter. As a friend function, both operands are parameters.</p><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class Vector2D {
+public:
+    float x, y;
+    Vector2D(float px = 0, float py = 0) : x(px), y(py) {}
+
+    // + as member function: left operand is *this
+    Vector2D operator+(const Vector2D &amp;rhs) const {
+        return Vector2D(x + rhs.x, y + rhs.y);
+    }
+
+    // == as member function
+    bool operator==(const Vector2D &amp;rhs) const {
+        return (x == rhs.x &amp;&amp; y == rhs.y);
+    }
+
+    // &lt;&lt; as friend (left operand is ostream, not Vector2D)
+    friend ostream&amp; operator&lt;&lt;(ostream &amp;out, const Vector2D &amp;v) {
+        out &lt;&lt; "(" &lt;&lt; v.x &lt;&lt; ", " &lt;&lt; v.y &lt;&lt; ")";
+        return out;
+    }
+};
+
+int main() {
+    Vector2D v1(1.0f, 2.0f), v2(3.0f, 4.0f);
+    Vector2D v3 = v1 + v2;
+    cout &lt;&lt; v3 &lt;&lt; endl;       // (4, 6) — uses overloaded &lt;&lt;
+    cout &lt;&lt; (v1 == v2) &lt;&lt; endl; // 0 (false)
+    return 0;
+}</code></pre></figure><div class="box note"><div class="box-l">When to Use Member vs Friend for Operator Overloading</div><div class="box-b"><p>Use a <strong>member function</strong> when the left operand is an object of your class (<code>+</code>, <code>-</code>, <code>[]</code>, etc.). Use a <strong>friend function</strong> when the left operand is not your class (e.g., <code>&lt;&lt;</code> and <code>&gt;&gt;</code> where the left operand is <code>ostream</code>/<code>istream</code>), or when you need symmetric behavior (e.g., <code>3 * vec</code> vs <code>vec * 3</code>).</p></div></div><h3 class="numbered"><span class="hn">4.4</span><span class="ht">Polymorphism by Parameter (Default Arguments)</span></h3><p>C++ supports a form of compile-time polymorphism through <strong>default arguments</strong> — a function can be called with fewer arguments than its parameter list, and the missing arguments take pre-specified default values. This allows one function to behave differently depending on how many arguments are provided.</p><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>// Single function, called in multiple ways
+void connect(string host, int port = 80, bool secure = false) {
+    cout &lt;&lt; (secure ? "HTTPS" : "HTTP")
+         &lt;&lt; "://" &lt;&lt; host &lt;&lt; ":" &lt;&lt; port &lt;&lt; endl;
+}
+
+connect("example.com");              // HTTP://example.com:80
+connect("example.com", 8080);        // HTTP://example.com:8080
+connect("example.com", 443, true);  // HTTPS://example.com:443</code></pre></figure><div class="box note"><div class="box-l">Rule for Default Arguments</div><div class="box-b"><p>Default arguments must be specified from right to left — once a parameter has a default value, all parameters to its right must also have defaults. Default arguments are typically specified in the function declaration (prototype), not in the definition.</p></div></div><h3 class="numbered"><span class="hn">4.5</span><span class="ht">Pointers to Objects and the this Pointer</span></h3><h4>Pointers to Objects</h4><p>A pointer to an object stores the object's address. Members are accessed using the arrow operator <code>-&gt;</code>. Pointers to base class objects can hold addresses of derived class objects — the foundation of runtime polymorphism.</p><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>Student s("Alice", 92);
+Student *sp = &amp;s;
+
+sp-&gt;display();        // same as (*sp).display()
+cout &lt;&lt; sp-&gt;marks;  // access member via pointer
+
+Animal *ptr = new Dog();   // base pointer to derived object
+ptr-&gt;sound();              // calls Dog::sound() if virtual
+delete ptr;</code></pre></figure><h4>The this Pointer</h4><div class="box def"><div class="box-l">this Pointer</div><div class="box-b"><p>Every non-static member function receives an implicit, hidden pointer called <code>this</code>, which points to the object on which the function was called. It is a pointer to the calling object. It allows member functions to refer to their own object, access their own members when there are name conflicts with parameters, and return a reference to themselves.</p></div></div><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class Person {
+private:
+    string name;
+    int    age;
+public:
+    // 'name' parameter hides 'name' data member — use this-&gt; to disambiguate
+    void setData(string name, int age) {
+        this-&gt;name = name;   // this-&gt;name is member; name is parameter
+        this-&gt;age  = age;
+    }
+
+    // Return *this for method chaining
+    Person&amp; setName(string n) { name = n; return *this; }
+    Person&amp; setAge(int a)    { age  = a; return *this; }
+
+    void display() { cout &lt;&lt; name &lt;&lt; ", " &lt;&lt; age &lt;&lt; endl; }
+};
+
+int main() {
+    Person p;
+    p.setName("Alice").setAge(25).display();  // method chaining
+    return 0;
+}</code></pre></figure><h3 class="numbered"><span class="hn">4.6</span><span class="ht">Virtual Functions and Pure Virtual Functions</span></h3><h4>Virtual Functions</h4><div class="box def"><div class="box-l">Virtual Function</div><div class="box-b"><p>A member function declared with the <code>virtual</code> keyword in the base class, which can be <strong>overridden</strong> in derived classes. When called through a base class pointer or reference, the <strong>correct derived class version</strong> is called at runtime — this is runtime polymorphism. Without <code>virtual</code>, the base class version is always called (early binding).</p></div></div><h4>How Virtual Functions Work — The vtable</h4><p>When a class has virtual functions, the compiler creates a <strong>virtual function table (vtable)</strong> — an array of function pointers, one per virtual function. Each object of such a class contains a hidden pointer (<strong>vptr</strong>) that points to the class's vtable. When a virtual function is called through a pointer, the vptr is followed to the vtable, and the correct function is dispatched.</p><figure class="ascii"><pre style="font-size:8.40pt">Base class object:       Derived class object:
++----------+             +----------+
+| vptr ----|---&gt; Base's vtable      | vptr ----|---&gt; Derived's vtable
+| data ... |     [0]: Base::sound   | data ... |     [0]: Dog::sound
++----------+     [1]: Base::draw    +----------+     [1]: Base::draw (if not overridden)
+
+Animal *ptr = new Dog();
+ptr-&gt;sound();   --&gt; follows vptr --&gt; Derived's vtable --&gt; Dog::sound()</pre></figure><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Shape {
+public:
+    virtual void draw()  { cout &lt;&lt; "Drawing Shape\n"; }
+    virtual float area() { return 0; }
+    virtual ~Shape() {}  // virtual destructor — IMPORTANT
+};
+
+class Circle : public Shape {
+    float r;
+public:
+    Circle(float radius) : r(radius) {}
+    void  draw()  override { cout &lt;&lt; "Drawing Circle r=" &lt;&lt; r &lt;&lt; endl; }
+    float area()  override { return 3.14159f * r * r; }
+};
+
+class Rectangle : public Shape {
+    float l, w;
+public:
+    Rectangle(float len, float wid) : l(len), w(wid) {}
+    void  draw()  override { cout &lt;&lt; "Drawing Rect " &lt;&lt; l &lt;&lt; "x" &lt;&lt; w &lt;&lt; endl; }
+    float area()  override { return l * w; }
+};
+
+void processShape(Shape *s) {    // takes base pointer
+    s-&gt;draw();                    // runtime dispatch
+    cout &lt;&lt; "Area = " &lt;&lt; s-&gt;area() &lt;&lt; endl;
+}
+
+int main() {
+    Shape *shapes[3] = {
+        new Circle(5.0f),
+        new Rectangle(4.0f, 6.0f),
+        new Circle(3.0f)
+    };
+    for (int i = 0; i &lt; 3; i++) {
+        processShape(shapes[i]);   // different behavior per actual type
+        delete shapes[i];
+    }
+    return 0;
+}
+/* Output:
+   Drawing Circle r=5
+   Area = 78.5397
+   Drawing Rect 4x6
+   Area = 24
+   Drawing Circle r=3
+   Area = 28.2743       */</code></pre></figure><div class="box warn"><div class="box-l">Always Use Virtual Destructor in Base Classes</div><div class="box-b"><p>If a derived class object is deleted through a base class pointer, and the destructor is not virtual, only the base class destructor is called — the derived class destructor is skipped, causing resource leaks. Always declare the destructor <code>virtual</code> in any base class that will be used polymorphically.</p></div></div><h4>Pure Virtual Functions</h4><div class="box def"><div class="box-l">Pure Virtual Function</div><div class="box-b"><p>A virtual function declared with <code>= 0</code>. It has no implementation in the base class. Any class containing at least one pure virtual function becomes an <strong>abstract class</strong> and cannot be instantiated. All derived classes must implement the pure virtual function (or they too become abstract).</p></div></div><figure class="code"><figcaption class="code-lang">C++</figcaption><pre><code>class AbstractBase {
+public:
+    virtual void compute() = 0;   // pure virtual — no body
+    virtual void display()  = 0;   // pure virtual
+    void log() { cout &lt;&lt; "Logging...\n"; }  // regular (non-pure)
+    virtual ~AbstractBase() {}
+};
+
+class Concrete : public AbstractBase {
+public:
+    void compute() override { cout &lt;&lt; "Computing...\n"; }
+    void display() override { cout &lt;&lt; "Displaying...\n"; }
+};
+
+// AbstractBase ab; — ERROR
+Concrete c;    // OK — all pure virtuals implemented
+AbstractBase *ptr = &amp;c;
+ptr-&gt;compute();  // Concrete's version
+ptr-&gt;log();     // inherited non-virtual</code></pre></figure><div class="tbl"><table><thead><tr><th>Feature</th><th>Regular Virtual Function</th><th>Pure Virtual Function</th></tr></thead><tbody><tr><td>Syntax</td><td><code>virtual void f();</code> with body</td><td><code>virtual void f() = 0;</code></td></tr><tr><td>Base class body</td><td>Has an implementation</td><td>No implementation (= 0)</td></tr><tr><td>Instantiation of base</td><td>Base can be instantiated</td><td>Base is abstract — cannot be instantiated</td></tr><tr><td>Derived class must override</td><td>No (optional override)</td><td>Yes (or derived is also abstract)</td></tr><tr><td>Purpose</td><td>Provide default behavior that can be overridden</td><td>Force derived classes to provide implementation</td></tr></tbody></table></div></div></section>
+<section class="sec" id="s5"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE604 · Module 03 · Object-Oriented Programming in C++</span><span>Section 05 / 05</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">05</div><h2 class="sec-title">Quick Reference Summary</h2></div></div></header></div><div class="sec-body"><div class="box sum"><div class="box-l">Introduction and OOP Concepts</div><div class="box-b"><ul><li>C++ is a superset of C adding OOP, namespaces, references, templates, exception handling, and new/delete.</li><li>POP focuses on functions; OOP focuses on objects that encapsulate data and behavior.</li><li>Core OOP pillars: Encapsulation (data + functions in class), Abstraction (expose only essentials), Inheritance (reuse via is-a), Polymorphism (one interface, many forms), Message Passing, Dynamic Binding.</li></ul></div></div><div class="box sum"><div class="box-l">Classes and Objects</div><div class="box-b"><ul><li>Class = blueprint (type, no memory). Object = instance (has memory). Access: public, protected, private.</li><li>Scope resolution operator <code>::</code> defines methods outside the class and resolves name conflicts.</li><li>Friend functions: non-member but granted access to private members. Not inherited, not mutual.</li><li>Inline functions: compiler replaces call with body. Implicitly inline if defined inside class body.</li><li>Constructor types: Default, Parameterized, Copy, Default-arguments, Initializer-list. Destructor: ~ClassName(), called automatically on destruction.</li><li>Static members: one copy shared across all objects. Must be defined at file scope. Accessed as <code>Class::member</code>.</li><li><code>new</code> allocates heap memory AND calls constructor. <code>delete</code> calls destructor AND frees memory. Always match <code>new[]</code> with <code>delete[]</code>.</li><li><code>const</code> member functions cannot modify data. <code>const</code> objects can only call const functions.</li></ul></div></div><div class="box sum"><div class="box-l">Inheritance</div><div class="box-b"><ul><li>Types: Single, Multiple, Multilevel, Hierarchical, Hybrid. Syntax: <code>class D : access B</code>.</li><li>Access modes: public (public stays public), protected (public becomes protected), private (all become private).</li><li>Abstract class: has at least one pure virtual (<code>= 0</code>). Cannot be instantiated. Forces derived to implement.</li><li>Diamond problem: virtual inheritance ensures only one shared Base subobject in the hierarchy.</li><li>Constructor order: Base first, then Derived. Destructor order: Derived first, then Base.</li><li>Method overriding: same name and signature as base. Use <code>override</code> keyword. Base must have <code>virtual</code>.</li><li>Composition ("part-of"): member object. Aggregation ("has-a"): pointer/reference to independent object.</li></ul></div></div><div class="box sum"><div class="box-l">Polymorphism</div><div class="box-b"><ul><li>Compile-time: Function overloading (same name, different params), Operator overloading, Default arguments.</li><li>Runtime: Virtual functions + base class pointer to derived object. Resolved via vtable/vptr mechanism.</li><li>Function overloading: return type alone is not enough — parameter list must differ.</li><li>Operator overloading: <code>operator@</code> syntax. Unary (no params as member). Binary (one param as member). Use friend for <code>&lt;&lt;</code> and <code>&gt;&gt;</code>.</li><li><code>this</code> pointer: implicit pointer to the calling object in every non-static member function. Used to disambiguate and enable method chaining.</li><li>Virtual destructor is mandatory in polymorphic base classes to ensure correct cleanup through base pointers.</li><li>Pure virtual (<code>= 0</code>): makes class abstract; derived classes must implement or remain abstract themselves.</li></ul></div></div></div></section></main>
+</div>
+
+<!-- vs-foot -->
+<footer class="vs-foot"><div class="in"><div class="c1"><a class="wm" href="../../"><img src="../../assets/img/wordmark-ikb.svg" alt="Vaultscapes"></a><p>An organised collection of academic resources: semester notes, PYQs and interactive labs, built by students for students.</p></div><div class="c2"><span class="lbl">Explore</span><a href="https://mantavyam.gitbook.io/vaultscapes">Vault ↗</a><a href="https://vaultscapes.in/">Website ↗</a><a href="https://github.com/mantavyam/vaultscapesDB">GitHub ↗</a></div><div class="c3"><span class="lbl">Get the app</span><a class="gp" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" width="162" height="48"></a><a class="vs-btn" href="https://mantavyam.gitbook.io/vaultscapes">Open the Vault</a></div></div><div class="base"><span>Vaultscapes</span><span>B.Tech CSE + IT</span></div></footer>
+<!-- /vs-foot -->
+</body></html>

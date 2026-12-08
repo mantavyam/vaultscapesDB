@@ -115,6 +115,120 @@
           "download": "https://drive.google.com/uc?export=download&id=1voowoTLGsLUElWdj2ML_-wo5Qp63OmgW"
         }
       ]
+    },
+    {
+      "code": "CSE602",
+      "semester": "sem-6",
+      "modules": [
+        {
+          "no": 1,
+          "title": "Arithmetic Fundamentals",
+          "file": "m1-arithmetic-fundamentals.html",
+          "pdf": "https://drive.google.com/file/d/1WwaqMcIOJKy8dgKff5qET-HQs4r87fm9/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1WwaqMcIOJKy8dgKff5qET-HQs4r87fm9"
+        }
+      ]
+    },
+    {
+      "code": "CSE603",
+      "semester": "sem-6",
+      "modules": [
+        {
+          "no": 1,
+          "title": "Introduction to the Internet of Things",
+          "file": "m1-introduction-to-the-internet-of-things.html",
+          "pdf": "https://drive.google.com/file/d/1ok7u-9RqbreGHykn6tGuENwwxjibMFPZ/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1ok7u-9RqbreGHykn6tGuENwwxjibMFPZ"
+        },
+        {
+          "no": 2,
+          "title": "Architectural Overview and Technology Fundamentals",
+          "file": "m2-architectural-overview-and-technology-fundamentals.html",
+          "pdf": "https://drive.google.com/file/d/1xYBsB_ObWCuJYL0Y8Kd1J-LdF2ZA20CA/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1xYBsB_ObWCuJYL0Y8Kd1J-LdF2ZA20CA"
+        },
+        {
+          "no": 3,
+          "title": "The Arduino Platform",
+          "file": "m3-the-arduino-platform.html",
+          "pdf": "https://drive.google.com/file/d/13JzXbpl67W-TE8K08K44sUEOIqJwFUv0/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=13JzXbpl67W-TE8K08K44sUEOIqJwFUv0"
+        },
+        {
+          "no": 4,
+          "title": "Arduino Programming and Sensor Interfacing",
+          "file": "m4-arduino-programming-and-sensor-interfacing.html",
+          "pdf": "https://drive.google.com/file/d/1osAfxez-YVCkwZlDtW6OYgCAXcHOxaTU/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1osAfxez-YVCkwZlDtW6OYgCAXcHOxaTU"
+        }
+      ]
+    },
+    {
+      "code": "CSE604",
+      "semester": "sem-6",
+      "modules": [
+        {
+          "no": 1,
+          "title": "Programming in C, Part 1",
+          "file": "m1-programming-in-c-part-1.html",
+          "pdf": "https://drive.google.com/file/d/1lPxMVWnlaNITPpzK6uBruuz74a5K7pdV/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1lPxMVWnlaNITPpzK6uBruuz74a5K7pdV"
+        },
+        {
+          "no": 2,
+          "title": "Programming in C, Part 2",
+          "file": "m2-programming-in-c-part-2.html",
+          "pdf": "https://drive.google.com/file/d/1_jVfePm-6dPROshwwQykyH1-AurZB1zh/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1_jVfePm-6dPROshwwQykyH1-AurZB1zh"
+        },
+        {
+          "no": 3,
+          "title": "Object-Oriented Programming in C++",
+          "file": "m3-object-oriented-programming-in-c.html",
+          "pdf": "https://drive.google.com/file/d/1nWFGZRBxz7-8RF6QYhrSzs4AMjSUaOBh/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1nWFGZRBxz7-8RF6QYhrSzs4AMjSUaOBh"
+        }
+      ]
+    },
+    {
+      "code": "CSE605",
+      "semester": "sem-6",
+      "modules": [
+        {
+          "no": 1,
+          "title": "Introduction to Software Engineering",
+          "file": "m1-introduction-to-software-engineering.html",
+          "pdf": "https://drive.google.com/file/d/1-Lf_zBgesebXux8-yIx4luNdLuYM1N1J/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1-Lf_zBgesebXux8-yIx4luNdLuYM1N1J"
+        },
+        {
+          "no": 2,
+          "title": "Software Metrics and Project Planning",
+          "file": "m2-software-metrics-and-project-planning.html",
+          "pdf": "https://drive.google.com/file/d/1S1ToCtbOeT2wlvRRZAMEGc46I7bjGT4H/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1S1ToCtbOeT2wlvRRZAMEGc46I7bjGT4H"
+        }
+      ]
+    },
+    {
+      "code": "IT601",
+      "semester": "sem-6",
+      "modules": [
+        {
+          "no": 1,
+          "title": "Introduction to Data Communications",
+          "file": "m1-introduction-to-data-communications.html",
+          "pdf": "https://drive.google.com/file/d/1hNOigRPuY2g-l-xbCnp_kdohouQk3RwP/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1hNOigRPuY2g-l-xbCnp_kdohouQk3RwP"
+        },
+        {
+          "no": 2,
+          "title": "Data Link Layer",
+          "file": "m2-data-link-layer.html",
+          "pdf": "https://drive.google.com/file/d/18a6GY5yShctMhxHqKet0AvLSokjVLc6C/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=18a6GY5yShctMhxHqKet0AvLSokjVLc6C"
+        }
+      ]
     }
   ]
 }

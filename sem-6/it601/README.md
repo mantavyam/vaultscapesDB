@@ -198,10 +198,12 @@ Please be advised that Course IT601, offered within the B.Tech IT program, and C
 
 ## Notes
 
-| Content Preview                                                                                                             |
-| --------------------------------------------------------------------------------------------------------------------------- |
-| [IT601 — Module I\_Intro to data comm](https://drive.google.com/file/d/1FWkfThKm9VE4HjknYpx7MtiYBBjCLOer/view?usp=drivesdk) |
-| [IT601 — Module II\_ Data Link Layer](https://drive.google.com/file/d/1h0uZaiXdBxuObbD71lZbSEUZw2dGikFJ/view?usp=drivesdk)  |
+| Notes | Web | PDF | Download |
+| --- | :---: | :---: | :---: |
+| IT601-CN\_Module1\_Notes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m1-introduction-to-data-communications.html) | [🔗](https://drive.google.com/file/d/1hNOigRPuY2g-l-xbCnp_kdohouQk3RwP/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1hNOigRPuY2g-l-xbCnp_kdohouQk3RwP) |
+| IT601-CN\_Module2\_Notes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m2-data-link-layer.html) | [🔗](https://drive.google.com/file/d/18a6GY5yShctMhxHqKet0AvLSokjVLc6C/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=18a6GY5yShctMhxHqKet0AvLSokjVLc6C) |
+| IT601 — Module I\_Intro to data comm | — | [🔗](https://drive.google.com/file/d/1FWkfThKm9VE4HjknYpx7MtiYBBjCLOer/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1FWkfThKm9VE4HjknYpx7MtiYBBjCLOer) |
+| IT601 — Module II\_ Data Link Layer | — | [🔗](https://drive.google.com/file/d/1h0uZaiXdBxuObbD71lZbSEUZw2dGikFJ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1h0uZaiXdBxuObbD71lZbSEUZw2dGikFJ) |
 
 \[⤓] [IT601 - NOTES](https://docs.google.com/document/d/19RIOE_4P6bDmhuPdTV9wcCuNRgTsK4xSGCRrpb7O6uw/edit?usp=drivesdk)
 

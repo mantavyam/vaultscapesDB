@@ -135,11 +135,13 @@
 
 ## Notes
 
-| Content Preview                                                                                                    |
-| ------------------------------------------------------------------------------------------------------------------ |
-| [CSE605-M1-SOFT-ENGG-notes](https://drive.google.com/file/d/1UO2wpGe7CLkSmcVndcvauNhKKbqBNSjI/view?usp=drivesdk)   |
-| [CSE605-M2-SOFT-ENGG-notes-1](https://drive.google.com/file/d/1S_Emn1_l4hCjwLGAQs1smS1Zr_z2AYHT/view?usp=drivesdk) |
-| [CSE605-M2-SOFT-ENGG-notes-2](https://drive.google.com/file/d/1BHf2p41BxB-wZgQurWyp07aMiehq0hQ8/view?usp=drivesdk) |
+| Notes | Web | PDF | Download |
+| --- | :---: | :---: | :---: |
+| CSE605-SE\_Module1\_Notes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse605/m1-introduction-to-software-engineering.html) | [🔗](https://drive.google.com/file/d/1-Lf_zBgesebXux8-yIx4luNdLuYM1N1J/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1-Lf_zBgesebXux8-yIx4luNdLuYM1N1J) |
+| CSE605-SE\_Module2\_Notes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse605/m2-software-metrics-and-project-planning.html) | [🔗](https://drive.google.com/file/d/1S1ToCtbOeT2wlvRRZAMEGc46I7bjGT4H/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1S1ToCtbOeT2wlvRRZAMEGc46I7bjGT4H) |
+| CSE605-M1-SOFT-ENGG-notes | — | [🔗](https://drive.google.com/file/d/1UO2wpGe7CLkSmcVndcvauNhKKbqBNSjI/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1UO2wpGe7CLkSmcVndcvauNhKKbqBNSjI) |
+| CSE605-M2-SOFT-ENGG-notes-1 | — | [🔗](https://drive.google.com/file/d/1S_Emn1_l4hCjwLGAQs1smS1Zr_z2AYHT/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1S_Emn1_l4hCjwLGAQs1smS1Zr_z2AYHT) |
+| CSE605-M2-SOFT-ENGG-notes-2 | — | [🔗](https://drive.google.com/file/d/1BHf2p41BxB-wZgQurWyp07aMiehq0hQ8/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1BHf2p41BxB-wZgQurWyp07aMiehq0hQ8) |
 
 {% embed url="https://docs.google.com/document/d/1IvaVnO5--09INicNXaTDGbmzUWb4pvsAb-IhKZq-GYg/edit?usp=drivesdk" %}
 

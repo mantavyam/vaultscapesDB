@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CSE603 M4 · Arduino Programming and Sensor Interfacing</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Internet of Things (CSE603) Module 4: Arduino Programming and Sensor Interfacing. Semester 6 notes from Vaultscapes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+<style>/* Swiss Internationalism · Klein Blue · adapted from guizang-ppt-skill template-swiss for A4 print */
+:root{
+  --paper:#fafaf8; --paper-rgb:250,250,248;
+  --ink:#0a0a0a; --ink-rgb:10,10,10;
+  --grey-1:#f0f0ee; --grey-2:#d4d4d2; --grey-3:#737373;
+  --accent:#002FA7; --accent-rgb:0,47,167; --accent-on:#ffffff;
+  --text-primary:#0a0a0a; --text-secondary:#525252; --text-helper:#737373;
+  --border-subtle:#e0e0e0; --border-strong:#a3a3a3;
+  --card:#f5f5f4;
+  --sans:"Inter","Helvetica Neue","Helvetica","Arial",system-ui,sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono","SF Mono","Consolas",ui-monospace,monospace;
+  --col:192mm;
+}
+@page{ size:A4; margin:4mm 9mm 9mm 9mm; }
+@page cover{ margin:0; }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:9.6pt; line-height:1.56; font-weight:400;
+  font-feature-settings:"ss01","cv11"; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+strong{font-weight:600}
+em{font-style:italic}
+
+/* ---------- screen preview: A4 sheets ---------- */
+@media print{ :root{--paper:#ffffff} }
+@media screen{
+  body{background:#d4d4d2;padding:10mm 0}
+  .cover,.contents,.sec{width:210mm;margin:0 auto 8mm;background:var(--paper)}
+  .contents,.sec{padding:9mm}
+  .cover{height:297mm}
+}
+
+/* ---------- shared Swiss tokens ---------- */
+.t-cat{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text-helper);line-height:1.3}
+.t-cat.accent{color:var(--accent)}
+.t-meta{font-family:var(--mono);font-size:7.5pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper)}
+.chrome-min{display:flex;justify-content:space-between;gap:6mm;font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper);padding-bottom:3mm;border-bottom:1px solid var(--border-subtle)}
+.card-fill{background:var(--card)}
+.on-accent{color:rgba(255,255,255,.72)!important;border-color:rgba(255,255,255,.22)!important}
+
+/* ---------- S01 cover · IKB full bleed + ASCII field ---------- */
+.cover{page:cover;position:relative;width:210mm;height:296.8mm;background:var(--accent);color:#fff;overflow:hidden}
+.cover canvas.ascii-bg{position:absolute;inset:0;width:100%;height:100%}
+.cover-in{position:relative;z-index:1;height:100%;padding:14mm 12mm 12mm;display:grid;grid-template-rows:auto 1fr auto;gap:10mm}
+.cover-mid{align-self:center;display:flex;flex-direction:column;gap:6mm}
+.cover-title{font-weight:200;font-size:56pt;line-height:.96;letter-spacing:-.035em;color:#fff}
+.cover-title .it{font-style:italic;font-weight:300}
+.cover-foot{display:grid;gap:7mm;border-top:1px solid rgba(255,255,255,.22);padding-top:6mm}
+.cover-kpis{display:grid;grid-template-columns:repeat(3,1fr)}
+.cover-kpis>div{padding:0 6mm;border-left:1px solid rgba(255,255,255,.22)}
+.cover-kpis>div:first-child{padding-left:0;border-left:0}
+.cover-kpis .k{font-weight:200;font-size:34pt;line-height:1;letter-spacing:-.04em;font-feature-settings:"tnum"}
+.cover-kpis .l{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:2mm}
+
+/* ---------- contents · S01 index rows ---------- */
+.contents{margin-bottom:9mm}
+.contents .chrome-min{margin-bottom:9mm}
+.contents-title{font-weight:200;font-size:36pt;line-height:1;letter-spacing:-.035em;margin:2mm 0 7mm}
+.idx{border-top:1px solid var(--ink)}
+.idx-row{display:grid;grid-template-columns:18mm 1fr;gap:4mm;padding:1.9mm 0 2mm;border-bottom:1px solid var(--border-subtle);break-inside:avoid}
+.idx-n{font-weight:200;font-size:19pt;line-height:1;letter-spacing:-.03em;color:var(--accent);font-feature-settings:"tnum"}
+.idx-t{font-weight:400;font-size:11pt;line-height:1.25;letter-spacing:-.01em}
+.idx-s{font-size:7.2pt;line-height:1.45;color:var(--text-secondary);margin-top:1mm}
+.idx-s .sep{color:var(--grey-2);margin:0 1.6mm}
+
+/* ---------- section opener · S03 split adapted ---------- */
+.sec{break-before:auto;margin-top:6mm}
+.contents + main > .sec:first-child,main > .sec:first-child{margin-top:0}
+.open-keep{break-inside:avoid}
+.open-keep > :not(.sec-open){margin-bottom:3.2mm}
+.sec-open{margin-bottom:4mm}
+.sec-open .chrome-min{margin-bottom:3.5mm}
+.open-grid{display:block}
+.open-l{display:grid;grid-template-columns:auto 1fr;gap:5mm;align-items:baseline;margin-bottom:3mm}
+.sec-num{font-weight:200;font-size:34pt;line-height:.9;letter-spacing:-.05em;color:var(--accent);font-feature-settings:"tnum"}
+.sec-title{font-weight:200;font-size:22pt;line-height:1.04;letter-spacing:-.03em}
+.open-r{list-style:none;padding:2.4mm 3.5mm;columns:3;column-gap:6mm}
+.open-r li{display:grid;grid-template-columns:9mm 1fr;font-size:7.2pt;line-height:1.3;font-weight:500;break-inside:avoid;margin-bottom:.8mm}
+.open-r .hn{font-family:var(--mono);font-size:7pt;color:var(--accent);font-weight:600;padding-top:.3mm}
+.open-grid:has(> :only-child){grid-template-columns:1fr}
+
+/* ---------- body typography ---------- */
+.sec-body > *{margin-bottom:3.2mm}
+p{orphans:3;widows:3}
+h3{font-weight:300;font-size:15pt;line-height:1.2;letter-spacing:-.015em;margin:7mm 0 3mm;padding-top:3mm;border-top:1px solid var(--ink)}
+h3 .hn{display:block;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;color:var(--accent);margin-bottom:1.6mm}
+h4{font-weight:600;font-size:10.6pt;line-height:1.3;letter-spacing:-.005em;margin:5mm 0 2mm}
+h4 .hn{font-family:var(--mono);font-size:7.5pt;font-weight:600;color:var(--accent);margin-right:2.4mm;letter-spacing:.08em}
+h5{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary);margin:4mm 0 1.6mm}
+h5 .hn{color:var(--accent);margin-right:2mm}
+.keep{break-inside:avoid}
+.keep > h3,.keep > h4,.keep > h5{margin-top:0}
+.keep{margin-top:6mm}
+.keep:has(> h4),.keep:has(> h5){margin-top:4mm}
+.keep > *:last-child{margin-bottom:0}
+.keep > * + *{margin-top:0}
+h3 + *, h4 + *, h5 + *{margin-top:0}
+
+ul,ol{padding-left:0;list-style:none}
+.sec-body li{position:relative;padding-left:5mm;margin-bottom:1mm}
+.sec-body ul > li::before{content:"";position:absolute;left:.4mm;top:.62em;width:4.4pt;height:4.4pt;background:var(--ink)}
+.sec-body ul ul > li::before{background:var(--grey-2)}
+.sec-body ol{counter-reset:li}
+.sec-body ol > li{counter-increment:li;padding-left:7mm}
+.sec-body ol > li::before{content:counter(li,decimal-leading-zero);position:absolute;left:0;top:.18em;font-family:var(--mono);font-size:7pt;font-weight:600;color:var(--accent)}
+li > ul,li > ol{margin-top:1mm}
+li p{margin:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--grey-1);padding:.2mm 1mm}
+hr{border:0;border-top:1px solid var(--border-subtle);margin:6mm 0}
+
+/* ---------- tables ---------- */
+.tbl{margin:3mm 0 4.5mm}
+table{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.42}
+thead{display:table-header-group}
+th{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--text-secondary);padding:1.6mm 2.4mm 1.6mm 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:1.7mm 2.4mm 1.7mm 0;border-bottom:1px solid var(--border-subtle);vertical-align:top}
+tr{break-inside:avoid}
+td:first-child{font-weight:500}
+td strong{font-weight:600}
+
+/* ---------- blockquotes ---------- */
+blockquote.pyq{border-left:2pt solid var(--accent);padding:1.2mm 0 1.2mm 4mm;margin:1.6mm 0 2.4mm}
+.pyq-meta{display:block;margin:0 0 .6mm}
+.pyq-meta .pyq-tag{display:inline-block;margin-right:2.6mm}
+
+.pyq-meta + ul{margin-bottom:2.2mm}
+blockquote.pyq > :last-child{margin-bottom:0}
+.pyq-tag{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:#fff;background:var(--accent);padding:.5mm 1.6mm}
+.pyq-src{font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+blockquote.pyq li{padding-left:0;font-size:9.2pt;font-weight:500;margin:0}
+blockquote.pyq li::before{display:none}
+blockquote.note{background:var(--card);padding:3.4mm 4mm;margin:3mm 0 4mm;box-decoration-break:clone}
+blockquote.note > :last-child{margin-bottom:0}
+
+/* ---------- figures ---------- */
+figure{margin:4mm 0 5mm}
+figure.img,figure.mermaid,.fig-unit{break-inside:avoid}
+.fig-unit{position:relative;margin:4mm 0 5mm}
+.fig-unit > *{margin-bottom:2.6mm}
+.fig-unit > figure{margin:2mm 0 3mm}
+.fig-unit > :last-child{margin-bottom:0}
+figure.ascii,figure.code{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+figure.img{display:table;margin-left:auto;margin-right:auto;min-width:96mm;max-width:100%}
+figure.img .frame{background:var(--paper);border-top:2pt solid var(--accent);padding-top:3mm;text-align:center}
+figure.img img{display:block;margin:0 auto;max-width:100%;max-height:92mm;width:auto;height:auto;object-fit:contain}
+figcaption{display:grid;grid-template-columns:auto 1fr;gap:3mm;align-items:baseline;margin-top:2mm;padding-top:1.6mm;border-top:1px solid var(--border-subtle)}
+.fig-idx{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:var(--accent)}
+.fig-cap{font-size:7.8pt;line-height:1.45;color:var(--text-secondary)}
+.fig-cap a{color:var(--text-secondary);text-decoration:underline;text-decoration-color:var(--grey-2)}
+figure.mermaid{background:var(--card);padding:5mm 5mm 3mm}
+figure.mermaid svg{display:block;max-width:100%;margin:0 auto}
+figure.mermaid figcaption{margin-top:4mm;border-top-color:var(--grey-2)}
+figure.ascii{background:var(--card);padding:4mm 4.5mm}
+figure.ascii pre{font-family:var(--mono);line-height:1.38;white-space:pre;overflow:visible;color:var(--ink);font-variant-ligatures:none}
+figure.code{border-top:1px solid var(--ink);background:var(--card)}
+.code-lang{display:block;border:0;margin:0;padding:1.6mm 4mm 0;font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+figure.code pre{font-family:var(--mono);font-size:7.8pt;line-height:1.5;padding:2mm 4mm 3.4mm;white-space:pre-wrap;font-variant-ligatures:none}
+
+/* ---------- math ---------- */
+.katex{font-size:1.08em}
+.math-block{margin:3mm 0 4mm;padding:2.6mm 0 2.6mm 4mm;border-left:1px solid var(--grey-2);overflow:hidden}
+.math-block .katex-display{margin:0;text-align:left}
+.math-block .katex-display > .katex{text-align:left}
+
+/* ---------- sources ---------- */
+.sec.sources .sec-body{columns:2;column-gap:8mm}
+.sec.sources li{font-size:7.4pt;line-height:1.45;break-inside:avoid;color:var(--text-secondary)}
+.src-head{margin-bottom:7mm;padding-bottom:3mm;border-bottom:1px solid var(--ink)}
+.src-title{font-weight:200;font-size:28pt;letter-spacing:-.03em;line-height:1.1}
+.sec.sources a{overflow-wrap:break-word}
+
+/* ---------- optimiser markers (invisible, extractable) ---------- */
+figure.img,figure.mermaid,.open-keep,.fig-unit,.keep,.sec-body h3,.sec-body h4,.sec-body h5{position:relative}
+.brk{break-before:page}
+.mk{position:absolute;left:0;top:0;font-size:1pt;line-height:1;color:#ffffff;opacity:.01;pointer-events:none;user-select:none}
+
+/* ---------- contents · indented outline ---------- */
+.contents-title{margin-bottom:5mm}
+.outline{border-top:1px solid var(--ink);padding-top:3mm;columns:2;column-gap:9mm;column-rule:1px solid var(--border-subtle)}
+.outline ul{list-style:none;padding:0;margin:0}
+.outline li{margin:0;padding:0}
+.outline > ul > li.o1{break-inside:avoid;padding:2mm 0 2.4mm 9mm;position:relative;border-bottom:1px solid var(--border-subtle);font-size:11pt;font-weight:500;line-height:1.3;letter-spacing:-.005em}
+.outline .on{position:absolute;left:0;top:2.2mm;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.08em;color:var(--accent)}
+.outline li li{font-size:8.8pt;font-weight:400;color:var(--text-primary);padding-left:4mm;position:relative;line-height:1.4;margin-top:.5mm}
+.outline li li::before{content:"";position:absolute;left:.2mm;top:.55em;width:3pt;height:3pt;background:var(--ink)}
+.outline > ul > li > ul{margin-top:1.2mm}
+.outline li li li{font-size:8pt;color:var(--text-secondary)}
+.outline li li li::before{background:var(--grey-2)}
+.outline li li li li{font-size:7.6pt}
+
+/* ---------- headings reserve room for ~3 lines (Firefox ignores break-after:avoid) ---------- */
+.sec-body h3{break-inside:avoid;padding-bottom:12mm!important;margin-bottom:-9mm!important}
+.sec-body h4{break-inside:avoid;padding-bottom:10mm!important;margin-bottom:-8mm!important}
+.sec-body h5{break-inside:avoid;padding-bottom:9mm!important;margin-bottom:-7.4mm!important}
+.sec-body .keep > h3,.sec-body .keep > h4,.sec-body .keep > h5{padding-bottom:0!important;margin-bottom:3mm!important}
+
+/* ---------- rows of narrow images ---------- */
+.fig-row{display:flex;justify-content:center;align-items:flex-start;gap:6mm;margin:4mm 0 5mm;break-inside:avoid;position:relative}
+.fig-row > .fig-unit{margin:0;flex:0 1 auto}
+.fig-row figure.img{min-width:0;margin:0}
+.fig-row figure.img figcaption{max-width:90mm}
+
+/* ---------- Vaultscapes branding ---------- */
+.flow{padding-top:10mm;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.brand-hdr{position:fixed;top:1mm;right:0;z-index:5;display:flex;align-items:center;gap:3.2mm;font-family:var(--mono);font-size:6.6pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.brand-hdr a{color:var(--text-helper);text-decoration:none}
+.brand-hdr .mk-logo img{display:block;height:6.2mm;width:auto}
+.brand-wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:132mm;opacity:.045;z-index:1;pointer-events:none}
+.cover{z-index:10}
+.cover-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:4mm;border-bottom:1px solid rgba(255,255,255,.22)}
+.cover-wm img{display:block;height:8.5mm;width:auto}
+.cover-code{font-weight:200;font-size:72pt;line-height:.9;letter-spacing:-.045em;color:#fff;font-feature-settings:"tnum"}
+.cover-subject{font-weight:300;font-size:26pt;line-height:1.1;letter-spacing:-.02em;color:#fff;margin-top:4mm}
+.cover-module{font-weight:300;font-style:italic;font-size:19pt;line-height:1.2;letter-spacing:-.01em;color:rgba(255,255,255,.88);margin-top:5mm;max-width:150mm}
+.cover-module .cm-no{display:block;font-style:normal;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:2mm}
+.cover-pitch p{font-size:9.6pt;line-height:1.55;color:rgba(255,255,255,.88);max-width:150mm;font-weight:300}
+.cover-cta{display:flex;align-items:center;gap:6mm;margin-top:4mm}
+.cover-cta .btn{display:inline-block;background:#fff;color:var(--accent);font-family:var(--mono);font-size:8pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:2.6mm 5mm;text-decoration:none}
+.cover-cta .demo{color:#fff;font-size:9.6pt;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(255,255,255,.5)}
+.cover-links{display:flex;gap:6mm}
+.cover-links a{color:rgba(255,255,255,.72);text-decoration:none}
+.cover-foot{gap:6mm}
+@media screen{ .brand-hdr{position:absolute} .brand-wm{display:none} .flow{padding-top:0} }
+
+.fig-unit.full figure.img{display:block;min-width:100%}
+.fig-unit.full figure.img img{width:100%}
+
+/* ---------- Sem-6 component set (Swiss IKB: hairlines, single accent, right angles) ---------- */
+.lede{font-weight:300;font-size:12pt;line-height:1.5;letter-spacing:-.005em;color:var(--text-secondary);max-width:165mm;margin-bottom:5mm!important}
+p.ct{font-weight:600;font-size:10pt;line-height:1.3;margin:3mm 0 1.4mm}
+.box{margin:3mm 0 4.5mm;padding:3.2mm 4mm}
+.box-l{font-family:var(--mono);font-size:7pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);line-height:1.35;margin-bottom:1.6mm}
+.box-b > *{margin-bottom:2mm}
+.box-b > :last-child{margin-bottom:0}
+.box-b .tbl{margin:2mm 0}
+.box.note{background:var(--card)}
+.box.def{border-top:2pt solid var(--accent);border-bottom:1px solid var(--border-subtle);padding:2.6mm 0 3mm}
+.box.def .box-b{font-size:10.2pt;line-height:1.55}
+.box.warn{border-left:2pt solid var(--ink);padding:1.4mm 0 1.4mm 4mm}
+.box.warn .box-l{color:var(--ink)}
+.box.fx{border-left:1px solid var(--accent);padding:2mm 0 2mm 4mm}
+.box.fx.mono .box-b,.cell.fx.mono .box-b{font-family:var(--mono);font-size:8.4pt;line-height:1.6;white-space:pre-line}
+.box.ex{border:1px solid var(--border-subtle);border-top:1px solid var(--ink);padding:3mm 4mm}
+.box.ex .box-l{color:var(--ink)}
+.box.sum{background:var(--ink);color:#fff;padding:4mm 4.6mm}
+.box.sum .box-l{color:rgba(255,255,255,.62)}
+.box.sum a{color:#fff;text-decoration:underline}
+.sec-body .box.sum ul > li::before{background:#fff}
+.box.sum code{background:rgba(255,255,255,.12)}
+.box.algo{border-top:1px solid var(--ink);border-bottom:1px solid var(--border-subtle);padding:0 0 3mm}
+.algo-h{padding:2.6mm 0 2.4mm;margin-bottom:2.4mm;border-bottom:1px solid var(--border-subtle)}
+.algo-h .box-l{display:flex;justify-content:space-between;gap:4mm;margin-bottom:1mm}
+.algo-tag{color:var(--text-helper)}
+.algo-t{font-weight:300;font-size:13pt;line-height:1.22;letter-spacing:-.012em}
+.box.algo .box.ex{margin-top:3mm}
+p.ans{font-weight:500;border-top:1px solid var(--border-subtle);padding-top:2mm;margin-top:2.4mm}
+.cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm;margin:3mm 0 4.5mm}
+.cells.one{grid-template-columns:1fr}
+.cell{background:var(--card);padding:3mm 3.6mm;min-width:0}
+.cell.warn{background:var(--paper);border-left:2pt solid var(--ink)}
+.cell.warn .box-l{color:var(--ink)}
+.cell.fx{background:var(--paper);border-left:1px solid var(--accent);padding:2mm 0 2mm 4mm}
+.rows{border-top:1px solid var(--ink);margin:3mm 0 4.5mm}
+.rows .row{display:grid;grid-template-columns:12mm 1fr;gap:4mm;padding:2mm 0 2.2mm;border-bottom:1px solid var(--border-subtle)}
+.rows .rn{font-family:var(--mono);font-size:8pt;font-weight:600;letter-spacing:.06em;color:var(--accent);padding-top:.4mm}
+.rows .rk{display:block;font-weight:600;margin-bottom:.4mm}
+.fx-i{font-family:var(--mono);font-size:.92em}
+span.math-block{display:block}
+figure.ascii figcaption{border-top-color:var(--grey-2);margin-top:3mm}
+.sec-body figure.ascii pre{line-height:1.36}
+@media screen and (max-width:760px){
+  .cells{grid-template-columns:1fr}
+  .rows .row{grid-template-columns:9mm 1fr;gap:3mm}
+  .lede{font-size:11pt}
+}
+.box.fx .math-block,.cell.fx .math-block{border-left:0;padding-left:0;margin:1.6mm 0}
+</style>
+
+<!-- vs-head -->
+<link rel="stylesheet" href="../../assets/chrome.css">
+<link rel="stylesheet" href="../../assets/notes-web.css">
+<script src="../../assets/site.js" defer></script>
+<!-- /vs-head -->
+</head>
+<body>
+<!-- vs-nav -->
+<nav class="vs-nav" aria-label="Vaultscapes"><div class="in"><div class="g"><a class="brand" href="../../" aria-label="Vaultscapes home"><img src="../../assets/img/wordmark-white.svg" alt="Vaultscapes" width="98" height="17"></a><span class="sep">/</span><a class="crumb" href="../">Sem 6</a><span class="sep">/</span><a class="crumb" href="./">CSE603</a><span class="sep">/</span><span class="crumb">M04</span></div><div class="g r"><a class="h" href="https://drive.google.com/file/d/1osAfxez-YVCkwZlDtW6OYgCAXcHOxaTU/view?usp=drivesdk">PDF ↗</a><a class="h" href="https://drive.google.com/uc?export=download&amp;id=1osAfxez-YVCkwZlDtW6OYgCAXcHOxaTU">⤓</a><a class="pg" href="m3-the-arduino-platform.html" title="The Arduino Platform">← M03</a><span class="pg x">Next →</span></div></div></nav>
+<!-- /vs-nav -->
+
+<section class="cover">
+  <canvas class="ascii-bg" aria-hidden="true"></canvas>
+  <div class="cover-in">
+    <div class="cover-top">
+      <a class="cover-wm" href="https://vaultscapes.in/"><img src="../../assets/img/wordmark-white.svg" alt="Vaultscapes"></a>
+      <span class="t-meta on-accent">B.Tech Y3 · Semester 6</span>
+    </div>
+    <div class="cover-mid">
+      <div class="cover-code">CSE603</div>
+      <div class="cover-subject">Internet of Things</div>
+      <div class="cover-module"><span class="cm-no">Module 04</span>Arduino Programming and Sensor Interfacing</div>
+    </div>
+    <div class="cover-foot">
+      <div class="cover-kpis">
+        <div><div class="k">04</div><div class="l">Sections</div></div>
+        <div><div class="k">12</div><div class="l">Topics</div></div>
+        <div><div class="k">19</div><div class="l">Figures</div></div>
+      </div>
+      <div class="cover-pitch">
+        <p>From scattered chaos to structured clarity. Vaultscapes is built for how students learn and designed for how institutions scale—curated semester resources, PYQs, and an AI knowledge base, all in one place.</p>
+        <div class="cover-cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">Get it on Android</a><a class="demo" href="https://youtu.be/OgTFFl5Nnuo?si=uig056UwmFmHs_0p">Watch Demo</a></div>
+      </div>
+      <div class="cover-links t-meta on-accent"><a href="https://mantavyam.gitbook.io/vaultscapes/sem-6">Vault</a><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">App</a><a href="https://vaultscapes.in/">Website</a></div>
+    </div>
+  </div>
+</section>
+<div class="flow">
+<section class="contents">
+  <div class="chrome-min"><span>CSE603 · Module 04</span><span>Contents</span></div>
+  <div class="t-cat accent">Index</div>
+  <h2 class="contents-title">Contents</h2>
+  <div class="outline"><ul><li class="o1"><span class="on">01</span>Output and Input Devices<ul><li>LED Display</li><li>Push Button to Array of LEDs</li></ul></li><li class="o1"><span class="on">02</span>Communication Interfaces<ul><li>Communicating To and From Computer</li><li>GSM Interfacing</li><li>GPS Interfacing</li><li>Zigbee Interfacing</li></ul></li><li class="o1"><span class="on">03</span>Sensor Integration<ul><li>Interfacing Sensors with Arduino</li><li>Reading from Sensors</li><li>Programming Arduino</li></ul></li><li class="o1"><span class="on">04</span>Mobile Connectivity<ul><li>Connecting Arduino with Mobile Device</li><li>The Android Mobile OS</li><li>Using the Bluetooth Module</li></ul></li></ul></div>
+</section>
+<main><section class="sec" id="s1"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE603 · Module 04 · Arduino Programming and Sensor Interfacing</span><span>Section 01 / 04</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">01</div><h2 class="sec-title">Output and Input Devices</h2></div><ol class="open-r card-fill"><li><span class="hn">1.1</span><span>LED Display</span></li><li><span class="hn">1.2</span><span>Push Button to Array of LEDs</span></li></ol></div></header></div><div class="sec-body"><h3 class="numbered"><span class="hn">1.1</span><span class="ht">LED Display</span></h3><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p><strong>An LED (Light Emitting Diode)</strong> is a semiconductor device that emits light when a current flows through it in the forward-bias direction. LEDs are the most fundamental output device used with Arduino — they provide immediate, visible feedback and are used in virtually every beginner project and many production IoT devices for status indication, alerts, and simple displays.</p></div></div><h4>LED Fundamentals</h4><p>An LED has two terminals: the <strong>anode</strong> (positive, longer leg) and the <strong>cathode</strong> (negative, shorter leg, near the flat edge of the LED housing). Current flows from anode to cathode. A <strong>current-limiting resistor</strong> (typically 220-330 ohms) must always be placed in series with the LED to prevent excess current from destroying it. Without this resistor, the LED draws too much current from the Arduino pin (which can source a maximum of 20 mA recommended, 40 mA absolute maximum) and may burn out both the LED and the pin.</p><h5>Calculating the Resistor Value</h5><p>The required resistor value is calculated using Ohm's Law:</p><figure class="code"><figcaption class="code-lang">Text</figcaption><pre><code>R = (V_supply - V_LED) / I_LED
+
+For a typical red LED with Arduino:
+  V_supply = 5V (Arduino output)
+  V_LED    = 2.0V (forward voltage of red LED)
+  I_LED    = 0.015A (15 mA, safe operating current)
+
+  R = (5 - 2.0) / 0.015 = 200 ohms  (use 220 ohm standard value)</code></pre></figure><h4>Connecting a Single LED to Arduino</h4><figure class="ascii"><pre style="font-size:8.40pt">Arduino Pin 13  ----[220 ohm]----[LED &gt;|]---- GND
+                    (Resistor)    (Anode to Cathode)</pre><figcaption><span class="fig-idx">DIAGRAM</span><span class="fig-cap">Basic LED circuit: Arduino digital pin drives current through a resistor and LED to ground</span></figcaption></figure><figure class="code"><figcaption class="code-lang">Arduino</figcaption><pre><code>// Simple LED ON/OFF control
+int ledPin = 13;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(ledPin, HIGH);   // LED ON
+  delay(1000);                  // Wait 1 second
+  digitalWrite(ledPin, LOW);    // LED OFF
+  delay(1000);
+}</code></pre></figure><h4>Controlling LED Brightness with PWM</h4><p>Using <code>analogWrite()</code> on a PWM-capable pin (~3, ~5, ~6, ~9, ~10, ~11), you can vary the LED brightness from completely off (0) to fully on (255):</p><figure class="code"><figcaption class="code-lang">Arduino</figcaption><pre><code>// LED fade effect using PWM
+int ledPin = 9;  // Must be a PWM pin
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  // Fade in
+  for (int brightness = 0; brightness &lt;= 255; brightness += 5) {
+    analogWrite(ledPin, brightness);
+    delay(30);
+  }
+  // Fade out
+  for (int brightness = 255; brightness &gt;= 0; brightness -= 5) {
+    analogWrite(ledPin, brightness);
+    delay(30);
+  }
+}</code></pre></figure><h4>Types of LED Displays Used with Arduino</h4><div class="tbl"><table><thead><tr><th>Display Type</th><th>Description</th><th>Interface</th><th>Typical Use</th></tr></thead><tbody><tr><td><strong>Single LED</strong></td><td>Individual LEDs (red, green, blue, white)</td><td>Digital pin + resistor</td><td>Status indicators, alerts</td></tr><tr><td><strong>RGB LED</strong></td><td>Three LEDs (R, G, B) in one package; mixing produces any color</td><td>3 PWM pins + resistors</td><td>Color indicators, mood lighting</td></tr><tr><td><strong>7-Segment Display</strong></td><td>Seven individual LED segments forming a digit (0-9)</td><td>7 digital pins or BCD decoder (e.g., 74HC595 shift register)</td><td>Numeric displays, clocks, counters</td></tr><tr><td><strong>LED Matrix (8x8)</strong></td><td>64 LEDs arranged in a grid; can display characters and patterns</td><td>MAX7219 driver IC (SPI)</td><td>Scrolling text, simple animations</td></tr><tr><td><strong>NeoPixel / WS2812B</strong></td><td>Individually addressable RGB LEDs on a single data wire</td><td>1 digital pin (proprietary protocol)</td><td>LED strips, decorative lighting, wearables</td></tr><tr><td><strong>LCD (16x2, 20x4)</strong></td><td>Liquid Crystal Display showing text characters</td><td>4/8 data pins + RS, EN, or I2C adapter</td><td>Sensor readings, menus, status messages</td></tr><tr><td><strong>OLED (0.96" SSD1306)</strong></td><td>Organic LED display showing text and graphics</td><td>I2C (SDA, SCL) or SPI</td><td>Compact dashboards, graphical displays</td></tr></tbody></table></div><h3 class="numbered"><span class="hn">1.2</span><span class="ht">Push Button to Array of LEDs</span></h3><h4>Understanding Push Buttons as Input</h4><p>A push button (momentary tactile switch) is the simplest digital input device. It has two states: <strong>pressed</strong> (circuit closed, current flows) and <strong>released</strong> (circuit open, no current). When connected to an Arduino digital pin configured as <code>INPUT_PULLUP</code>, the pin reads HIGH when the button is not pressed (pulled up internally to 5V) and LOW when pressed (connected to GND through the button).</p><h4>Controlling Multiple LEDs with a Button</h4><p>A common project pattern is to use a single push button to cycle through different LED patterns in an array of LEDs. Each press of the button advances to the next pattern — sequential lighting, all on, all off, alternating, and so on.</p><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://roboticsbackend.com/wp-content/uploads/2021/09/arduino_circuit_push_button_multiple_leds.png" alt="Arduino circuit: push button controlling multiple LEDs" loading="lazy"></div><figcaption><span class="fig-idx">FIG 01</span><span class="fig-cap">Circuit diagram showing a push button connected to a digital input pin (with pull-down resistor) controlling an array of LEDs connected to consecutive digital output pins, each through its own current-limiting resistor.</span></figcaption></figure></div><h5>Circuit Design</h5><ul><li>Connect each LED's anode through a 220-ohm resistor to a separate digital pin (e.g., pins 2, 3, 4, 5)</li><li>Connect each LED's cathode to GND</li><li>Connect the push button between a digital pin (e.g., pin 8) and GND</li><li>Use <code>INPUT_PULLUP</code> mode for the button pin to avoid a floating state</li></ul><figure class="code"><figcaption class="code-lang">Arduino</figcaption><pre><code>// Push button cycles through LED patterns
+const int buttonPin = 8;
+const int ledPins[] = {2, 3, 4, 5};
+const int numLeds = 4;
+int pattern = 0;
+int lastButtonState = HIGH;
+
+void setup() {
+  pinMode(buttonPin, INPUT_PULLUP);
+  for (int i = 0; i &lt; numLeds; i++) {
+    pinMode(ledPins[i], OUTPUT);
+  }
+}
+
+void loop() {
+  int buttonState = digitalRead(buttonPin);
+
+  // Detect button press (HIGH to LOW transition)
+  if (lastButtonState == HIGH &amp;&amp; buttonState == LOW) {
+    pattern = (pattern + 1) % 4;   // Cycle through 4 patterns
+    delay(50);                       // Debounce delay
+  }
+  lastButtonState = buttonState;
+
+  // Execute current pattern
+  switch (pattern) {
+    case 0:  // All OFF
+      for (int i = 0; i &lt; numLeds; i++) digitalWrite(ledPins[i], LOW);
+      break;
+    case 1:  // All ON
+      for (int i = 0; i &lt; numLeds; i++) digitalWrite(ledPins[i], HIGH);
+      break;
+    case 2:  // Sequential chase
+      for (int i = 0; i &lt; numLeds; i++) {
+        digitalWrite(ledPins[i], HIGH);
+        delay(150);
+        digitalWrite(ledPins[i], LOW);
+      }
+      break;
+    case 3:  // Alternating
+      for (int i = 0; i &lt; numLeds; i++)
+        digitalWrite(ledPins[i], (i % 2 == 0) ? HIGH : LOW);
+      delay(300);
+      for (int i = 0; i &lt; numLeds; i++)
+        digitalWrite(ledPins[i], (i % 2 == 0) ? LOW : HIGH);
+      delay(300);
+      break;
+  }
+}</code></pre></figure><div class="box note"><div class="box-l">Button Debouncing</div><div class="box-b"><p>Mechanical push buttons produce electrical "bounce" — rapid, noisy HIGH/LOW transitions lasting 5-50 ms when pressed. Without debouncing, a single press may register as multiple presses. Solutions include: (1) a short <code>delay(50)</code> after detecting a state change (software debounce), (2) the Bounce2 library for non-blocking debounce, or (3) hardware debounce using a 100 nF capacitor across the button terminals.</p></div></div></div></section>
+<section class="sec" id="s2"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE603 · Module 04 · Arduino Programming and Sensor Interfacing</span><span>Section 02 / 04</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">02</div><h2 class="sec-title">Communication Interfaces</h2></div><ol class="open-r card-fill"><li><span class="hn">2.1</span><span>Communicating To and From Computer</span></li><li><span class="hn">2.2</span><span>GSM Interfacing</span></li><li><span class="hn">2.3</span><span>GPS Interfacing</span></li><li><span class="hn">2.4</span><span>Zigbee Interfacing</span></li></ol></div></header></div><div class="sec-body"><h3 class="numbered"><span class="hn">2.1</span><span class="ht">Communicating To and From Computer</span></h3><h4>Serial Communication via USB</h4><p>The most fundamental communication link in any Arduino project is the USB serial connection between the Arduino board and a computer. This connection serves a dual purpose: uploading sketches (programming) and exchanging data at runtime (serial monitoring).</p><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://www.xanthium.in/sites/default/files/inline-images/arduino-pc-communication-visual-basic-net.jpg" alt="Arduino-PC serial communication" loading="lazy"></div><figcaption><span class="fig-idx">FIG 02</span><span class="fig-cap">Arduino communicating with a PC application via the USB serial interface — the Arduino sends sensor data, and the PC application receives, displays, and optionally sends commands back.</span></figcaption></figure></div><h5>How It Works</h5><p>The ATmega16U2 chip on the Arduino Uno acts as a USB-to-serial converter. When the Arduino is connected via USB, it appears as a virtual COM port (serial port) on the computer. Data is exchanged using the UART protocol — asynchronous, full-duplex, byte-by-byte serial communication.</p><h5>Arduino Side — Sending Data</h5><figure class="code"><figcaption class="code-lang">Arduino</figcaption><pre><code>void setup() {
+  Serial.begin(9600);   // Initialize serial at 9600 baud
+}
+
+void loop() {
+  int sensorVal = analogRead(A0);
+  Serial.print("Sensor: ");
+  Serial.println(sensorVal);   // Send reading + newline
+  delay(500);
+}</code></pre></figure><h5>Arduino Side — Receiving Commands</h5><figure class="code"><figcaption class="code-lang">Arduino</figcaption><pre><code>void setup() {
+  Serial.begin(9600);
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  if (Serial.available() &gt; 0) {
+    char command = Serial.read();
+    if (command == '1') {
+      digitalWrite(13, HIGH);    // Turn LED on
+      Serial.println("LED ON");
+    } else if (command == '0') {
+      digitalWrite(13, LOW);     // Turn LED off
+      Serial.println("LED OFF");
+    }
+  }
+}</code></pre></figure><h5>Computer Side — Reading Arduino Data</h5><p>On the computer, Arduino data can be read using:</p><ul><li><strong>Arduino Serial Monitor:</strong> Built into the IDE. Tools &gt; Serial Monitor. Displays incoming text and allows sending commands.</li><li><strong>Arduino Serial Plotter:</strong> Built into the IDE. Tools &gt; Serial Plotter. Graphs numerical data in real time.</li><li><strong>Python (pySerial):</strong> The <code>pyserial</code> library enables Python scripts to read from and write to the Arduino serial port programmatically.</li><li><strong>Processing:</strong> A Java-based visual programming environment that can read serial data and create interactive visualizations.</li><li><strong>Node.js (serialport):</strong> Enables web-based dashboards that communicate with Arduino.</li><li><strong>Custom Applications:</strong> Any language with serial port access (C#, Java, VB.NET) can communicate with Arduino.</li></ul><div class="box note"><div class="box-l">Baud Rate Must Match</div><div class="box-b"><p>The baud rate set in <code>Serial.begin()</code> on the Arduino must exactly match the baud rate configured in the receiving application on the computer. Common baud rates: 9600 (default, most common for beginners), 115200 (faster, used in production). A mismatch results in garbled, unreadable output.</p></div></div><h3 class="numbered"><span class="hn">2.2</span><span class="ht">GSM Interfacing</span></h3><h4>What is GSM?</h4><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p><strong>GSM (Global System for Mobile Communications)</strong> is the international standard for second-generation (2G) digital cellular networks. A <strong>GSM module</strong> (such as the SIM900 or SIM800L) connected to an Arduino provides cellular communication capabilities — sending/receiving SMS, making/receiving voice calls, and transmitting data via GPRS (General Packet Radio Service) — enabling the Arduino to communicate over cellular networks without Wi-Fi or Ethernet.</p></div></div><h4>The SIM900/SIM800 GSM Module</h4><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://cdn.shopify.com/s/files/1/0559/1970/6265/files/How_Do_I_Check_The_Health_Of_My_Sd_Card_On_My_Raspberry_Pi_4_8400c998-47c3-4702-811d-8de08074fae8_2048x2048.png?v=1715346486" alt="GSM Module" loading="lazy"></div><figcaption><span class="fig-idx">FIG 03</span><span class="fig-cap">A GSM/GPRS module — a cellular modem that communicates with the Arduino via UART serial. It requires a SIM card and an external power supply (typically 12V 1-2A).</span></figcaption></figure></div><h5>Key Features</h5><ul><li><strong>Quad-Band:</strong> Supports GSM 850/900/1800/1900 MHz — works in virtually all countries with 2G coverage</li><li><strong>Communication Protocol:</strong> UART (serial) using AT commands</li><li><strong>Capabilities:</strong> Voice calls, SMS (text messages), GPRS data (internet access), audio, and MMS</li><li><strong>SIM Card:</strong> Requires a standard SIM card with an active cellular plan</li><li><strong>Power:</strong> Requires external power supply (5-12V, 1-2A) — Arduino cannot supply enough current via its pins; peak current during transmission can reach 2A</li><li><strong>Status LEDs:</strong> PWR LED (power), Status LED (working mode), NET LED (blink rate indicates network connection status)</li></ul><h4>Wiring GSM Module to Arduino</h4><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://cdn.shopify.com/s/files/1/0559/1970/6265/files/Blog_Images_6_2048x2048.png?v=1715346052" alt="GSM Module wiring with Arduino" loading="lazy"></div><figcaption><span class="fig-idx">FIG 04</span><span class="fig-cap">Connection diagram for interfacing a GSM module with Arduino — TX of GSM connects to Arduino RX (pin 10 via SoftwareSerial), RX of GSM connects to Arduino TX (pin 11), and GND pins are connected together.</span></figcaption></figure></div><div class="tbl"><table><thead><tr><th>GSM Module Pin</th><th>Arduino Pin</th><th>Notes</th></tr></thead><tbody><tr><td>TX</td><td>Pin 10 (SoftwareSerial RX)</td><td>GSM transmits data to Arduino</td></tr><tr><td>RX</td><td>Pin 11 (SoftwareSerial TX)</td><td>Arduino sends commands to GSM</td></tr><tr><td>GND</td><td>GND</td><td>Common ground (essential for UART)</td></tr><tr><td>VCC</td><td>External 12V 2A supply</td><td>Do NOT power from Arduino 5V pin</td></tr></tbody></table></div><h4>AT Commands for GSM</h4><p>The GSM module is controlled using <strong>AT commands</strong> (Attention commands) — a standardized set of text-based instructions sent via serial:</p><div class="tbl"><table><thead><tr><th>AT Command</th><th>Function</th><th>Expected Response</th></tr></thead><tbody><tr><td><code>AT</code></td><td>Test communication — checks if module is responding</td><td><code>OK</code></td></tr><tr><td><code>AT+CMGF=1</code></td><td>Set SMS mode to Text (vs. PDU)</td><td><code>OK</code></td></tr><tr><td><code>AT+CMGS="+91xxxxxxxxxx"</code></td><td>Send SMS to the specified phone number</td><td><code>&gt;</code> prompt for message body</td></tr><tr><td><code>AT+CNMI=2,2,0,0,0</code></td><td>Configure module to forward received SMS to serial</td><td><code>OK</code></td></tr><tr><td><code>ATD+91xxxxxxxxxx;</code></td><td>Dial a voice call to the specified number</td><td><code>OK</code></td></tr><tr><td><code>ATA</code></td><td>Answer incoming call</td><td><code>OK</code></td></tr><tr><td><code>ATH</code></td><td>Hang up current call</td><td><code>OK</code></td></tr><tr><td><code>AT+CSQ</code></td><td>Check signal quality (0-31 scale; higher = better)</td><td><code>+CSQ: 18,0</code></td></tr><tr><td><code>AT+CREG?</code></td><td>Check network registration status</td><td><code>+CREG: 0,1</code> (registered)</td></tr><tr><td><code>Ctrl+Z</code> (ASCII 26)</td><td>Terminates the SMS message body and triggers sending</td><td>Message sent confirmation</td></tr></tbody></table></div><h4>Arduino Code: Sending an SMS</h4><figure class="code"><figcaption class="code-lang">Arduino</figcaption><pre><code>#include &lt;SoftwareSerial.h&gt;
+SoftwareSerial gsm(10, 11);  // RX=10, TX=11
+
+void setup() {
+  gsm.begin(9600);
+  Serial.begin(9600);
+  delay(1000);
+  sendSMS();
+}
+
+void loop() { }
+
+void sendSMS() {
+  Serial.println("Sending SMS...");
+  gsm.println("AT+CMGF=1");           // Set text mode
+  delay(1000);
+  gsm.println("AT+CMGS=\"+91XXXXXXXXXX\"");  // Recipient number
+  delay(1000);
+  gsm.println("Hello from Arduino!");   // Message body
+  delay(200);
+  gsm.write(26);                        // Ctrl+Z to send
+  delay(2000);
+  Serial.println("SMS Sent!");
+}</code></pre></figure><div class="box note"><div class="box-l">IoT Application</div><div class="box-b"><p>GSM modules are essential for IoT deployments in areas without Wi-Fi or Ethernet. Typical IoT use cases include: remote sensor data reporting via SMS (e.g., agricultural soil moisture alerts), security system alerts (intrusion detection SMS), fleet vehicle tracking (GPS + GSM), and remote appliance control (send an SMS to toggle a relay). The module essentially acts as the WAN connection at the Perception Layer of the IoT architecture.</p></div></div><h3 class="numbered"><span class="hn">2.3</span><span class="ht">GPS Interfacing</span></h3><h4>What is GPS?</h4><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p><strong>GPS (Global Positioning System)</strong> is a satellite-based navigation system comprising 24+ orbiting satellites. A GPS receiver module (such as the NEO-6M) connected to an Arduino receives signals from these satellites and calculates the device's geographic position (latitude, longitude), altitude, speed, and precise UTC time. GPS data is output as standardized NMEA sentences over a UART serial interface.</p></div></div><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://www.electronicwings.com/storage/PlatformSection/TopicContent/171/description/GPS%20Sensor.jpg" alt="NEO-6M GPS Module" loading="lazy"></div><figcaption><span class="fig-idx">FIG 05</span><span class="fig-cap">The NEO-6M GPS Module — a compact, low-power GPS receiver with a built-in ceramic patch antenna, EEPROM for configuration storage, and a UART serial interface for communication with Arduino.</span></figcaption></figure></div><h4>NEO-6M GPS Module Specifications</h4><div class="tbl"><table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody><tr><td><strong>Chipset</strong></td><td>u-blox NEO-6M</td></tr><tr><td><strong>Receiver Type</strong></td><td>50-channel, GPS L1 (1575.42 MHz)</td></tr><tr><td><strong>Position Accuracy</strong></td><td>2.5 m CEP (Circular Error Probable)</td></tr><tr><td><strong>Update Rate</strong></td><td>1 Hz (default), configurable up to 5 Hz</td></tr><tr><td><strong>Communication</strong></td><td>UART (serial), default 9600 baud</td></tr><tr><td><strong>Operating Voltage</strong></td><td>2.7V – 3.6V (module); breakout board accepts 3.3V–5V</td></tr><tr><td><strong>Cold Start Time</strong></td><td>~27 seconds (time to first fix from power-on)</td></tr><tr><td><strong>Hot Start Time</strong></td><td>~1 second</td></tr><tr><td><strong>Data Output Format</strong></td><td>NMEA 0183 sentences ($GPGGA, $GPRMC, $GPGSV, etc.)</td></tr></tbody></table></div><h4>Wiring GPS Module to Arduino</h4><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://www.electronicwings.com/storage/PlatformSection/TopicContent/171/description/GPS_Interfacing_Diagram.png" alt="GPS Module connection diagram with Arduino" loading="lazy"></div><figcaption><span class="fig-idx">FIG 06</span><span class="fig-cap">Connection diagram for interfacing the NEO-6M GPS module with Arduino Uno — GPS TX connects to Arduino SoftwareSerial RX, GPS VCC to 5V (via breakout board regulator), and GND to GND.</span></figcaption></figure></div><h4>NMEA Sentences</h4><p>The GPS module continuously outputs data as NMEA (National Marine Electronics Association) sentences — standardized, comma-separated text strings. The two most important sentences are:</p><ul><li><strong>$GPRMC:</strong> Recommended Minimum data — time, date, position (lat/lng), speed, course</li><li><strong>$GPGGA:</strong> GPS Fix data — time, position, fix quality, number of satellites, altitude</li></ul><figure class="code"><figcaption class="code-lang">Text</figcaption><pre><code>// Example raw NMEA sentence:
+$GPRMC,110827.00,A,4107.32485,N,00831.79799,W,0.888,30.44,180724,,,A*4B
+//      Time      Status  Latitude    Longitude   Speed Course Date</code></pre></figure><h4>Arduino Code: Reading GPS with TinyGPS++ Library</h4><figure class="code"><figcaption class="code-lang">Arduino</figcaption><pre><code>#include &lt;TinyGPS++.h&gt;
+#include &lt;SoftwareSerial.h&gt;
+
+SoftwareSerial gpsSerial(4, 3);  // RX=4, TX=3
+TinyGPSPlus gps;
+
+void setup() {
+  Serial.begin(9600);
+  gpsSerial.begin(9600);
+  Serial.println("GPS Module Initializing...");
+}
+
+void loop() {
+  while (gpsSerial.available() &gt; 0) {
+    gps.encode(gpsSerial.read());
+
+    if (gps.location.isUpdated()) {
+      Serial.print("Latitude:  "); Serial.println(gps.location.lat(), 6);
+      Serial.print("Longitude: "); Serial.println(gps.location.lng(), 6);
+      Serial.print("Altitude:  "); Serial.print(gps.altitude.meters());
+      Serial.println(" m");
+      Serial.print("Satellites:"); Serial.println(gps.satellites.value());
+      Serial.println("---");
+    }
+  }
+}</code></pre></figure><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://www.electronicwings.com/storage/PlatformSection/TopicContent/171/icon/Cover%20Image%20GPS%20Module%20.jpg" alt="Arduino GPS Interfacing project" loading="lazy"></div><figcaption><span class="fig-idx">FIG 07</span><span class="fig-cap">Final Arduino GPS interfacing setup — the NEO-6M GPS module connected to an Arduino Uno, with parsed latitude, longitude, altitude, and satellite count displayed on the Serial Monitor.</span></figcaption></figure></div><h3 class="numbered"><span class="hn">2.4</span><span class="ht">Zigbee Interfacing</span></h3><h4>What is Zigbee / XBee?</h4><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p><strong>Zigbee</strong> is a low-power, low-data-rate wireless communication protocol based on the IEEE 802.15.4 standard, designed for short-range (10-100 m) mesh networking in IoT and home automation applications. <strong>XBee</strong> is a family of radio modules manufactured by Digi International that implement the Zigbee protocol (and other protocols). XBee modules provide a simple UART-based interface, making them easy to connect to Arduino for wireless device-to-device communication.</p></div></div><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://www.electronicwings.com/storage/PlatformSection/TopicContent/332/description/XBee%20Module.png" alt="XBee Zigbee Module" loading="lazy"></div><figcaption><span class="fig-idx">FIG 08</span><span class="fig-cap">The XBee Zigbee Module — a compact radio module with 20 pins providing UART TX/RX, digital and analog I/O, and power connections. Operates at 3.3V with a range of 10-100 meters (indoor/outdoor).</span></figcaption></figure></div><h4>Zigbee Network Roles</h4><p>Every Zigbee network has three device roles configured using XCTU software:</p><div class="tbl"><table><thead><tr><th>Role</th><th>Function</th><th>Number per Network</th></tr></thead><tbody><tr><td><strong>Coordinator</strong></td><td>Forms and manages the network. Assigns addresses, manages routing tables. Acts as the central hub or gateway.</td><td>Exactly 1</td></tr><tr><td><strong>Router</strong></td><td>Relays data between devices, extending the network range. Can also collect sensor data. Always powered on.</td><td>Multiple (optional)</td></tr><tr><td><strong>End Device</strong></td><td>A leaf node that communicates with its parent (coordinator or router). Can enter sleep mode to save power. Cannot relay data for other devices.</td><td>Multiple</td></tr></tbody></table></div><h4>Configuration with XCTU Software</h4><p>Before using XBee modules, they must be configured using Digi's <strong>XCTU</strong> software. Key parameters include:</p><ul><li><strong>PAN ID (Personal Area Network ID):</strong> A unique network identifier (e.g., 1234). All modules in the same network must share the same PAN ID.</li><li><strong>CE (Coordinator Enable):</strong> Set to 1 for Coordinator, 0 for Router/End Device.</li><li><strong>DH/DL (Destination Address):</strong> The 64-bit address of the target module for directed communication, or FFFF for broadcast.</li><li><strong>MY (Source Address):</strong> The module's own 16-bit address.</li><li><strong>BD (Baud Rate):</strong> Serial baud rate — must match the Arduino's SoftwareSerial baud rate (typically 9600).</li></ul><h4>Wiring XBee to Arduino</h4><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://www.electronicwings.com/storage/PlatformSection/TopicContent/332/description/XBee_Interfacing_Diagram-Coordinator.png" alt="XBee Coordinator interfacing diagram" loading="lazy"></div><figcaption><span class="fig-idx">FIG 09</span><span class="fig-cap">Connection diagram for XBee Coordinator — the XBee DOUT (TX) connects to Arduino RX via SoftwareSerial, DIN (RX) connects to Arduino TX, VCC to 3.3V, and GND to GND.</span></figcaption></figure></div><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://www.electronicwings.com/storage/PlatformSection/TopicContent/332/description/XBee_Interfacing_Diagram-Router1.png" alt="XBee Router/End Device interfacing diagram" loading="lazy"></div><figcaption><span class="fig-idx">FIG 10</span><span class="fig-cap">Connection diagram for XBee Router or End Device — identical wiring to the Coordinator side, but configured with CE=0 in XCTU. The router can be connected to a second Arduino with sensors to transmit data wirelessly.</span></figcaption></figure></div><h4>Arduino Code: Zigbee Communication</h4><figure class="code"><figcaption class="code-lang">Arduino</figcaption><pre><code>// Receiver side (Arduino + XBee End Device / Router)
+#include &lt;SoftwareSerial.h&gt;
+SoftwareSerial xbee(2, 3);  // RX=2, TX=3
+
+void setup() {
+  Serial.begin(9600);
+  xbee.begin(9600);
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  if (xbee.available()) {
+    char data = xbee.read();
+    Serial.print("Received: ");
+    Serial.println(data);
+
+    if (data == 'a') {
+      digitalWrite(13, HIGH);  // Turn LED ON
+    } else if (data == 'b') {
+      digitalWrite(13, LOW);   // Turn LED OFF
+    }
+  }
+}</code></pre></figure><div class="box note"><div class="box-l">XBee Voltage Warning</div><div class="box-b"><p>XBee modules operate at <strong>3.3V logic</strong>. When connecting to the 5V Arduino Uno, use a voltage divider or level shifter on the Arduino TX to XBee DIN line to step down from 5V to 3.3V. The XBee DOUT to Arduino RX line can connect directly since 3.3V is recognized as HIGH by the Arduino's inputs.</p></div></div></div></section>
+<section class="sec" id="s3"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE603 · Module 04 · Arduino Programming and Sensor Interfacing</span><span>Section 03 / 04</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">03</div><h2 class="sec-title">Sensor Integration</h2></div><ol class="open-r card-fill"><li><span class="hn">3.1</span><span>Interfacing Sensors with Arduino</span></li><li><span class="hn">3.2</span><span>Reading from Sensors</span></li><li><span class="hn">3.3</span><span>Programming Arduino</span></li></ol></div></header></div><div class="sec-body"><h3 class="numbered"><span class="hn">3.1</span><span class="ht">Interfacing Sensors with Arduino</span></h3><h4>Sensor Interfacing Methodology</h4><p>Integrating a sensor with Arduino follows a consistent methodology regardless of the sensor type:</p><div class="rows"><div class="row"><div class="rn">1</div><div class="rv"><span class="rk">Identify the Sensor Type</span>Is it analog (variable voltage/resistance) or digital (I2C, SPI, 1-Wire, or binary HIGH/LOW)? Check the datasheet.</div></div><div class="row"><div class="rn">2</div><div class="rv"><span class="rk">Determine Electrical Requirements</span>Operating voltage (3.3V or 5V?), current draw, output signal range. Ensure compatibility with Arduino I/O levels.</div></div><div class="row"><div class="rn">3</div><div class="rv"><span class="rk">Wire the Circuit</span>Connect VCC, GND, and signal pins. For analog sensors: use voltage divider if resistive type. For digital sensors: connect to the appropriate communication pins (SDA/SCL for I2C, MOSI/MISO/SCK/SS for SPI).</div></div><div class="row"><div class="rn">4</div><div class="rv"><span class="rk">Install Required Libraries</span>Digital sensors typically require vendor-specific libraries (e.g., DHT.h for DHT11, Adafruit_BMP280.h for BMP280). Install via Library Manager.</div></div><div class="row"><div class="rn">5</div><div class="rv"><span class="rk">Write and Test the Code</span>Initialize the sensor in <code>setup()</code>, read values in <code>loop()</code>, and output to Serial Monitor for verification.</div></div><div class="row"><div class="rn">6</div><div class="rv"><span class="rk">Calibrate and Validate</span>Compare sensor readings against known reference values. Apply calibration formulas or lookup tables from the datasheet.</div></div></div><h4>Common Sensor Interfacing Patterns</h4><div class="cells"><div class="cell"><div class="box-l">Analog Sensor Pattern</div><div class="box-b"><p>Connect sensor output to A0-A5. Read with <code>analogRead()</code>. Convert ADC value (0-1023) to physical unit using the sensor's transfer function from its datasheet. Example: <code>tempC = (analogRead(A0) * 5.0 / 1023.0) * 100;</code> for LM35.</p></div></div><div class="cell"><div class="box-l">Digital Sensor Pattern</div><div class="box-b"><p>Connect sensor to I2C bus (A4=SDA, A5=SCL) or SPI bus (D10-D13). Install sensor library. Create sensor object. Call <code>sensor.begin()</code> in setup. Call <code>sensor.readTemperature()</code> or similar in loop. Library handles all protocol details internally.</p></div></div></div><h3 class="numbered"><span class="hn">3.2</span><span class="ht">Reading from Sensors</span></h3><h4>Analog Sensor Reading</h4><p>Analog sensors output a continuously varying voltage proportional to the physical quantity they measure. The Arduino's 10-bit ADC samples this voltage and returns an integer from 0 (0V) to 1023 (5V reference).</p><h5>Key Considerations for Accurate Readings</h5><ul><li><strong>Reference Voltage:</strong> The ADC maps the input relative to the reference voltage (default 5V). For sensitive sensors, use <code>analogReference(INTERNAL)</code> to switch to the internal 1.1V reference for greater precision.</li><li><strong>Noise Reduction:</strong> Average multiple readings (10-50 samples) to smooth out electrical noise. Add a 100 nF decoupling capacitor near the sensor power pins.</li><li><strong>Sampling Rate:</strong> Each <code>analogRead()</code> takes approximately 100 microseconds. This allows up to ~10,000 readings per second, though most applications need far fewer.</li><li><strong>Input Impedance:</strong> The ADC has an input impedance of approximately 100 Megaohms. Sensors with high output impedance (above 10K ohms) may produce inaccurate readings; buffer them with an op-amp.</li></ul><h5>Practical Example: Multi-Sensor Reading with Averaging</h5><figure class="code"><figcaption class="code-lang">Arduino</figcaption><pre><code>const int tempPin = A0;      // LM35 temperature sensor
+const int lightPin = A1;     // LDR in voltage divider
+const int numSamples = 20;   // Average over 20 readings
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  // Average temperature readings
+  long tempSum = 0;
+  for (int i = 0; i &lt; numSamples; i++) {
+    tempSum += analogRead(tempPin);
+    delay(2);
+  }
+  float tempAvg = tempSum / (float)numSamples;
+  float tempC = (tempAvg * 5.0 / 1023.0) * 100.0;
+
+  // Average light readings
+  long lightSum = 0;
+  for (int i = 0; i &lt; numSamples; i++) {
+    lightSum += analogRead(lightPin);
+    delay(2);
+  }
+  int lightAvg = lightSum / numSamples;
+
+  Serial.print("Temp: "); Serial.print(tempC); Serial.print(" C  ");
+  Serial.print("Light: "); Serial.println(lightAvg);
+  delay(1000);
+}</code></pre></figure><h3 class="numbered"><span class="hn">3.3</span><span class="ht">Programming Arduino</span></h3><h4>The Arduino IDE</h4><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://www.arduino.cc/wiki/static/ide-a6b6a068e29663bfde50923fc52fb982.svg" alt="Arduino IDE" loading="lazy"></div><figcaption><span class="fig-idx">FIG 11</span><span class="fig-cap">The Arduino IDE (Integrated Development Environment) — the primary software tool for writing, compiling, and uploading sketches to Arduino boards.</span></figcaption></figure></div><h4>IDE Components</h4><div class="tbl"><table><thead><tr><th>Component</th><th>Function</th></tr></thead><tbody><tr><td><strong>Code Editor</strong></td><td>Text area for writing sketches. Features syntax highlighting, auto-indentation, brace matching, and find/replace.</td></tr><tr><td><strong>Verify Button (Checkmark)</strong></td><td>Compiles the sketch and checks for syntax errors without uploading.</td></tr><tr><td><strong>Upload Button (Arrow)</strong></td><td>Compiles and uploads the sketch to the connected board.</td></tr><tr><td><strong>Serial Monitor</strong></td><td>Text-based terminal for bidirectional communication with the Arduino via USB serial.</td></tr><tr><td><strong>Serial Plotter</strong></td><td>Graphs numeric data received via serial in real time.</td></tr><tr><td><strong>Board Manager</strong></td><td>Install support packages for different boards (ESP32, STM32, etc.).</td></tr><tr><td><strong>Library Manager</strong></td><td>Search, install, and manage libraries for sensors, displays, and communication modules.</td></tr><tr><td><strong>Console / Message Area</strong></td><td>Displays compilation status, errors, warnings, and memory usage statistics.</td></tr></tbody></table></div><h4>Best Practices for Arduino IoT Programming</h4><ul><li><strong>Avoid <code>delay()</code> for timing:</strong> Use non-blocking timing with <code>millis()</code> to allow the processor to perform other tasks while waiting. <code>delay()</code> halts all processing.</li><li><strong>Use <code>F()</code> macro for strings:</strong> <code>Serial.println(F("text"));</code> stores the string in Flash instead of SRAM, conserving precious RAM.</li><li><strong>Modularize with functions:</strong> Break complex logic into small, reusable functions for readability and debugging.</li><li><strong>Comment thoroughly:</strong> Especially important in sensor interfacing projects where wiring, calibration, and units may be non-obvious.</li><li><strong>Use <code>const</code> for pin numbers:</strong> <code>const int ledPin = 13;</code> communicates intent and prevents accidental modification.</li><li><strong>Watchdog Timer:</strong> For deployed IoT devices, enable the watchdog timer to automatically reset the Arduino if the program hangs.</li></ul></div></section>
+<section class="sec" id="s4"><div class="open-keep"><header class="sec-open"><div class="chrome-min"><span>CSE603 · Module 04 · Arduino Programming and Sensor Interfacing</span><span>Section 04 / 04</span></div><div class="open-grid"><div class="open-l"><div class="sec-num">04</div><h2 class="sec-title">Mobile Connectivity</h2></div><ol class="open-r card-fill"><li><span class="hn">4.1</span><span>Connecting Arduino with Mobile Device</span></li><li><span class="hn">4.2</span><span>The Android Mobile OS</span></li><li><span class="hn">4.3</span><span>Using the Bluetooth Module</span></li></ol></div></header></div><div class="sec-body"><h3 class="numbered"><span class="hn">4.1</span><span class="ht">Connecting Arduino with Mobile Device</span></h3><div class="box def"><div class="box-l">Definition</div><div class="box-b"><p>Connecting an Arduino to a mobile device (smartphone or tablet) transforms the mobile into a wireless control panel, data dashboard, or IoT gateway for the Arduino. The most common method is <strong>Bluetooth</strong> (via an HC-05 or HC-06 module), which provides a simple, low-cost, cable-free serial link between the Arduino and a mobile app.</p></div></div><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://community.appinventor.mit.edu/uploads/default/original/3X/5/4/541325d2bffaceec0c709d015f0580d3dd8bba2e.png" alt="Arduino mobile app connectivity via Bluetooth" loading="lazy"></div><figcaption><span class="fig-idx">FIG 12</span><span class="fig-cap">Conceptual overview of Arduino-to-mobile connectivity — the Arduino communicates wirelessly with a smartphone app (built using MIT App Inventor or similar platforms) via Bluetooth, enabling remote control and data monitoring.</span></figcaption></figure></div><h4>Connectivity Methods</h4><div class="tbl"><table><thead><tr><th>Method</th><th>Module</th><th>Range</th><th>Data Rate</th><th>Best For</th></tr></thead><tbody><tr><td><strong>Bluetooth Classic</strong></td><td>HC-05, HC-06</td><td>~10 m</td><td>Up to 3 Mbps</td><td>Simple serial data exchange, remote control, sensor dashboards</td></tr><tr><td><strong>Bluetooth Low Energy (BLE)</strong></td><td>HM-10, Arduino Nano 33 BLE</td><td>~30 m</td><td>1 Mbps</td><td>Low-power wearable devices, periodic sensor updates</td></tr><tr><td><strong>Wi-Fi</strong></td><td>ESP8266, ESP32</td><td>LAN range</td><td>Up to 150 Mbps</td><td>Web dashboards, cloud-connected IoT, high data rates</td></tr><tr><td><strong>USB OTG</strong></td><td>Direct USB cable</td><td>Wired</td><td>12 Mbps</td><td>Direct serial connection to Android phone via USB OTG adapter</td></tr></tbody></table></div><h3 class="numbered"><span class="hn">4.2</span><span class="ht">The Android Mobile OS</span></h3><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://hacksterio.s3.amazonaws.com/uploads/attachments/305587/proce55_mobile_arduino_neutral_project_HGnR4M3dpm.jpg" alt="Arduino and Android mobile connectivity" loading="lazy"></div><figcaption><span class="fig-idx">FIG 13</span><span class="fig-cap">An Arduino-based IoT project connected to an Android smartphone, demonstrating how the mobile device acts as the user interface and gateway for the embedded system.</span></figcaption></figure></div><h4>Why Android for Arduino IoT?</h4><p>Android is the most widely used mobile operating system globally, with over 70% market share. Its open-source nature and Java/Kotlin-based development environment make it the natural companion for Arduino-based IoT projects:</p><ul><li><strong>Built-in Bluetooth stack:</strong> Android natively supports Bluetooth Classic and BLE, enabling direct communication with HC-05/HC-06 modules</li><li><strong>MIT App Inventor:</strong> A visual, block-based programming platform that allows non-programmers to create Android apps with Bluetooth communication capabilities in minutes — no Java or Kotlin knowledge required</li><li><strong>Blynk / RemoteXY / Arduino IoT Cloud:</strong> Pre-built platforms that provide drag-and-drop mobile dashboards for Arduino data visualization and control</li><li><strong>Custom Apps:</strong> Android Studio (Java/Kotlin) or Flutter can be used to build professional-grade mobile interfaces for Arduino IoT products</li><li><strong>Internet Gateway:</strong> The smartphone can act as an internet gateway — receiving data from Arduino via Bluetooth and forwarding it to a cloud server via Wi-Fi/4G</li></ul><h3 class="numbered"><span class="hn">4.3</span><span class="ht">Using the Bluetooth Module</span></h3><h4>The HC-05 Bluetooth Module</h4><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://cdn.xingosoftware.com/elektor/images/fetch/dpr_2,w_720/https%3A%2F%2Fwww.elektormagazine.com%2Fassets%2Fupload%2Fimg%2Fpublic%2Foriginal%2F20250707221735-figure7-104jpg.png" alt="Bluetooth Module HC-05 block diagram" loading="lazy"></div><figcaption><span class="fig-idx">FIG 14</span><span class="fig-cap">Block diagram of the HC-05 Bluetooth module showing the RF transceiver, baseband controller, UART interface, and antenna — the module bridges wireless Bluetooth communication to a simple wired serial interface.</span></figcaption></figure></div><p>The HC-05 is the most widely used Bluetooth module for Arduino projects. It supports both master and slave modes and communicates with the Arduino via UART serial at a default baud rate of 9600 (configurable up to 1382400 via AT commands). Operating at 3.3V logic (most breakout boards include a 3.3V regulator accepting 3.6-6V input), it establishes a <strong>Serial Port Profile (SPP)</strong> connection with paired devices, creating a transparent wireless serial link.</p><h4>Wiring HC-05 to Arduino</h4><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://cdn.xingosoftware.com/elektor/images/fetch/dpr_2,w_550,h_331,c_fit/https%3A%2F%2Fwww.elektormagazine.com%2Fassets%2Fupload%2Fimg%2Fpublic%2Foriginal%2F20250707221739-figure7-105jpg.png" alt="HC-05 Bluetooth module connected to Arduino Uno ports 3 and 4" loading="lazy"></div><figcaption><span class="fig-idx">FIG 15</span><span class="fig-cap">How the Bluetooth HC-05 module is connected to ports 3 and 4 of the Arduino Uno using SoftwareSerial — TX of HC-05 connects to Arduino pin 3 (SoftwareSerial RX), RX of HC-05 connects to Arduino pin 4 (SoftwareSerial TX) through a voltage divider.</span></figcaption></figure></div><div class="tbl"><table><thead><tr><th>HC-05 Pin</th><th>Arduino Pin</th><th>Notes</th></tr></thead><tbody><tr><td>VCC</td><td>5V</td><td>Powers the module (breakout board has onboard 3.3V regulator)</td></tr><tr><td>GND</td><td>GND</td><td>Common ground</td></tr><tr><td>TXD</td><td>Pin 3 (SoftwareSerial RX)</td><td>HC-05 transmits data to Arduino</td></tr><tr><td>RXD</td><td>Pin 4 (via voltage divider)</td><td>Arduino sends data to HC-05. Use a 1K/2K voltage divider to step down 5V to 3.3V</td></tr><tr><td>EN/KEY</td><td>(Optional) Pin for AT command mode</td><td>Hold HIGH during power-on to enter AT command configuration mode</td></tr></tbody></table></div><h4>Complete Circuit with Relay Control</h4><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://cdn.xingosoftware.com/elektor/images/fetch/dpr_2/https%3A%2F%2Fwww.elektormagazine.com%2Fassets%2Fupload%2Fimages%2F1%2F20250801133704_Project-circuit-diagram-Arduino-projects.png" alt="Full circuit diagram: Arduino + HC-05 + Relay" loading="lazy"></div><figcaption><span class="fig-idx">FIG 16</span><span class="fig-cap">Full circuit diagram showing an Arduino Uno connected to an HC-05 Bluetooth module (for receiving mobile commands) and a relay module on port 5 (for switching an appliance on/off). The relay module is connected to port 5, enabling remote control of electrical loads.</span></figcaption></figure></div><h4>Arduino Code: Bluetooth-Controlled Relay</h4><figure class="code"><figcaption class="code-lang">Arduino</figcaption><pre><code>#include &lt;SoftwareSerial.h&gt;
+SoftwareSerial bluetooth(3, 4);  // RX=3, TX=4
+
+const int relayPin = 5;
+
+void setup() {
+  Serial.begin(9600);
+  bluetooth.begin(9600);
+  pinMode(relayPin, OUTPUT);
+  digitalWrite(relayPin, LOW);
+  Serial.println("Bluetooth Ready. Waiting for commands...");
+}
+
+void loop() {
+  if (bluetooth.available()) {
+    char command = bluetooth.read();
+    Serial.print("Received: ");
+    Serial.println(command);
+
+    if (command == '1') {
+      digitalWrite(relayPin, HIGH);   // Relay ON (appliance ON)
+      bluetooth.println("Relay ON");
+      Serial.println("Relay ON");
+    }
+    else if (command == '0') {
+      digitalWrite(relayPin, LOW);    // Relay OFF (appliance OFF)
+      bluetooth.println("Relay OFF");
+      Serial.println("Relay OFF");
+    }
+  }
+}</code></pre></figure><h4>Mobile App: Sending Commands to Arduino</h4><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://cdn.xingosoftware.com/elektor/images/fetch/dpr_2,w_300,h_206,c_fit/https%3A%2F%2Fwww.elektormagazine.com%2Fassets%2Fupload%2Fimg%2Fpublic%2Foriginal%2F20250707221745-figure7-108jpg.png" alt="Bluetooth Terminal HC-05 App" loading="lazy"></div><figcaption><span class="fig-idx">FIG 17</span><span class="fig-cap">The Bluetooth Terminal HC-05 app (by mightyIT) on an Android smartphone — a commonly used app for sending text commands to the Arduino via the HC-05 Bluetooth module.</span></figcaption></figure></div><p>On the Android smartphone, a Bluetooth terminal app (such as "Bluetooth Terminal HC-05" by mightyIT, or "Serial Bluetooth Terminal") is used to connect to the HC-05 module and send commands. The workflow is:</p><ol><li>Pair the smartphone with the HC-05 module (default pairing PIN: 1234 or 0000)</li><li>Open the Bluetooth terminal app and connect to "HC-05"</li><li>Type '1' and send — the Arduino receives '1' via Bluetooth, turns the relay ON</li><li>Type '0' and send — the Arduino receives '0', turns the relay OFF</li></ol><div class="fig-unit"><figure class="img"><div class="frame"><img src="https://cdn.xingosoftware.com/elektor/images/fetch/dpr_2,w_350,h_471,c_fit/https%3A%2F%2Fwww.elektormagazine.com%2Fassets%2Fupload%2Fimg%2Fpublic%2Foriginal%2F20250707221746-figure7-109jpg.png" alt="Smartphone sending commands to Arduino Uno via Bluetooth" loading="lazy"></div><figcaption><span class="fig-idx">FIG 18</span><span class="fig-cap">The smartphone sending commands to the Arduino Uno via the HC-05 Bluetooth connection — demonstrating the complete mobile-to-Arduino wireless control loop for home automation.</span></figcaption></figure></div><div class="box note"><div class="box-l">Custom Mobile App with MIT App Inventor</div><div class="box-b"><p>For a more polished user experience, a custom Android app can be built using MIT App Inventor (appinventor.mit.edu). App Inventor provides drag-and-drop blocks for Bluetooth connectivity — including BluetoothClient component for connecting, sending, and receiving data. You can design custom buttons labeled "Light ON" and "Light OFF" that send '1' and '0' respectively, with visual feedback showing the current state of each device. This transforms the smartphone into a dedicated IoT control panel.</p></div></div><div class="box sum"><div class="box-l">Module 4 — Complete Summary</div><div class="box-b"><ul><li><strong>LED Displays</strong> are the fundamental output device for Arduino. Always use a current-limiting resistor (220-330 ohms). PWM on pins ~3/5/6/9/10/11 enables brightness control via <code>analogWrite()</code>.</li><li><strong>Push buttons</strong> are the basic digital input. Use <code>INPUT_PULLUP</code> mode to avoid floating pins. Debouncing (software delay or Bounce2 library) prevents false multiple detections.</li><li><strong>Serial communication</strong> via USB connects Arduino to a computer for data exchange. <code>Serial.begin(9600)</code>, <code>Serial.print()</code>, and <code>Serial.read()</code> are the core functions. Baud rates must match on both ends.</li><li><strong>GSM modules</strong> (SIM900/SIM800) provide cellular connectivity via AT commands over UART. They enable SMS, voice calls, and GPRS data — making Arduino accessible in areas without Wi-Fi.</li><li><strong>GPS modules</strong> (NEO-6M) provide real-time positioning data (latitude, longitude, altitude, time) via NMEA sentences parsed by the TinyGPS++ library.</li><li><strong>Zigbee/XBee modules</strong> enable low-power mesh networking for short-range IoT communication. Configured using XCTU as Coordinator, Router, or End Device with matching PAN IDs.</li><li><strong>Sensor integration</strong> follows a consistent methodology: identify type (analog/digital), wire correctly, install libraries, read values, calibrate against known references, and average multiple samples for noise reduction.</li><li><strong>Mobile connectivity</strong> is most commonly achieved via HC-05 Bluetooth module, creating a wireless serial link. Android apps (Bluetooth Terminal, MIT App Inventor, Blynk) serve as the user interface for remote control and monitoring.</li></ul></div></div></div></section></main>
+</div>
+
+<!-- vs-foot -->
+<footer class="vs-foot"><div class="in"><div class="c1"><a class="wm" href="../../"><img src="../../assets/img/wordmark-ikb.svg" alt="Vaultscapes"></a><p>An organised collection of academic resources: semester notes, PYQs and interactive labs, built by students for students.</p></div><div class="c2"><span class="lbl">Explore</span><a href="https://mantavyam.gitbook.io/vaultscapes">Vault ↗</a><a href="https://vaultscapes.in/">Website ↗</a><a href="https://github.com/mantavyam/vaultscapesDB">GitHub ↗</a></div><div class="c3"><span class="lbl">Get the app</span><a class="gp" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" width="162" height="48"></a><a class="vs-btn" href="https://mantavyam.gitbook.io/vaultscapes">Open the Vault</a></div></div><div class="base"><span>Vaultscapes</span><span>B.Tech CSE + IT</span></div></footer>
+<!-- /vs-foot -->
+</body></html>

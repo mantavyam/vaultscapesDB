@@ -1,0 +1,16 @@
+{
+  "name": "vaultscapes-notes-pdf",
+  "version": "1.0.0",
+  "description": "Markdown notes -> Swiss IKB A4 PDF (Firefox print) with figure-placement optimiser",
+  "main": "build.js",
+  "type": "commonjs",
+  "dependencies": {
+    "@mermaid-js/mermaid-cli": "^11.17.1",
+    "cheerio": "^1.2.0",
+    "image-size": "^1.2.1",
+    "katex": "^0.19.1",
+    "markdown-it": "^15.0.3",
+    "puppeteer": "^25.19.0"
+  },
+  "private": true
+}

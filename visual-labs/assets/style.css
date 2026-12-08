@@ -141,3 +141,9 @@ ol.notes .acts a:first-child{display:none}
  ol.notes .acts{padding:0 0 16px 76px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* home cover: no KPI row, so the semester tiles show on first load */
+.cover:not(.sub) .in{padding-top:64px;padding-bottom:56px}
+.cover:not(.sub) h1{margin-top:22px;font-size:clamp(52px,6.6vw,96px)}
+.cover:not(.sub) .lede{margin-top:24px}
+#semesters{padding-top:48px}
+@media (max-width:760px){.cover:not(.sub) .in{padding-top:56px;padding-bottom:48px}}

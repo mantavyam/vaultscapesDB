@@ -29,22 +29,30 @@ description: Year-3-Semester-6 (Y3S6)
 
 ## Notes
 
-| Content Preview                                                                                                                                             |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [CSE602-QA-Class-Notes-By-Kanishka](https://drive.google.com/file/d/1IhwIZcMXcsgdMpNTPZPQC-IyYF5Xhi5O/view?usp=drivesdk)                                    |
-| [CSE602-QA-M1\_ Arithmetic Fundamentals — Quantitative Aptitude Notes](https://drive.google.com/file/d/1JWPrmqFT5eGM6RHlyswr4GIxWy0Gnh9G/view?usp=drivesdk) |
-| [CSE604-M1-PST-Notes-BTECH-CSE+IT](https://drive.google.com/file/d/14ixF3JmS2WwTlQw-DP-NjZmM3Q5nEmyT/view?usp=drivesdk)                                     |
-| [CSE604-M2-PST-Notes-BTECH-CSE+IT](https://drive.google.com/file/d/1jrDMBVk2Z3klqQCjjig_92QYxXo5l62d/view?usp=drivesdk)                                     |
-| [CSE604-M3-PST-Notes-BTECH-CSE+IT](https://drive.google.com/file/d/1bN2JVWt1vBR-4UDGbnGaukuEFLXvg5a_/view?usp=drivesdk)                                     |
-| [CSE605-M1-SOFT-ENGG-notes](https://drive.google.com/file/d/1UO2wpGe7CLkSmcVndcvauNhKKbqBNSjI/view?usp=drivesdk)                                            |
-| [CSE605-M2-SOFT-ENGG-notes-1](https://drive.google.com/file/d/1S_Emn1_l4hCjwLGAQs1smS1Zr_z2AYHT/view?usp=drivesdk)                                          |
-| [CSE605-M2-SOFT-ENGG-notes-2](https://drive.google.com/file/d/1BHf2p41BxB-wZgQurWyp07aMiehq0hQ8/view?usp=drivesdk)                                          |
-| [IT601 — Module I\_Intro to data comm](https://drive.google.com/file/d/1FWkfThKm9VE4HjknYpx7MtiYBBjCLOer/view?usp=drivesdk)                                 |
-| [IT601 — Module II\_ Data Link Layer](https://drive.google.com/file/d/1h0uZaiXdBxuObbD71lZbSEUZw2dGikFJ/view?usp=drivesdk)                                  |
-| [CSE603-M1-IOT-NOTES-vaultscapes](https://drive.google.com/file/d/1ok7u-9RqbreGHykn6tGuENwwxjibMFPZ/view?usp=drive_link)                                    |
-| [CSE603-M2-IOT-NOTES-vaultscapes](https://drive.google.com/file/d/1xYBsB_ObWCuJYL0Y8Kd1J-LdF2ZA20CA/view?usp=drive_link)                                    |
-| [CSE603-M3-IOT-NOTES-vaultscapes](https://drive.google.com/file/d/13JzXbpl67W-TE8K08K44sUEOIqJwFUv0/view?usp=drive_link)                                    |
-| [CSE603-M4-IOT-NOTES-vaultscapes](https://drive.google.com/file/d/1osAfxez-YVCkwZlDtW6OYgCAXcHOxaTU/view?usp=drive_link)                                    |
+| Notes | Web | PDF | Download |
+| --- | :---: | :---: | :---: |
+| CSE602-M1\_Quantitative\_Aptitude\_Notes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse602/m1-arithmetic-fundamentals.html) | [🔗](https://drive.google.com/file/d/1WwaqMcIOJKy8dgKff5qET-HQs4r87fm9/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1WwaqMcIOJKy8dgKff5qET-HQs4r87fm9) |
+| CSE603-M1-IOT-NOTES-vaultscapes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m1-introduction-to-the-internet-of-things.html) | [🔗](https://drive.google.com/file/d/1ok7u-9RqbreGHykn6tGuENwwxjibMFPZ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ok7u-9RqbreGHykn6tGuENwwxjibMFPZ) |
+| CSE603-M2-IOT-NOTES-vaultscapes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m2-architectural-overview-and-technology-fundamentals.html) | [🔗](https://drive.google.com/file/d/1xYBsB_ObWCuJYL0Y8Kd1J-LdF2ZA20CA/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1xYBsB_ObWCuJYL0Y8Kd1J-LdF2ZA20CA) |
+| CSE603-M3-IOT-NOTES-vaultscapes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m3-the-arduino-platform.html) | [🔗](https://drive.google.com/file/d/13JzXbpl67W-TE8K08K44sUEOIqJwFUv0/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=13JzXbpl67W-TE8K08K44sUEOIqJwFUv0) |
+| CSE603-M4-IOT-NOTES-vaultscapes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m4-arduino-programming-and-sensor-interfacing.html) | [🔗](https://drive.google.com/file/d/1osAfxez-YVCkwZlDtW6OYgCAXcHOxaTU/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1osAfxez-YVCkwZlDtW6OYgCAXcHOxaTU) |
+| CSE604-PST\_Module1\_Notes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse604/m1-programming-in-c-part-1.html) | [🔗](https://drive.google.com/file/d/1lPxMVWnlaNITPpzK6uBruuz74a5K7pdV/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1lPxMVWnlaNITPpzK6uBruuz74a5K7pdV) |
+| CSE604-PST\_Module2\_Notes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse604/m2-programming-in-c-part-2.html) | [🔗](https://drive.google.com/file/d/1_jVfePm-6dPROshwwQykyH1-AurZB1zh/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1_jVfePm-6dPROshwwQykyH1-AurZB1zh) |
+| CSE604-PST\_Module3\_Notes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse604/m3-object-oriented-programming-in-c.html) | [🔗](https://drive.google.com/file/d/1nWFGZRBxz7-8RF6QYhrSzs4AMjSUaOBh/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1nWFGZRBxz7-8RF6QYhrSzs4AMjSUaOBh) |
+| CSE605-SE\_Module1\_Notes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse605/m1-introduction-to-software-engineering.html) | [🔗](https://drive.google.com/file/d/1-Lf_zBgesebXux8-yIx4luNdLuYM1N1J/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1-Lf_zBgesebXux8-yIx4luNdLuYM1N1J) |
+| CSE605-SE\_Module2\_Notes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse605/m2-software-metrics-and-project-planning.html) | [🔗](https://drive.google.com/file/d/1S1ToCtbOeT2wlvRRZAMEGc46I7bjGT4H/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1S1ToCtbOeT2wlvRRZAMEGc46I7bjGT4H) |
+| IT601-CN\_Module1\_Notes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m1-introduction-to-data-communications.html) | [🔗](https://drive.google.com/file/d/1hNOigRPuY2g-l-xbCnp_kdohouQk3RwP/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1hNOigRPuY2g-l-xbCnp_kdohouQk3RwP) |
+| IT601-CN\_Module2\_Notes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m2-data-link-layer.html) | [🔗](https://drive.google.com/file/d/18a6GY5yShctMhxHqKet0AvLSokjVLc6C/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=18a6GY5yShctMhxHqKet0AvLSokjVLc6C) |
+| CSE602-QA-Class-Notes-By-Kanishka | — | [🔗](https://drive.google.com/file/d/1IhwIZcMXcsgdMpNTPZPQC-IyYF5Xhi5O/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1IhwIZcMXcsgdMpNTPZPQC-IyYF5Xhi5O) |
+| CSE602-QA-M1\_ Arithmetic Fundamentals — Quantitative Aptitude Notes | — | [🔗](https://drive.google.com/file/d/1JWPrmqFT5eGM6RHlyswr4GIxWy0Gnh9G/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1JWPrmqFT5eGM6RHlyswr4GIxWy0Gnh9G) |
+| CSE604-M1-PST-Notes-BTECH-CSE+IT | — | [🔗](https://drive.google.com/file/d/14ixF3JmS2WwTlQw-DP-NjZmM3Q5nEmyT/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=14ixF3JmS2WwTlQw-DP-NjZmM3Q5nEmyT) |
+| CSE604-M2-PST-Notes-BTECH-CSE+IT | — | [🔗](https://drive.google.com/file/d/1jrDMBVk2Z3klqQCjjig_92QYxXo5l62d/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1jrDMBVk2Z3klqQCjjig_92QYxXo5l62d) |
+| CSE604-M3-PST-Notes-BTECH-CSE+IT | — | [🔗](https://drive.google.com/file/d/1bN2JVWt1vBR-4UDGbnGaukuEFLXvg5a_/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1bN2JVWt1vBR-4UDGbnGaukuEFLXvg5a_) |
+| CSE605-M1-SOFT-ENGG-notes | — | [🔗](https://drive.google.com/file/d/1UO2wpGe7CLkSmcVndcvauNhKKbqBNSjI/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1UO2wpGe7CLkSmcVndcvauNhKKbqBNSjI) |
+| CSE605-M2-SOFT-ENGG-notes-1 | — | [🔗](https://drive.google.com/file/d/1S_Emn1_l4hCjwLGAQs1smS1Zr_z2AYHT/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1S_Emn1_l4hCjwLGAQs1smS1Zr_z2AYHT) |
+| CSE605-M2-SOFT-ENGG-notes-2 | — | [🔗](https://drive.google.com/file/d/1BHf2p41BxB-wZgQurWyp07aMiehq0hQ8/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1BHf2p41BxB-wZgQurWyp07aMiehq0hQ8) |
+| IT601 — Module I\_Intro to data comm | — | [🔗](https://drive.google.com/file/d/1FWkfThKm9VE4HjknYpx7MtiYBBjCLOer/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1FWkfThKm9VE4HjknYpx7MtiYBBjCLOer) |
+| IT601 — Module II\_ Data Link Layer | — | [🔗](https://drive.google.com/file/d/1h0uZaiXdBxuObbD71lZbSEUZw2dGikFJ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1h0uZaiXdBxuObbD71lZbSEUZw2dGikFJ) |
 
 ## Previous Year Questions
 

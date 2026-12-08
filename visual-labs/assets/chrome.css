@@ -25,15 +25,16 @@
 .vs-foot .c2 a{display:block;padding:9px 0;border-top:1px solid var(--vs-line);color:var(--vs-ink);text-decoration:none;font:400 15px/1.3 var(--vs-sans)}
 .vs-foot .c2 a:last-child{border-bottom:1px solid var(--vs-line)}
 .vs-foot .c2 a:hover{color:var(--vs-ikb)}
-.vs-foot .c3{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.vs-foot .c3{display:flex;flex-flow:row wrap;align-items:center;align-content:flex-start;gap:12px}
+.vs-foot .c3 .lbl{flex-basis:100%;margin-bottom:4px}
 .vs-foot .gp,.vs-foot .c3 .vs-btn{display:flex;align-items:center;justify-content:center;width:162px;height:48px;padding:0;box-sizing:border-box}
 .vs-foot .gp img{display:block;width:162px;height:48px}
 .vs-foot .vs-btn{display:inline-block;padding:13px 18px;background:var(--vs-ikb);color:#fff;text-decoration:none;font:500 11px/1 var(--vs-mono);letter-spacing:.14em;text-transform:uppercase}
 .vs-foot .vs-btn:hover{background:var(--vs-ink)}
 .vs-foot .base{max-width:1120px;margin:0 auto;padding:16px 0 28px;display:flex;justify-content:space-between;border-top:1px solid var(--vs-line);
  font:500 10.5px/1 var(--vs-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--vs-muted)}
-@media(max-width:860px){.vs-foot .in{grid-template-columns:1fr 1fr;padding:40px 20px 32px;gap:32px}.vs-foot .c1{grid-column:1/-1}.vs-foot .base{margin:0 20px;padding:16px 0 24px}}
-@media(max-width:520px){.vs-foot .in{grid-template-columns:1fr}}
+@media(max-width:860px){.vs-foot .in{grid-template-columns:1fr auto;padding:40px 20px 32px;gap:32px 40px}.vs-foot .c1{grid-column:1/-1}.vs-foot .c3{align-content:flex-start}.vs-foot .base{margin:0 20px;padding:16px 0 24px}}
+@media(max-width:560px){.vs-foot .in{grid-template-columns:1fr}}
 
 .vs-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);opacity:0;z-index:100;width:max-content;max-width:min(520px,calc(100vw - 32px));
  background:var(--vs-ink);color:#fff;padding:16px 20px;border-left:3px solid var(--vs-ikb);font:300 14px/1.5 var(--vs-sans);transition:opacity .2s,transform .2s;pointer-events:none}
@@ -41,3 +42,9 @@
 .vs-toast b{display:block;font:600 10.5px/1.2 var(--vs-mono);letter-spacing:.16em;text-transform:uppercase;color:#9db3ff;margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){.vs-toast,.vs-nav a{transition:none}}
 @media print{.vs-nav,.vs-foot,.vs-toast{display:none!important}}
+/* footer buttons stay side by side; below ~370px they scale down together, keeping the badge ratio */
+@media(max-width:400px){
+  .vs-foot .c3 .gp,.vs-foot .c3 .vs-btn{flex:1 1 0;width:auto;max-width:162px;height:auto;aspect-ratio:162/48}
+  .vs-foot .gp img{width:100%;height:auto}
+  .vs-foot .c3 .vs-btn{font-size:10px;letter-spacing:.1em}
+}

@@ -125,12 +125,12 @@
 
 ## Notes
 
-| Content Preview                                                                                                          |
-| ------------------------------------------------------------------------------------------------------------------------ |
-| [CSE603-M1-IOT-NOTES-vaultscapes](https://drive.google.com/file/d/1ok7u-9RqbreGHykn6tGuENwwxjibMFPZ/view?usp=drive_link) |
-| [CSE603-M2-IOT-NOTES-vaultscapes](https://drive.google.com/file/d/1xYBsB_ObWCuJYL0Y8Kd1J-LdF2ZA20CA/view?usp=drive_link) |
-| [CSE603-M3-IOT-NOTES-vaultscapes](https://drive.google.com/file/d/13JzXbpl67W-TE8K08K44sUEOIqJwFUv0/view?usp=drive_link) |
-| [CSE603-M4-IOT-NOTES-vaultscapes](https://drive.google.com/file/d/1osAfxez-YVCkwZlDtW6OYgCAXcHOxaTU/view?usp=drive_link) |
+| Notes | Web | PDF | Download |
+| --- | :---: | :---: | :---: |
+| CSE603-M1-IOT-NOTES-vaultscapes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m1-introduction-to-the-internet-of-things.html) | [🔗](https://drive.google.com/file/d/1ok7u-9RqbreGHykn6tGuENwwxjibMFPZ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ok7u-9RqbreGHykn6tGuENwwxjibMFPZ) |
+| CSE603-M2-IOT-NOTES-vaultscapes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m2-architectural-overview-and-technology-fundamentals.html) | [🔗](https://drive.google.com/file/d/1xYBsB_ObWCuJYL0Y8Kd1J-LdF2ZA20CA/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1xYBsB_ObWCuJYL0Y8Kd1J-LdF2ZA20CA) |
+| CSE603-M3-IOT-NOTES-vaultscapes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m3-the-arduino-platform.html) | [🔗](https://drive.google.com/file/d/13JzXbpl67W-TE8K08K44sUEOIqJwFUv0/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=13JzXbpl67W-TE8K08K44sUEOIqJwFUv0) |
+| CSE603-M4-IOT-NOTES-vaultscapes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m4-arduino-programming-and-sensor-interfacing.html) | [🔗](https://drive.google.com/file/d/1osAfxez-YVCkwZlDtW6OYgCAXcHOxaTU/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1osAfxez-YVCkwZlDtW6OYgCAXcHOxaTU) |
 
 ## Question Directory
 

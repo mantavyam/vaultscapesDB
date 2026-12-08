@@ -30,5 +30,19 @@
   .open-grid{display:block!important}
   .fig-row{flex-direction:column;align-items:center}
   .tbl table{width:100%}
-  .tbl td,.tbl th{word-break:normal;overflow-wrap:anywhere}
+  .tbl td,.tbl th{word-break:normal;overflow-wrap:normal;hyphens:auto}
+}
+/* Tables: never squeeze columns into unreadable slivers. Each table gets a minimum width set by its
+   column count and scrolls sideways inside its wrapper; a hairline cue says it scrolls. */
+@media screen{
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--grey-2) transparent}
+  .tbl table{min-width:100%}
+  .tbl td{min-width:22mm}
+}
+@media screen and (max-width:760px){
+  .tbl table:has(tr > :nth-child(3)){min-width:150mm}
+  .tbl table:has(tr > :nth-child(4)){min-width:185mm}
+  .tbl table:has(tr > :nth-child(5)){min-width:220mm}
+  .tbl table:has(tr > :nth-child(6)){min-width:255mm}
+  .tbl:has(tr > :nth-child(3))::after{content:"Scroll →";display:block;position:sticky;left:0;padding-top:1.4mm;font-family:var(--mono);font-size:6.6pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text-helper)}
 }

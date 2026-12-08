@@ -1,0 +1,6 @@
+{
+  "name": "vaultscapes-legacy-notes",
+  "private": true,
+  "description": "Rewrite hand-made notes HTML into the Swiss IKB notes template (KaTeX rendered at build time)",
+  "dependencies": { "katex": "^0.16.47" }
+}

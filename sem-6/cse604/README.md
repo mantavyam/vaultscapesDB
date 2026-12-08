@@ -325,12 +325,15 @@ description: Problem Solving Techniques
 
 ## Notes
 
-| Content Preview                                                                                                         |
-| ----------------------------------------------------------------------------------------------------------------------- |
-| [CSE604-M1-PST-Notes-BTECH-CSE+IT](https://drive.google.com/file/d/14ixF3JmS2WwTlQw-DP-NjZmM3Q5nEmyT/view?usp=drivesdk) |
-| [CSE604-M2-PST-Notes-BTECH-CSE+IT](https://drive.google.com/file/d/1jrDMBVk2Z3klqQCjjig_92QYxXo5l62d/view?usp=drivesdk) |
-| [CSE604-M3-PST-Notes-BTECH-CSE+IT](https://drive.google.com/file/d/1bN2JVWt1vBR-4UDGbnGaukuEFLXvg5a_/view?usp=drivesdk) |
-| [Y1S2-CSE202-DSC++-NOTES](https://drive.google.com/file/d/1fP4FKWfwlJ65Ha9pekxAfhyZIRnVgwoc/view?usp=drivesdk)          |
+| Notes | Web | PDF | Download |
+| --- | :---: | :---: | :---: |
+| CSE604-PST\_Module1\_Notes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse604/m1-programming-in-c-part-1.html) | [🔗](https://drive.google.com/file/d/1lPxMVWnlaNITPpzK6uBruuz74a5K7pdV/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1lPxMVWnlaNITPpzK6uBruuz74a5K7pdV) |
+| CSE604-PST\_Module2\_Notes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse604/m2-programming-in-c-part-2.html) | [🔗](https://drive.google.com/file/d/1_jVfePm-6dPROshwwQykyH1-AurZB1zh/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1_jVfePm-6dPROshwwQykyH1-AurZB1zh) |
+| CSE604-PST\_Module3\_Notes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse604/m3-object-oriented-programming-in-c.html) | [🔗](https://drive.google.com/file/d/1nWFGZRBxz7-8RF6QYhrSzs4AMjSUaOBh/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1nWFGZRBxz7-8RF6QYhrSzs4AMjSUaOBh) |
+| CSE604-M1-PST-Notes-BTECH-CSE+IT | — | [🔗](https://drive.google.com/file/d/14ixF3JmS2WwTlQw-DP-NjZmM3Q5nEmyT/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=14ixF3JmS2WwTlQw-DP-NjZmM3Q5nEmyT) |
+| CSE604-M2-PST-Notes-BTECH-CSE+IT | — | [🔗](https://drive.google.com/file/d/1jrDMBVk2Z3klqQCjjig_92QYxXo5l62d/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1jrDMBVk2Z3klqQCjjig_92QYxXo5l62d) |
+| CSE604-M3-PST-Notes-BTECH-CSE+IT | — | [🔗](https://drive.google.com/file/d/1bN2JVWt1vBR-4UDGbnGaukuEFLXvg5a_/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1bN2JVWt1vBR-4UDGbnGaukuEFLXvg5a_) |
+| Y1S2-CSE202-DSC++-NOTES | — | [🔗](https://drive.google.com/file/d/1fP4FKWfwlJ65Ha9pekxAfhyZIRnVgwoc/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1fP4FKWfwlJ65Ha9pekxAfhyZIRnVgwoc) |
 
 ## DSA Articles by Software Engineers
 
