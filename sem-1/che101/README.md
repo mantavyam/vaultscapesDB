@@ -144,16 +144,16 @@ description: Applied Chemistry
 
 ## Notes
 
-| Notes | Web | PDF | Download |
-| --- | :---: | :---: | :---: |
-| Y1S1-CHE101-AC-M1-Notes-Chemical-Bonding-BTECH-CSE+IT-2023-27 | — | [🔗](https://drive.google.com/file/d/1St9sjwgBc4Nw1GBQa66TGNfm2MKpSwQB/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1St9sjwgBc4Nw1GBQa66TGNfm2MKpSwQB) |
-| Y1S1-CHE101-AC-M2-Notes-Thermodynamics-BTECH-CSE+IT-2023-27 | — | [🔗](https://drive.google.com/file/d/1Z2AR3ZHrvifDW655luXnzATIT7KBVjH2/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Z2AR3ZHrvifDW655luXnzATIT7KBVjH2) |
-| Y1S1-CHE101-AC-M3-Notes-Stereochemistry-BTECH-CSE+IT-2023-27 | — | [🔗](https://drive.google.com/file/d/1Ujk3SqhW49sY6aZKnMqjFqNRucDK5OY0/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Ujk3SqhW49sY6aZKnMqjFqNRucDK5OY0) |
-| Y1S1-CHE101-AC-M4-Notes-Polymers-BTECH-CSE+IT-2023-27 | — | [🔗](https://drive.google.com/file/d/1uJOl6M_2ScP3ICvCVHdxrJP7Rw5QhEu7/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1uJOl6M_2ScP3ICvCVHdxrJP7Rw5QhEu7) |
-| Y1S1-CHE101-AC-M5+M6-Notes-Water+Spectroscopy-BTECH-CSE+IT-2023-27 | — | [🔗](https://drive.google.com/file/d/1IgcRMEAJexFUQjnTwY-g23JQVyp_gX9s/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1IgcRMEAJexFUQjnTwY-g23JQVyp_gX9s) |
-| Y1S1-CHE101-AC-M6-Notes-Spectroscopy-One-Page-BTECH-CSE+IT-2023-27 | — | [🔗](https://drive.google.com/file/d/1szrfLK7t2WCAsbjbmREi2lHNdSy7R1wE/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1szrfLK7t2WCAsbjbmREi2lHNdSy7R1wE) |
-| Y1S1-CHE101-AC-Notes-Important-Concepts-BTECH-CSE+IT-2023-27 | — | [🔗](https://drive.google.com/file/d/1kSFLZZQVW9XlzTM3PaO53VQ4TLXlvSr3/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1kSFLZZQVW9XlzTM3PaO53VQ4TLXlvSr3) |
-| Y1S1-CHE101-AC-Notes-MidSem-Short-BTECH-CSE+IT-2023-27 | — | [🔗](https://drive.google.com/file/d/1QluvSru5bJqXwGTPmhHUSq6eD0ISRPWg/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1QluvSru5bJqXwGTPmhHUSq6eD0ISRPWg) |
+| Notes | PDF | Download |
+| --- | :---: | :---: |
+| Y1S1-CHE101-AC-M1-Notes-Chemical-Bonding-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1St9sjwgBc4Nw1GBQa66TGNfm2MKpSwQB/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1St9sjwgBc4Nw1GBQa66TGNfm2MKpSwQB) |
+| Y1S1-CHE101-AC-M2-Notes-Thermodynamics-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Z2AR3ZHrvifDW655luXnzATIT7KBVjH2/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Z2AR3ZHrvifDW655luXnzATIT7KBVjH2) |
+| Y1S1-CHE101-AC-M3-Notes-Stereochemistry-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Ujk3SqhW49sY6aZKnMqjFqNRucDK5OY0/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Ujk3SqhW49sY6aZKnMqjFqNRucDK5OY0) |
+| Y1S1-CHE101-AC-M4-Notes-Polymers-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1uJOl6M_2ScP3ICvCVHdxrJP7Rw5QhEu7/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1uJOl6M_2ScP3ICvCVHdxrJP7Rw5QhEu7) |
+| Y1S1-CHE101-AC-M5+M6-Notes-Water+Spectroscopy-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1IgcRMEAJexFUQjnTwY-g23JQVyp_gX9s/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1IgcRMEAJexFUQjnTwY-g23JQVyp_gX9s) |
+| Y1S1-CHE101-AC-M6-Notes-Spectroscopy-One-Page-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1szrfLK7t2WCAsbjbmREi2lHNdSy7R1wE/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1szrfLK7t2WCAsbjbmREi2lHNdSy7R1wE) |
+| Y1S1-CHE101-AC-Notes-Important-Concepts-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1kSFLZZQVW9XlzTM3PaO53VQ4TLXlvSr3/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1kSFLZZQVW9XlzTM3PaO53VQ4TLXlvSr3) |
+| Y1S1-CHE101-AC-Notes-MidSem-Short-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1QluvSru5bJqXwGTPmhHUSq6eD0ISRPWg/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1QluvSru5bJqXwGTPmhHUSq6eD0ISRPWg) |
 
 ## Question Directory
 

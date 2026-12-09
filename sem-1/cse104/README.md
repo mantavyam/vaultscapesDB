@@ -250,13 +250,13 @@ description: Programming for Problem Solving
 
 ## Notes
 
-| Notes | Web | PDF | Download |
-| --- | :---: | :---: | :---: |
-| Y1S1-CSE104-PPS-Lecture-Notes-C-Programming-BTECH-CSE+IT-2023-27 | — | [🔗](https://drive.google.com/file/d/1jQosuclvfHczGwY1dCHbG0O0-nhozsPN/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1jQosuclvfHczGwY1dCHbG0O0-nhozsPN) |
-| Y1S1-CSE104-PPS-Notes-Fast-Revision-BTECH-CSE+IT-2023-27 | — | [🔗](https://drive.google.com/file/d/1xmDDsoAySFJStV_n_JXHJrckiQwrOYgY/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1xmDDsoAySFJStV_n_JXHJrckiQwrOYgY) |
-| Y1S1-CSE104-PPS-Notes-Important-Code-Qs-BTECH-CSE+IT-2023-27 | — | [🔗](https://drive.google.com/file/d/184oyo9fwS43u37CgqEbfggj8zM188quE/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=184oyo9fwS43u37CgqEbfggj8zM188quE) |
-| Y1S1-CSE104-PPS-Notes-MidSem-Short-BTECH-CSE+IT-2023-27 | — | [🔗](https://drive.google.com/file/d/1zKWqv5fL7Kb1cejb3JRGQ1QGcESVxQyo/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1zKWqv5fL7Kb1cejb3JRGQ1QGcESVxQyo) |
-| Y1S1-CSE104-PPS-Notes-Short-BTECH-CSE+IT-2023-27 | — | [🔗](https://drive.google.com/file/d/1O6meRPYAZLRLMwajiIC-dPb1LovhE-9r/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1O6meRPYAZLRLMwajiIC-dPb1LovhE-9r) |
+| Notes | PDF | Download |
+| --- | :---: | :---: |
+| Y1S1-CSE104-PPS-Lecture-Notes-C-Programming-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1jQosuclvfHczGwY1dCHbG0O0-nhozsPN/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1jQosuclvfHczGwY1dCHbG0O0-nhozsPN) |
+| Y1S1-CSE104-PPS-Notes-Fast-Revision-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1xmDDsoAySFJStV_n_JXHJrckiQwrOYgY/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1xmDDsoAySFJStV_n_JXHJrckiQwrOYgY) |
+| Y1S1-CSE104-PPS-Notes-Important-Code-Qs-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/184oyo9fwS43u37CgqEbfggj8zM188quE/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=184oyo9fwS43u37CgqEbfggj8zM188quE) |
+| Y1S1-CSE104-PPS-Notes-MidSem-Short-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1zKWqv5fL7Kb1cejb3JRGQ1QGcESVxQyo/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1zKWqv5fL7Kb1cejb3JRGQ1QGcESVxQyo) |
+| Y1S1-CSE104-PPS-Notes-Short-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1O6meRPYAZLRLMwajiIC-dPb1LovhE-9r/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1O6meRPYAZLRLMwajiIC-dPb1LovhE-9r) |
 
 ## Question Directory
 

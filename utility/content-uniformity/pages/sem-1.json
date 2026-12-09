@@ -119,7 +119,19 @@
    ],
    "labels": {
     "https://1drv.ms/f/c/f97b501b2e8e5310/EiXHr7HK7RlFoSgpTIK7zjoBM5T8eNF94CWNG4ywq9lCDQ": "CSC101 Lecture Slides Folder (OneDrive)"
-   }
+   },
+   "add": [
+    {
+     "bucket": "notes",
+     "item": {
+      "key": "drive:149DY55AoSXi-YkfJndZ9AymEMYDfr-lw",
+      "type": "file",
+      "label": "Y1S1-CSC101-ICS-Notes-MidSem-Short-BTECH-CSE+IT-2023-27",
+      "view": "https://drive.google.com/file/d/149DY55AoSXi-YkfJndZ9AymEMYDfr-lw/view?usp=drivesdk",
+      "dl": "https://drive.google.com/uc?export=download&id=149DY55AoSXi-YkfJndZ9AymEMYDfr-lw"
+     }
+    }
+   ]
   },
   {
    "path": "specialisation/csa101.md",

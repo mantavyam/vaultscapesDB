@@ -36,7 +36,7 @@ Every semester README and subject page has a `## Notes` table:
 | <name> | [🌐](<site page>) | [🔗](<drive view>) | [\[⤓\]](<drive uc download>) |
 ```
 
-Rows without a web version use `—` in the Web column.
+The Web column appears only when at least one row has a web version; other rows then show `—`. The same rule applies to every column: a table never has a column that is empty in every row.
 
 ## Legacy notes converter (`legacy-notes/`)
 

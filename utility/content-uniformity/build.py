@@ -248,10 +248,11 @@ def table(items):
     webs = [x for x in items if x['type'] == 'web']
     out = []
     if files:
-        out += ['| Content | View | Download |', '| --- | :---: | :---: |']
+        has_dl = any(x['dl'] for x in files)
+        out += ['| Content | View | Download |', '| --- | :---: | :---: |'] if has_dl else ['| Content | View |', '| --- | :---: |']
         for x in files:
             dl = f'[\\[⤓\\]]({x["dl"]})' if x['dl'] else '—'
-            out.append(f'| {cell(x["label"])} | [🔗]({x["view"]}) | {dl} |')
+            out.append(f'| {cell(x["label"])} | [🔗]({x["view"]}) | {dl} |' if has_dl else f'| {cell(x["label"])} | [🔗]({x["view"]}) |')
         out.append('')
     if vids:
         out += ['| Video | Watch |', '| --- | :---: |']
@@ -271,11 +272,18 @@ def notes_table(items):
     rest = [x for x in items if x['type'] != 'file']
     out = []
     if files:
-        out += ['| Notes | Web | PDF | Download |', '| --- | :---: | :---: | :---: |']
+        has_web = any(x.get('web') for x in files)
+        has_dl = any(x['dl'] for x in files)
+        head = ['Notes'] + (['Web'] if has_web else []) + ['PDF'] + (['Download'] if has_dl else [])
+        out += ['| ' + ' | '.join(head) + ' |', '| --- |' + ' :---: |' * (len(head) - 1)]
         for x in files:
-            web = f'[🌐]({x["web"]})' if x.get('web') else '—'
-            dl = f'[\\[⤓\\]]({x["dl"]})' if x['dl'] else '—'
-            out.append(f'| {cell(x["label"])} | {web} | [🔗]({x["view"]}) | {dl} |')
+            row = [cell(x['label'])]
+            if has_web:
+                row.append(f'[🌐]({x["web"]})' if x.get('web') else '—')
+            row.append(f'[🔗]({x["view"]})')
+            if has_dl:
+                row.append(f'[\\[⤓\\]]({x["dl"]})' if x['dl'] else '—')
+            out.append('| ' + ' | '.join(row) + ' |')
         out.append('')
     if rest:
         out.append(table(rest))

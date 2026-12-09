@@ -67,6 +67,8 @@ Tables:
 - **videos:** `| Video | Watch |`
 - **web:** `| Reading | Link |`
 
+A column appears only when at least one row has data for it: no Web column without a web version, no Download column without a downloadable file.
+
 GitBook may rewrite markdown tables as HTML when someone edits a page in its editor. `links.py` reads both forms.
 
 ## The files
