@@ -1,0 +1,140 @@
+{
+ "base": "aab99cd",
+ "pages": [
+  {
+   "path": "mat101.md",
+   "code": "MAT101"
+  },
+  {
+   "path": "che101/README.md",
+   "code": "CHE101"
+  },
+  {
+   "path": "che101/che121.md",
+   "code": "CHE121",
+   "kind": "lab"
+  },
+  {
+   "path": "cse104/README.md",
+   "code": "CSE104",
+   "special": "Important Codes (C code blocks) moved to CSE124 Question Directory, per user"
+  },
+  {
+   "path": "cse104/cse124.md",
+   "code": "CSE124",
+   "kind": "lab",
+   "raw": [
+    {
+     "bucket": "qd",
+     "heading": "Important Codes",
+     "from_page": "cse104/README.md",
+     "start": "### Important Codes",
+     "end": "## External Sources"
+    }
+   ],
+   "module_text": {
+    "EXPT-8": "Refer to your current course faculty for this experiment."
+   }
+  },
+  {
+   "path": "civ101.md",
+   "code": "CIV101"
+  },
+  {
+   "path": "evs142.md",
+   "code": "EVS142"
+  },
+  {
+   "path": "bcu141.md",
+   "code": "BCU141",
+   "drop": [
+    "web:https://app.gitbook.com/o/NkGE0lRg45bL5oWcCqAZ/s/wyr7XkhiJoMd59jgwesC"
+   ]
+  },
+  {
+   "path": "bsu143.md",
+   "code": "BSU143"
+  },
+  {
+   "path": "flu144.md",
+   "code": "FLU144",
+   "module_map": {
+    "Speech": "M1",
+    "Grammar": "M3"
+   },
+   "drop": [
+    "web:https://app.gitbook.com/o/NkGE0lRg45bL5oWcCqAZ/s/wyr7XkhiJoMd59jgwesC"
+   ],
+   "raw": [
+    {
+     "bucket": "syllabus",
+     "heading": "",
+     "text": "| Français | English |\n| --- | --- |\n| **Dossier 1 : Toi, moi, nous** | **Unit 1: You, me, us** |\n| • Actes de communication | • Communicative functions |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ S'adresser poliment à quelqu'un, entrer en contact | &nbsp;&nbsp;&nbsp;&nbsp;◦ Addressing someone politely, making contact |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Se présenter, présenter quelqu'un, saluer | &nbsp;&nbsp;&nbsp;&nbsp;◦ Introducing yourself, introducing someone, greeting |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Poser des questions simples pour connaître quelqu'un | &nbsp;&nbsp;&nbsp;&nbsp;◦ Asking simple questions to get to know someone |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Épeler et compter | &nbsp;&nbsp;&nbsp;&nbsp;◦ Spelling and counting |\n| **Dossier 2 : En famille** | **Unit 2: With the family** |\n| • Actes de communication | • Communicative functions |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Parler de sa famille, décrire quelqu'un | &nbsp;&nbsp;&nbsp;&nbsp;◦ Talking about your family, describing someone |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Exprimer ses goûts | &nbsp;&nbsp;&nbsp;&nbsp;◦ Expressing your likes and dislikes |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Écrire et comprendre un message court, inviter quelqu'un | &nbsp;&nbsp;&nbsp;&nbsp;◦ Writing and understanding a short message, inviting someone |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Exprimer la possession, la négation | &nbsp;&nbsp;&nbsp;&nbsp;◦ Expressing possession and negation |\n| **Grammaire** | **Grammar** |\n| • Articles | • Articles |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Articles indéfinis et définis | &nbsp;&nbsp;&nbsp;&nbsp;◦ Indefinite and definite articles |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Masculin et féminin des noms et des adjectifs | &nbsp;&nbsp;&nbsp;&nbsp;◦ Masculine and feminine of nouns and adjectives |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Pluriel des noms et des adjectifs | &nbsp;&nbsp;&nbsp;&nbsp;◦ Plural of nouns and adjectives |\n| • Pronoms | • Pronouns |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Pronoms sujets et toniques, on | &nbsp;&nbsp;&nbsp;&nbsp;◦ Subject and stressed pronouns, «on» |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ C'est / Il est + profession | &nbsp;&nbsp;&nbsp;&nbsp;◦ C'est / Il est + profession |\n| • Adjectifs de nationalité : masculin et féminin | • Adjectives of nationality: masculine and feminine |\n| • Verbes : être, avoir, aller, verbes du 1er groupe (-er) | • Verbs: être (to be), avoir (to have), aller (to go), first-group (-er) verbs |\n| • L'interrogation | • Asking questions |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ L'intonation, est-ce que, l'inversion | &nbsp;&nbsp;&nbsp;&nbsp;◦ Intonation, est-ce que, inversion |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Qui est-ce ? Qu'est-ce que ? | &nbsp;&nbsp;&nbsp;&nbsp;◦ Who is it? What is it? |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Où, comment, quand, quel | &nbsp;&nbsp;&nbsp;&nbsp;◦ Where, how, when, which |\n| • La négation | • Negation |\n| • Adjectifs possessifs | • Possessive adjectives |"
+    },
+    {
+     "bucket": "endsem",
+     "text": "{% hint style=\"info\" %}\nEach block below has two tabs: the original paper and its English translation.\n{% endhint %}\n\n{% tabs %}\n{% tab title=\"Original-PYQ-Jan23\" %}\n\n| Content | View | Download |\n| --- | :---: | :---: |\n| Y1S1-FLU144-FR1-EndSem-PYQ-JAN23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/1fVSny8eLTXQgb94MX69EmjE75teiXncH/view?usp=drivesdk) | [\\[⤓\\]](https://drive.google.com/uc?export=download&id=1fVSny8eLTXQgb94MX69EmjE75teiXncH) |\n\n{% endtab %}\n\n{% tab title=\"Translated-PYQ-Jan23\" %}\n\n| Content | View | Download |\n| --- | :---: | :---: |\n| Y1S1-FLU144-FR1-EndSem-PYQ-JAN23-English-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/1IH3DGKO3gkZIt7lksRWt6pScwWmPqtjv/view?usp=drivesdk) | [\\[⤓\\]](https://drive.google.com/uc?export=download&id=1IH3DGKO3gkZIt7lksRWt6pScwWmPqtjv) |\n\n{% endtab %}\n{% endtabs %}\n\n{% tabs %}\n{% tab title=\"Original-PYQ-Nov23\" %}\n\n| Content | View | Download |\n| --- | :---: | :---: |\n| Y1S1-FLU144-FR1-EndSem-PYQ-NOV23-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Y3gNSST561BribxLQ6xeDnSTOV-A0McP/view?usp=drivesdk) | [\\[⤓\\]](https://drive.google.com/uc?export=download&id=1Y3gNSST561BribxLQ6xeDnSTOV-A0McP) |\n\n{% endtab %}\n\n{% tab title=\"Translated-PYQ-Nov23\" %}\n\n| Content | View | Download |\n| --- | :---: | :---: |\n| Y1S1-FLU144-FR1-EndSem-PYQ-NOV23-English-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1QmgFjY9kujgjG92b4ifr8-aYDfyMKIZN/view?usp=drivesdk) | [\\[⤓\\]](https://drive.google.com/uc?export=download&id=1QmgFjY9kujgjG92b4ifr8-aYDfyMKIZN) |\n\n{% endtab %}\n{% endtabs %}"
+    }
+   ],
+   "special": "end-sem Jan23/Nov23 tabs kept, standard tables inside (user, 2026-12-09)"
+  },
+  {
+   "path": "bme124.md",
+   "code": "BME124",
+   "kind": "lab",
+   "module_map": {
+    "Machine shop": "EXPT-1",
+    "Fitting shop": "EXPT-2",
+    "Carpentry shop": "EXPT-3",
+    "Welding shop (Arc + Gas)": "EXPT-4",
+    "Smithy shop": "EXPT-5"
+   },
+   "labels": {
+    "1GlPIWWMHGyZRbF8QYfce4gJ_sgtdaRX_": "Workshop Practice by Swarn Singh (Book PDF)"
+   },
+   "module_text": {
+    "EXPT-1": "Page 188-212 from **Workshop Practice by Swarn Singh**",
+    "EXPT-2": "Page 38-68 from **Workshop Practice by Swarn Singh**",
+    "EXPT-3": "Page 1-37 from **Workshop Practice by Swarn Singh**",
+    "EXPT-4": "Page 69-93 from **Workshop Practice by Swarn Singh**",
+    "EXPT-5": "Page 94-115 from **Workshop Practice by Swarn Singh**"
+   },
+   "raw": [
+    {
+     "bucket": "resources",
+     "text": "{% hint style=\"success\" %}\nDownload the book above: the page ranges in each shop below refer to it.\n{% endhint %}"
+    },
+    {
+     "bucket": "notes",
+     "heading": "Tools at a Glance",
+     "text": "<figure><img src=\".gitbook/assets/workshop-tools-1-vaultscapes.jpg\" alt=\"Workshop-Tools-Image-1\"><figcaption><p>Workshop-Tools-Image-1</p></figcaption></figure>\n\n<figure><img src=\".gitbook/assets/workshop-tools-2-vaultscapes.jpg\" alt=\"Workshop-Tools-Image-2\"><figcaption><p>Workshop-Tools-Image-2</p></figcaption></figure>"
+    }
+   ]
+  },
+  {
+   "path": "specialisation/csc101.md",
+   "code": "CSC101",
+   "drop": [
+    "web:https://app.gitbook.com/o/NkGE0lRg45bL5oWcCqAZ/s/wyr7XkhiJoMd59jgwesC"
+   ],
+   "labels": {
+    "https://1drv.ms/f/c/f97b501b2e8e5310/EiXHr7HK7RlFoSgpTIK7zjoBM5T8eNF94CWNG4ywq9lCDQ": "CSC101 Lecture Slides Folder (OneDrive)"
+   }
+  },
+  {
+   "path": "specialisation/csa101.md",
+   "code": "CSA101"
+  },
+  {
+   "path": "specialisation/csd101.md",
+   "code": "CSD101"
+  },
+  {
+   "path": "specialisation/csi101.md",
+   "code": "CSI101"
+  }
+ ],
+ "readme": {
+  "path": "README.md"
+ }
+}

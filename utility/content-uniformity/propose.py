@@ -1,0 +1,72 @@
+"""Merge a semester's rename mapping (DATASTORE/BTECH-VAULTSCAPES/names/YxSy.tsv, private) into its Drive CSV.
+
+Adds columns: Proposed Folder Path, Proposed Name, Action, Reason.
+Proposed Name = {YxSy}-{CODE}-{TAG}-{Content}-BTECH-CSE+IT-{Batch} (no extension;
+the Colab script keeps each file's own extension).
+
+    python3 propose.py Y1S1
+The original CSV is kept once as *.orig.csv.
+"""
+import csv, shutil, sys
+from pathlib import Path
+
+HERE = Path(__file__).parent
+DS = HERE.parents[1] / 'DATASTORE' / 'BTECH-VAULTSCAPES'
+
+
+def tsv(p):
+    return [l.rstrip('\n').split('\t') for l in open(p, encoding='utf-8') if l.strip() and not l.startswith('#')]
+
+
+def tags():
+    return {r[0]: r[1] for r in tsv(HERE / 'tags.tsv')}
+
+
+def mapping(sem):
+    m = {}
+    for r in tsv(DS / 'names' / f'{sem}.tsv'):
+        r += [''] * (8 - len(r))
+        folder, name, nfolder, code, content, batch, action, reason = r[:8]
+        m[(folder, name)] = dict(nfolder=nfolder, code=code, content=content, batch=batch,
+                                 action=action, reason=reason)
+    return m
+
+
+def proposed_name(sem, row, tg):
+    return f"{sem}-{row['code']}-{tg[row['code']]}-{row['content']}-BTECH-CSE+IT-{row['batch']}"
+
+
+def main(sem):
+    src = DS / f'{sem}-BTECH-CSE+IT-DATASTORE.csv'
+    orig = src.with_suffix('.orig.csv')
+    if not orig.exists():
+        shutil.copy(src, orig)
+    rows = list(csv.DictReader(open(orig, encoding='utf-8')))
+    m, tg = mapping(sem), tags()
+    miss, out, seen = [], [], set()
+    for r in rows:
+        k = (r['Folder Path'], r['Name'])
+        p = m.get(k)
+        if not p:
+            miss.append(k)
+            continue
+        name = proposed_name(sem, p, tg)
+        key = (p['nfolder'], name)
+        if key in seen:
+            sys.exit(f'duplicate proposed name: {key}')
+        seen.add(key)
+        out.append({**r, 'Proposed Folder Path': p['nfolder'], 'Proposed Name': name,
+                    'Action': p['action'], 'Reason': p['reason']})
+    if miss:
+        sys.exit('rows with no mapping:\n' + '\n'.join(map(str, miss)))
+    if len(m) != len(rows):
+        sys.exit(f'mapping has {len(m)} rows, CSV has {len(rows)}')
+    with open(src, 'w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=list(out[0]))
+        w.writeheader()
+        w.writerows(out)
+    print(f'{src.name}: {len(out)} rows proposed')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])

@@ -9,6 +9,7 @@ Start here. Each pipeline has its own detailed doc.
 | Copy notes HTML into the website and register them | `add-notes.py` | docstring |
 | Render the GitHub Pages site (`visual-labs/`) | `build-visual-labs.py` | docstring and `visual-labs/README.md` |
 | Add an interactive visual lab page | `add-visual-lab.sh` | script header |
+| Uniform GitBook pages per semester, Drive rename CSV, Colab renamer | `content-uniformity/` | [`content-uniformity/README.md`](content-uniformity/README.md) |
 | GitBook link-table formatters (older) | `gitbook_batch_formatter_v*.py`, `curl_status.py` | script headers |
 
 ## Website (`visual-labs/`, GitHub Pages)

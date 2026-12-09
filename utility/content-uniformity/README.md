@@ -1,0 +1,113 @@
+# content-uniformity: one template for every GitBook semester, one naming scheme for Drive
+
+Read this before changing any `sem-N/` page in bulk or renaming Drive files.
+
+## The rules
+
+**Drive file names**
+
+    {YxSy}-{CODE}-{TAG}-{Content}-BTECH-CSE+IT-{Batch}
+
+- **TAG:** the course acronym, taken from `tags.tsv`. For example, MAT101 → AM1.
+- **Content:** a few dash-separated words, starting with a type token:
+  - `M1-L3-...`: a module lecture
+  - `M2-Notes-...` or `Notes-...`: student notes
+  - `EXPT-4-...` or `Lab-5+6-...`: lab work
+  - `MidSem-PYQ-OCT23`, `EndSem-PYQ-JAN24`, `Back-PYQ-NOV24`: papers, with the date taken from the paper's header and not from the old file name
+  - `Assignment-...`, `Expected-Qs-...`, `Question-Bank`, `Syllabus-...`
+- **Batch:** the batch the material belongs to.
+  - A regular exam belongs to the batch that sat it. Work out the academic year (Jul–Jun) from the exam date, then subtract the year of study.
+  - A back paper belongs to the batch one year earlier.
+  - Faculty and student material uses the batch that collected it (2023-27), unless a credit line names another batch.
+
+**Drive folders, under each `YxSy/`**
+
+| Folder | Holds |
+|---|---|
+| `CODE/` | a subject |
+| `CODE/LABCODE/` | that subject's lab |
+| `NOTES-YxSy/` | notes |
+| `PYQ-YxSy/{MIDSEM,ENDSEM,BACK}-PYQ-YxSy/` | papers |
+| `ASSIGNMENTS-YxSy/` | assignments; responses go in `ASSIGNMENTS-YxSy/RESPONSES-YxSy/` |
+| `SPECIALISATION-YxSy/CODE/` | specialisation subjects |
+
+No `X` prefixes, and the year tag matches the folder it sits in.
+
+**GitBook subject page** (`build.py` writes it; never hand-edit the structure):
+
+    ---
+    description: <official course name, from the syllabus PDF>
+    ---
+    # CODE / Shorthand                 (the name students use; same text in SUMMARY.md)
+    ## Syllabus                        official PDF, plus syllabus extras table
+    ## Resources                       (labs: ## Experiments)
+       general table, then one <details> per module:
+       <summary>M1: Title</summary> → nested topic tree → *** → files / videos / readings tables
+    ## Notes                           | Notes | Web | PDF | Download |
+    ## Question Directory              ### Question Bank, Assignments, Mid-Sem PYQ, End-Sem PYQ, Back Papers, Expected Questions
+    ## External Sources                third-party links, kept as they were
+    footer                             app, Discord, credit form, feedback form
+
+The semester README holds:
+- the banner, Syllabus, Exam Schedule and Subject cards, all copied as they were;
+- every subject's notes, assignments and papers, gathered into tables.
+
+**Special content:** ask the user before changing it. Most pages have none.
+- **What counts:** GitBook tabs, steppers, columns, code blocks, or deliberate hand-written content (for example, book page ranges per lab shop).
+- **The guard:** `build.py` stops on tabs, steppers, columns and code blocks unless the page config has a `"special"` note recording the user's decision.
+- **Known cases:**
+  - `sem-2/bme223.md`: questions in a tab switcher; keep it exactly as is.
+  - FLU144: the original and translated PYQ tabs are kept, with the standard tables inside.
+  - CSE104: the Important Codes were moved to the CSE124 Question Directory.
+
+**Other branches:** Mechanical and other branches' PYQs get no subject or branch page. They are listed only on the semester README, after the CSE/IT papers.
+
+Tables:
+- **files:** `| Content | View | Download |`
+- **videos:** `| Video | Watch |`
+- **web:** `| Reading | Link |`
+
+GitBook may rewrite markdown tables as HTML when someone edits a page in its editor. `links.py` reads both forms.
+
+## The files
+
+| File | Role |
+|---|---|
+| `links.py` | Extracts every link on a page (markdown, HTML `<a>`, `{% embed %}`, `{% file %}`, `<img>`), with its heading or module context |
+| `propose.py YxSy` | Merges `DATASTORE/BTECH-VAULTSCAPES/names/YxSy.tsv` (folder, name → proposed folder, code, content, batch, action, reason) into the semester's Drive CSV as new columns. Keeps `*.orig.csv` |
+| `tags.tsv` | Course code → file-name tag → official name (page `description`) → shorthand (H1 and SUMMARY) |
+| `syllabus/sem-N/<code>.md` | Topic trees: `## M1: Title` or `## EXPT-1: Title`, then a nested list. Written from the official syllabus PDF |
+| `pages/sem-N.json` | Page list and per-page overrides. See the table below |
+| `build.py sem-N [--dry]` | Rebuilds the semester's pages from git HEAD, so it is idempotent, then rewrites SUMMARY.md titles |
+| `check.py sem-N` | Proof of no loss: every Drive id, video, web link and asset on the HEAD page is on the new page, on another page of the semester, or in `drop`. It also confirms every CSV row is linked, and checks tag balance and table columns |
+| `colab_rename.py` | Paste into Colab. Renames and moves Drive files by ID from the CSV. Dry run by default; writes a log and an undo CSV |
+| `profile.py`, `fmt.py` | Survey scripts: CSV coverage per page, and format variants per page |
+
+Per-page overrides in `pages/sem-N.json`:
+
+| Key | Effect |
+|---|---|
+| `base` (top level) | The commit before the rebuild. Pages are rebuilt from it and checked against it |
+| `kind: lab` | Renders the lab layout |
+| `special` | Records the user's decision on special content; without it the build stops |
+| `module_text` | Free text under a module's tree, e.g. book page ranges |
+| `raw` | A verbatim block, optionally under a `### heading`. Buckets: syllabus, resources, notes, qd, or one Question Directory part (endsem, …). `from_page` + `start` / `end` copies it from another page at `base`. Links inside a raw block are not listed again |
+| `module_map` | Maps old summary text to a module key |
+| `labels` | Sets the link text for a given id or URL |
+| `drop` | Link keys to remove on purpose, such as dead links to the private GitBook editor (`app.gitbook.com/...`) |
+| `add` | Adds items |
+
+The private mapping data, `DATASTORE/BTECH-VAULTSCAPES/names/*.tsv` and the CSVs, stays out of git. From Sem 5 on it holds student names and enrollment numbers.
+
+## Doing a semester
+
+1. **Survey.** Run `python3 profile.py` and read the semester's pages and Drive folder.
+2. **Map every CSV row.** Write `DATASTORE/BTECH-VAULTSCAPES/names/YxSy.tsv` with one row per CSV row.
+   - Open scans whose names are unclear or dated, and use the date in the paper's header.
+   - Mark personal files (reports, certificates, plagiarism checks, files showing an enrollment number) with Action `private`. They are still renamed, but never linked.
+3. **Run** `python3 propose.py YxSy`.
+4. **Add codes and trees.** Put any new course codes in `tags.tsv`, and write `syllabus/sem-N/*.md` from the syllabus PDFs (`pdftotext -layout`).
+5. **Configure** the semester in `pages/sem-N.json`.
+6. **Build, check and fix** until clean. Read each page against its old version, and ask about anything special: `python3 build.py sem-N`, then `python3 check.py sem-N`. Then read every page.
+7. **Rebuild the site** with `python3 utility/build-visual-labs.py`, since subject titles feed it.
+8. **Commit** that semester alone: no co-author line, and do not push until asked.

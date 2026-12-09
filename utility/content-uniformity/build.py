@@ -1,0 +1,623 @@
+"""Rebuild a semester's GitBook pages in the uniform template.
+
+    python3 build.py sem-1            # write pages
+    python3 build.py sem-1 --dry      # report only
+
+Inputs (all in this folder unless noted):
+  pages/<sem>.json        page list, per-page overrides
+  syllabus/<sem>/<code>.md   module / experiment topic trees
+  tags.tsv                code -> short tag, full course name
+  DATASTORE/BTECH-VAULTSCAPES/<YxSy>-BTECH-CSE+IT-DATASTORE.csv  (with Proposed Name, from propose.py)
+
+Each page is rebuilt from its committed version (git HEAD), so reruns are
+idempotent. Every Drive file id and every external URL on the old page must
+appear on the new one (or be listed in the page's "drop" override);
+check.py verifies this.
+"""
+import csv
+import json
+import re
+import subprocess
+import sys
+from collections import OrderedDict
+from pathlib import Path
+
+HERE = Path(__file__).parent
+ROOT = HERE.parents[1]
+DS = ROOT / 'DATASTORE' / 'BTECH-VAULTSCAPES'
+sys.path.insert(0, str(HERE))
+from links import extract, drive_id, norm  # noqa: E402
+
+SEMCODE = {'sem-1': 'Y1S1', 'sem-2': 'Y1S2', 'sem-3': 'Y2S3', 'sem-4': 'Y2S4',
+           'sem-5': 'Y3S5', 'sem-6': 'Y3S6', 'sem-7': 'Y4S7', 'sem-8': 'Y4S8'}
+
+FOOTER = '''***
+
+{% embed url="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes&pcampaignid=web_share" %}
+
+{% embed url="https://discord.com/invite/AQ7PNzdCnC" %}
+
+{% embed url="https://mantavyam.notion.site/18152f7cde8880d699a5f2e65f87374e" %}
+Get Credited for sharing your Knowledge Source with your Peers
+{% endembed %}
+
+{% embed url="https://mantavyam.notion.site/17e52f7cde8880e0987fd06d33ef6019" %}
+Submit Feedback or Report Broken Links/Incorrect Content
+{% endembed %}
+'''
+
+CONTRIBUTE = '''{% hint style="info" %}
+Nothing here yet. Share your notes, slides or question papers through the [Vaultscapes app](https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes) or the [contribution form](https://mantavyam.notion.site/18152f7cde8880d699a5f2e65f87374e).
+{% endhint %}'''
+
+NO_SYLLABUS = '''{% hint style="info" %}
+The official syllabus for this course is not in the archive yet. Ask your faculty for the latest copy and share it through the [Vaultscapes app](https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes).
+{% endhint %}'''
+
+SPECIAL = [('tabs', r'{%\s*tabs'), ('stepper', r'{%\s*stepper'), ('columns', r'{%\s*columns'),
+           ('code block', r'^```'), ('swagger/openapi', r'{%\s*(swagger|openapi)')]
+
+QD_ORDER = [('qb', 'Question Bank'), ('assignments', 'Assignments'), ('midsem', 'Mid-Sem PYQ'),
+            ('endsem', 'End-Sem PYQ'), ('back', 'Back Papers'), ('expected', 'Expected Questions')]
+
+
+# ---------------------------------------------------------------- inputs
+
+BASE = 'HEAD'   # set from pages/<sem>.json "base": the commit before the rebuild
+
+
+def git_head(path):
+    r = subprocess.run(['git', 'show', f'{BASE}:{path}'], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f'not in HEAD: {path}')
+    return r.stdout
+
+
+def load_tags():
+    t = {}
+    for l in open(HERE / 'tags.tsv', encoding='utf-8'):
+        if l.strip() and not l.startswith('#'):
+            code, tag, official, short = (l.rstrip('\n').split('\t') + ['', '', '', ''])[:4]
+            t[code] = (tag, official, short or code)
+    return t
+
+
+def load_csv(sem):
+    p = DS / f'{SEMCODE[sem]}-BTECH-CSE+IT-DATASTORE.csv'
+    rows = {}
+    if p.exists():
+        for r in csv.DictReader(open(p, encoding='utf-8')):
+            i = drive_id(r['Downloadable Link']) or drive_id(r['Original Link'])
+            if i and r.get('Proposed Name'):
+                rows[i] = r
+    return rows
+
+
+def load_tree(sem, code):
+    """-> OrderedDict key -> {'title', 'tree'}; key is 'M1' or 'EXPT-1'."""
+    p = HERE / 'syllabus' / sem / f'{code.lower()}.md'
+    mods = OrderedDict()
+    if not p.exists():
+        return mods
+    cur = None
+    for line in p.read_text(encoding='utf-8').splitlines():
+        m = re.match(r'^## (M\d+|EXPT-\d+): (.+)$', line)
+        if m:
+            cur = m.group(1)
+            mods[cur] = {'title': m.group(2), 'tree': []}
+        elif cur and line.strip():
+            mods[cur]['tree'].append(line)
+    return mods
+
+
+# ---------------------------------------------------------------- classify
+
+def csv_bucket(content):
+    """Bucket for a Drive file from its proposed content part."""
+    c = content
+    m = re.match(r'^(M\d+)(?:\+M\d+)?-Notes', c)
+    if m or 'Notes' in c.split('-')[:2] or c.startswith('Notes'):
+        return ('notes', None)
+    if c.startswith('MidSem-PYQ'):
+        return ('midsem', None)
+    if c.startswith('EndSem-PYQ'):
+        return ('endsem', None)
+    if c.startswith('Back-PYQ'):
+        return ('back', None)
+    if c.startswith('Assignment'):
+        return ('assignments', None)
+    if c.startswith('Expected'):
+        return ('expected', None)
+    if c.startswith(('Question-Bank', 'C-Programs')):
+        return ('qb', None)
+    if c.startswith('Syllabus'):
+        return ('syllabus', None)
+    m = re.match(r'^(M\d+)-', c)
+    if m:
+        return ('module', m.group(1))
+    m = re.match(r'^(?:EXPT|Lab)-(\d+)', c)
+    if m:
+        return ('module', f'EXPT-{m.group(1)}')
+    return ('general', None)
+
+
+def page_bucket(it, cfg):
+    h2 = it['h2'].lower().rstrip(':*\\ ')
+    h3 = it['h3'].lower()
+    lab = it['label'].lower()
+    if it['kind'] == 'footer':
+        return ('drop', None)
+    if h2 == 'tools at a glance':
+        return ('general', None)
+    if h2 in ('external sources',) or h3.startswith('reference') or it['h2'] == '' and it['h3'].lower().startswith('reference'):
+        return ('external', None)
+    if h2 == 'syllabus':
+        if it['kind'] == 'asset':
+            return ('syllabus_asset', None)
+        return ('syllabus', None) if it['kind'] == 'drive' else ('external', None)
+    if it['module']:
+        mm = cfg.get('module_map', {}).get(it['module'])
+        if mm:
+            return ('module', mm)
+        m = re.match(r'^(?:M|Module\s*)(\d+)\b', it['module'])
+        if m:
+            return ('module', f'M{m.group(1)}')
+        m = re.match(r'^EXPT\s*-?\s*(\d+)', it['module'], re.I)
+        if m:
+            return ('module', f'EXPT-{m.group(1)}')
+        return ('general', None)
+    if h2.startswith('resources') or h2.startswith('experiments'):
+        return ('general', None)
+    if h2 == 'notes':
+        return ('notes', None)
+    if h2.startswith('assignment') or h2 == 'back assignment':
+        return ('assignments', None)
+    if h2 == 'back question papers':
+        return ('back', None)
+    if h2.startswith('question') or h2.startswith('previous year'):
+        if it['kind'] == 'asset':
+            return ('qb', None)
+        if 'assignment' in h3 or 'assignment' in lab:
+            return ('assignments', None)
+        if 'expected' in h3:
+            return ('expected', None)
+        if 'back' in h3 or 'back' in lab:
+            return ('back', None)
+        if 'previous' in h3 or 'pyq' in h3 or 'pyq' in lab or 'sem' in h3:
+            return ('midsem', None) if 'mid' in lab or 'mid' in h3 else ('endsem', None)
+        return ('qb', None)
+    return ('general', None)
+
+
+# ---------------------------------------------------------------- items
+
+def make_item(it, csvrow):
+    url = it['url']
+    if it['kind'] == 'drive':
+        i = it['id']
+        native = 'docs.google.com' in url
+        view = url if native else f'https://drive.google.com/file/d/{i}/view?usp=drivesdk'
+        dl = None if native else f'https://drive.google.com/uc?export=download&id={i}'
+        label = csvrow['Proposed Name'] if csvrow else it['label']
+        return {'key': 'drive:' + i, 'type': 'file', 'label': label, 'view': view, 'dl': dl}
+    if it['kind'] == 'youtube':
+        return {'key': 'youtube:' + url.split('?si=')[0].rstrip('/'), 'type': 'video', 'label': it['label'], 'url': url}
+    if it['kind'] == 'asset':
+        return {'key': 'asset:' + url, 'type': 'asset', 'label': it['label'], 'url': url}
+    return {'key': 'web:' + url.split('?si=')[0].rstrip('/'), 'type': 'web', 'label': it['label'], 'url': url}
+
+
+def looks_like_url(s):
+    return not s or s.startswith('http') or s.startswith('www.') or re.fullmatch(r'[\W_]*', s) is not None
+
+
+def guess_label(text, line_no, url):
+    """For a bare URL, use the nearest plain-text line above it as the label."""
+    lines = text.splitlines()
+    for j in range(line_no - 2, max(line_no - 6, -1), -1):
+        s = lines[j].strip()
+        if not s or s.startswith('{%') or s.startswith('<') or s == '***':
+            continue
+        if s.startswith('#'):
+            break
+        s = re.sub(r'^URL:\s*', '', s)
+        if 'http' in s:
+            continue
+        s = re.sub(r'[*_#>]', '', s).replace('\\', '').strip()
+        s = re.sub(r'^Ref:\s*', '', s)
+        if s:
+            return s
+        break
+    host = re.sub(r'^https?://(www\.)?', '', url).split('/')[0]
+    tail = url.rstrip('/').split('/')[-1]
+    tail = re.sub(r'\.(pdf|htm|html|php)$', '', tail.split('?')[0])
+    return f'{host}: {tail}'[:80]
+
+
+# ---------------------------------------------------------------- render
+
+def cell(s):
+    s = re.sub(r'\s+', ' ', s or '').strip()
+    return s.replace('|', '\\|').replace('[', '\\[').replace(']', '\\]')
+
+
+def table(items):
+    out_assets = assets(items)
+    files = [x for x in items if x['type'] == 'file']
+    vids = [x for x in items if x['type'] == 'video']
+    webs = [x for x in items if x['type'] == 'web']
+    out = []
+    if files:
+        out += ['| Content | View | Download |', '| --- | :---: | :---: |']
+        for x in files:
+            dl = f'[\\[⤓\\]]({x["dl"]})' if x['dl'] else '—'
+            out.append(f'| {cell(x["label"])} | [🔗]({x["view"]}) | {dl} |')
+        out.append('')
+    if vids:
+        out += ['| Video | Watch |', '| --- | :---: |']
+        for x in vids:
+            out.append(f'| {cell(x["label"])} | [▶︎]({x["url"]}) |')
+        out.append('')
+    if webs:
+        out += ['| Reading | Link |', '| --- | :---: |']
+        for x in webs:
+            out.append(f'| {cell(x["label"])} | [🔗]({x["url"]}) |')
+        out.append('')
+    return out_assets + '\n'.join(out)
+
+
+def notes_table(items):
+    files = [x for x in items if x['type'] == 'file']
+    rest = [x for x in items if x['type'] != 'file']
+    out = []
+    if files:
+        out += ['| Notes | Web | PDF | Download |', '| --- | :---: | :---: | :---: |']
+        for x in files:
+            web = f'[🌐]({x["web"]})' if x.get('web') else '—'
+            dl = f'[\\[⤓\\]]({x["dl"]})' if x['dl'] else '—'
+            out.append(f'| {cell(x["label"])} | {web} | [🔗]({x["view"]}) | {dl} |')
+        out.append('')
+    if rest:
+        out.append(table(rest))
+    return '\n'.join(out)
+
+
+def assets(items):
+    out = []
+    for x in items:
+        if x['type'] == 'asset' and re.search(r'\.(png|jpe?g|gif|webp)$', x['url'], re.I):
+            out.append(f'<figure><img src="{x["url"]}" alt="{x["label"]}"><figcaption>{x["label"]}</figcaption></figure>')
+            out.append('')
+        elif x['type'] == 'asset':
+            cap = x['label']
+            out.append(f'{{% file src="{x["url"]}" %}}' + (f'\n{cap}\n{{% endfile %}}' if cap else ''))
+            out.append('')
+    return '\n'.join(out) + ('\n' if out else '')
+
+
+def credits_md(lines):
+    return '\n'.join(f'> {l}\n' for l in lines)
+
+
+def raw_md(m, bucket):
+    out = []
+    for r in m['raw']:
+        if r['bucket'] == bucket:
+            if r['heading']:
+                out += [f'### {r["heading"]}', '']
+            out += [r['text'], '']
+    return out
+
+
+def render_subject(m):
+    o = []
+    if m['official']:
+        d = m['official']
+        o += ['---', f'description: "{d}"' if ':' in d else f'description: {d}', '---', '']
+    o += [f'# {m["code"]} / {m["title"]}', '']
+    if m.get('hint'):
+        o += [m['hint'], '']
+    o += ['## Syllabus', '']
+    if m['syllabus_asset']:
+        o += [assets(m['syllabus_asset'])]
+    else:
+        o += [NO_SYLLABUS, '']
+    if m['b']['syllabus']:
+        o += [table(m['b']['syllabus'])]
+    o += raw_md(m, 'syllabus')
+
+    o += ['## Experiments' if m['kind'] == 'lab' else '## Resources', '']
+    any_res = bool(m['b']['general']) or any(v['items'] or v['tree'] for v in m['modules'].values())
+    if not any_res:
+        o += [CONTRIBUTE, '']
+    if m['b']['general']:
+        o += [table(m['b']['general'])]
+    o += raw_md(m, 'resources')
+    for k, v in m['modules'].items():
+        o += ['<details>', '', f'<summary>{k}: {v["title"]}</summary>', '']
+        if v['tree']:
+            o += v['tree'] + ['']
+        if m['module_text'].get(k):
+            o += [m['module_text'][k], '']
+        if v['items']:
+            if v['tree']:
+                o += ['***', '']
+            o += [table(v['items'])]
+        o += ['</details>', '']
+    if m['credits'].get('resources'):
+        o += [credits_md(m['credits']['resources'])]
+
+    if m['kind'] != 'lab' or m['b']['notes']:
+        o += ['## Notes', '']
+        o += [notes_table(m['b']['notes'])] if m['b']['notes'] else [CONTRIBUTE, '']
+        if m['credits'].get('notes'):
+            o += [credits_md(m['credits']['notes'])]
+        o += raw_md(m, 'notes')
+
+    qd = [(k, t) for k, t in QD_ORDER if m['b'][k]]
+    qd_raw = raw_md(m, 'qd')
+    if m['kind'] != 'lab' or qd or qd_raw:
+        o += ['## Question Directory', '']
+        if not qd and not qd_raw:
+            o += [CONTRIBUTE, '']
+        for k, t in qd:
+            o += [f'### {t}', '']
+            o += [table(m['b'][k])]
+            if m['credits'].get(k):
+                o += [credits_md(m['credits'][k])]
+            o += raw_md(m, k)
+        o += qd_raw
+
+    if m['b']['external']:
+        o += ['## External Sources', '', table(m['b']['external'])]
+    o += [FOOTER]
+    return re.sub(r'\n{3,}', '\n\n', '\n'.join(o)).rstrip() + '\n'
+
+
+BANNER = '''{% hint style="info" icon="arrow-up-from-bracket" %}
+### "Become the Senior you needed, when you were a Junior"
+
+#### _"This archive survives on student collaboration, not algorithms. Don't let it freeze in time — contribute your Endsem Exam Papers."_
+
+* "You found what you needed here because someone took the time to share. Pass the help forward."
+* "The best way to thank the seniors who helped you is to **be that senior for someone else**."
+
+<p align="center"><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes" class="button primary">Share via App</a><a href="https://mantavyam.notion.site/18152f7cde8880d699a5f2e65f87374e?pvs=105" class="button secondary">Share via Form</a></p>
+{% endhint %}'''
+
+
+def section(text, name):
+    """Raw body of the first heading (any level) called `name`, up to the next heading of same or higher level."""
+    m = re.search(r'^(#{1,4}) ' + re.escape(name) + r'\s*$', text, re.M)
+    if not m:
+        return ''
+    lvl = len(m.group(1))
+    rest = text[m.end():]
+    e = re.search(r'^#{1,%d} ' % lvl, rest, re.M)
+    return rest[:e.start() if e else len(rest)].strip()
+
+
+def build_readme(sem, cfg, models, csvrows):
+    path = f'{sem}/{cfg["path"]}'
+    text = git_head(path)
+    fm = re.match(r'^---\n.*?\n---\n', text, re.S)
+    agg = {k: [] for k in ('notes', 'assignments', 'midsem', 'endsem', 'back')}
+    seen = set()
+    for m in models:
+        for k in agg:
+            for x in m['b'][k]:
+                if x['type'] == 'file' and x['key'] not in seen:
+                    seen.add(x['key'])
+                    agg[k].append(x)
+    leftovers = []
+    for it in extract(text):
+        if it['kind'] != 'drive' or ('drive:' + it['id']) in seen:
+            continue
+        b, _ = page_bucket(it, {})
+        item = make_item(it, csvrows.get(it['id']))
+        if b in agg:
+            seen.add(item['key'])
+            agg[b].append(item)
+        else:
+            leftovers.append((b, it['label']))
+    for k in agg:
+        agg[k].sort(key=lambda x: natkey(x['label']))
+    syl = section(text, 'Syllabus')
+    sched = section(text, 'Exam Schedule')
+    cards = section(text, 'Subject Wise Resources')
+    o = [fm.group(0) if fm else '', '# Overview', '', BANNER, '',
+         '## Syllabus', '', syl or NO_SYLLABUS, '']
+    if sched:
+        o += ['## Exam Schedule', '', sched, '']
+    o += ['## Subject Wise Resources', '', cards, '']
+    o += ['## Notes', '', notes_table(agg['notes']) if agg['notes'] else CONTRIBUTE, '']
+    o += ['## Assignments', '', table(agg['assignments']) if agg['assignments'] else CONTRIBUTE, '']
+    o += ['## Previous Year Questions', '']
+    for k, t in (('midsem', 'Mid-Sem PYQ'), ('endsem', 'End-Sem PYQ'), ('back', 'Back Papers')):
+        if agg[k]:
+            o += [f'### {t}', '', table(agg[k])]
+    o += [FOOTER]
+    md = re.sub(r'\n{3,}', '\n\n', '\n'.join(o)).strip() + '\n'
+    return path, md, leftovers
+
+
+# ---------------------------------------------------------------- build
+
+BUCKETS = ['syllabus', 'general', 'notes', 'qb', 'assignments', 'midsem', 'endsem', 'back',
+           'expected', 'external']
+
+
+def credit_lines(text):
+    """Blockquote credit lines, with the bucket of the section they sit in."""
+    out = []
+    for m in re.finditer(r'^>\s*(.*[Cc]redit.*)$', text, re.M):
+        out.append((m.start(), re.sub(r'^\\?\*\s*', '', m.group(1).strip())))
+    return out
+
+
+def build_model(sem, cfg, csvrows, tags, owner):
+    path = f'{sem}/{cfg["path"]}'
+    text = git_head(path)
+    special = [n for n, pat in SPECIAL if re.search(pat, text)]
+    if special and not cfg.get('special'):
+        raise SystemExit(f'{path}: special content ({", ".join(special)}). Ask the user how to keep it, '
+                         'then record the decision as "special" in the page config.')
+    code = cfg['code']
+    tag, official, short = tags.get(code, ('', '', code))
+    m = {'path': path, 'code': code, 'title': cfg.get('title', short), 'official': official, 'kind': cfg.get('kind', 'subject'),
+         'hint': cfg.get('hint'), 'syllabus_asset': [], 'b': {k: [] for k in BUCKETS},
+         'credits': {}, 'old_keys': set(), 'drop': set(cfg.get('drop', []))}
+    m['module_text'] = cfg.get('module_text', {})
+    m['raw'] = []
+    for r in cfg.get('raw', []):
+        body = r.get('text', '')
+        if r.get('from_page'):
+            src = git_head(f'{sem}/{r["from_page"]}')
+            a = src.index(r['start']) + len(r['start'])
+            b = src.index(r['end'], a) if r.get('end') else len(src)
+            body = src[a:b].strip()
+        m['raw'].append({'bucket': r['bucket'], 'heading': r.get('heading', ''), 'text': body})
+    rawtext = '\n'.join(x['text'] for x in m['raw'])
+    tree = load_tree(sem, code)
+    m['modules'] = OrderedDict((k, {'title': v['title'], 'tree': v['tree'], 'items': []}) for k, v in tree.items())
+    seen = set()
+
+    def place(item, bucket, mod):
+        if item['key'] in seen or item['key'] in m['drop']:
+            return
+        if (item.get('url') or item.get('view')) and (item.get('url') or item.get('view')) in rawtext:
+            seen.add(item['key'])
+            return
+        seen.add(item['key'])
+        if bucket == 'syllabus_asset':
+            m['syllabus_asset'].append(item)
+        elif bucket == 'module':
+            if mod not in m['modules']:
+                m['modules'][mod] = {'title': cfg.get('module_titles', {}).get(mod, ''), 'tree': [], 'items': []}
+            m['modules'][mod]['items'].append(item)
+        else:
+            m['b'][bucket].append(item)
+
+    items = extract(text)
+    # labels for bare URLs
+    for it in items:
+        if it['kind'] in ('web', 'youtube') and looks_like_url(it['label']):
+            it['label'] = guess_label(text, it['line'], it['url'])
+    for it in items:
+        if it['kind'] == 'footer':
+            continue
+        item = make_item(it, csvrows.get(it['id']) if it['id'] else None)
+        lab = cfg.get('labels', {}).get(it['id'] or it['url'])
+        if lab:
+            item['label'] = lab
+        elif item['type'] == 'file' and looks_like_url(item['label']):
+            item['label'] = guess_label(text, it['line'], it['url'])
+        if item['label'].count('(') > item['label'].count(')'):
+            item['label'] += ')'
+        if item['type'] in ('web', 'video') and not item['label']:
+            item['label'] = guess_label(text, it['line'], it['url'])
+        m['old_keys'].add(item['key'])
+        row = csvrows.get(it['id']) if it['id'] else None
+        if row:
+            rc = row['Proposed Name'].split('-')[1]
+            if owner.get(rc, path) != path:
+                continue  # belongs on another page; that page lists it
+            content = row['Proposed Name'].split('-', 3)[3].rsplit('-BTECH-', 1)[0]
+            b, mod = csv_bucket(content)
+            if b == 'syllabus' and 'Syllabus' in content and 'Topics' not in content and 'Distribution' not in content:
+                b = 'syllabus'
+            if b == 'general':
+                b, mod = page_bucket(it, cfg)
+                if b == 'syllabus_asset':
+                    b = 'syllabus'
+            place(item, b, mod)
+        else:
+            b, mod = page_bucket(it, cfg)
+            if b == 'drop':
+                continue
+            place(item, b, mod)
+    # Drive files of this page's code that the old page did not list
+    for i, row in csvrows.items():
+        rc = row['Proposed Name'].split('-')[1]
+        if owner.get(rc) != path or ('drive:' + i) in seen:
+            continue
+        if row.get('Action') == 'private':
+            continue
+        content = row['Proposed Name'].split('-', 3)[3].rsplit('-BTECH-', 1)[0]
+        b, mod = csv_bucket(content)
+        if b == 'general' and cfg.get('general_to'):
+            b = cfg['general_to']
+        it = {'kind': 'drive', 'id': i, 'url': row['Original Link'], 'label': ''}
+        place(make_item(it, row), b, mod)
+    # extras from overrides
+    for x in cfg.get('add', []):
+        place(x['item'], x['bucket'], x.get('module'))
+    # credits
+    for pos, line in credit_lines(text):
+        ctx = [c for c in items if c['line'] <= text.count('\n', 0, pos) + 1]
+        h2 = (ctx[-1]['h2'] if ctx else '').lower()
+        h3 = (ctx[-1]['h3'] if ctx else '').lower()
+        k = 'resources' if h2.startswith('resources') else 'notes' if h2 == 'notes' else \
+            'back' if 'back' in h3 else 'endsem' if h2.startswith('question') else 'resources'
+        m['credits'].setdefault(k, []).append(line)
+    # order module items: files sorted by proposed name, others keep page order
+    for v in m['modules'].values():
+        f = sorted([x for x in v['items'] if x['type'] == 'file'], key=lambda x: natkey(x['label']))
+        v['items'] = f + [x for x in v['items'] if x['type'] != 'file']
+    for k in ('notes', 'assignments', 'midsem', 'endsem', 'back', 'expected'):
+        f = sorted([x for x in m['b'][k] if x['type'] == 'file'], key=lambda x: natkey(x['label']))
+        m['b'][k] = f + [x for x in m['b'][k] if x['type'] != 'file']
+    m['modules'] = OrderedDict(sorted(m['modules'].items(), key=lambda kv: natkey(kv[0])))
+    return m
+
+
+def natkey(s):
+    return [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)', s)]
+
+
+def main(sem, dry=False):
+    cfgs = json.load(open(HERE / 'pages' / f'{sem}.json', encoding='utf-8'))
+    global BASE
+    BASE = cfgs.get('base', 'HEAD')
+    csvrows = load_csv(sem)
+    tags = load_tags()
+    owner = {}
+    for c in cfgs['pages']:
+        owner[c['code']] = f'{sem}/{c["path"]}'
+        for extra in c.get('also_codes', []):
+            owner[extra] = f'{sem}/{c["path"]}'
+    models = [build_model(sem, c, csvrows, tags, owner) for c in cfgs['pages']]
+    for m in models:
+        md = render_subject(m)
+        if not dry:
+            (ROOT / m['path']).write_text(md, encoding='utf-8')
+        n = sum(len(v['items']) for v in m['modules'].values()) + sum(len(v) for v in m['b'].values())
+        print(f"{m['path']:34} {n:4} links  modules={len(m['modules'])}")
+    if cfgs.get('readme'):
+        path, md, left = build_readme(sem, cfgs['readme'], models, csvrows)
+        if not dry:
+            (ROOT / path).write_text(md, encoding='utf-8')
+        print(f'{path:34} README', 'leftovers:', left)
+    if not dry:
+        write_summary(sem)
+    return models
+
+
+def write_summary(sem):
+    """Sidebar titles = each page's H1; one spelling of the Specialisation group."""
+    p = ROOT / sem / 'SUMMARY.md'
+    out = []
+    for line in p.read_text(encoding='utf-8').splitlines():
+        m = re.match(r'^(\s*\* )\[(.*?)\]\((.+?)\)\s*$', line)
+        if m and (ROOT / sem / m.group(3)).exists():
+            h1 = re.search(r'^# (.+)$', (ROOT / sem / m.group(3)).read_text(encoding='utf-8'), re.M)
+            if h1:
+                line = f'{m.group(1)}[{h1.group(1).strip()}]({m.group(3)})'
+        if re.match(r'^## specialisation\s*$', line, re.I):
+            line = '## Specialisation'
+        out.append(line)
+    p.write_text('\n'.join(out) + '\n', encoding='utf-8')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1], '--dry' in sys.argv)
