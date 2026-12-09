@@ -26,7 +26,7 @@ HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
 DS = ROOT / 'DATASTORE' / 'BTECH-VAULTSCAPES'
 sys.path.insert(0, str(HERE))
-from links import extract, drive_id, norm  # noqa: E402
+from links import extract, drive_id, norm, keyset  # noqa: E402
 
 SEMCODE = {'sem-1': 'Y1S1', 'sem-2': 'Y1S2', 'sem-3': 'Y2S3', 'sem-4': 'Y2S4',
            'sem-5': 'Y3S5', 'sem-6': 'Y3S6', 'sem-7': 'Y4S7', 'sem-8': 'Y4S8'}
@@ -241,30 +241,31 @@ def cell(s):
     return s.replace('|', '\\|').replace('[', '\\[').replace(']', '\\]')
 
 
+def link_list(title, rows):
+    out = [f'**{title}**', ''] if title else []
+    return out + [f'* {r}' for r in rows] + ['']
+
+
 def table(items):
-    out_assets = assets(items)
+    """Files with View + Download -> table; anything with a single link -> text links."""
+    out = [assets(items)] if any(x['type'] == 'asset' for x in items) else []
     files = [x for x in items if x['type'] == 'file']
     vids = [x for x in items if x['type'] == 'video']
     webs = [x for x in items if x['type'] == 'web']
-    out = []
     if files:
-        has_dl = any(x['dl'] for x in files)
-        out += ['| Content | View | Download |', '| --- | :---: | :---: |'] if has_dl else ['| Content | View |', '| --- | :---: |']
-        for x in files:
-            dl = f'[\\[⤓\\]]({x["dl"]})' if x['dl'] else '—'
-            out.append(f'| {cell(x["label"])} | [🔗]({x["view"]}) | {dl} |' if has_dl else f'| {cell(x["label"])} | [🔗]({x["view"]}) |')
-        out.append('')
+        if any(x['dl'] for x in files):
+            out += ['| Content | View | Download |', '| --- | :---: | :---: |']
+            for x in files:
+                dl = f'[\\[⤓\\]]({x["dl"]})' if x['dl'] else '—'
+                out.append(f'| {cell(x["label"])} | [🔗]({x["view"]}) | {dl} |')
+            out.append('')
+        else:
+            out += link_list('', [f'[{esc(x["label"])}]({x["view"]})' for x in files])
     if vids:
-        out += ['| Video | Watch |', '| --- | :---: |']
-        for x in vids:
-            out.append(f'| {cell(x["label"])} | [▶︎]({x["url"]}) |')
-        out.append('')
+        out += link_list('Videos', [f'▶︎ [{esc(x["label"])}]({x["url"]})' for x in vids])
     if webs:
-        out += ['| Reading | Link |', '| --- | :---: |']
-        for x in webs:
-            out.append(f'| {cell(x["label"])} | [🔗]({x["url"]}) |')
-        out.append('')
-    return out_assets + '\n'.join(out)
+        out += link_list('Readings', [f'[{esc(x["label"])}]({x["url"]})' for x in webs])
+    return '\n'.join(out)
 
 
 def notes_table(items):
@@ -274,20 +275,27 @@ def notes_table(items):
     if files:
         has_web = any(x.get('web') for x in files)
         has_dl = any(x['dl'] for x in files)
-        head = ['Notes'] + (['Web'] if has_web else []) + ['PDF'] + (['Download'] if has_dl else [])
-        out += ['| ' + ' | '.join(head) + ' |', '| --- |' + ' :---: |' * (len(head) - 1)]
-        for x in files:
-            row = [cell(x['label'])]
-            if has_web:
-                row.append(f'[🌐]({x["web"]})' if x.get('web') else '—')
-            row.append(f'[🔗]({x["view"]})')
-            if has_dl:
-                row.append(f'[\\[⤓\\]]({x["dl"]})' if x['dl'] else '—')
-            out.append('| ' + ' | '.join(row) + ' |')
-        out.append('')
+        if not has_web and not has_dl:
+            out += link_list('', [f'[{esc(x["label"])}]({x["view"]})' for x in files])
+        else:
+            head = ['Notes'] + (['Web'] if has_web else []) + ['PDF'] + (['Download'] if has_dl else [])
+            out += ['| ' + ' | '.join(head) + ' |', '| --- |' + ' :---: |' * (len(head) - 1)]
+            for x in files:
+                row = [cell(x['label'])]
+                if has_web:
+                    row.append(f'[🌐]({x["web"]})' if x.get('web') else '—')
+                row.append(f'[🔗]({x["view"]})')
+                if has_dl:
+                    row.append(f'[\\[⤓\\]]({x["dl"]})' if x['dl'] else '—')
+                out.append('| ' + ' | '.join(row) + ' |')
+            out.append('')
     if rest:
         out.append(table(rest))
     return '\n'.join(out)
+
+
+def esc(s):
+    return re.sub(r'\s+', ' ', s or '').strip().replace('[', '\\[').replace(']', '\\]')
 
 
 def assets(items):
@@ -396,12 +404,11 @@ BANNER = '''{% hint style="info" icon="arrow-up-from-bracket" %}
 
 def section(text, name):
     """Raw body of the first heading (any level) called `name`, up to the next heading of same or higher level."""
-    m = re.search(r'^(#{1,4}) ' + re.escape(name) + r'\s*$', text, re.M)
+    m = re.search(r'^(#{1,4}) ' + re.escape(name) + r'(?:\s*<a [^>]*></a>)?\s*$', text, re.M)
     if not m:
         return ''
-    lvl = len(m.group(1))
     rest = text[m.end():]
-    e = re.search(r'^#{1,%d} ' % lvl, rest, re.M)
+    e = re.search(r'^#{1,6} ', rest, re.M)
     return rest[:e.start() if e else len(rest)].strip()
 
 
@@ -486,6 +493,17 @@ def build_model(sem, cfg, csvrows, tags, owner):
             body = src[a:b].strip()
         m['raw'].append({'bucket': r['bucket'], 'heading': r.get('heading', ''), 'text': body})
     rawtext = '\n'.join(x['text'] for x in m['raw'])
+    rawkeys = keyset(extract(rawtext))
+    if cfg.get('module_bodies'):
+        # keep each old module's non-link content (e.g. code solutions) under its new module
+        for mm in re.finditer(r'<details>\s*<summary>(.*?)</summary>(.*?)</details>', text, re.S):
+            key = page_bucket({'h2': 'resources', 'h3': '', 'label': '', 'kind': 'web',
+                               'module': clean(mm.group(1))}, cfg)[1]
+            body = '\n'.join(l for l in mm.group(2).strip().splitlines()
+                             if not re.match(r'^\s*(\\\[[^\]]*\]\s*)?\[[^\]]*\]\([^)]*\)\s*$', l))
+            body = re.sub(r'\n{3,}', '\n\n', body).strip()
+            if key and body:
+                m['module_text'][key] = (m['module_text'].get(key, '') + '\n\n' + body).strip()
     tree = load_tree(sem, code)
     m['modules'] = OrderedDict((k, {'title': v['title'], 'tree': v['tree'], 'items': []}) for k, v in tree.items())
     seen = set()
@@ -493,7 +511,7 @@ def build_model(sem, cfg, csvrows, tags, owner):
     def place(item, bucket, mod):
         if item['key'] in seen or item['key'] in m['drop']:
             return
-        if (item.get('url') or item.get('view')) and (item.get('url') or item.get('view')) in rawtext:
+        if item['key'] in rawkeys or (item.get('url') and item['url'] in rawtext):
             seen.add(item['key'])
             return
         seen.add(item['key'])
@@ -577,6 +595,11 @@ def build_model(sem, cfg, csvrows, tags, owner):
         m['b'][k] = f + [x for x in m['b'][k] if x['type'] != 'file']
     m['modules'] = OrderedDict(sorted(m['modules'].items(), key=lambda kv: natkey(kv[0])))
     return m
+
+
+def clean(s):
+    import html as _h
+    return re.sub(r'\s+', ' ', _h.unescape(re.sub(r'<[^>]+>', '', s))).strip()
 
 
 def natkey(s):

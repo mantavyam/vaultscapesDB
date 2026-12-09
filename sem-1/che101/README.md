@@ -136,9 +136,9 @@ description: Applied Chemistry
 | Y1S1-CHE101-AC-M6-L2-UV-Spectroscopy-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1aMaHZ9Y1ON4Qz7pmmYvlMHoxBvw_fIFc/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1aMaHZ9Y1ON4Qz7pmmYvlMHoxBvw_fIFc) |
 | Y1S1-CHE101-AC-M6-L3-NMR-Spectroscopy-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1M29KLG8ARXNSYt-QHLUCNlUd8l7hp-IX/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1M29KLG8ARXNSYt-QHLUCNlUd8l7hp-IX) |
 
-| Video | Watch |
-| --- | :---: |
-| Spectroscopy Techniques: IR/UV/NMR | [▶︎](https://youtu.be/YaHAgI6Vao0?si=gOYsto-8MmnQEeZe) |
+**Videos**
+
+* ▶︎ [Spectroscopy Techniques: IR/UV/NMR](https://youtu.be/YaHAgI6Vao0?si=gOYsto-8MmnQEeZe)
 
 </details>
 
@@ -180,9 +180,9 @@ description: Applied Chemistry
 | Y1S1-CHE101-AC-EndSem-PYQ-JAN24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1KygNQF40xNW8Kaathp37X3Y0VXowXfdN/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1KygNQF40xNW8Kaathp37X3Y0VXowXfdN) |
 | Y1S1-CHE101-AC-EndSem-PYQ-JUN25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1xcaY9s7hUJKVF4RtDNkIYQvM0lwwOrpg/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1xcaY9s7hUJKVF4RtDNkIYQvM0lwwOrpg) |
 
-| Reading | Link |
-| --- | :---: |
-| CHE101-ENDSEM-PYQ-JAN2023 | [🔗](https://file.notion.so/f/f/a55e0ddd-0663-44e4-aa54-2e6bc5b00199/97005b04-bad4-447d-92eb-0aca5f2128c1/Chem_PYQ.jpg?downloadName=Chem+PYQ.jpg&expirationTimestamp=1736956800000&id=ccf5f656-2145-4e47-b911-ef3446d8d868&signature=TUA3vo-vXqZaItfZDz5LtMmbDVK48UqN3E4m689zFfI&spaceId=a55e0ddd-0663-44e4-aa54-2e6bc5b00199&table=block) |
+**Readings**
+
+* [CHE101-ENDSEM-PYQ-JAN2023](https://file.notion.so/f/f/a55e0ddd-0663-44e4-aa54-2e6bc5b00199/97005b04-bad4-447d-92eb-0aca5f2128c1/Chem_PYQ.jpg?downloadName=Chem+PYQ.jpg&expirationTimestamp=1736956800000&id=ccf5f656-2145-4e47-b911-ef3446d8d868&signature=TUA3vo-vXqZaItfZDz5LtMmbDVK48UqN3E4m689zFfI&spaceId=a55e0ddd-0663-44e4-aa54-2e6bc5b00199&table=block)
 
 ### Back Papers
 
@@ -192,13 +192,13 @@ description: Applied Chemistry
 
 ## External Sources
 
-| Reading | Link |
-| --- | :---: |
-| \| ---------------- \| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- \| | [🔗](https://www.nios.ac.in/media/documents/313courseE/L5.pdf) |
-| \| ---------------- \| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- \| | [🔗](https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/pages/unit-iii-thermodynamics-chemical-equilibrium/) |
-| \| ---------------- \| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- \| | [🔗](https://www.uou.ac.in/lecturenotes/science/MSCCH-17/CHEMISTRY%20LN%201%20STERIOCHEMISTRY.pdf) |
-| \| ---------------- \| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- \| | [🔗](https://www.sathyabama.ac.in/sites/default/files/course-material/2020-10/UNIT-5_3.pdf) |
-| lkouniv.ac.in: 202003241126075319ranvijay_engg_water_technology | [🔗](https://www.lkouniv.ac.in/site/writereaddata/siteContent/202003241126075319ranvijay_engg_water_technology.pdf) |
+**Readings**
+
+* [| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |](https://www.nios.ac.in/media/documents/313courseE/L5.pdf)
+* [| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |](https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/pages/unit-iii-thermodynamics-chemical-equilibrium/)
+* [| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |](https://www.uou.ac.in/lecturenotes/science/MSCCH-17/CHEMISTRY%20LN%201%20STERIOCHEMISTRY.pdf)
+* [| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |](https://www.sathyabama.ac.in/sites/default/files/course-material/2020-10/UNIT-5_3.pdf)
+* [lkouniv.ac.in: 202003241126075319ranvijay_engg_water_technology](https://www.lkouniv.ac.in/site/writereaddata/siteContent/202003241126075319ranvijay_engg_water_technology.pdf)
 
 ***
 

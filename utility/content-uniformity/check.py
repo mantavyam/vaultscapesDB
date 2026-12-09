@@ -81,7 +81,7 @@ def main(sem):
     if csvp.exists():
         miss = []
         for r in csv.DictReader(open(csvp, encoding='utf-8')):
-            if r.get('Action') == 'private':
+            if r.get('Action') == 'private' or r.get('Proposed Folder Path', '').startswith('../'):
                 continue
             i = drive_id(r['Downloadable Link']) or drive_id(r['Original Link'])
             if 'drive:' + i not in union:

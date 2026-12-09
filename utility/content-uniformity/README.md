@@ -59,6 +59,7 @@ The semester README holds:
   - `sem-2/bme223.md`: questions in a tab switcher; keep it exactly as is.
   - FLU144: the original and translated PYQ tabs are kept, with the standard tables inside.
   - CSE104: the Important Codes were moved to the CSE124 Question Directory.
+  - CSE224: each experiment's C++ solution stays inside that experiment (`module_bodies`).
 
 **Other branches:** Mechanical and other branches' PYQs get no subject or branch page. They are listed only on the semester README, after the CSE/IT papers.
 
@@ -67,7 +68,7 @@ Tables:
 - **videos:** `| Video | Watch |`
 - **web:** `| Reading | Link |`
 
-A column appears only when at least one row has data for it: no Web column without a web version, no Download column without a downloadable file.
+A column appears only when at least one row has data for it: no Web column without a web version, no Download column without a downloadable file. A table is used only when there are at least two link columns (View + Download). Anything with a single link (videos, readings, view-only files) is a bulleted text-link list.
 
 GitBook may rewrite markdown tables as HTML when someone edits a page in its editor. `links.py` reads both forms.
 
@@ -93,6 +94,8 @@ Per-page overrides in `pages/sem-N.json`:
 | `kind: lab` | Renders the lab layout |
 | `special` | Records the user's decision on special content; without it the build stops |
 | `module_text` | Free text under a module's tree, e.g. book page ranges |
+| `module_bodies` | Keeps each old module's non-link content, such as code solutions, inside the matching new module |
+| `also_codes` | Other course codes listed on this page, e.g. ECE201 (the 2024-28 code) on ECE101 |
 | `raw` | A verbatim block, optionally under a `### heading`. Buckets: syllabus, resources, notes, qd, or one Question Directory part (endsem, …). `from_page` + `start` / `end` copies it from another page at `base`. Links inside a raw block are not listed again |
 | `module_map` | Maps old summary text to a module key |
 | `labels` | Sets the link text for a given id or URL |
