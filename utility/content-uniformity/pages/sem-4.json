@@ -1,0 +1,99 @@
+{
+ "base": "f32055d",
+ "readme": {
+  "path": "README.md",
+  "drop": [
+   "web:https://app.gitbook.com/o/NkGE0lRg45bL5oWcCqAZ/s/zDcX1sSP1gmIRyZJgjfU"
+  ]
+ },
+ "pages": [
+  {
+   "path": "cse401.md",
+   "code": "CSE401",
+   "drop": [
+    "web:https://app.gitbook.com/o/NkGE0lRg45bL5oWcCqAZ/s/zDcX1sSP1gmIRyZJgjfU"
+   ]
+  },
+  {
+   "path": "cse402.md",
+   "code": "CSE402",
+   "drop": [
+    "web:https://app.gitbook.com/o/NkGE0lRg45bL5oWcCqAZ/s/zDcX1sSP1gmIRyZJgjfU"
+   ]
+  },
+  {
+   "path": "cse403/README.md",
+   "code": "CSE403",
+   "labels": {
+    "https://www.scaler.com/topics/java/": "Java Tutorial (Scaler Topics)",
+    "https://www.geeksforgeeks.org/java/java/": "Java Tutorial (GeeksforGeeks)",
+    "https://youtu.be/NNLoi8QqzaY?si=CcHDKR4NiXwrC6VD": "Complete Java in One Video, Hindi (Anuj Kumar Sharma)"
+   }
+  },
+  {
+   "path": "cse403/cse423.md",
+   "code": "CSE423",
+   "kind": "lab"
+  },
+  {
+   "path": "cse404/README.md",
+   "code": "CSE404",
+   "labels": {
+    "https://www.scaler.com/topics/operating-system/": "Operating System Tutorial (Scaler Topics)",
+    "https://imgur.com/this-linux-kernel-map-makes-you-really-appreciate-how-complex-beautiful-linux-is-4sftcoo": "Linux Kernel Map (Imgur)",
+    "https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/": "University of Illinois, Chicago: OS Notes (Detailed)"
+   }
+  },
+  {
+   "path": "cse404/cse424.md",
+   "code": "CSE424",
+   "kind": "lab"
+  },
+  {
+   "path": "cse405.md",
+   "code": "CSE405",
+   "drop": [
+    "web:https://app.gitbook.com/o/NkGE0lRg45bL5oWcCqAZ/s/zDcX1sSP1gmIRyZJgjfU"
+   ]
+  },
+  {
+   "path": "it401.md",
+   "code": "IT401",
+   "labels": {
+    "https://youtube.com/playlist?list=PLxCzCOWd7aiFM9Lj5G9G_76adtyb4ef7i&si=uTpjTTNXDVT-xi_R": "Theory of Computation Playlist (Gate Smashers)"
+   }
+  },
+  {
+   "path": "it402.md",
+   "code": "IT402"
+  },
+  {
+   "path": "bcu441.md",
+   "code": "BCU441"
+  },
+  {
+   "path": "bsu443.md",
+   "code": "BSU443"
+  },
+  {
+   "path": "flu444.md",
+   "code": "FLU444"
+  },
+  {
+   "path": "specialisation/csc401.md",
+   "code": "CSC401"
+  },
+  {
+   "path": "specialisation/csa401.md",
+   "code": "CSA401"
+  },
+  {
+   "path": "specialisation/csd401.md",
+   "code": "CSD401"
+  },
+  {
+   "path": "specialisation/csi401.md",
+   "code": "CSI401"
+  }
+ ]
+}

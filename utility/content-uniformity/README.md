@@ -46,7 +46,7 @@ No `X` prefixes, and the year tag matches the folder it sits in.
     ## Notes                           | Notes | Web | PDF | Download |
     ## Question Directory              ### Question Bank, Assignments, Mid-Sem PYQ, End-Sem PYQ, Back Papers, Expected Questions
     ## External Sources                third-party links, kept as they were
-    footer                             app, Discord, credit form, feedback form
+    ***  then footer                   app, Discord, credit form, feedback form: each an embed with a one-line caption saying why to click
 
 The semester README holds:
 - the banner, Syllabus, Exam Schedule and Subject cards, all copied as they were;
@@ -116,6 +116,9 @@ The private mapping data, `DATASTORE/BTECH-VAULTSCAPES/names/*.tsv` and the CSVs
 2. **Map every CSV row.** Write `DATASTORE/BTECH-VAULTSCAPES/names/YxSy.tsv` with one row per CSV row.
    - Open scans whose names are unclear or dated, and use the date in the paper's header.
    - Mark personal files (reports, certificates, plagiarism checks, files showing an enrollment number) with Action `private`. They are still renamed, but never linked.
+   - Two files with the same name in one folder: give each its own TSV row, in CSV order; `propose.py` matches them in that order.
+   - Content prefixes decide placement (`M2-…` → module 2, `EXPT-3-…`/`Lab-3-…` → experiment 3, `Assignment-…`, `Question-Bank…`, `Syllabus-…`). A lab handout numbered by lab session, not by experiment, must not start with `Lab-N-` (use `Lab-Notes-N-…` or `Lab-Handout-N-…`). An assignment for one module is `Assignment-M2`, not `M2-Assignment`.
+   - Paper dates sort by time (`APR17` < `MAY21` < `JUN25`), not alphabetically.
 3. **Run** `python3 propose.py YxSy`.
 4. **Add codes and trees.** Put any new course codes in `tags.tsv`, and write `syllabus/sem-N/*.md` from the syllabus PDFs (`pdftotext -layout`).
    - The official PDF often names only parent topics. Where the old page has a hand-written, more detailed tree, that tree is the base: keep every subtopic, fix formatting and clear errors, and add official topics it misses. Ask when unsure.
@@ -125,5 +128,7 @@ The private mapping data, `DATASTORE/BTECH-VAULTSCAPES/names/*.tsv` and the CSVs
 6. **Build, check and fix** until clean: `python3 build.py sem-N`, then `python3 check.py sem-N`.
    - Then read every built page in full, before reporting the semester done. Look for: link labels that are bare `host: path` or generic ("RECOMMENDED", "Lab-1"), items in the wrong section or module, text from the old page that was lost, dead private links (`app.gitbook.com`, expired `file.notion.so`), files that belong to another semester.
    - Fix with `labels`, `drop` + `add`, `raw`; ask about anything special.
+   - A YouTube link with no title on the page: get its title from `https://www.youtube.com/oembed?url=…&format=json`.
+   - Courses with no official syllabus PDF (e.g. CSE405): build the tree from the faculty module slides' headings.
 7. **Rebuild the site** with `python3 utility/build-visual-labs.py`, since subject titles feed it.
 8. **Commit** that semester alone: no co-author line, and do not push until asked.
