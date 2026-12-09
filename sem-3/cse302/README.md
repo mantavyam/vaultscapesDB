@@ -1,3 +1,7 @@
+---
+description: Python Programming
+---
+
 # CSE302 / Python
 
 ## Syllabus
@@ -8,170 +12,143 @@
 
 <details>
 
-<summary>M1: Introduction of Python</summary>
+<summary>M1: Introduction to Python</summary>
 
-* Introduction to Python
-  * History of Python
-  * Features of Python Programming
-  * Applications of Python
-  * Use of Python in various domains
-  * Installation and running Python on Windows/Linux
-* Basic Syntax and Structure
-  * Keywords and Identifiers
-  * Statements and Comments
-  * Python Variables
-  * Python Data Types
-  * Python Type Conversion
-  * Python I/O and Import
-  * Python Operators
-  * Python Namespace
-* Control Flow and Looping
-  * If-else Statements
-  * Python for Loop
-  * while Loop
-  * Break and Continue Statements
-* Data Structures and Manipulation
+* Basics
+  * History, Features and Applications of Python
+  * Installing and Running Python on Windows / Linux
+  * Keywords and Identifiers, Statements and Comments
+  * Variables, Data Types and Type Conversion
+  * Input / Output and Import
+  * Operators and Namespaces
+* Control Flow
+  * if-else Statements
+  * for and while Loops, break, continue and pass
+  * Looping Techniques
+* Data Structures
   * String Manipulation
-  * Lists, Tuples, and Dictionaries
-  * Pass Statement
-  * Looping Techniques (e.g., List comprehensions, etc.)
-* Functions in Python
-  * Functions and Function Arguments
+  * Lists, Tuples and Dictionaries
+* Functions
+  * Function Arguments
   * Recursion
-  * Anonymous Functions (Lambda functions)
-  * Python Global, Local, and Nonlocal variables
+  * Anonymous (Lambda) Functions
+  * Global, Local and Nonlocal Variables
 
 </details>
 
 <details>
 
-<summary>M2: Object and Class</summary>
+<summary>M2: Objects and Classes</summary>
 
-* Python Modules and Packages
-  * Python Modules
-  * Python Packages
-* File Operations and Directory Handling
-  * File Operations (Reading, Writing, etc.)
-  * Python Directory Operations
-* Exception Handling
-  * Python Exception Handling
-  * User-defined Exceptions
-* Object-Oriented Programming (OOP) Concepts
-  * Classes and Objects in Python
-  * Inheritance
-    * Single Inheritance
-    * Multiple Inheritance
+* Modules and Packages
+* File Operations and Directories
+* Exceptions
+  * Exception Handling
+  * User-Defined Exceptions
+* Object-Oriented Programming
+  * Classes
+  * Inheritance and Multiple Inheritance
   * Operator Overloading
 
 </details>
 
 <details>
 
-<summary>M3: Regular Expression, CGI and DB</summary>
+<summary>M3: Regular Expressions, CGI and Databases</summary>
 
-* Regular Expressions in Python
-  * match() function
-  * search() function
-  * Matching vs. Searching
-  * Modifiers in Regular Expressions
-  * Patterns in Regular Expressions
-* CGI (Common Gateway Interface) Programming
-  * Introduction to CGI
-  * CGI Architecture
-  * CGI Environment Variables
-  * GET/POST Methods in CGI
-  * Working with Cookies
-  * File Uploads using CGI
-* Database Programming in Python
-  * Introduction to Databases
-  * Database Connections in Python
-  * Executing SQL Queries
-  * Transactions in Databases
-  * Handling Database Errors
+* Regular Expressions
+  * match and search Functions
+  * Matching vs Searching
+  * Modifiers and Patterns
+* CGI
+  * CGI Architecture and Environment Variables
+  * GET and POST Methods
+  * Cookies and File Upload
+* Databases
+  * Connections and Executing Queries
+  * Transactions and Handling Errors
 
 </details>
 
 <details>
 
-<summary>M4: GUI Programming</summary>
+<summary>M4: GUI Programming and Web Frameworks</summary>
 
-* GUI Programming with Tkinter
-  * Tkinter Overview
-  * Tkinter Widgets (e.g., Buttons, Labels, Entry fields, etc.)
-  * Standard Attributes of Widgets
+* Tkinter Programming
+  * Tkinter Widgets and Standard Attributes
 * CGI Programming
-  * Introduction to CGI Programming (basic concepts)
-* Web Frameworks: Django
-  * Introduction to Django Web Framework
-  * Application Lifecycle in Django
-  * Creating a Django Project
-  * Django Admin Interface
-  * Creating Views in Django
-  * URL Mapping in Django
-  * Template System in Django
-  * Creating Database Models in Django
-  * Interfacing Databases with Django (e.g., PostgreSQL)
-  * Page Redirection in Django
-  * Form Processing in Django
+* Django
+  * Application Lifecycle
+  * Creating a Project and the Admin Interface
+  * Views, URL Mapping and the Template System
+  * Database Models and PostgreSQL Interfacing
+  * Page Redirection and Form Processing
 
 </details>
 
 ## Notes
 
-\[⤓] [CSE302 Python Top Topics for EndSem](https://drive.google.com/file/d/1PA3cyzRTU8Sd1Wa7qL1c-vq5__58DwLY/view?usp=drive_link)
-
-{% embed url="https://drive.google.com/file/d/1PA3cyzRTU8Sd1Wa7qL1c-vq5__58DwLY/view?usp=drive_link" %}
-
-<table><thead><tr><th width="84.51953125">[⤓] </th><th>Content Preview</th></tr></thead><tbody><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD" class="button primary" data-icon="arrow-down-to-square"></a></td><td><a href="https://drive.google.com/file/d/1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD/view?usp=drive_link">CSE302-PYTHON-ALL-MODULES-KEYNOTES</a> (Contributed by: Parikshit Singh)</td></tr><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1PDzU7pZT_C8T5I27IghB-UauQL12Y2eH" class="button primary" data-icon="arrow-down-to-square"></a></td><td><a href="https://drive.google.com/file/d/1PDzU7pZT_C8T5I27IghB-UauQL12Y2eH/view?usp=drive_link">CSE302 Python Q-Bank Solutions</a></td></tr></tbody></table>
+| Notes | PDF | Download |
+| --- | :---: | :---: |
+| Y2S3-CSE302-PY-Notes-All-Modules-Keynotes-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD) |
 
 ## Question Directory
 
-### Previous Year Questions
+### Question Bank
 
-\[⤓] [Midsem-CSE302-Y2S3-BTECH-CSE-IT-OCT24](https://drive.google.com/file/d/1m7rIM4BgpGWurGmLld__dIflmAyotI9D/view?usp=drive_link)
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y2S3-CSE302-PY-Question-Bank-Solutions-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1PDzU7pZT_C8T5I27IghB-UauQL12Y2eH/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1PDzU7pZT_C8T5I27IghB-UauQL12Y2eH) |
 
-{% embed url="https://drive.google.com/file/d/1m7rIM4BgpGWurGmLld__dIflmAyotI9D/view?usp=drive_link" %}
+### Mid-Sem PYQ
 
-\[⤓][ CSE302-PYQ-BTECH-CSE-IT-Sem3Jan23](https://drive.google.com/file/d/10X-CFbwIWcGTAkzO7EYKAA6DFsbqzlTI/view?usp=drive_link)
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y2S3-CSE302-PY-MidSem-PYQ-OCT24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1m7rIM4BgpGWurGmLld__dIflmAyotI9D/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1m7rIM4BgpGWurGmLld__dIflmAyotI9D) |
 
-{% embed url="https://drive.google.com/file/d/10X-CFbwIWcGTAkzO7EYKAA6DFsbqzlTI/view?usp=drive_link" %}
+### End-Sem PYQ
 
-\[⤓] [CSE302-PYQ-BTECH-CSE-IT-Sem3Dec23](https://drive.google.com/file/d/10hmWLb_LkYGuWsy7t1sXiHpBItQJYB6s/view?usp=drive_link)
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y2S3-CSE302-PY-EndSem-PYQ-DEC23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/10hmWLb_LkYGuWsy7t1sXiHpBItQJYB6s/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10hmWLb_LkYGuWsy7t1sXiHpBItQJYB6s) |
+| Y2S3-CSE302-PY-EndSem-PYQ-DEC24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1vRfy2i4nDD1ip9j33nVGRNssUzQYkWJd/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1vRfy2i4nDD1ip9j33nVGRNssUzQYkWJd) |
+| Y2S3-CSE302-PY-EndSem-PYQ-DEC25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/17O5q0Kvjga3xWqwwKh8mMNZ-Jt77iRO8/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=17O5q0Kvjga3xWqwwKh8mMNZ-Jt77iRO8) |
+| Y2S3-CSE302-PY-EndSem-PYQ-JAN23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/10X-CFbwIWcGTAkzO7EYKAA6DFsbqzlTI/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10X-CFbwIWcGTAkzO7EYKAA6DFsbqzlTI) |
 
-{% embed url="https://drive.google.com/file/d/10hmWLb_LkYGuWsy7t1sXiHpBItQJYB6s/view?usp=drive_link" %}
+### Back Papers
 
-\[⤓][ CSE302-PYQ-BTECH-CSE-IT-Sem3Dec24](https://drive.google.com/file/d/1vRfy2i4nDD1ip9j33nVGRNssUzQYkWJd/view?usp=drive_link)
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y2S3-CSE302-PY-Back-PYQ-NOV24-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/10_FCAxyg2_wgd4JEaG0h_oKZRGThv4D7/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10_FCAxyg2_wgd4JEaG0h_oKZRGThv4D7) |
+| Y2S3-CSE302-PY-Back-PYQ-NOV25-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/15mVQiIWDO_e1V3wi7R4wPN0WqMSYkizr/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=15mVQiIWDO_e1V3wi7R4wPN0WqMSYkizr) |
 
-{% embed url="https://drive.google.com/file/d/1vRfy2i4nDD1ip9j33nVGRNssUzQYkWJd/view?usp=drive_link" %}
+### Expected Questions
 
-### BackPaper
-
-\[⤓] [CSE302-PYQ-BackQPaper-BTECH-CSE-IT-Sem3Dec24](https://drive.google.com/file/d/10_FCAxyg2_wgd4JEaG0h_oKZRGThv4D7/view?usp=drive_link)
-
-{% embed url="https://drive.google.com/file/d/10_FCAxyg2_wgd4JEaG0h_oKZRGThv4D7/view?usp=drive_link" %}
-
-\[⤓] [CSE302-PYQ-BackQPaper-BTECH-CSE-IT-Sem3Nov25](https://drive.google.com/file/d/15mVQiIWDO_e1V3wi7R4wPN0WqMSYkizr/view?usp=drive_link)
-
-{% embed url="https://drive.google.com/file/d/15mVQiIWDO_e1V3wi7R4wPN0WqMSYkizr/view?usp=drive_link" %}
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y2S3-CSE302-PY-Expected-Qs-Extract-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1PA3cyzRTU8Sd1Wa7qL1c-vq5__58DwLY/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1PA3cyzRTU8Sd1Wa7qL1c-vq5__58DwLY) |
 
 ## External Sources
 
-{% embed url="https://youtu.be/mDKM-JtUhhc?si=gbDzJOV2l7ynGLnq" %}
+**Videos**
 
-{% embed url="https://www.wscubetech.com/resources/python" %}
-Complete Notes on Every Concept
-{% endembed %}
+* ▶︎ [The Complete Guide to Python (Clear Code)](https://youtu.be/mDKM-JtUhhc?si=gbDzJOV2l7ynGLnq)
 
-{% embed url="https://www.wscubetech.com/resources/python/programs" %}
-Practice Code Programs in Python
-{% endembed %}
+**Readings**
+
+* [Complete Notes on Every Concept](https://www.wscubetech.com/resources/python)
+* [Practice Code Programs in Python](https://www.wscubetech.com/resources/python/programs)
 
 ***
 
+{% embed url="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes&pcampaignid=web_share" %}
+
+{% embed url="https://discord.com/invite/AQ7PNzdCnC" %}
+
 {% embed url="https://mantavyam.notion.site/18152f7cde8880d699a5f2e65f87374e" %}
-Get Credited for sharing your Knowledge Source with your Peer
+Get Credited for sharing your Knowledge Source with your Peers
 {% endembed %}
 
 {% embed url="https://mantavyam.notion.site/17e52f7cde8880e0987fd06d33ef6019" %}
-Submit Queries/Feedbacks/Suggestions/Complaints using this Form
+Submit Feedback or Report Broken Links/Incorrect Content
 {% endembed %}

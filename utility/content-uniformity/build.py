@@ -360,6 +360,7 @@ def render_subject(m):
                 o += ['***', '']
             o += [table(v['items'])]
         o += ['</details>', '']
+    o += raw_md(m, 'resources_end')
     if m['credits'].get('resources'):
         o += [credits_md(m['credits']['resources'])]
 
@@ -412,7 +413,7 @@ def section(text, name):
     return rest[:e.start() if e else len(rest)].strip()
 
 
-def build_readme(sem, cfg, models, csvrows):
+def build_readme(sem, cfg, models, csvrows, owner=None):
     path = f'{sem}/{cfg["path"]}'
     text = git_head(path)
     fm = re.match(r'^---\n.*?\n---\n', text, re.S)
@@ -424,9 +425,24 @@ def build_readme(sem, cfg, models, csvrows):
                 if x['type'] == 'file' and x['key'] not in seen:
                     seen.add(x['key'])
                     agg[k].append(x)
-    leftovers = []
+    leftovers, other, semwide = [], [], []
+    owner = owner or {}
+
+    def unowned(i):
+        row = csvrows.get(i)
+        return (row and row.get('Action') != 'private' and not row['Proposed Folder Path'].startswith('../')
+                and row['Proposed Name'].split('-')[1] not in owner)
+
+    def side(i, it=None):
+        row = csvrows[i]
+        item = make_item(it or {'kind': 'drive', 'id': i, 'url': row['Original Link'], 'label': ''}, row)
+        seen.add(item['key'])
+        (semwide if row['Proposed Name'].split('-')[1] == 'ALL' else other).append(item)
     for it in extract(text):
         if it['kind'] != 'drive' or ('drive:' + it['id']) in seen:
+            continue
+        if unowned(it['id']):
+            side(it['id'], it)
             continue
         b, _ = page_bucket(it, {})
         item = make_item(it, csvrows.get(it['id']))
@@ -435,13 +451,19 @@ def build_readme(sem, cfg, models, csvrows):
             agg[b].append(item)
         else:
             leftovers.append((b, it['label']))
+    for i in csvrows:
+        if ('drive:' + i) not in seen and unowned(i):
+            side(i)
     for k in agg:
         agg[k].sort(key=lambda x: natkey(x['label']))
+    other.sort(key=lambda x: natkey(x['label']))
     syl = section(text, 'Syllabus')
     sched = section(text, 'Exam Schedule')
     cards = section(text, 'Subject Wise Resources')
     o = [fm.group(0) if fm else '', '# Overview', '', BANNER, '',
          '## Syllabus', '', syl or NO_SYLLABUS, '']
+    if semwide:
+        o += [table(semwide), '']
     if sched:
         o += ['## Exam Schedule', '', sched, '']
     o += ['## Subject Wise Resources', '', cards, '']
@@ -451,6 +473,9 @@ def build_readme(sem, cfg, models, csvrows):
     for k, t in (('midsem', 'Mid-Sem PYQ'), ('endsem', 'End-Sem PYQ'), ('back', 'Back Papers')):
         if agg[k]:
             o += [f'### {t}', '', table(agg[k])]
+    if other:
+        # papers of other branches: no subject page, listed here only
+        o += ['### Other Branches', '', table(other)]
     o += [FOOTER]
     md = re.sub(r'\n{3,}', '\n\n', '\n'.join(o)).strip() + '\n'
     return path, md, leftovers
@@ -577,6 +602,7 @@ def build_model(sem, cfg, csvrows, tags, owner):
         place(make_item(it, row), b, mod)
     # extras from overrides
     for x in cfg.get('add', []):
+        m['drop'].discard(x['item']['key'])   # drop + add = move an item to another bucket/module
         place(x['item'], x['bucket'], x.get('module'))
     # credits
     for pos, line in credit_lines(text):
@@ -590,11 +616,35 @@ def build_model(sem, cfg, csvrows, tags, owner):
     for v in m['modules'].values():
         f = sorted([x for x in v['items'] if x['type'] == 'file'], key=lambda x: natkey(x['label']))
         v['items'] = f + [x for x in v['items'] if x['type'] != 'file']
-    for k in ('notes', 'assignments', 'midsem', 'endsem', 'back', 'expected'):
+    for k in ('general', 'notes', 'assignments', 'midsem', 'endsem', 'back', 'expected'):
         f = sorted([x for x in m['b'][k] if x['type'] == 'file'], key=lambda x: natkey(x['label']))
         m['b'][k] = f + [x for x in m['b'][k] if x['type'] != 'file']
     m['modules'] = OrderedDict(sorted(m['modules'].items(), key=lambda kv: natkey(kv[0])))
     return m
+
+
+def render_verbatim(sem, cfg, csvrows, tags):
+    """Guide-style page kept as written (user's call): new frontmatter + H1, its Drive files
+    as a standard table at the end of `resources_heading`, standard footer."""
+    path = f'{sem}/{cfg["path"]}'
+    text = git_head(path)
+    code = cfg['code']
+    _, official, short = tags.get(code, ('', '', code))
+    body = re.sub(r'^---\n.*?\n---\n', '', text, flags=re.S)
+    body = re.sub(r'^# .*$', f'# {code} / {cfg.get("title", short)}', body, count=1, flags=re.M)
+    cut = body.find('\n***\n', body.find(cfg['resources_heading']))
+    body = body[:cut if cut > 0 else len(body)].rstrip()
+    body = body.replace(cfg['resources_heading'], '## Resources', 1)
+    have = {i.get('id') for i in extract(text)}
+    files = [make_item({'kind': 'drive', 'id': i, 'url': r['Original Link'], 'label': ''}, r)
+             for i, r in csvrows.items() if r['Proposed Name'].split('-')[1] == code and i not in have]
+    files.sort(key=lambda x: natkey(x['label']))
+    o = ['---', f'description: {official}', '---', '', body, '']
+    if files:
+        o += [table(files)]
+    o += [FOOTER]
+    m = {'path': path, 'files': files}
+    return m, re.sub(r'\n{3,}', '\n\n', '\n'.join(o)).rstrip() + '\n'
 
 
 def clean(s):
@@ -617,7 +667,12 @@ def main(sem, dry=False):
         owner[c['code']] = f'{sem}/{c["path"]}'
         for extra in c.get('also_codes', []):
             owner[extra] = f'{sem}/{c["path"]}'
-    models = [build_model(sem, c, csvrows, tags, owner) for c in cfgs['pages']]
+    for c in [c for c in cfgs['pages'] if c.get('verbatim')]:
+        vm, md = render_verbatim(sem, c, csvrows, tags)
+        if not dry:
+            (ROOT / vm['path']).write_text(md, encoding='utf-8')
+        print(f"{vm['path']:34} verbatim  +{len(vm['files'])} Drive files")
+    models = [build_model(sem, c, csvrows, tags, owner) for c in cfgs['pages'] if not c.get('verbatim')]
     for m in models:
         md = render_subject(m)
         if not dry:
@@ -625,7 +680,7 @@ def main(sem, dry=False):
         n = sum(len(v['items']) for v in m['modules'].values()) + sum(len(v) for v in m['b'].values())
         print(f"{m['path']:34} {n:4} links  modules={len(m['modules'])}")
     if cfgs.get('readme'):
-        path, md, left = build_readme(sem, cfgs['readme'], models, csvrows)
+        path, md, left = build_readme(sem, cfgs['readme'], models, csvrows, owner)
         if not dry:
             (ROOT / path).write_text(md, encoding='utf-8')
         print(f'{path:34} README', 'leftovers:', left)

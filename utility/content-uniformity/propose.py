@@ -25,17 +25,20 @@ def tags():
 def mapping(sem):
     m = {}
     for r in tsv(DS / 'names' / f'{sem}.tsv'):
-        r += [''] * (8 - len(r))
-        folder, name, nfolder, code, content, batch, action, reason = r[:8]
+        r += [''] * (9 - len(r))
+        folder, name, nfolder, code, content, batch, action, reason, prog = r[:9]
         m[(folder, name)] = dict(nfolder=nfolder, code=code, content=content, batch=batch,
-                                 action=action, reason=reason)
+                                 action=action, reason=reason, prog=prog or 'BTECH-CSE+IT')
     return m
 
 
 def proposed_name(sem, row, tg):
     if row['nfolder'].startswith('../'):          # file belongs to another semester's folder
         sem = row['nfolder'].split('/')[1]
-    return f"{sem}-{row['code']}-{tg[row['code']]}-{row['content']}-BTECH-CSE+IT-{row['batch']}"
+    if row['code'] == 'ALL':                      # semester-wide file (all subjects)
+        return f"{sem}-ALL-SUBJECTS-{row['content']}-{row['prog']}-{row['batch']}"
+    # prog: optional 9th TSV column, e.g. BTECH-ECE for another branch's paper
+    return f"{sem}-{row['code']}-{tg[row['code']]}-{row['content']}-{row['prog']}-{row['batch']}"
 
 
 def main(sem):

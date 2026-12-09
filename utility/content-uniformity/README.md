@@ -60,8 +60,10 @@ The semester README holds:
   - FLU144: the original and translated PYQ tabs are kept, with the standard tables inside.
   - CSE104: the Important Codes were moved to the CSE124 Question Directory.
   - CSE224: each experiment's C++ solution stays inside that experiment (`module_bodies`).
+  - NTP330: the step-by-step Term Paper guide (with its stepper) is kept as written (`verbatim`); only the frontmatter, H1, Resources table and footer are standard.
+  - CSE202: the DSA Articles library keeps its categories, as View + Download tables (`raw`, bucket `resources_end`).
 
-**Other branches:** Mechanical and other branches' PYQs get no subject or branch page. They are listed only on the semester README, after the CSE/IT papers.
+**Other branches:** Mechanical and other branches' PYQs get no subject or branch page. They are listed only on the semester README, after the CSE/IT papers, under `### Other Branches`: any Drive file whose code has no page in the semester config lands there. Their names carry the branch, via the optional 9th TSV column (e.g. `BTECH-ECE`; default `BTECH-CSE+IT`). Semester-wide files use code `ALL` (`YxSy-ALL-SUBJECTS-…`) and go under the README Syllabus.
 
 Tables:
 - **files:** `| Content | View | Download |`
@@ -77,7 +79,7 @@ GitBook may rewrite markdown tables as HTML when someone edits a page in its edi
 | File | Role |
 |---|---|
 | `links.py` | Extracts every link on a page (markdown, HTML `<a>`, `{% embed %}`, `{% file %}`, `<img>`), with its heading or module context |
-| `propose.py YxSy` | Merges `DATASTORE/BTECH-VAULTSCAPES/names/YxSy.tsv` (folder, name → proposed folder, code, content, batch, action, reason) into the semester's Drive CSV as new columns. Keeps `*.orig.csv` |
+| `propose.py YxSy` | Merges `DATASTORE/BTECH-VAULTSCAPES/names/YxSy.tsv` (folder, name → proposed folder, code, content, batch, action, reason, [programme]) into the semester's Drive CSV as new columns. Keeps `*.orig.csv` |
 | `tags.tsv` | Course code → file-name tag → official name (page `description`) → shorthand (H1 and SUMMARY) |
 | `syllabus/sem-N/<code>.md` | Topic trees: `## M1: Title` or `## EXPT-1: Title`, then a nested list. Written from the official syllabus PDF |
 | `pages/sem-N.json` | Page list and per-page overrides. See the table below |
@@ -96,11 +98,12 @@ Per-page overrides in `pages/sem-N.json`:
 | `module_text` | Free text under a module's tree, e.g. book page ranges |
 | `module_bodies` | Keeps each old module's non-link content, such as code solutions, inside the matching new module |
 | `also_codes` | Other course codes listed on this page, e.g. ECE201 (the 2024-28 code) on ECE101 |
-| `raw` | A verbatim block, optionally under a `### heading`. Buckets: syllabus, resources, notes, qd, or one Question Directory part (endsem, …). `from_page` + `start` / `end` copies it from another page at `base`. Links inside a raw block are not listed again |
+| `verbatim` | Keep a guide-style page as written; needs `resources_heading` (the heading its Drive files table goes under) |
+| `raw` | A verbatim block, optionally under a `### heading`. Buckets: syllabus, resources, resources_end (after the modules), notes, qd, or one Question Directory part (endsem, …). `from_page` + `start` / `end` copies it from another page at `base`. Links inside a raw block are not listed again |
 | `module_map` | Maps old summary text to a module key |
 | `labels` | Sets the link text for a given id or URL |
 | `drop` | Link keys to remove on purpose, such as dead links to the private GitBook editor (`app.gitbook.com/...`) |
-| `add` | Adds items |
+| `add` | Adds items. With `drop` on the same key it moves an item, e.g. into a module (`"bucket": "module", "module": "EXPT-12"`) |
 
 The private mapping data, `DATASTORE/BTECH-VAULTSCAPES/names/*.tsv` and the CSVs, stays out of git. From Sem 5 on it holds student names and enrollment numbers.
 
