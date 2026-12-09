@@ -1,0 +1,113 @@
+{
+ "base": "64f1a95",
+ "pages": [
+  {
+   "path": "mat201.md",
+   "code": "MAT201"
+  },
+  {
+   "path": "phy101/README.md",
+   "code": "PHY101"
+  },
+  {
+   "path": "phy101/phy121.md",
+   "code": "PHY121",
+   "kind": "lab"
+  },
+  {
+   "path": "cse204/README.md",
+   "code": "CSE204"
+  },
+  {
+   "path": "cse204/cse224.md",
+   "code": "CSE224",
+   "kind": "lab",
+   "module_bodies": true,
+   "special": "C++ solution code kept inside each experiment (user, 2026-12-09)"
+  },
+  {
+   "path": "ece101/README.md",
+   "code": "ECE101",
+   "also_codes": [
+    "ECE201"
+   ]
+  },
+  {
+   "path": "ece101/ece121.md",
+   "code": "ECE121",
+   "kind": "lab"
+  },
+  {
+   "path": "evs242.md",
+   "code": "EVS242"
+  },
+  {
+   "path": "bsu243.md",
+   "code": "BSU243"
+  },
+  {
+   "path": "bcu241.md",
+   "code": "BCU241"
+  },
+  {
+   "path": "flu244.md",
+   "code": "FLU244",
+   "module_map": {
+    "Speech": "M1",
+    "Grammar": "M3"
+   },
+   "raw": [
+    {
+     "bucket": "syllabus",
+     "text": "| Français | English |\n| --- | --- |\n| **Dossier 3 : Quelle journée !** | **Unit 3: What a day!** |\n| • Actes de communication | • Communicative functions |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Parler de ses activités quotidiennes | &nbsp;&nbsp;&nbsp;&nbsp;◦ Talking about your daily activities |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Se situer dans le temps, demander l'heure et la date | &nbsp;&nbsp;&nbsp;&nbsp;◦ Placing yourself in time, asking the time and the date |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Parler des sports et des loisirs | &nbsp;&nbsp;&nbsp;&nbsp;◦ Talking about sports and hobbies |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Exprimer la fréquence | &nbsp;&nbsp;&nbsp;&nbsp;◦ Expressing frequency |\n| **Dossier 4 : Vous désirez ?** | **Unit 4: What would you like?** |\n| • Actes de communication | • Communicative functions |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Exprimer la quantité, demander et donner le prix | &nbsp;&nbsp;&nbsp;&nbsp;◦ Expressing quantity, asking and giving the price |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Exprimer la nécessité, la volonté et la capacité | &nbsp;&nbsp;&nbsp;&nbsp;◦ Expressing necessity, wish and ability |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Comparer et exprimer ses préférences | &nbsp;&nbsp;&nbsp;&nbsp;◦ Comparing and expressing preferences |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ S'exprimer au futur proche | &nbsp;&nbsp;&nbsp;&nbsp;◦ Speaking in the near future |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Prendre rendez-vous | &nbsp;&nbsp;&nbsp;&nbsp;◦ Making an appointment |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ S'exprimer au restaurant et dans les magasins | &nbsp;&nbsp;&nbsp;&nbsp;◦ Speaking at a restaurant and in shops |\n| **Grammaire** | **Grammar** |\n| • L'expression du temps | • Expressing time |\n| • Articles | • Articles |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Les articles contractés | &nbsp;&nbsp;&nbsp;&nbsp;◦ Contracted articles |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Les quantités indéterminées et déterminées | &nbsp;&nbsp;&nbsp;&nbsp;◦ Indefinite and definite quantities |\n| • Les adverbes de fréquence | • Adverbs of frequency |\n| • Verbes | • Verbs |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Faire, prendre, venir, pouvoir, vouloir | &nbsp;&nbsp;&nbsp;&nbsp;◦ faire (to do), prendre (to take), venir (to come), pouvoir (can), vouloir (to want) |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Les verbes pronominaux | &nbsp;&nbsp;&nbsp;&nbsp;◦ Pronominal (reflexive) verbs |\n| • La comparaison de l'adjectif | • Comparison of adjectives |\n| • La négation (suite) | • Negation (continued) |\n| • Le futur proche | • The near future |"
+    }
+   ]
+  },
+  {
+   "path": "bme223.md",
+   "code": "BME223",
+   "kind": "lab",
+   "module_map": {
+    "Exp I: Practice of Letter writing": "EXPT-1",
+    "Exp II: Practice of Scales": "EXPT-2",
+    "Exp III: Practice of Conic Sections": "EXPT-3",
+    "Exp IV: Practice of Projection of Points": "EXPT-4",
+    "Exp V: Practice of Projection of Lines": "EXPT-5",
+    "Exp VI: Practice of Projection of Planes": "EXPT-6",
+    "Exp VII: Practice of Projection of Solids": "EXPT-7",
+    "Exp VIII: Practice of development of Surfaces": "EXPT-8",
+    "Exp IX: Practice of Isometric Projections": "EXPT-9",
+    "Exp X: Practice of Auto-Cad Commands": "EXPT-10"
+   },
+   "special": "Projection-of-Lines response tabs kept verbatim (user, 2026-12-09)",
+   "raw": [
+    {
+     "bucket": "assignments",
+     "heading": "Assignment Responses: Projection of Lines",
+     "from_page": "bme223.md",
+     "start": "{% embed url=\"https://drive.google.com/file/d/1ZQo2HaJWnGIGR8Yz_rC90vJgSR2vcYYi/view?usp=drive_link\" %}",
+     "end": "***"
+    }
+   ]
+  },
+  {
+   "path": "specialisation/csc201.md",
+   "code": "CSC201"
+  },
+  {
+   "path": "specialisation/csa201.md",
+   "code": "CSA201"
+  },
+  {
+   "path": "specialisation/csd201.md",
+   "code": "CSD201"
+  },
+  {
+   "path": "specialisation/csi201.md",
+   "code": "CSI201"
+  }
+ ],
+ "readme": {
+  "path": "README.md"
+ }
+}

@@ -33,6 +33,8 @@ def mapping(sem):
 
 
 def proposed_name(sem, row, tg):
+    if row['nfolder'].startswith('../'):          # file belongs to another semester's folder
+        sem = row['nfolder'].split('/')[1]
     return f"{sem}-{row['code']}-{tg[row['code']]}-{row['content']}-BTECH-CSE+IT-{row['batch']}"
 
 

@@ -83,6 +83,9 @@ def folder_at(path, create):
     cur = SEMESTER_FOLDER_ID
     if not path:
         return cur
+    if path.startswith('../'):                       # another semester: ../Y2S3/NOTES-Y2S3
+        cur = meta(SEMESTER_FOLDER_ID)['parents'][0]
+        path = path[3:]
     walked = ''
     for part in path.split('/'):
         walked = f'{walked}/{part}' if walked else part
@@ -143,7 +146,7 @@ for r in rows:
     groups.setdefault(r['Folder Path'], set()).add(r['Proposed Folder Path'])
 renames = {}
 for old, news in sorted(groups.items(), key=lambda kv: kv[0].count('/')):
-    if not old or len(news) != 1:
+    if not old or len(news) != 1 or next(iter(news)).startswith('../'):
         continue
     new = next(iter(news))
     if new == old or new.count('/') != old.count('/'):
