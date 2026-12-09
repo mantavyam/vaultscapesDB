@@ -34,8 +34,12 @@ SEMCODE = {'sem-1': 'Y1S1', 'sem-2': 'Y1S2', 'sem-3': 'Y2S3', 'sem-4': 'Y2S4',
 FOOTER = '''***
 
 {% embed url="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes&pcampaignid=web_share" %}
+Get the Vaultscapes App: daily top tech news and AI breakthroughs, trending repos and research, offline access to notes, and collaboration
+{% endembed %}
 
 {% embed url="https://discord.com/invite/AQ7PNzdCnC" %}
+Join the Discord: peer chat, pitch ideas and startups, team up for hackathons, discussions and more
+{% endembed %}
 
 {% embed url="https://mantavyam.notion.site/18152f7cde8880d699a5f2e65f87374e" %}
 Get Credited for sharing your Knowledge Source with your Peers
@@ -702,7 +706,13 @@ def clean(s):
     return re.sub(r'\s+', ' ', _h.unescape(re.sub(r'<[^>]+>', '', s))).strip()
 
 
+MONTHS = {m: i for i, m in enumerate('JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(), 1)}
+
+
 def natkey(s):
+    # paper dates sort by time: EndSem-PYQ-APR17 < MAY21 < JUN25 (year first, then month)
+    s = re.sub(r'\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)(\d{2})\b',
+               lambda m: f'{m.group(2)}{MONTHS[m.group(1)]:02d}', s)
     return [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)', s)]
 
 

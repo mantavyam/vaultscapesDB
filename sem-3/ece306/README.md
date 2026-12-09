@@ -158,9 +158,9 @@ description: Digital Electronics and Logic Design
 
 | Content | View | Download |
 | --- | :---: | :---: |
+| Y2S3-ECE306-DELD-EndSem-PYQ-JAN23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/10R71lf3tzZCbdkiz5WqpeHLRXo3-I9k5/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10R71lf3tzZCbdkiz5WqpeHLRXo3-I9k5) |
 | Y2S3-ECE306-DELD-EndSem-PYQ-DEC23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/11F5eswWDgpxf2p3CWkHauklI0K0SL3RH/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=11F5eswWDgpxf2p3CWkHauklI0K0SL3RH) |
 | Y2S3-ECE306-DELD-EndSem-PYQ-DEC24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1MBWa8KzZBg4qHloOhdh27b1XWqfpt0K3/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1MBWa8KzZBg4qHloOhdh27b1XWqfpt0K3) |
-| Y2S3-ECE306-DELD-EndSem-PYQ-JAN23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/10R71lf3tzZCbdkiz5WqpeHLRXo3-I9k5/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10R71lf3tzZCbdkiz5WqpeHLRXo3-I9k5) |
 
 ### Back Papers
 
@@ -171,8 +171,12 @@ description: Digital Electronics and Logic Design
 ***
 
 {% embed url="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes&pcampaignid=web_share" %}
+Get the Vaultscapes App: daily top tech news and AI breakthroughs, trending repos and research, offline access to notes, and collaboration
+{% endembed %}
 
 {% embed url="https://discord.com/invite/AQ7PNzdCnC" %}
+Join the Discord: peer chat, pitch ideas and startups, team up for hackathons, discussions and more
+{% endembed %}
 
 {% embed url="https://mantavyam.notion.site/18152f7cde8880d699a5f2e65f87374e" %}
 Get Credited for sharing your Knowledge Source with your Peers

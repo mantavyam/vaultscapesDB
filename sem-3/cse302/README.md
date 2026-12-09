@@ -147,10 +147,10 @@ description: Python Programming
 
 | Content | View | Download |
 | --- | :---: | :---: |
+| Y2S3-CSE302-PY-EndSem-PYQ-JAN23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/10X-CFbwIWcGTAkzO7EYKAA6DFsbqzlTI/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10X-CFbwIWcGTAkzO7EYKAA6DFsbqzlTI) |
 | Y2S3-CSE302-PY-EndSem-PYQ-DEC23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/10hmWLb_LkYGuWsy7t1sXiHpBItQJYB6s/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10hmWLb_LkYGuWsy7t1sXiHpBItQJYB6s) |
 | Y2S3-CSE302-PY-EndSem-PYQ-DEC24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1vRfy2i4nDD1ip9j33nVGRNssUzQYkWJd/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1vRfy2i4nDD1ip9j33nVGRNssUzQYkWJd) |
 | Y2S3-CSE302-PY-EndSem-PYQ-DEC25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/17O5q0Kvjga3xWqwwKh8mMNZ-Jt77iRO8/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=17O5q0Kvjga3xWqwwKh8mMNZ-Jt77iRO8) |
-| Y2S3-CSE302-PY-EndSem-PYQ-JAN23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/10X-CFbwIWcGTAkzO7EYKAA6DFsbqzlTI/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10X-CFbwIWcGTAkzO7EYKAA6DFsbqzlTI) |
 
 ### Back Papers
 
@@ -182,8 +182,12 @@ Practice Code Programs in Python
 ***
 
 {% embed url="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes&pcampaignid=web_share" %}
+Get the Vaultscapes App: daily top tech news and AI breakthroughs, trending repos and research, offline access to notes, and collaboration
+{% endembed %}
 
 {% embed url="https://discord.com/invite/AQ7PNzdCnC" %}
+Join the Discord: peer chat, pitch ideas and startups, team up for hackathons, discussions and more
+{% endembed %}
 
 {% embed url="https://mantavyam.notion.site/18152f7cde8880d699a5f2e65f87374e" %}
 Get Credited for sharing your Knowledge Source with your Peers

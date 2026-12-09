@@ -88,8 +88,8 @@ description: Year-1-Semester-1 (Y1S1)
 
 | Content | View | Download |
 | --- | :---: | :---: |
-| Y1S1-CHE101-AC-MidSem-PYQ-APR25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1-4Z1Apu4ukBTYGU6thB1XVUEm0Btlj7f/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1-4Z1Apu4ukBTYGU6thB1XVUEm0Btlj7f) |
 | Y1S1-CHE101-AC-MidSem-PYQ-OCT23-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1K6IJw-AKF7U2BxNUBqoVT9AFZ1wgci-Q/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1K6IJw-AKF7U2BxNUBqoVT9AFZ1wgci-Q) |
+| Y1S1-CHE101-AC-MidSem-PYQ-APR25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1-4Z1Apu4ukBTYGU6thB1XVUEm0Btlj7f/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1-4Z1Apu4ukBTYGU6thB1XVUEm0Btlj7f) |
 | Y1S1-CIV101-BCE-MidSem-PYQ-OCT23-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/10v6ht93OL6KntlM7cj39wevV9I-FFpa8/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10v6ht93OL6KntlM7cj39wevV9I-FFpa8) |
 | Y1S1-CSE104-PPS-MidSem-PYQ-OCT23-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/13KCGaG2EyC4GYDuuR6DDw7VJWYwtc4q9/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=13KCGaG2EyC4GYDuuR6DDw7VJWYwtc4q9) |
 | Y1S1-EVS142-EVS1-MidSem-PYQ-OCT23-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/11jCnO2fAMx45yw3hYNikXAQsM8TIo4Fp/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=11jCnO2fAMx45yw3hYNikXAQsM8TIo4Fp) |
@@ -115,8 +115,8 @@ description: Year-1-Semester-1 (Y1S1)
 | Y1S1-CSE104-PPS-EndSem-PYQ-JAN24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1b3h-A5TyzEnviqzk_4e4_1g6ofINF-IR/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1b3h-A5TyzEnviqzk_4e4_1g6ofINF-IR) |
 | Y1S1-EVS142-EVS1-EndSem-PYQ-JAN24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1iltEzwISZxNTXcb0AwRkhGWDNZPS1B-x/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1iltEzwISZxNTXcb0AwRkhGWDNZPS1B-x) |
 | Y1S1-FLU144-FR1-EndSem-PYQ-JAN23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/1fVSny8eLTXQgb94MX69EmjE75teiXncH/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1fVSny8eLTXQgb94MX69EmjE75teiXncH) |
-| Y1S1-FLU144-FR1-EndSem-PYQ-JAN24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1ker2mVS5qN4z7mryTwWMZwJldPb5HkUY/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ker2mVS5qN4z7mryTwWMZwJldPb5HkUY) |
 | Y1S1-FLU144-FR1-EndSem-PYQ-NOV23-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Y3gNSST561BribxLQ6xeDnSTOV-A0McP/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Y3gNSST561BribxLQ6xeDnSTOV-A0McP) |
+| Y1S1-FLU144-FR1-EndSem-PYQ-JAN24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1ker2mVS5qN4z7mryTwWMZwJldPb5HkUY/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ker2mVS5qN4z7mryTwWMZwJldPb5HkUY) |
 | Y1S1-MAT101-AM1-EndSem-PYQ-JAN23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/1JLjpuWPRkI1IjLDRui4b8UCk099J8rW-/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1JLjpuWPRkI1IjLDRui4b8UCk099J8rW-) |
 | Y1S1-MAT101-AM1-EndSem-PYQ-JAN24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1bH8mnyGaVurAvbDqDK6hRzB0l2BR1Oyd/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1bH8mnyGaVurAvbDqDK6hRzB0l2BR1Oyd) |
 
@@ -134,8 +134,12 @@ description: Year-1-Semester-1 (Y1S1)
 ***
 
 {% embed url="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes&pcampaignid=web_share" %}
+Get the Vaultscapes App: daily top tech news and AI breakthroughs, trending repos and research, offline access to notes, and collaboration
+{% endembed %}
 
 {% embed url="https://discord.com/invite/AQ7PNzdCnC" %}
+Join the Discord: peer chat, pitch ideas and startups, team up for hackathons, discussions and more
+{% endembed %}
 
 {% embed url="https://mantavyam.notion.site/18152f7cde8880d699a5f2e65f87374e" %}
 Get Credited for sharing your Knowledge Source with your Peers

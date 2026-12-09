@@ -17,6 +17,8 @@ def bullets(body):
     """(depth, text) per topic line. Handles nested lists, plain-text parent lines with
     bullets under them, and '\\-- child' / '\\---- grandchild' continuation lines."""
     out, plain, last = [], False, 0
+    body = re.sub(r'```.*?```', '', body, flags=re.S)          # code is not a topic
+    body = re.sub(r'\{% (tabs|tab |endtab|endtabs|code|endcode)[^%]*%\}', '', body)
     for l in body.replace('\\\n', '\n').splitlines():
         if not l.strip() or LINK.search(l) or l.strip() in ('***', '---'):
             continue
@@ -30,7 +32,11 @@ def bullets(body):
         elif not l.lstrip().startswith(('<', '#', '|', '>')):
             plain, last = True, 0
             out.append((0, l.strip()))
-    return [(dp, html.unescape(re.sub(r'\\$', '', t)).strip()) for dp, t in out]
+    out = [(dp, html.unescape(re.sub(r'\\$', '', t)).strip()) for dp, t in out]
+    # a single wrapper bullet such as "**MODULE 1 - STRUCTURED SYLLABUS**" is a heading, not a topic
+    if len(out) > 1 and re.search(r'structured[ -]syllabus', out[0][1], re.I) and all(dp > out[0][0] for dp, _ in out[1:]):
+        out = [(dp - 1, t) for dp, t in out[1:]]
+    return out
 
 
 def old_trees(text):
@@ -38,7 +44,7 @@ def old_trees(text):
     for m in re.finditer(r'<summary>(.*?)</summary>(.*?)</details>', text, re.S):
         k = re.match(r'\s*(?:<[^>]+>)*\s*((?:M|EXPT)[\s-]*\d+)', m.group(1))
         if k:
-            t[re.sub(r'[\s-]+', '-', k.group(1)).replace('M-', 'M')] = bullets(m.group(2))
+            t[re.sub(r'(EXPT)(\d)', r'\1-\2', re.sub(r'[\s-]+', '-', k.group(1)).replace('M-', 'M'))] = bullets(m.group(2))
     return t
 
 

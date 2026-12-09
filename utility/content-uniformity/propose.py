@@ -27,8 +27,9 @@ def mapping(sem):
     for r in tsv(DS / 'names' / f'{sem}.tsv'):
         r += [''] * (9 - len(r))
         folder, name, nfolder, code, content, batch, action, reason, prog = r[:9]
-        m[(folder, name)] = dict(nfolder=nfolder, code=code, content=content, batch=batch,
-                                 action=action, reason=reason, prog=prog or 'BTECH-CSE+IT')
+        m.setdefault((folder, name), []).append(dict(nfolder=nfolder, code=code, content=content, batch=batch,
+                                 action=action, reason=reason, prog=prog or 'BTECH-CSE+IT'))
+    # same-named files in one folder: TSV rows are matched to CSV rows in order
     return m
 
 
@@ -51,7 +52,7 @@ def main(sem):
     miss, out, seen = [], [], set()
     for r in rows:
         k = (r['Folder Path'], r['Name'])
-        p = m.get(k)
+        p = m[k].pop(0) if m.get(k) else None
         if not p:
             miss.append(k)
             continue
@@ -64,8 +65,9 @@ def main(sem):
                     'Action': p['action'], 'Reason': p['reason']})
     if miss:
         sys.exit('rows with no mapping:\n' + '\n'.join(map(str, miss)))
-    if len(m) != len(rows):
-        sys.exit(f'mapping has {len(m)} rows, CSV has {len(rows)}')
+    left = [k for k, v in m.items() if v]
+    if left:
+        sys.exit('mapping rows with no CSV row:\n' + '\n'.join(map(str, left)))
     with open(src, 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=list(out[0]))
         w.writeheader()

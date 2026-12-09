@@ -167,8 +167,8 @@ description: Applied Chemistry
 
 | Content | View | Download |
 | --- | :---: | :---: |
-| Y1S1-CHE101-AC-MidSem-PYQ-APR25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1-4Z1Apu4ukBTYGU6thB1XVUEm0Btlj7f/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1-4Z1Apu4ukBTYGU6thB1XVUEm0Btlj7f) |
 | Y1S1-CHE101-AC-MidSem-PYQ-OCT23-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1K6IJw-AKF7U2BxNUBqoVT9AFZ1wgci-Q/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1K6IJw-AKF7U2BxNUBqoVT9AFZ1wgci-Q) |
+| Y1S1-CHE101-AC-MidSem-PYQ-APR25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1-4Z1Apu4ukBTYGU6thB1XVUEm0Btlj7f/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1-4Z1Apu4ukBTYGU6thB1XVUEm0Btlj7f) |
 
 ### End-Sem PYQ
 
@@ -211,8 +211,12 @@ Water Chemistry
 ***
 
 {% embed url="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes&pcampaignid=web_share" %}
+Get the Vaultscapes App: daily top tech news and AI breakthroughs, trending repos and research, offline access to notes, and collaboration
+{% endembed %}
 
 {% embed url="https://discord.com/invite/AQ7PNzdCnC" %}
+Join the Discord: peer chat, pitch ideas and startups, team up for hackathons, discussions and more
+{% endembed %}
 
 {% embed url="https://mantavyam.notion.site/18152f7cde8880d699a5f2e65f87374e" %}
 Get Credited for sharing your Knowledge Source with your Peers

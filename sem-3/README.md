@@ -96,28 +96,28 @@ Nothing here yet. Share your notes, slides or question papers through the [Vault
 | Y2S3-CSC301-CSO-EndSem-PYQ-DEC23-P2-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/10eBz91DgTlTpOQeeGyZVWAS7uryGe3JF/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10eBz91DgTlTpOQeeGyZVWAS7uryGe3JF) |
 | Y2S3-CSC301-CSO-EndSem-PYQ-DEC24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1nuj5uyt3m4nS3NubD8h4aOhe0Qz_7hef/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1nuj5uyt3m4nS3NubD8h4aOhe0Qz_7hef) |
 | Y2S3-CSC301-CSO-EndSem-PYQ-DEC25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1CqbPtvIp6WlT0icoMjGlee0mDF2eJ-3p/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1CqbPtvIp6WlT0icoMjGlee0mDF2eJ-3p) |
+| Y2S3-CSD301-BDST-EndSem-PYQ-JAN23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/10_EnzAVR6GNRGF7UT7HMsCUp3ExYmPlI/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10_EnzAVR6GNRGF7UT7HMsCUp3ExYmPlI) |
 | Y2S3-CSD301-BDST-EndSem-PYQ-DEC23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/114seA2LIME6U4X0ALlyd0K_kfGZYXOvo/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=114seA2LIME6U4X0ALlyd0K_kfGZYXOvo) |
 | Y2S3-CSD301-BDST-EndSem-PYQ-DEC24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1ARGgOZwUVHJu2mOQvpgQE-Ny85cbqfvn/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ARGgOZwUVHJu2mOQvpgQE-Ny85cbqfvn) |
-| Y2S3-CSD301-BDST-EndSem-PYQ-JAN23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/10_EnzAVR6GNRGF7UT7HMsCUp3ExYmPlI/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10_EnzAVR6GNRGF7UT7HMsCUp3ExYmPlI) |
 | Y2S3-CSE202-DSC-EndSem-PYQ-DEC23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/11F_vq0E4vtETvjUcUWTsg34kVB6u5yvU/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=11F_vq0E4vtETvjUcUWTsg34kVB6u5yvU) |
 | Y2S3-CSE202-DSC-EndSem-PYQ-DEC24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/19EMCKZGRllJPYu0PlSK3APPhC26SyIta/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=19EMCKZGRllJPYu0PlSK3APPhC26SyIta) |
 | Y2S3-CSE202-DSC-EndSem-PYQ-DEC25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1yoJoPSNhripEhKTQQbGr-5k4EvcsdfJE/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1yoJoPSNhripEhKTQQbGr-5k4EvcsdfJE) |
+| Y2S3-CSE302-PY-EndSem-PYQ-JAN23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/10X-CFbwIWcGTAkzO7EYKAA6DFsbqzlTI/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10X-CFbwIWcGTAkzO7EYKAA6DFsbqzlTI) |
 | Y2S3-CSE302-PY-EndSem-PYQ-DEC23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/10hmWLb_LkYGuWsy7t1sXiHpBItQJYB6s/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10hmWLb_LkYGuWsy7t1sXiHpBItQJYB6s) |
 | Y2S3-CSE302-PY-EndSem-PYQ-DEC24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1vRfy2i4nDD1ip9j33nVGRNssUzQYkWJd/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1vRfy2i4nDD1ip9j33nVGRNssUzQYkWJd) |
 | Y2S3-CSE302-PY-EndSem-PYQ-DEC25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/17O5q0Kvjga3xWqwwKh8mMNZ-Jt77iRO8/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=17O5q0Kvjga3xWqwwKh8mMNZ-Jt77iRO8) |
-| Y2S3-CSE302-PY-EndSem-PYQ-JAN23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/10X-CFbwIWcGTAkzO7EYKAA6DFsbqzlTI/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10X-CFbwIWcGTAkzO7EYKAA6DFsbqzlTI) |
 | Y2S3-CSE304-DBMS-EndSem-PYQ-DEC23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/10eVRAxshOVndIh51LzoOwLyzvEhuCyjR/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10eVRAxshOVndIh51LzoOwLyzvEhuCyjR) |
 | Y2S3-CSE304-DBMS-EndSem-PYQ-DEC24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1ceUaYM0lUefMrIbdrPLCq_2Eto2JO5tn/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ceUaYM0lUefMrIbdrPLCq_2Eto2JO5tn) |
 | Y2S3-CSE304-DBMS-EndSem-PYQ-DEC25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1gmvxXxOj00_MrTeRQMm7kNWQpno32xx9/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1gmvxXxOj00_MrTeRQMm7kNWQpno32xx9) |
 | Y2S3-CSI301-WSN-EndSem-PYQ-DEC24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/16v1Oe5ihbftmuk6diZ5SdUm380vrY2xW/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=16v1Oe5ihbftmuk6diZ5SdUm380vrY2xW) |
+| Y2S3-ECE306-DELD-EndSem-PYQ-JAN23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/10R71lf3tzZCbdkiz5WqpeHLRXo3-I9k5/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10R71lf3tzZCbdkiz5WqpeHLRXo3-I9k5) |
 | Y2S3-ECE306-DELD-EndSem-PYQ-DEC23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/11F5eswWDgpxf2p3CWkHauklI0K0SL3RH/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=11F5eswWDgpxf2p3CWkHauklI0K0SL3RH) |
 | Y2S3-ECE306-DELD-EndSem-PYQ-DEC24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1MBWa8KzZBg4qHloOhdh27b1XWqfpt0K3/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1MBWa8KzZBg4qHloOhdh27b1XWqfpt0K3) |
-| Y2S3-ECE306-DELD-EndSem-PYQ-JAN23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/10R71lf3tzZCbdkiz5WqpeHLRXo3-I9k5/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10R71lf3tzZCbdkiz5WqpeHLRXo3-I9k5) |
+| Y2S3-FLU344-FR3-EndSem-PYQ-JAN25-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1BlJK1jmDYwU_nSUeQYewsvDvKvAIrpwG/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1BlJK1jmDYwU_nSUeQYewsvDvKvAIrpwG) |
 | Y2S3-FLU344-FR3-EndSem-PYQ-DEC25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1_ODR7F5XHsDMHINZueceDuFotxY9Aaj2/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1_ODR7F5XHsDMHINZueceDuFotxY9Aaj2) |
 | Y2S3-FLU344-FR3-EndSem-PYQ-DEC25-Scan-2-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1zzqPwsSa37CeDGvCChhxUwoauZHBuKW-/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1zzqPwsSa37CeDGvCChhxUwoauZHBuKW-) |
-| Y2S3-FLU344-FR3-EndSem-PYQ-JAN25-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1BlJK1jmDYwU_nSUeQYewsvDvKvAIrpwG/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1BlJK1jmDYwU_nSUeQYewsvDvKvAIrpwG) |
-| Y2S3-MAT301-AM3-EndSem-PYQ-DEC23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/10kcKM6ACC8rdQX8giqghOTnDA3X2DlXP/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10kcKM6ACC8rdQX8giqghOTnDA3X2DlXP) |
 | Y2S3-MAT301-AM3-EndSem-PYQ-JAN23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/10zncbEb3q0tarLOjPpsFRbA6-QmQwIER/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10zncbEb3q0tarLOjPpsFRbA6-QmQwIER) |
+| Y2S3-MAT301-AM3-EndSem-PYQ-DEC23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/10kcKM6ACC8rdQX8giqghOTnDA3X2DlXP/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10kcKM6ACC8rdQX8giqghOTnDA3X2DlXP) |
 | Y2S3-MAT301-AM3-EndSem-PYQ-JAN25-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1XA29kZ1JYONj-uwwyqEOWatIHi-qJ756/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1XA29kZ1JYONj-uwwyqEOWatIHi-qJ756) |
 | Y2S3-MAT301-AM3-EndSem-PYQ-JAN26-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1xZMnASR5oRcGBGiLl_2a__oilyI601TG/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1xZMnASR5oRcGBGiLl_2a__oilyI601TG) |
 
@@ -144,8 +144,12 @@ Nothing here yet. Share your notes, slides or question papers through the [Vault
 ***
 
 {% embed url="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes&pcampaignid=web_share" %}
+Get the Vaultscapes App: daily top tech news and AI breakthroughs, trending repos and research, offline access to notes, and collaboration
+{% endembed %}
 
 {% embed url="https://discord.com/invite/AQ7PNzdCnC" %}
+Join the Discord: peer chat, pitch ideas and startups, team up for hackathons, discussions and more
+{% endembed %}
 
 {% embed url="https://mantavyam.notion.site/18152f7cde8880d699a5f2e65f87374e" %}
 Get Credited for sharing your Knowledge Source with your Peers
