@@ -78,6 +78,7 @@ GitBook may rewrite markdown tables as HTML when someone edits a page in its edi
 
 | File | Role |
 |---|---|
+| `DEBT.md` | Forward debt: known problems kept on the pages until the user supplies a fix (e.g. expired Notion file links). Add to it, never hide a problem |
 | `tree_audit.py sem-N` | Compares each module's old hand-written topic tree with `syllabus/sem-N/<code>.md`; flags modules where detail would be lost (`--dump` prints the old trees) |
 | `links.py` | Extracts every link on a page (markdown, HTML `<a>`, `{% embed %}`, `{% file %}`, `<img>`), with its heading or module context |
 | `propose.py YxSy` | Merges `DATASTORE/BTECH-VAULTSCAPES/names/YxSy.tsv` (folder, name → proposed folder, code, content, batch, action, reason, [programme]) into the semester's Drive CSV as new columns. Keeps `*.orig.csv` |
