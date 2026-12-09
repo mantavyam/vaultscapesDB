@@ -37,16 +37,16 @@ description: Year-2-Semester-3 (Y2S3)
 
 | Notes | PDF | Download |
 | --- | :---: | :---: |
-| Y2S3-BCU341-COMM3-Notes-Quick-Revision-Handbook-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1lqwYzChdyymHQbZg92oWom084tQcGxMV/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1lqwYzChdyymHQbZg92oWom084tQcGxMV) |
+| Y2S3-BCU341-COMM3-Notes-Quick-Revision-Handbook-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/1lqwYzChdyymHQbZg92oWom084tQcGxMV/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1lqwYzChdyymHQbZg92oWom084tQcGxMV) |
 | Y2S3-BCU341-COMM3-Notes-Topics-from-Q-Bank-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Op3jQ7_5KSFfR5osBR771uzS3sPCFdPg/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Op3jQ7_5KSFfR5osBR771uzS3sPCFdPg) |
-| Y2S3-CSA301-MLT-M4+M5-Notes-Keynotes-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1MyAtGoEuDFit7PFQEnusF0qMgAe0cioJ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1MyAtGoEuDFit7PFQEnusF0qMgAe0cioJ) |
-| Y2S3-CSC301-CSO-Notes-All-Modules-Keynotes-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/10wzyWbqColKgCKv3utrsY9ukGNe_QzIa/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10wzyWbqColKgCKv3utrsY9ukGNe_QzIa) |
+| Y2S3-CSA301-MLT-M4+M5-Notes-Keynotes-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/1MyAtGoEuDFit7PFQEnusF0qMgAe0cioJ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1MyAtGoEuDFit7PFQEnusF0qMgAe0cioJ) |
+| Y2S3-CSC301-CSO-Notes-All-Modules-Keynotes-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/10wzyWbqColKgCKv3utrsY9ukGNe_QzIa/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10wzyWbqColKgCKv3utrsY9ukGNe_QzIa) |
 | Y2S3-CSC301-CSO-Notes-EndSem-Topics-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1P6xN7hAY5rPplq_U2jG4hCPCK3dEWa2V/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1P6xN7hAY5rPplq_U2jG4hCPCK3dEWa2V) |
 | Y2S3-CSE202-DSC-Notes-DSC++-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/15R9gUbSVVmeDVG-W1mGAUHlwOlN5OLG_/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=15R9gUbSVVmeDVG-W1mGAUHlwOlN5OLG_) |
 | Y2S3-CSE202-DSC-Notes-Quick-Prepare-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1PZYZvV0W4VVLzjKVunTj8-8EYaC_FYio/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1PZYZvV0W4VVLzjKVunTj8-8EYaC_FYio) |
 | Y2S3-CSE202-DSC-Notes-Topics-Extract-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1P8cxwqvcMtU0sge5G7wiTgZxAoXXAZMs/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1P8cxwqvcMtU0sge5G7wiTgZxAoXXAZMs) |
 | Y2S3-CSE302-PY-Expected-Qs-Extract-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1PA3cyzRTU8Sd1Wa7qL1c-vq5__58DwLY/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1PA3cyzRTU8Sd1Wa7qL1c-vq5__58DwLY) |
-| Y2S3-CSE302-PY-Notes-All-Modules-Keynotes-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD) |
+| Y2S3-CSE302-PY-Notes-All-Modules-Keynotes-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD) |
 | Y2S3-CSE302-PY-Question-Bank-Solutions-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1PDzU7pZT_C8T5I27IghB-UauQL12Y2eH/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1PDzU7pZT_C8T5I27IghB-UauQL12Y2eH) |
 | Y2S3-CSE304-DBMS-Notes-Topics-Extract-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1PJqtgV_XchcPUUmRwe7mYeGgiyt25Nft/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1PJqtgV_XchcPUUmRwe7mYeGgiyt25Nft) |
 | Y2S3-ECE306-DELD-Notes-All-Logic-Gates-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1PK6VAYMD_AIAOHpF4hg8Epz0WQqFEI4V/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1PK6VAYMD_AIAOHpF4hg8Epz0WQqFEI4V) |
@@ -55,6 +55,8 @@ description: Year-2-Semester-3 (Y2S3)
 | Y2S3-FLU344-FR3-Notes-Grammar-Keynotes-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1P6OCj1zW6LRPKqHPgi0ZilEK02L61urh/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1P6OCj1zW6LRPKqHPgi0ZilEK02L61urh) |
 | Y2S3-FLU344-FR3-Notes-Speech-Acts-Keynotes-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1P2hDZhgMx99tzNLPkeI-Xijr6cKHJiY0/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1P2hDZhgMx99tzNLPkeI-Xijr6cKHJiY0) |
 | Y2S3-MAT301-AM3-Notes-All-Modules-Keynotes-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1PQgVPhqg99-MbiC4gJZlJ0GOTihaRBZm/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1PQgVPhqg99-MbiC4gJZlJ0GOTihaRBZm) |
+
+> \*Credit: Parikshit Singh Bais (BTECH CSE - A \[2024-2028])
 
 ## Assignments
 

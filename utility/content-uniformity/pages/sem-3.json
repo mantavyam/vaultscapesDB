@@ -10,6 +10,9 @@
    "code": "CSE302",
    "labels": {
     "https://youtu.be/mDKM-JtUhhc?si=gbDzJOV2l7ynGLnq": "The Complete Guide to Python (Clear Code)"
+   },
+   "credits": {
+    "drive:1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD": "Credit: Parikshit Singh Bais (BTECH CSE - A \\[2024-2028])"
    }
   },
   {
@@ -149,11 +152,17 @@
   },
   {
    "path": "specialisation/csc301.md",
-   "code": "CSC301"
+   "code": "CSC301",
+   "credits": {
+    "drive:10wzyWbqColKgCKv3utrsY9ukGNe_QzIa": "Credit: Parikshit Singh Bais (BTECH CSE - A \\[2024-2028])"
+   }
   },
   {
    "path": "specialisation/csa301.md",
-   "code": "CSA301"
+   "code": "CSA301",
+   "credits": {
+    "drive:1MyAtGoEuDFit7PFQEnusF0qMgAe0cioJ": "Credit: Parikshit Singh Bais (BTECH CSE - A \\[2024-2028])"
+   }
   },
   {
    "path": "specialisation/csd301.md",

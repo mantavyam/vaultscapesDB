@@ -252,8 +252,24 @@ def link_list(title, rows):
     return out + [f'* {r}' for r in rows] + ['']
 
 
+def marks(items):
+    """Credited items get \\*, \\*\\*, … after their label; returns (label_fn, footnote lines)."""
+    order = []
+    for x in items:
+        if x.get('credit') and x['credit'] not in order:
+            order.append(x['credit'])
+    star = {c: '\\*' * (i + 1) for i, c in enumerate(order)}
+
+    def lab(x):
+        return x['label'] + (f' {star[x["credit"]]}' if x.get('credit') else '')
+    notes = [f'> {star[c]}{re.sub(r"^(?:\\\\?\\*)+\\s*", "", c)}' for c in order]
+    return lab, [y for n in notes for y in (n, '')]   # one blockquote per credit
+
+
 def table(items):
     """Files with View + Download -> table; anything with a single link -> text links."""
+    lab, foot = marks(items)
+    items = [dict(x, label=lab(x)) for x in items]
     out = [assets(items)] if any(x['type'] == 'asset' for x in items) else []
     files = [x for x in items if x['type'] == 'file']
     vids = [x for x in items if x['type'] == 'video']
@@ -267,14 +283,14 @@ def table(items):
             out.append('')
         else:
             out += link_list('', [f'[{esc(x["label"])}]({x["view"]})' for x in files])
-    if vids:
-        out += link_list('Videos', [f'▶︎ [{esc(x["label"])}]({x["url"]})' for x in vids])
-    if webs:
-        out += link_list('Readings', [f'[{esc(x["label"])}]({x["url"]})' for x in webs])
-    return '\n'.join(out)
+    if vids or webs:
+        out += link_list('', [f'[{esc(x["label"])}]({x["url"]})' for x in vids + webs])
+    return '\n'.join(out + foot)
 
 
 def notes_table(items):
+    lab, foot = marks(items)
+    items = [dict(x, label=lab(x), credit=None) for x in items]
     files = [x for x in items if x['type'] == 'file']
     rest = [x for x in items if x['type'] != 'file']
     out = []
@@ -297,6 +313,17 @@ def notes_table(items):
             out.append('')
     if rest:
         out.append(table(rest))
+    return '\n'.join(out + foot)
+
+
+def embeds(items):
+    """External Sources: every link as a GitBook embed, captioned with its label."""
+    out = [assets([x for x in items if x['type'] == 'asset'])] if any(x['type'] == 'asset' for x in items) else []
+    for x in items:
+        if x['type'] == 'asset':
+            continue
+        url = x.get('view') or x.get('url')
+        out += [f'{{% embed url="{url}" %}}', re.sub(r'\s+', ' ', x['label']).strip(), '{% endembed %}', '']
     return '\n'.join(out)
 
 
@@ -394,7 +421,7 @@ def render_subject(m):
     ext_raw = raw_md(m, 'external')
     if m['b']['external'] or ext_raw:
         o += ['## External Sources', '']
-        o += [table(m['b']['external'])] if m['b']['external'] else []
+        o += [embeds(m['b']['external'])] if m['b']['external'] else []
         o += ext_raw
     o += [FOOTER]
     return re.sub(r'\n{3,}', '\n\n', '\n'.join(o)).rstrip() + '\n'
@@ -552,6 +579,7 @@ def build_model(sem, cfg, csvrows, tags, owner):
             seen.add(item['key'])
             return
         seen.add(item['key'])
+        m.setdefault('byk', {})[item['key']] = item
         if bucket == 'syllabus_asset':
             m['syllabus_asset'].append(item)
         elif bucket == 'module':
@@ -622,11 +650,18 @@ def build_model(sem, cfg, csvrows, tags, owner):
     # credits
     for pos, line in credit_lines(text):
         ctx = [c for c in items if c['line'] <= text.count('\n', 0, pos) + 1]
+        prev = make_item(ctx[-1], None)['key'] if ctx else None
+        if prev in m.get('byk', {}):
+            m['byk'][prev]['credit'] = line     # the credit belongs to the link right above it
+            continue
         h2 = (ctx[-1]['h2'] if ctx else '').lower()
         h3 = (ctx[-1]['h3'] if ctx else '').lower()
         k = 'resources' if h2.startswith('resources') else 'notes' if h2 == 'notes' else \
             'back' if 'back' in h3 else 'endsem' if h2.startswith('question') else 'resources'
         m['credits'].setdefault(k, []).append(line)
+    for k, line in cfg.get('credits', {}).items():
+        if k in m.get('byk', {}):
+            m['byk'][k]['credit'] = line
     # order module items: files sorted by proposed name, others keep page order
     for v in m['modules'].values():
         f = sorted([x for x in v['items'] if x['type'] == 'file'], key=lambda x: natkey(x['label']))

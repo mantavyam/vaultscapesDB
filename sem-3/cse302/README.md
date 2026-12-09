@@ -125,7 +125,9 @@ description: Python Programming
 
 | Notes | PDF | Download |
 | --- | :---: | :---: |
-| Y2S3-CSE302-PY-Notes-All-Modules-Keynotes-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD) |
+| Y2S3-CSE302-PY-Notes-All-Modules-Keynotes-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD) |
+
+> \*Credit: Parikshit Singh Bais (BTECH CSE - A \[2024-2028])
 
 ## Question Directory
 
@@ -165,14 +167,17 @@ description: Python Programming
 
 ## External Sources
 
-**Videos**
+{% embed url="https://youtu.be/mDKM-JtUhhc?si=gbDzJOV2l7ynGLnq" %}
+The Complete Guide to Python (Clear Code)
+{% endembed %}
 
-* ▶︎ [The Complete Guide to Python (Clear Code)](https://youtu.be/mDKM-JtUhhc?si=gbDzJOV2l7ynGLnq)
+{% embed url="https://www.wscubetech.com/resources/python" %}
+Complete Notes on Every Concept
+{% endembed %}
 
-**Readings**
-
-* [Complete Notes on Every Concept](https://www.wscubetech.com/resources/python)
-* [Practice Code Programs in Python](https://www.wscubetech.com/resources/python/programs)
+{% embed url="https://www.wscubetech.com/resources/python/programs" %}
+Practice Code Programs in Python
+{% endembed %}
 
 ***
 

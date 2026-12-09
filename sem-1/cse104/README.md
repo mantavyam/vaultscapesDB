@@ -28,8 +28,6 @@ description: Programming for Problem Solving
 
 ***
 
-**Readings**
-
 * [C - Overview](https://www.tutorialspoint.com/cprogramming/c_overview.htm)
 * [C - Features](https://www.tutorialspoint.com/cprogramming/c_features.htm)
 * [C - History](https://www.tutorialspoint.com/cprogramming/c_history.htm)
@@ -73,8 +71,6 @@ description: Programming for Problem Solving
 
 ***
 
-**Readings**
-
 * [C - Operators](https://www.tutorialspoint.com/cprogramming/c_operators.htm)
 * [C - Arithmetic Operators](https://www.tutorialspoint.com/cprogramming/c_arithmetic_operators.htm)
 * [C - Relational Operators](https://www.tutorialspoint.com/cprogramming/c_relational_operators.htm)
@@ -113,8 +109,6 @@ description: Programming for Problem Solving
 
 ***
 
-**Readings**
-
 * [C - Arrays](https://www.tutorialspoint.com/cprogramming/c_arrays.htm)
 * [C - Properties of Array](https://www.tutorialspoint.com/cprogramming/c_properties_of_array.htm)
 * [C - Multi-Dimensional Arrays](https://www.tutorialspoint.com/cprogramming/c_multi_dimensional_arrays.htm)
@@ -138,8 +132,6 @@ description: Programming for Problem Solving
 
 ***
 
-**Readings**
-
 * [C - Searching Algorithms](https://www.tutorialspoint.com/data_structures_algorithms/searching_algorithms.htm)
 * [C - Linear Search Algorithm](https://www.tutorialspoint.com/data_structures_algorithms/linear_search_algorithm.htm)
 * [C - Binary Search Algorithm](https://www.tutorialspoint.com/data_structures_algorithms/binary_search_algorithm.htm)
@@ -157,8 +149,6 @@ description: Programming for Problem Solving
   * Passing Arrays to Functions: Call by Reference
 
 ***
-
-**Readings**
 
 * [C - Functions](https://www.tutorialspoint.com/cprogramming/c_functions.htm)
 * [C - Main Function](https://www.tutorialspoint.com/cprogramming/c_main_function.htm)
@@ -184,8 +174,6 @@ description: Programming for Problem Solving
 
 ***
 
-**Readings**
-
 * [C - Recursion](https://www.tutorialspoint.com/cprogramming/c_recursion.htm)
 
 </details>
@@ -198,8 +186,6 @@ description: Programming for Problem Solving
 * Arrays of Structures
 
 ***
-
-**Readings**
 
 * [C - Structures](https://www.tutorialspoint.com/cprogramming/c_structures.htm)
 * [C - Unions](https://www.tutorialspoint.com/cprogramming/c_unions.htm)
@@ -217,8 +203,6 @@ description: Programming for Problem Solving
 * Notion of Linked Lists (no implementation)
 
 ***
-
-**Readings**
 
 * [C - Pointers](https://www.tutorialspoint.com/cprogramming/c_pointers.htm)
 * [C - Pointer Arithmetics](https://www.tutorialspoint.com/cprogramming/c_pointer_arithmetic.htm)
@@ -240,8 +224,6 @@ description: Programming for Problem Solving
 * Basics of File Handling
 
 ***
-
-**Readings**
 
 * [C - Input & Output](https://www.tutorialspoint.com/cprogramming/c_input_output.htm)
 * [C - File I/O (File Handling)](https://www.tutorialspoint.com/cprogramming/c_file_io.htm)
@@ -273,8 +255,6 @@ description: Programming for Problem Solving
 | Y1S1-CSE104-PPS-Assignment-Response-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1vE_iTBcSDO3WyFLiXbANJV4qTcdF6rq_/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1vE_iTBcSDO3WyFLiXbANJV4qTcdF6rq_) |
 | Y1S1-CSE104-PPS-Assignment-Theory-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1h-sAbQ3Tn2H0BuJS6wUYuRQmvWpgPEm9/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1h-sAbQ3Tn2H0BuJS6wUYuRQmvWpgPEm9) |
 
-**Readings**
-
 * [Solutions to Assignment](https://www.notion.so/mantavyam/Assignment-Theory-CSE-e66686dce1df4eedb9258dbf4a10c1bc)
 
 ### Mid-Sem PYQ
@@ -298,12 +278,21 @@ description: Programming for Problem Solving
 
 ## External Sources
 
-**Readings**
+{% embed url="https://www.tutorialspoint.com/cprogramming/index.htm" %}
+Recommended: C Programming Tutorial (TutorialsPoint)
+{% endembed %}
 
-* [Recommended: C Programming Tutorial (TutorialsPoint)](https://www.tutorialspoint.com/cprogramming/index.htm)
-* [Recommended: C Programming Topics (Scaler)](https://www.scaler.com/topics/c/)
-* [C Programming Tutorial (Programiz)](https://www.programiz.com/c-programming)
-* [C Programming Tutorial (WsCube Tech)](https://www.wscubetech.com/resources/c-programming)
+{% embed url="https://www.scaler.com/topics/c/" %}
+Recommended: C Programming Topics (Scaler)
+{% endembed %}
+
+{% embed url="https://www.programiz.com/c-programming" %}
+C Programming Tutorial (Programiz)
+{% endembed %}
+
+{% embed url="https://www.wscubetech.com/resources/c-programming" %}
+C Programming Tutorial (WsCube Tech)
+{% endembed %}
 
 ***
 

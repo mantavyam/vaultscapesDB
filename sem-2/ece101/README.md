@@ -26,12 +26,7 @@ description: Basic Electrical Engineering
 
 ***
 
-**Videos**
-
-* ▶︎ [Analysis of simple circuits with DC excitation](https://youtu.be/e7tPAB3CtIo?si=lBaeTnij_bUZIgb0)
-
-**Readings**
-
+* [Analysis of simple circuits with DC excitation](https://youtu.be/e7tPAB3CtIo?si=lBaeTnij_bUZIgb0)
 * [Resistors (R)](https://www.tutorialspoint.com/basic-circuit-elements-resistor-inductor-and-capacitor)
 * [Voltage Divider Rule (VDR)](https://www.electricaltechnology.org/2021/06/voltage-divider-rule.html)
 * [Current Divider Rule (CDR)](https://www.electricaltechnology.org/2021/06/current-divider-rule.html)
@@ -63,8 +58,6 @@ description: Basic Electrical Engineering
 
 ***
 
-**Readings**
-
 * [Sinusoidal Waveforms](https://www.electronics-tutorials.ws/accircuits/sinusoidal-waveform.html)
 * [Peak and RMS values](https://circuitglobe.com/what-is-peak-value-average-value-and-rms-value.html)
 * [Phasor representation](https://www.electronics-tutorials.ws/accircuits/phasors.html)
@@ -91,8 +84,6 @@ description: Basic Electrical Engineering
 
 ***
 
-**Readings**
-
 * [B-H characteristics](https://jcboseust.ac.in/assets/electrical/images/notes/bee3_magnetic_materials.pdf)
 * [Magnetic Materials](https://ocw.mit.edu/courses/6-007-electromagnetic-energy-from-motors-to-lasers-spring-2011/6f69bf2c5e5f71fca37cc0f2c2637cbe_MIT6_007S11_lec10.pdf)
 * [Ideal and practical transformers](https://www.scribd.com/document/434432671/ideal-and-practical-transformer-docx)
@@ -116,8 +107,6 @@ description: Basic Electrical Engineering
 
 ***
 
-**Readings**
-
 * [Single-Phase Induction Motor: Construction + Working principle](https://www.geeksforgeeks.org/single-phase-induction-motor/)
 * [DC Motor](https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture4.pdf)
 * [Speed control of separately excited DC motor](https://www.scribd.com/document/400823452/Speed-Control-of-Dc-Separately-Excited-Motor)
@@ -136,8 +125,6 @@ description: Basic Electrical Engineering
   * Sinusoidal Modulation
 
 ***
-
-**Readings**
 
 * [DC-DC Converters](https://vikramuniv.ac.in/files/wp-content/uploads/BE_6th_sem__PE_Garima_solanki.pdf)
 * [DC-AC Converters](https://www.idc-online.com/technical_references/pdfs/electrical_engineering/Introduction_to_Voltage_Source_Inverters.pdf)
@@ -178,10 +165,13 @@ description: Basic Electrical Engineering
 
 ## External Sources
 
-**Readings**
+{% embed url="https://www.slideshare.net/slideshow/dc-analysis/5383385" %}
+Circuit Analysis by Vesa Linja-aho | Lecture Notes
+{% endembed %}
 
-* [Circuit Analysis by Vesa Linja-aho | Lecture Notes](https://www.slideshare.net/slideshow/dc-analysis/5383385)
-* [B.Tech BEE Notes (Topperworld)](https://topperworld.in/b-tech-bee-notes/#pdf-b-tech-bee-notes/15/)
+{% embed url="https://topperworld.in/b-tech-bee-notes/#pdf-b-tech-bee-notes/15/" %}
+B.Tech BEE Notes (Topperworld)
+{% endembed %}
 
 ***
 

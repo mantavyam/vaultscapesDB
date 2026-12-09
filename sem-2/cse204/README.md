@@ -27,8 +27,6 @@ description: Object Oriented Programming Using C++
 
 ***
 
-**Readings**
-
 * [Difference between C and C++](https://www.freecodecamp.org/news/c-vs-cpp-whats-the-difference/)
 * [Procedure-Oriented vs. Object-Oriented Approach.](https://www.tutorialspoint.com/differences-between-procedural-and-object-oriented-programming)
 * [Principles of Object-Oriented Programming](https://khalilstemmler.com/articles/object-oriented/programming/4-principles/)
@@ -62,8 +60,6 @@ description: Object Oriented Programming Using C++
 
 ***
 
-**Readings**
-
 * [Objects and Classes](https://www.scaler.com/topics/cpp/class-and-object-in-cpp/)
 * [Operators](https://www.tutorialspoint.com/cplusplus/cpp_operators.htm)
 * [Functions](https://www.tutorialspoint.com/cplusplus/cpp_functions.htm)
@@ -89,12 +85,7 @@ description: Object Oriented Programming Using C++
 
 ***
 
-**Videos**
-
-* ▶︎ [Method overriding](https://youtu.be/iJ516gI7HLY?si=l1meMCSaIr8Dzvih)
-
-**Readings**
-
+* [Method overriding](https://youtu.be/iJ516gI7HLY?si=l1meMCSaIr8Dzvih)
 * [Types of Inheritance](https://msbrijuniversity.ac.in/assets/uploads/newsupdate/InheritanceinC++.pdf)
 * [Abstract Classes](https://www.scaler.com/topics/cpp/abstraction-in-cpp/)
 
@@ -112,8 +103,6 @@ description: Object Oriented Programming Using C++
 * Virtual and Pure Virtual Functions
 
 ***
-
-**Readings**
 
 * [Types of Polymorphism](https://www.scaler.com/topics/cpp/polymorphism-in-cpp/)
 * [Function Overloading](https://www.scaler.com/topics/function-overriding-in-cpp/)
@@ -139,8 +128,6 @@ description: Object Oriented Programming Using C++
   * Containers, Algorithms, Iterators
 
 ***
-
-**Readings**
 
 * [Manipulating Strings](https://www.tutorialspoint.com/cplusplus/cpp_strings.htm)
 * [Files Handling](https://www.scaler.com/topics/cpp/file-handling-in-cpp/)
@@ -187,16 +174,25 @@ description: Object Oriented Programming Using C++
 
 ## External Sources
 
-**Videos**
+{% embed url="https://cs50.harvard.edu/x/" %}
+Harvard CS50x Course Site
+{% endembed %}
 
-* ▶︎ [Harvard CS50 (2023): Full Computer Science Course (freeCodeCamp)](https://youtu.be/LfaMVlDaQ24?si=-t8O4nvDsFRtToyz)
+{% embed url="https://youtu.be/LfaMVlDaQ24?si=-t8O4nvDsFRtToyz" %}
+Harvard CS50 (2023): Full Computer Science Course (freeCodeCamp)
+{% endembed %}
 
-**Readings**
+{% embed url="https://cds.iisc.ac.in/wp-content/uploads/DS286.AUG2016.Lab2_.cpp_tutorial.pdf" %}
+Indian Institute of Science (IISC) Bangalore: Complete C++
+{% endembed %}
 
-* [Harvard CS50x Course Site](https://cs50.harvard.edu/x/)
-* [Indian Institute of Science (IISC) Bangalore: Complete C++](https://cds.iisc.ac.in/wp-content/uploads/DS286.AUG2016.Lab2_.cpp_tutorial.pdf)
-* [Recommended: C++ Tutorial (TutorialsPoint)](https://www.tutorialspoint.com/cplusplus/index.htm)
-* [C++ Tutorial (GeeksforGeeks)](https://www.geeksforgeeks.org/cpp-tutorial/)
+{% embed url="https://www.tutorialspoint.com/cplusplus/index.htm" %}
+Recommended: C++ Tutorial (TutorialsPoint)
+{% endembed %}
+
+{% embed url="https://www.geeksforgeeks.org/cpp-tutorial/" %}
+C++ Tutorial (GeeksforGeeks)
+{% endembed %}
 
 ***
 

@@ -65,12 +65,12 @@ The semester README holds:
 
 **Other branches:** Mechanical and other branches' PYQs get no subject or branch page. They are listed only on the semester README, after the CSE/IT papers, under `### Other Branches`: any Drive file whose code has no page in the semester config lands there. Their names carry the branch, via the optional 9th TSV column (e.g. `BTECH-ECE`; default `BTECH-CSE+IT`). Semester-wide files use code `ALL` (`YxSy-ALL-SUBJECTS-…`) and go under the README Syllabus.
 
-Tables:
-- **files:** `| Content | View | Download |`
-- **videos:** `| Video | Watch |`
-- **web:** `| Reading | Link |`
+Link presentation:
+- **Files with View + Download:** `| Content | View | Download |` (Notes: `| Notes | [Web] | PDF | [Download] |`). A column appears only when at least one row has data for it.
+- **Anything with a single link** (videos, readings, view-only files): a plain bulleted text hyperlink. No "Readings" / "Videos" headings, no glyphs.
+- **External Sources section:** every link is a GitBook embed, captioned with its label (`{% embed url="…" %}` label `{% endembed %}`).
 
-A column appears only when at least one row has data for it: no Web column without a web version, no Download column without a downloadable file. A table is used only when there are at least two link columns (View + Download). Anything with a single link (videos, readings, view-only files) is a bulleted text-link list.
+**Credits:** a `> *Credit: …` line on the old page belongs to the one link right above it, not the whole section. That file gets `\*` after its label (`\*\*` for a second contributor in the same table) and the credit is shown under that table. Credits the old page gave in other forms (e.g. a table header "Contributed by …") go in the page config `credits` ({link key: credit text}), and the semester README picks them up.
 
 GitBook may rewrite markdown tables as HTML when someone edits a page in its editor. `links.py` reads both forms.
 
@@ -104,6 +104,7 @@ Per-page overrides in `pages/sem-N.json`:
 | `module_map` | Maps old summary text to a module key |
 | `labels` | Sets the link text for a given id or URL |
 | `drop` | Link keys to remove on purpose, such as dead links to the private GitBook editor (`app.gitbook.com/...`) |
+| `credits` | {link key: credit text}: credits a specific file |
 | `readme.drop` / `readme.replace` | Remove a link from the semester README, or fix a broken link in its subject cards |
 | `add` | Adds items. With `drop` on the same key it moves an item, e.g. into a module (`"bucket": "module", "module": "EXPT-12"`) |
 

@@ -40,8 +40,6 @@ description: Applied Physics – I
 | Y1S2-PHY101-AP1-M1-Gauss-Law-Differential-Form-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/11BmLoGnGZ7hUAjTGqKgTxJ_X18AnfIaA/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=11BmLoGnGZ7hUAjTGqKgTxJ_X18AnfIaA) |
 | Y1S2-PHY101-AP1-M1-Maxwells-Equations-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1AZIqm4rng0ZpSmN0K9IStzzkKNg59-lX/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1AZIqm4rng0ZpSmN0K9IStzzkKNg59-lX) |
 
-**Readings**
-
 * [Scalar and Vector Fields](https://www.iitg.ac.in/physics/fac/charu/courses/ph102/ph102_lec_01.pdf)
 * [Equipotential surfaces](https://www.savemyexams.com/dp/physics/ib/23/hl/revision-notes/fields/electric-and-magnetic-fields/electric-equipotential-surfaces/)
 * [Line, surface, and volume integrals](https://phyweb.physics.nus.edu.sg/~phylimhs/LineSurfVolInt2.pdf)
@@ -77,12 +75,7 @@ description: Applied Physics – I
 | --- | :---: | :---: |
 | Y1S2-PHY101-AP1-M2-Michelson-Morley-Experiment-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1VU-azxs9Jx8CUgUlgcOeaigyWzhKJkdz/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1VU-azxs9Jx8CUgUlgcOeaigyWzhKJkdz) |
 
-**Videos**
-
-* ▶︎ [Michelson-Morley experiment](https://youtu.be/FQGGSNIWm3o?si=Xo2n290ghkBIfcFy)
-
-**Readings**
-
+* [Michelson-Morley experiment](https://youtu.be/FQGGSNIWm3o?si=Xo2n290ghkBIfcFy)
 * [Frames of Reference](https://littleflowercollege.edu.in/upload/pdf_upload/ebebcfb27512a3c39e45b1b0382fc49d.pdf)
 * [Einstein’s Postulates](https://www.phys.ufl.edu/~acosta/phy2061/lectures/Relativity2.pdf)
 * [Length contraction](https://www.iist.ac.in/sites/default/files/people/relativity.pdf)
@@ -108,8 +101,6 @@ description: Applied Physics – I
   * Step Potential
 
 ***
-
-**Readings**
 
 * [Wave-Particle Duality](https://homepage.univie.ac.at/reinhold.bertlmann/pdfs/T2_Skript_Ch_1corr.pdf)
 * [De-Broglie matter waves](https://jncollegeonline.co.in/attendence/classnotes/files/1624724276.pdf)
@@ -143,8 +134,6 @@ description: Applied Physics – I
   * Type I and Type II Superconductors
 
 ***
-
-**Readings**
 
 * [Band Theory of Solids](https://kdkce.edu.in/writereaddata/fckimagefile/Unit%201-AEM-Band%20Theory%20of%20Solids%20(1).pdf)
 * [Intrinsic and extrinsic semiconductors](https://methodist.edu.in/web/uploads/files/4.UNIT-2.pdf)
@@ -197,9 +186,9 @@ description: Applied Physics – I
 
 ## External Sources
 
-**Readings**
-
-* [Electromagnetics Notes by GCE, Kalahandi](https://gcekbpatna.ac.in/assets/documents/lecturenotes/Phys-Unit-4.pdf)
+{% embed url="https://gcekbpatna.ac.in/assets/documents/lecturenotes/Phys-Unit-4.pdf" %}
+Electromagnetics Notes by GCE, Kalahandi
+{% endembed %}
 
 ***
 

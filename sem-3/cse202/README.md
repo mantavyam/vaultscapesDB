@@ -427,13 +427,13 @@ description: Data Structures through C++
 
 ## External Sources
 
-**Videos**
+{% embed url="https://www.youtube.com/@CoderArmy9/videos" %}
+Coder Army (YouTube Channel)
+{% endembed %}
 
-* ▶︎ [Coder Army (YouTube Channel)](https://www.youtube.com/@CoderArmy9/videos)
-
-**Readings**
-
-* [DSA Tutorial (WsCube Tech)](https://www.wscubetech.com/resources/dsa)
+{% embed url="https://www.wscubetech.com/resources/dsa" %}
+DSA Tutorial (WsCube Tech)
+{% endembed %}
 
 ***
 
