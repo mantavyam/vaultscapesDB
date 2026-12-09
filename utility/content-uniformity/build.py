@@ -214,6 +214,12 @@ def looks_like_url(s):
 def guess_label(text, line_no, url):
     """For a bare URL, use the nearest plain-text line above it as the label."""
     lines = text.splitlines()
+    own = lines[line_no - 1].strip() if 0 < line_no <= len(lines) else ''
+    if own.startswith('|'):
+        # markdown table row: the first cell names the link (e.g. | Water Chemistry | [url](url) |)
+        first = next((c.strip() for c in own.strip('|').split('|') if c.strip()), '')
+        if first and 'http' not in first and not set(first) <= set('-: '):
+            return re.sub(r'[*_]', '', first)
     for j in range(line_no - 2, max(line_no - 6, -1), -1):
         s = lines[j].strip()
         if not s or s.startswith('{%') or s.startswith('<') or s == '***':
@@ -385,8 +391,11 @@ def render_subject(m):
             o += raw_md(m, k)
         o += qd_raw
 
-    if m['b']['external']:
-        o += ['## External Sources', '', table(m['b']['external'])]
+    ext_raw = raw_md(m, 'external')
+    if m['b']['external'] or ext_raw:
+        o += ['## External Sources', '']
+        o += [table(m['b']['external'])] if m['b']['external'] else []
+        o += ext_raw
     o += [FOOTER]
     return re.sub(r'\n{3,}', '\n\n', '\n'.join(o)).rstrip() + '\n'
 
@@ -438,8 +447,9 @@ def build_readme(sem, cfg, models, csvrows, owner=None):
         item = make_item(it or {'kind': 'drive', 'id': i, 'url': row['Original Link'], 'label': ''}, row)
         seen.add(item['key'])
         (semwide if row['Proposed Name'].split('-')[1] == 'ALL' else other).append(item)
+    drop = set(cfg.get('drop', []))
     for it in extract(text):
-        if it['kind'] != 'drive' or ('drive:' + it['id']) in seen:
+        if it['kind'] != 'drive' or ('drive:' + it['id']) in seen or ('drive:' + it['id']) in drop:
             continue
         if unowned(it['id']):
             side(it['id'], it)
@@ -460,6 +470,8 @@ def build_readme(sem, cfg, models, csvrows, owner=None):
     syl = section(text, 'Syllabus')
     sched = section(text, 'Exam Schedule')
     cards = section(text, 'Subject Wise Resources')
+    for a, b in cfg.get('replace', []):          # fix known-broken links in the cards table
+        cards = cards.replace(a, b)
     o = [fm.group(0) if fm else '', '# Overview', '', BANNER, '',
          '## Syllabus', '', syl or NO_SYLLABUS, '']
     if semwide:
@@ -565,6 +577,9 @@ def build_model(sem, cfg, csvrows, tags, owner):
             item['label'] = guess_label(text, it['line'], it['url'])
         if item['label'].count('(') > item['label'].count(')'):
             item['label'] += ')'
+        if item['type'] != 'file':
+            # tidy hand-typed labels: stray bold markers, trailing colons
+            item['label'] = re.sub(r'\s*:\s*$', '', item['label'].replace('**', '')).strip()
         if item['type'] in ('web', 'video') and not item['label']:
             item['label'] = guess_label(text, it['line'], it['url'])
         m['old_keys'].add(item['key'])

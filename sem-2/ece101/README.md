@@ -65,12 +65,12 @@ description: Basic Electrical Engineering
 
 **Readings**
 
-* [Sinusoidal Waveforms:](https://www.electronics-tutorials.ws/accircuits/sinusoidal-waveform.html)
+* [Sinusoidal Waveforms](https://www.electronics-tutorials.ws/accircuits/sinusoidal-waveform.html)
 * [Peak and RMS values](https://circuitglobe.com/what-is-peak-value-average-value-and-rms-value.html)
 * [Phasor representation](https://www.electronics-tutorials.ws/accircuits/phasors.html)
-* [Power factor:** Real / Reactive / Apparent](https://unacademy.com/content/neet-ug/study-material/physics/types-of-power-used-in-ac-circuit/)
-* [AC Circuit Analysis:](https://www.cecmohali.org/public/documents/applied/material/notes/Module%202(AC%20circuits).pdf)
-* [Three-Phase Circuits:](https://www.electrical4u.com/three-phase-circuit-star-and-delta-system/)
+* [Power factor: Real / Reactive / Apparent](https://unacademy.com/content/neet-ug/study-material/physics/types-of-power-used-in-ac-circuit/)
+* [AC Circuit Analysis](https://www.cecmohali.org/public/documents/applied/material/notes/Module%202(AC%20circuits).pdf)
+* [Three-Phase Circuits](https://www.electrical4u.com/three-phase-circuit-star-and-delta-system/)
 * [Balanced circuits](https://www.gvpcew.ac.in/Material/EEE/ECA-II%20CHAPTER%201.pdf)
 * [Star to Delta & Delta to Star Conversion. Y-Δ Transformation](https://www.electricaltechnology.org/2020/08/star-delta-transformation-delta-to-star-conversion.html)
 * [Voltage and current relations in star and delta connections](https://www.tutorialspoint.com/voltage-and-currents-in-star-and-delta-connected-systems)
@@ -85,8 +85,9 @@ description: Basic Electrical Engineering
 * Ideal and Practical Transformers
 * Equivalent Circuit
 * Losses, Regulation and Efficiency
-* Auto-Transformer
-* Three-Phase Transformer Connections
+* Special Types of Transformers
+  * Auto-Transformer
+  * Three-Phase Transformer Connections
 
 ***
 
@@ -94,8 +95,7 @@ description: Basic Electrical Engineering
 
 * [B-H characteristics](https://jcboseust.ac.in/assets/electrical/images/notes/bee3_magnetic_materials.pdf)
 * [Magnetic Materials](https://ocw.mit.edu/courses/6-007-electromagnetic-energy-from-motors-to-lasers-spring-2011/6f69bf2c5e5f71fca37cc0f2c2637cbe_MIT6_007S11_lec10.pdf)
-* [Transformer:](https://app.gitbook.com/o/NkGE0lRg45bL5oWcCqAZ/s/wyr7XkhiJoMd59jgwesC/)
-* [Ideal and practical transformers:](https://www.scribd.com/document/434432671/ideal-and-practical-transformer-docx)
+* [Ideal and practical transformers](https://www.scribd.com/document/434432671/ideal-and-practical-transformer-docx)
 * [Equivalent circuit](https://www.electricaleasy.com/2014/04/equivalent-circuit-of-transformer.html)
 * [Transformer losses](https://www.tutorialspoint.com/electrical_machines/electrical_machines_losses_in_transformer.htm)
 * [Regulation and efficiency](https://www.javatpoint.com/regulation-and-efficiency-of-transformer)
@@ -118,10 +118,10 @@ description: Basic Electrical Engineering
 
 **Readings**
 
-* [Single-Phase Induction Motor:** Construction + Working principle](https://www.geeksforgeeks.org/single-phase-induction-motor/)
-* [DC Motor:](https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture4.pdf)
+* [Single-Phase Induction Motor: Construction + Working principle](https://www.geeksforgeeks.org/single-phase-induction-motor/)
+* [DC Motor](https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture4.pdf)
 * [Speed control of separately excited DC motor](https://www.scribd.com/document/400823452/Speed-Control-of-Dc-Separately-Excited-Motor)
-* [Synchronous Generator:** Construction + Working principle](https://assets.cgc.ac.in/appFiles/MarwadiWebAPI/EContent/EContent_3_2024_11_13_10_03_45_SynchronousGeneratorDCGeneratorpdf__2024_07_12_15_29_21.pdf)
+* [Synchronous Generator: Construction + Working principle](https://assets.cgc.ac.in/appFiles/MarwadiWebAPI/EContent/EContent_3_2024_11_13_10_03_45_SynchronousGeneratorDCGeneratorpdf__2024_07_12_15_29_21.pdf)
 
 </details>
 
@@ -139,8 +139,8 @@ description: Basic Electrical Engineering
 
 **Readings**
 
-* [DC-DC Converters:](https://vikramuniv.ac.in/files/wp-content/uploads/BE_6th_sem__PE_Garima_solanki.pdf)
-* [DC-AC Converters:](https://www.idc-online.com/technical_references/pdfs/electrical_engineering/Introduction_to_Voltage_Source_Inverters.pdf)
+* [DC-DC Converters](https://vikramuniv.ac.in/files/wp-content/uploads/BE_6th_sem__PE_Garima_solanki.pdf)
+* [DC-AC Converters](https://www.idc-online.com/technical_references/pdfs/electrical_engineering/Introduction_to_Voltage_Source_Inverters.pdf)
 * [Sinusoidal modulation](https://www.scribd.com/document/505096270/spwm)
 
 </details>
@@ -181,7 +181,7 @@ description: Basic Electrical Engineering
 **Readings**
 
 * [Circuit Analysis by Vesa Linja-aho | Lecture Notes](https://www.slideshare.net/slideshow/dc-analysis/5383385)
-* [topperworld.in: 15](https://topperworld.in/b-tech-bee-notes/#pdf-b-tech-bee-notes/15/)
+* [B.Tech BEE Notes (Topperworld)](https://topperworld.in/b-tech-bee-notes/#pdf-b-tech-bee-notes/15/)
 
 ***
 

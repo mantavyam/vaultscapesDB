@@ -14,20 +14,29 @@ description: Digital Electronics and Logic Design
 
 <summary>M1: Fundamentals of Digital Systems</summary>
 
-* Digital Signals and Digital Circuits
-* Logic Operations
-  * AND, OR, NOT, NAND, NOR and Exclusive-OR
-  * Examples of IC Gates
+* Digital Signals and Circuits
+  * Definition of Digital Signals
+  * Overview of Digital Circuits
+* Basic Logic Gates
+  * AND, OR, NOT, NAND, NOR, Exclusive-OR (XOR) Operations
+  * Examples of IC Gates (Integrated Circuit gates)
 * Boolean Algebra
+  * Basic Boolean Operations
+  * Boolean Expressions and Simplifications
+  * Properties of Boolean Algebra
 * Number Systems
-  * Binary, Signed Binary, Octal and Hexadecimal
+  * Binary Number System
+  * Signed Binary Numbers
+  * Octal and Hexadecimal Numbers
   * Binary Arithmetic
   * One's and Two's Complements
-* Logic Functions
-  * Standard Representation
-  * K-Map Representation and Simplification
-  * Don't-Care Conditions
-  * Quine-McCluskey (Q-M) Method
+* Standard Representation for Logic Functions
+  * Boolean Expressions for Logic Functions
+* K-map Representation and Simplification
+  * Karnaugh Map (K-map) for Function Simplification
+  * Minimization of Logical Functions Using K-map
+  * Don't Care Conditions in K-map
+  * Quine-McCluskey (Q-M) Method of Function Realization
 
 </details>
 
@@ -35,14 +44,19 @@ description: Digital Electronics and Logic Design
 
 <summary>M2: Combinational Digital Circuits</summary>
 
-* Multiplexers and De-Multiplexers / Decoders
+* Multiplexers and Demultiplexers
+  * Multiplexer (MUX) Overview
+  * Demultiplexer (DEMUX) and Decoders
 * Adders and Subtractors
-* BCD Arithmetic
-* Digital Comparators
-* Parity Checkers / Generators
-* Code Converters
-* Priority Encoders
-* Decoders / Drivers for Display Devices
+  * Half Adder and Full Adder
+  * Subtractors (Half Subtractor and Full Subtractor)
+  * BCD (Binary-Coded Decimal) Arithmetic
+* Other Combinational Circuits
+  * Digital Comparators
+  * Parity Checker/Generator
+  * Code Converters
+  * Priority Encoders
+  * Decoders/Drivers for Display Devices (e.g., 7-segment display)
 
 </details>
 
@@ -50,19 +64,25 @@ description: Digital Electronics and Logic Design
 
 <summary>M3: Sequential Circuits and Systems</summary>
 
-* 1-Bit Memory and the Bistable Latch
-* Flip-Flops
-  * Clocked SR Flip-Flop
-  * JK, T and D Flip-Flops
-  * Applications of Flip-Flops
+* Basic Sequential Circuits
+  * 1-Bit Memory
+  * Circuit Properties of the Bistable Latch
+* Flip Flops
+  * Clocked SR Flip Flop
+  * JK Flip Flop
+  * T Flip Flop
+  * D Flip Flop
+  * Applications of Flip Flops
 * Shift Registers
+  * Shift Registers Overview
   * Applications of Shift Registers
-  * Serial-to-Parallel and Parallel-to-Serial Converters
-  * Ring Counter
+  * Serial-to-Parallel Converter
+  * Parallel-to-Serial Converter
 * Counters
+  * Ring Counter
   * Ripple (Asynchronous) Counters
   * Synchronous Counters
-  * Counter Design using Flip-Flops
+  * Counter Design Using Flip Flops
   * Applications of Counters
 
 </details>
@@ -71,22 +91,28 @@ description: Digital Electronics and Logic Design
 
 <summary>M4: A/D and D/A Converters and Logic Families</summary>
 
-* D/A Converters
-  * Weighted Resistor Converter
+* Digital-to-Analog (D/A) Converters
+  * Weighted Resistor (D/A) Converter
   * R-2R Ladder D/A Converter
-  * Specifications and Example ICs
-* Sample and Hold Circuit
-* A/D Converters
+  * Specifications for D/A Converters
+  * Examples of D/A Converter ICs
+  * Sample and Hold Circuit
+* Analog-to-Digital (A/D) Converters
   * Parallel Comparator A/D Converter
   * Successive Approximation A/D Converter
   * Counting A/D Converter
-  * Specifications
+  * Specifications for A/D Converters
 * Logic Families
-  * Characteristics of Digital ICs
-  * TTL, Schottky TTL and CMOS
-  * Interfacing CMOS and TTL
-  * Tri-State Logic
-  * ECL, RTL and DTL
+  * Characteristics of Digital ICs (Integrated Circuits)
+  * Digital Logic Families
+    * TTL (Transistor-Transistor Logic)
+    * Schottky TTL
+    * CMOS (Complementary Metal-Oxide-Semiconductor)
+  * Interfacing CMOS and TTL Logic
+  * Tri-state Logic (Three-state Logic)
+  * ECL (Emitter Coupled Logic)
+  * RTL (Resistor-Transistor Logic)
+  * DTL (Diode-Transistor Logic)
 
 </details>
 
@@ -94,17 +120,19 @@ description: Digital Electronics and Logic Design
 
 <summary>M5: Semiconductor Memories and Programmable Logic Devices</summary>
 
-* Memory Organisation and Operation
+* Memory Organization and Operation
+  * Overview of Memory Organization
   * Expanding Memory Size
-  * Classification and Characteristics of Memories
-* Types of Memory
+* Classification and Characteristics of Memories
   * Sequential Memory
-  * ROM and RAM
+  * Read-Only Memory (ROM)
+  * Read and Write Memory (RAM)
   * Content Addressable Memory (CAM)
   * Charge-Coupled Device Memory (CCD)
-  * Commonly Used Memory Chips
+* Commonly Used Memory Chips
+  * Examples of Memory Chips in Practice
 * Programmable Logic Devices
-  * ROM as a PLD
+  * ROM as a Programmable Logic Device (PLD)
   * Programmable Logic Array (PLA)
   * Programmable Array Logic (PAL)
 

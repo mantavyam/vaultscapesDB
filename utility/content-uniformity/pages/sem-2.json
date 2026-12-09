@@ -3,7 +3,10 @@
  "pages": [
   {
    "path": "mat201.md",
-   "code": "MAT201"
+   "code": "MAT201",
+   "labels": {
+    "https://www.slideshare.net/slideshow/higher-engineering-mathematics-by-bs-grewal/65781053": "Higher Engineering Mathematics by B.S. Grewal (SlideShare)"
+   }
   },
   {
    "path": "phy101/README.md",
@@ -16,7 +19,16 @@
   },
   {
    "path": "cse204/README.md",
-   "code": "CSE204"
+   "code": "CSE204",
+   "labels": {
+    "https://youtu.be/LfaMVlDaQ24?si=-t8O4nvDsFRtToyz": "Harvard CS50 (2023): Full Computer Science Course (freeCodeCamp)",
+    "https://cs50.harvard.edu/x/": "Harvard CS50x Course Site",
+    "https://www.geeksforgeeks.org/cpp-tutorial/": "C++ Tutorial (GeeksforGeeks)",
+    "https://www.tutorialspoint.com/cplusplus/index.htm": "Recommended: C++ Tutorial (TutorialsPoint)"
+   },
+   "drop": [
+    "web:https://app.gitbook.com/s/7uMP7Ghb8mcjzaqhpGZJ/mat301-mathematics"
+   ]
   },
   {
    "path": "cse204/cse224.md",
@@ -30,6 +42,12 @@
    "code": "ECE101",
    "also_codes": [
     "ECE201"
+   ],
+   "labels": {
+    "https://topperworld.in/b-tech-bee-notes/#pdf-b-tech-bee-notes/15/": "B.Tech BEE Notes (Topperworld)"
+   },
+   "drop": [
+    "web:https://app.gitbook.com/o/NkGE0lRg45bL5oWcCqAZ/s/wyr7XkhiJoMd59jgwesC"
    ]
   },
   {
@@ -43,11 +61,21 @@
   },
   {
    "path": "bsu243.md",
-   "code": "BSU243"
+   "code": "BSU243",
+   "labels": {
+    "https://www.simplypsychology.org/the-myers-briggs-type-indicator.html": "The Myers-Briggs Type Indicator (Simply Psychology)",
+    "https://www.verywellmind.com/the-big-five-personality-dimensions-2795422": "The Big Five Personality Traits (Verywell Mind)",
+    "https://www.psychologs.com/psychology-behind-patriotism/?srsltid=AfmBOorAJBqKNo-CoyjKouZ2IyPgFK1FWli6HELuvko8XvuGvvOkIKPW": "Psychology behind Patriotism (Psychologs)"
+   }
   },
   {
    "path": "bcu241.md",
-   "code": "BCU241"
+   "code": "BCU241",
+   "labels": {
+    "https://www.engati.com/glossary/communication-model": "Communication Models (Engati)",
+    "https://archive.org/details/wingsoffireautobiographyofapjkal/mode/2up": "For M4 Prose: Wings of Fire by Dr APJ Abdul Kalam (Internet Archive)",
+    "https://www.slideshare.net/slideshow/wings-of-fire-by-abdul-kalam-29354122/29354122#1": "For M4 Prose: Wings of Fire Summary (SlideShare)"
+   }
   },
   {
    "path": "flu244.md",
@@ -61,7 +89,12 @@
      "bucket": "syllabus",
      "text": "| Français | English |\n| --- | --- |\n| **Dossier 3 : Quelle journée !** | **Unit 3: What a day!** |\n| • Actes de communication | • Communicative functions |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Parler de ses activités quotidiennes | &nbsp;&nbsp;&nbsp;&nbsp;◦ Talking about your daily activities |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Se situer dans le temps, demander l'heure et la date | &nbsp;&nbsp;&nbsp;&nbsp;◦ Placing yourself in time, asking the time and the date |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Parler des sports et des loisirs | &nbsp;&nbsp;&nbsp;&nbsp;◦ Talking about sports and hobbies |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Exprimer la fréquence | &nbsp;&nbsp;&nbsp;&nbsp;◦ Expressing frequency |\n| **Dossier 4 : Vous désirez ?** | **Unit 4: What would you like?** |\n| • Actes de communication | • Communicative functions |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Exprimer la quantité, demander et donner le prix | &nbsp;&nbsp;&nbsp;&nbsp;◦ Expressing quantity, asking and giving the price |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Exprimer la nécessité, la volonté et la capacité | &nbsp;&nbsp;&nbsp;&nbsp;◦ Expressing necessity, wish and ability |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Comparer et exprimer ses préférences | &nbsp;&nbsp;&nbsp;&nbsp;◦ Comparing and expressing preferences |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ S'exprimer au futur proche | &nbsp;&nbsp;&nbsp;&nbsp;◦ Speaking in the near future |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Prendre rendez-vous | &nbsp;&nbsp;&nbsp;&nbsp;◦ Making an appointment |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ S'exprimer au restaurant et dans les magasins | &nbsp;&nbsp;&nbsp;&nbsp;◦ Speaking at a restaurant and in shops |\n| **Grammaire** | **Grammar** |\n| • L'expression du temps | • Expressing time |\n| • Articles | • Articles |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Les articles contractés | &nbsp;&nbsp;&nbsp;&nbsp;◦ Contracted articles |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Les quantités indéterminées et déterminées | &nbsp;&nbsp;&nbsp;&nbsp;◦ Indefinite and definite quantities |\n| • Les adverbes de fréquence | • Adverbs of frequency |\n| • Verbes | • Verbs |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Faire, prendre, venir, pouvoir, vouloir | &nbsp;&nbsp;&nbsp;&nbsp;◦ faire (to do), prendre (to take), venir (to come), pouvoir (can), vouloir (to want) |\n| &nbsp;&nbsp;&nbsp;&nbsp;◦ Les verbes pronominaux | &nbsp;&nbsp;&nbsp;&nbsp;◦ Pronominal (reflexive) verbs |\n| • La comparaison de l'adjectif | • Comparison of adjectives |\n| • La négation (suite) | • Negation (continued) |\n| • Le futur proche | • The near future |"
     }
-   ]
+   ],
+   "labels": {
+    "https://www.youtube.com/@LearnFrenchBySuchita/videos": "Learn French by Suchita (YouTube Channel)",
+    "https://www.youtube.com/@learnfrenchwithalexa/videos": "Recommended: Learn French with Alexa (YouTube Channel)",
+    "https://www.youtube.com/@frenchpod101/videos": "Recommended: FrenchPod101 (YouTube Channel)"
+   }
   },
   {
    "path": "bme223.md",
@@ -92,7 +125,17 @@
   },
   {
    "path": "specialisation/csc201.md",
-   "code": "CSC201"
+   "code": "CSC201",
+   "labels": {
+    "https://www.cloudpanel.io/blog/server-security/": "Server Security Guide (CloudPanel)",
+    "https://www.fortinet.com/resources/cyberglossary/network-segmentation": "Network Segmentation (Fortinet)",
+    "https://www.studytonight.com/computer-networks/world-wide-web": "World Wide Web (Studytonight)",
+    "https://www.studytonight.com/computer-networks/reference-models": "OSI and TCP/IP Reference Models (Studytonight)",
+    "https://community.sap.com/legacyfs/online/storage/blog_attachments/2021/12/defense-in-depth-s4ahana-diagram-1.png": "Defense in Depth Diagram (SAP)"
+   },
+   "drop": [
+    "drive:149DY55AoSXi-YkfJndZ9AymEMYDfr-lw"
+   ]
   },
   {
    "path": "specialisation/csa201.md",
@@ -108,6 +151,16 @@
   }
  ],
  "readme": {
-  "path": "README.md"
+  "path": "README.md",
+  "drop": [
+   "drive:149DY55AoSXi-YkfJndZ9AymEMYDfr-lw",
+   "web:https://github.com/mantavyam/vaultscapesDB/blob/main/sem2-btech/ece101-electrical-engg."
+  ],
+  "replace": [
+   [
+    "https://github.com/mantavyam/vaultscapesDB/blob/main/sem2-btech/ece101-electrical-engg.",
+    "ece101/"
+   ]
+  ]
  }
 }

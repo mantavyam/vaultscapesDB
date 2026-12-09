@@ -194,11 +194,11 @@ description: Applied Chemistry
 
 **Readings**
 
-* [| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |](https://www.nios.ac.in/media/documents/313courseE/L5.pdf)
-* [| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |](https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/pages/unit-iii-thermodynamics-chemical-equilibrium/)
-* [| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |](https://www.uou.ac.in/lecturenotes/science/MSCCH-17/CHEMISTRY%20LN%201%20STERIOCHEMISTRY.pdf)
-* [| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |](https://www.sathyabama.ac.in/sites/default/files/course-material/2020-10/UNIT-5_3.pdf)
-* [lkouniv.ac.in: 202003241126075319ranvijay_engg_water_technology](https://www.lkouniv.ac.in/site/writereaddata/siteContent/202003241126075319ranvijay_engg_water_technology.pdf)
+* [Chemical Bonding](https://www.nios.ac.in/media/documents/313courseE/L5.pdf)
+* [Thermodynamics](https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/pages/unit-iii-thermodynamics-chemical-equilibrium/)
+* [Stereochemistry](https://www.uou.ac.in/lecturenotes/science/MSCCH-17/CHEMISTRY%20LN%201%20STERIOCHEMISTRY.pdf)
+* [Polymers](https://www.sathyabama.ac.in/sites/default/files/course-material/2020-10/UNIT-5_3.pdf)
+* [Water Chemistry](https://www.lkouniv.ac.in/site/writereaddata/siteContent/202003241126075319ranvijay_engg_water_technology.pdf)
 
 ***
 

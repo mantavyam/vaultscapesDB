@@ -78,6 +78,7 @@ GitBook may rewrite markdown tables as HTML when someone edits a page in its edi
 
 | File | Role |
 |---|---|
+| `tree_audit.py sem-N` | Compares each module's old hand-written topic tree with `syllabus/sem-N/<code>.md`; flags modules where detail would be lost (`--dump` prints the old trees) |
 | `links.py` | Extracts every link on a page (markdown, HTML `<a>`, `{% embed %}`, `{% file %}`, `<img>`), with its heading or module context |
 | `propose.py YxSy` | Merges `DATASTORE/BTECH-VAULTSCAPES/names/YxSy.tsv` (folder, name → proposed folder, code, content, batch, action, reason, [programme]) into the semester's Drive CSV as new columns. Keeps `*.orig.csv` |
 | `tags.tsv` | Course code → file-name tag → official name (page `description`) → shorthand (H1 and SUMMARY) |
@@ -103,6 +104,7 @@ Per-page overrides in `pages/sem-N.json`:
 | `module_map` | Maps old summary text to a module key |
 | `labels` | Sets the link text for a given id or URL |
 | `drop` | Link keys to remove on purpose, such as dead links to the private GitBook editor (`app.gitbook.com/...`) |
+| `readme.drop` / `readme.replace` | Remove a link from the semester README, or fix a broken link in its subject cards |
 | `add` | Adds items. With `drop` on the same key it moves an item, e.g. into a module (`"bucket": "module", "module": "EXPT-12"`) |
 
 The private mapping data, `DATASTORE/BTECH-VAULTSCAPES/names/*.tsv` and the CSVs, stays out of git. From Sem 5 on it holds student names and enrollment numbers.
@@ -115,7 +117,12 @@ The private mapping data, `DATASTORE/BTECH-VAULTSCAPES/names/*.tsv` and the CSVs
    - Mark personal files (reports, certificates, plagiarism checks, files showing an enrollment number) with Action `private`. They are still renamed, but never linked.
 3. **Run** `python3 propose.py YxSy`.
 4. **Add codes and trees.** Put any new course codes in `tags.tsv`, and write `syllabus/sem-N/*.md` from the syllabus PDFs (`pdftotext -layout`).
+   - The official PDF often names only parent topics. Where the old page has a hand-written, more detailed tree, that tree is the base: keep every subtopic, fix formatting and clear errors, and add official topics it misses. Ask when unsure.
+   - Goal: a junior reads a module's accordion and knows exactly what to study and how the concepts nest.
+   - Run `python3 tree_audit.py sem-N` (after step 5): it flags every module whose old tree had more topics or deeper nesting. Resolve each flag.
 5. **Configure** the semester in `pages/sem-N.json`.
-6. **Build, check and fix** until clean. Read each page against its old version, and ask about anything special: `python3 build.py sem-N`, then `python3 check.py sem-N`. Then read every page.
+6. **Build, check and fix** until clean: `python3 build.py sem-N`, then `python3 check.py sem-N`.
+   - Then read every built page in full, before reporting the semester done. Look for: link labels that are bare `host: path` or generic ("RECOMMENDED", "Lab-1"), items in the wrong section or module, text from the old page that was lost, dead private links (`app.gitbook.com`, expired `file.notion.so`), files that belong to another semester.
+   - Fix with `labels`, `drop` + `add`, `raw`; ask about anything special.
 7. **Rebuild the site** with `python3 utility/build-visual-labs.py`, since subject titles feed it.
 8. **Commit** that semester alone: no co-author line, and do not push until asked.

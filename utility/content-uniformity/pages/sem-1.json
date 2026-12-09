@@ -12,12 +12,21 @@
   {
    "path": "che101/che121.md",
    "code": "CHE121",
-   "kind": "lab"
+   "kind": "lab",
+   "labels": {
+    "https://youtu.be/SuuBIdLlSRI": "Chemistry Lab Reference Video"
+   }
   },
   {
    "path": "cse104/README.md",
    "code": "CSE104",
-   "special": "Important Codes (C code blocks) moved to CSE124 Question Directory, per user"
+   "special": "Important Codes (C code blocks) moved to CSE124 Question Directory, per user",
+   "labels": {
+    "https://www.tutorialspoint.com/cprogramming/index.htm": "Recommended: C Programming Tutorial (TutorialsPoint)",
+    "https://www.scaler.com/topics/c/": "Recommended: C Programming Topics (Scaler)",
+    "https://www.programiz.com/c-programming": "C Programming Tutorial (Programiz)",
+    "https://www.wscubetech.com/resources/c-programming": "C Programming Tutorial (WsCube Tech)"
+   }
   },
   {
    "path": "cse104/cse124.md",
@@ -34,7 +43,30 @@
    ],
    "module_text": {
     "EXPT-8": "Refer to your current course faculty for this experiment."
-   }
+   },
+   "labels": {
+    "https://www.notion.so/mantavyam/Lab-1-beaea8b2424f489f9baca1b8f802b376": "Lab-1 Solutions (Notion)",
+    "https://www.notion.so/mantavyam/Lab-2-ba4d4ea3f0ca48669419822b1836304a": "Lab-2 Solutions (Notion)",
+    "https://www.notion.so/mantavyam/Lab-3-78d82069d3554fd8a120211767f2ca2a": "Lab-3 Solutions (Notion)",
+    "https://www.notion.so/mantavyam/Lab-4-4e07814be15b43358758abef8c79b762": "Lab-4 Solutions (Notion)",
+    "https://www.notion.so/mantavyam/Lab-5-9f8b283f10f44b248f29674504fb7e80": "Lab-5 Solutions (Notion)"
+   },
+   "drop": [
+    "drive:1iMktnJvYk9nQixQCpEm6dTpBIreMCUA4"
+   ],
+   "add": [
+    {
+     "bucket": "module",
+     "module": "EXPT-11",
+     "item": {
+      "key": "drive:1iMktnJvYk9nQixQCpEm6dTpBIreMCUA4",
+      "type": "file",
+      "label": "Y1S1-CSE124-PPSL-Lab-8+9-Structures-BTECH-CSE+IT-2023-27",
+      "view": "https://drive.google.com/file/d/1iMktnJvYk9nQixQCpEm6dTpBIreMCUA4/view?usp=drivesdk",
+      "dl": "https://drive.google.com/uc?export=download&id=1iMktnJvYk9nQixQCpEm6dTpBIreMCUA4"
+     }
+    }
+   ]
   },
   {
    "path": "civ101.md",
@@ -49,7 +81,11 @@
    "code": "BCU141",
    "drop": [
     "web:https://app.gitbook.com/o/NkGE0lRg45bL5oWcCqAZ/s/wyr7XkhiJoMd59jgwesC"
-   ]
+   ],
+   "labels": {
+    "https://www.wtps.org/cms/lib8/NJ01912980/Centricity/Domain/745/Antony%20funeral%20speech.pdf": "Mark Antony's Funeral Speech: Full Text (PDF)",
+    "https://www.scribd.com/document/179578462/Anthony-speech": "Mark Antony's Speech (Scribd)"
+   }
   },
   {
    "path": "bsu143.md",
@@ -74,6 +110,10 @@
     {
      "bucket": "endsem",
      "text": "{% hint style=\"info\" %}\nEach block below has two tabs: the original paper and its English translation.\n{% endhint %}\n\n{% tabs %}\n{% tab title=\"Original-PYQ-Jan23\" %}\n\n| Content | View | Download |\n| --- | :---: | :---: |\n| Y1S1-FLU144-FR1-EndSem-PYQ-JAN23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/1fVSny8eLTXQgb94MX69EmjE75teiXncH/view?usp=drivesdk) | [\\[⤓\\]](https://drive.google.com/uc?export=download&id=1fVSny8eLTXQgb94MX69EmjE75teiXncH) |\n\n{% endtab %}\n\n{% tab title=\"Translated-PYQ-Jan23\" %}\n\n| Content | View | Download |\n| --- | :---: | :---: |\n| Y1S1-FLU144-FR1-EndSem-PYQ-JAN23-English-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/1IH3DGKO3gkZIt7lksRWt6pScwWmPqtjv/view?usp=drivesdk) | [\\[⤓\\]](https://drive.google.com/uc?export=download&id=1IH3DGKO3gkZIt7lksRWt6pScwWmPqtjv) |\n\n{% endtab %}\n{% endtabs %}\n\n{% tabs %}\n{% tab title=\"Original-PYQ-Nov23\" %}\n\n| Content | View | Download |\n| --- | :---: | :---: |\n| Y1S1-FLU144-FR1-EndSem-PYQ-NOV23-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Y3gNSST561BribxLQ6xeDnSTOV-A0McP/view?usp=drivesdk) | [\\[⤓\\]](https://drive.google.com/uc?export=download&id=1Y3gNSST561BribxLQ6xeDnSTOV-A0McP) |\n\n{% endtab %}\n\n{% tab title=\"Translated-PYQ-Nov23\" %}\n\n| Content | View | Download |\n| --- | :---: | :---: |\n| Y1S1-FLU144-FR1-EndSem-PYQ-NOV23-English-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1QmgFjY9kujgjG92b4ifr8-aYDfyMKIZN/view?usp=drivesdk) | [\\[⤓\\]](https://drive.google.com/uc?export=download&id=1QmgFjY9kujgjG92b4ifr8-aYDfyMKIZN) |\n\n{% endtab %}\n{% endtabs %}"
+    },
+    {
+     "bucket": "external",
+     "text": "{% hint style=\"success\" %}\nThe PDF attached above contains links to YouTube videos for topic-wise preparation of French for the End Semester: clicking the video player icon under a topic opens its video. Open the PDF itself for the links to work; the Drive copy above is a preview.\n{% endhint %}"
     }
    ],
    "special": "end-sem Jan23/Nov23 tabs kept, standard tables inside (user, 2026-12-09)"
@@ -90,7 +130,8 @@
     "Smithy shop": "EXPT-5"
    },
    "labels": {
-    "1GlPIWWMHGyZRbF8QYfce4gJ_sgtdaRX_": "Workshop Practice by Swarn Singh (Book PDF)"
+    "1GlPIWWMHGyZRbF8QYfce4gJ_sgtdaRX_": "Workshop Practice by Swarn Singh (Book PDF)",
+    "https://www.scribd.com/document/441291341/Workshop-Practice-by-Swarn-Singh": "Workshop Practice by Swarn Singh (Scribd)"
    },
    "module_text": {
     "EXPT-1": "Page 188-212 from **Workshop Practice by Swarn Singh**",
@@ -118,7 +159,8 @@
     "web:https://app.gitbook.com/o/NkGE0lRg45bL5oWcCqAZ/s/wyr7XkhiJoMd59jgwesC"
    ],
    "labels": {
-    "https://1drv.ms/f/c/f97b501b2e8e5310/EiXHr7HK7RlFoSgpTIK7zjoBM5T8eNF94CWNG4ywq9lCDQ": "CSC101 Lecture Slides Folder (OneDrive)"
+    "https://1drv.ms/f/c/f97b501b2e8e5310/EiXHr7HK7RlFoSgpTIK7zjoBM5T8eNF94CWNG4ywq9lCDQ": "CSC101 Lecture Slides Folder (OneDrive)",
+    "https://www.notion.so/mantavyam/Cyber-Sec-Short-Notes-cf5a2392ef3a4698bf69225ac1f6d7bb": "Cyber Security Short Notes (Notion)"
    },
    "add": [
     {

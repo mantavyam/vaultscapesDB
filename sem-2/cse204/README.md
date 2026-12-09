@@ -97,7 +97,6 @@ description: Object Oriented Programming Using C++
 
 * [Types of Inheritance](https://msbrijuniversity.ac.in/assets/uploads/newsupdate/InheritanceinC++.pdf)
 * [Abstract Classes](https://www.scaler.com/topics/cpp/abstraction-in-cpp/)
-* [Nesting of Classes](https://app.gitbook.com/s/7uMP7Ghb8mcjzaqhpGZJ/mat301-mathematics)
 
 </details>
 
@@ -190,14 +189,14 @@ description: Object Oriented Programming Using C++
 
 **Videos**
 
-* ▶︎ [youtu.be: LfaMVlDaQ24](https://youtu.be/LfaMVlDaQ24?si=-t8O4nvDsFRtToyz)
+* ▶︎ [Harvard CS50 (2023): Full Computer Science Course (freeCodeCamp)](https://youtu.be/LfaMVlDaQ24?si=-t8O4nvDsFRtToyz)
 
 **Readings**
 
-* [cs50.harvard.edu: x](https://cs50.harvard.edu/x/)
+* [Harvard CS50x Course Site](https://cs50.harvard.edu/x/)
 * [Indian Institute of Science (IISC) Bangalore: Complete C++](https://cds.iisc.ac.in/wp-content/uploads/DS286.AUG2016.Lab2_.cpp_tutorial.pdf)
-* [RECOMMENDED](https://www.tutorialspoint.com/cplusplus/index.htm)
-* [geeksforgeeks.org: cpp-tutorial](https://www.geeksforgeeks.org/cpp-tutorial/)
+* [Recommended: C++ Tutorial (TutorialsPoint)](https://www.tutorialspoint.com/cplusplus/index.htm)
+* [C++ Tutorial (GeeksforGeeks)](https://www.geeksforgeeks.org/cpp-tutorial/)
 
 ***
 

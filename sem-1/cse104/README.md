@@ -300,10 +300,10 @@ description: Programming for Problem Solving
 
 **Readings**
 
-* [RECOMMENDED LEARNING](https://www.tutorialspoint.com/cprogramming/index.htm)
-* [RECOMMENDED LEARNING](https://www.scaler.com/topics/c/)
-* [programiz.com: c-programming](https://www.programiz.com/c-programming)
-* [wscubetech.com: c-programming](https://www.wscubetech.com/resources/c-programming)
+* [Recommended: C Programming Tutorial (TutorialsPoint)](https://www.tutorialspoint.com/cprogramming/index.htm)
+* [Recommended: C Programming Topics (Scaler)](https://www.scaler.com/topics/c/)
+* [C Programming Tutorial (Programiz)](https://www.programiz.com/c-programming)
+* [C Programming Tutorial (WsCube Tech)](https://www.wscubetech.com/resources/c-programming)
 
 ***
 

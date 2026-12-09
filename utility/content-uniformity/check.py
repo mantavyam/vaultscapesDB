@@ -59,7 +59,7 @@ def main(sem):
     cfg = json.load(open(HERE / 'pages' / f'{sem}.json', encoding='utf-8'))
     global BASE
     BASE = cfg.get('base', 'HEAD')
-    drops = {f'{sem}/{c["path"]}': set(c.get('drop', [])) for c in cfg['pages']}
+    drops = {f'{sem}/{c["path"]}': set(c.get('drop', [])) for c in cfg['pages'] + ([cfg['readme']] if cfg.get('readme') else [])}
     pages = sorted(str(p.relative_to(ROOT)) for p in (ROOT / sem).rglob('*.md') if p.name != 'SUMMARY.md')
     new = {p: keyset(extract((ROOT / p).read_text(encoding='utf-8'))) for p in pages}
     union = set().union(*new.values())

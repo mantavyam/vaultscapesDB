@@ -15,24 +15,46 @@ description: Data Structures through C++
 <summary>M1: Introduction to C++</summary>
 
 * C++ Programming Concepts
-  * Review of C, Input and Output in C++
-  * Functions: Value and Reference Parameters, Parameter Passing
-  * Function Overloading and Function Templates
-  * Exceptions: Throwing and Handling
-  * Arrays, Pointers, new and delete Operators
-  * Classes and Objects, Access Specifiers, Friend Functions
-  * Constructors and Destructors
-  * Operator Overloading and Class Templates
-  * Inheritance and Polymorphism
-* Basic Concepts
+  * Review of C Programming
+  * Input and Output in C++
+  * Functions in C++
+    * Value Parameters
+    * Reference Parameters
+    * Parameter Passing
+    * Function Overloading
+    * Function Templates
+  * Exceptions in C++
+    * Throwing an Exception
+    * Handling an Exception
+  * Arrays in C++
+  * Pointers in C++
+    * new and delete Operators
+  * Classes and Objects in C++
+    * Access Specifiers
+    * Friend Functions
+    * Constructors and Destructors
+    * Operator Overloading
+    * Class Templates
+  * Object-Oriented Concepts
+    * Encapsulation
+    * Abstraction
+    * Inheritance
+    * Polymorphism
+* Basic Concepts of Data Structures
   * Data Objects and Structures
-  * Algorithm Specification and Recursive Algorithms
+  * Algorithm Specification
+    * Introduction to Algorithms
+    * Recursive Algorithms
   * Data Abstraction
-* Performance Analysis
-  * Time and Space Complexity
-  * Asymptotic Notation: Big O, Omega and Theta
+  * Performance Analysis
+    * Time Complexity
+    * Space Complexity
+  * Asymptotic Notation
+    * Big O Notation
+    * Omega Notation
+    * Theta Notation
   * Complexity Analysis Examples
-* Linear and Non-Linear Data Structures
+  * Introduction to Linear and Non-Linear Data Structures
 
 </details>
 
@@ -40,22 +62,31 @@ description: Data Structures through C++
 
 <summary>M2: Introduction to Data Structures</summary>
 
-* Arrays
-  * Single and Two-Dimensional Arrays
+* Arrays and Matrices
+  * Representation of Single and Two-Dimensional Arrays
   * Sparse Matrices: Array and Linked Representations
 * Linear List ADT
-  * Array and Linked Representations
-  * Singly Linked Lists: Insertion and Deletion
+  * Array Representation
+  * Linked Representation
+* Linked Lists
+  * Singly Linked Lists
+    * Operations: Insertion, Deletion
   * Circularly Linked Lists
-  * Doubly Linked Lists: Insertion and Deletion
-* Stack ADT
+    * Operations for Circularly Linked Lists
+  * Doubly Linked Lists
+    * Operations: Insertion, Deletion
+* Stacks
+  * Stack ADT Definition
   * Array and Linked Implementations
-  * Infix to Postfix Conversion
-  * Postfix Expression Evaluation
-  * Recursion Implementation
-* Queue ADT
+  * Applications
+    * Infix to Postfix Conversion
+    * Postfix Expression Evaluation
+    * Recursion Implementation
+* Queues
+  * Queue ADT Definition
   * Array and Linked Implementations
-  * Circular Queues: Insertion and Deletion
+  * Circular Queues
+    * Insertion and Deletion Operations
 
 </details>
 
@@ -63,17 +94,23 @@ description: Data Structures through C++
 
 <summary>M3: Trees</summary>
 
-* Trees: Definition and Terminology
+* Introduction to Trees
+  * Tree Definition and Terminology
 * Binary Trees
-  * Properties and Binary Tree ADT
-  * Array and Linked Representations
+  * Definition
+  * Properties of Binary Trees
+  * Binary Tree ADT
+  * Representation: Array and Linked Representations
   * Binary Tree Traversals
   * Threaded Binary Trees
 * Priority Queues
   * Definition and Applications
-  * Max Priority Queue ADT
-  * Max Heap: Insertion and Deletion
-* Minimum Spanning Trees
+  * Max Priority Queue ADT Implementation
+  * Max Heap
+    * Definition
+    * Insertion into a Max Heap
+    * Deletion from a Max Heap
+* Minimum Spanning Tree
   * Prim's Algorithm
   * Kruskal's Algorithm
 * Shortest Path Algorithms
@@ -85,15 +122,21 @@ description: Data Structures through C++
 <summary>M4: Searching and Sorting</summary>
 
 * Searching
-  * Linear Search and Binary Search
+  * Linear Search
+  * Binary Search
+  * Hashing
+    * Introduction to Hashing
+    * Hash Tables
+    * Hash Functions
+    * Overflow Handling
   * Comparison of Searching Methods
-* Hashing
-  * Hash Tables and Hash Functions
-  * Overflow Handling
 * Sorting
-  * Insertion Sort and Selection Sort
+  * Insertion Sort
+  * Selection Sort
   * Radix Sort
-  * Quick Sort, Heap Sort and Merge Sort
+  * Quick Sort
+  * Heap Sort
+  * Merge Sort
   * Comparison of Sorting Methods
 
 </details>
@@ -103,15 +146,25 @@ description: Data Structures through C++
 <summary>M5: Graphs and Search Trees</summary>
 
 * Graphs
-  * Definitions, Terminology, Properties and Applications
+  * Definitions and Terminology
+  * Applications of Graphs
+  * Properties of Graphs
   * Graph ADT
-  * Adjacency Matrix and Adjacency Lists
-  * DFS and BFS, Complexity Analysis
+  * Graph Representations
+    * Adjacency Matrix
+    * Adjacency Lists
+  * Graph Search Methods
+    * Depth-First Search (DFS)
+    * Breadth-First Search (BFS)
+  * Complexity Analysis
 * Search Trees
-  * Binary Search Tree ADT: Searching, Insertion and Deletion
-  * AVL Trees (Definition and Examples)
-  * B-Trees (Definition and Examples)
-  * Red-Black Trees (Definition and Examples)
+  * Binary Search Tree (BST) ADT
+    * Definition
+    * Operations: Searching, Insertion, Deletion
+  * Balanced Search Trees
+    * AVL Trees (Definition and Examples)
+    * B-Trees (Definition and Examples)
+    * Red-Black Trees (Definition and Examples)
   * Comparison of Search Trees
 
 </details>
@@ -372,13 +425,15 @@ description: Data Structures through C++
 | --- | :---: | :---: |
 | Y2S3-CSE202-DSC-Back-PYQ-NOV24-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/11cHeDhOPvqqGmMKUBR9S94NKQqu9uM91/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=11cHeDhOPvqqGmMKUBR9S94NKQqu9uM91) |
 
+## External Sources
+
 **Videos**
 
-* ▶︎ [youtube.com: videos](https://www.youtube.com/@CoderArmy9/videos)
+* ▶︎ [Coder Army (YouTube Channel)](https://www.youtube.com/@CoderArmy9/videos)
 
 **Readings**
 
-* [wscubetech.com: dsa](https://www.wscubetech.com/resources/dsa)
+* [DSA Tutorial (WsCube Tech)](https://www.wscubetech.com/resources/dsa)
 
 ***
 
