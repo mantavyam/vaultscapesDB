@@ -26,6 +26,13 @@ def clean(h):
     return h.rstrip(':').strip()
 
 
+
+def gitbook_entities(text):
+    """GitBook's export guards the line after a hard break (`\\`) with a broken `&#xNAN;` and writes
+    the next letter as a hex entity (`_&#x45;xample_`). Drop the first, decode the rest."""
+    text = text.replace('&#xNAN;', '')
+    return re.sub(r'&#x([0-9A-Fa-f]{2,4});', lambda m: chr(int(m.group(1), 16)), text)
+
 def unescape_math(text):
     """GitBook escapes markdown characters even inside LaTeX: \\[ \\] \\_ \\} and a leading \\$$.
     Undo that inside $…$ and $$…$$ (outside code fences) so KaTeX can parse it."""
@@ -111,7 +118,7 @@ def main(src, code, subject, out_dir):
         else:
             res.append('#' * min(lv - sec + 2, 5) + ' ' + h)
     # drop stray horizontal rules right before section headings (the build adds its own openers)
-    text = unescape_math('\n'.join(res))
+    text = gitbook_entities(unescape_math('\n'.join(res)))
     text = re.sub(r'\n(?:\*\*\*|---)\s*\n(\s*\n)*(?=## \d)', '\n\n', text)
     # no meta lines in notes: notes about the source slides go, and so does a heading they leave empty
     text = re.sub(r'(?im)^_?\(Note:[^\n]*\b(?:slide|source)[^\n]*\)\.?_?\s*$\n?', '', text)
