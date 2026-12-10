@@ -122,17 +122,14 @@ def load_tree(sem, code):
 
 
 def bilingual(lines):
-    """French topic tree with English translations -> two-column table, nesting kept with ↳."""
+    """French topic tree with English translations -> two-column table, nesting shown as • / ◦ / ▪ with indents."""
     out = ['| Français | English |', '| --- | --- |']
     for l in lines:
         depth = (len(l) - len(l.lstrip())) // 2
         fr, _, en = re.sub(r'^\s*[*-]\s+', '', l).partition(' :: ')
         fr, en = (x.strip().replace('|', '\\|') for x in (fr, en or fr))
-        if depth == 0:
-            out.append(f'| **{fr}** | **{en}** |')
-        else:
-            pad = '&nbsp;' * 4 * (depth - 1) + '↳ '
-            out.append(f'| {pad}{fr} | {pad}{en} |')
+        pad = '&nbsp;' * 4 * depth + '•◦▪'[min(depth, 2)] + ' '
+        out.append(f'| {pad}{fr} | {pad}{en} |')
     return out
 
 
