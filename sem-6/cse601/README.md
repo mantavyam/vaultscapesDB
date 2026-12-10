@@ -4,6 +4,13 @@ description: Data Communication and Computer Networks
 
 # CSE601 / DCCN
 
+{% hint style="info" %}
+**CSE601 (B.Tech CSE) and IT601 (B.Tech IT) are one course under two codes:** the same syllabus, taught by the same faculty. Notes, slides, assignments and previous year papers from either page can be used for both.
+
+* Lecture slides, practice questions, assignments and PYQs: [CSE601 / DCCN](../cse601/README.md)
+* Module notes (web and PDF): [IT601 / Computer Networks](../it601/README.md#notes)
+{% endhint %}
+
 ## Syllabus
 
 {% file src="../.gitbook/assets/CSE601-DCCN-Syllabus.pdf" %}
@@ -207,9 +214,7 @@ description: Data Communication and Computer Networks
 
 ## Notes
 
-{% hint style="info" %}
-Module notes for these topics (data communications, data link layer, network and transport layers, application layer, network security) are on the [IT601 / Computer Networks](../it601/README.md#notes) page.
-{% endhint %}
+Module notes (web and PDF) for this course are on the [IT601 / Computer Networks](../it601/README.md#notes) page.
 
 ## Question Directory
 
@@ -242,11 +247,11 @@ Module notes for these topics (data communications, data link layer, network and
 ***
 
 {% embed url="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes&pcampaignid=web_share" %}
-Get the Vaultscapes App: daily top tech news and AI breakthroughs, trending repos and research, offline access to notes, and collaboration
+Daily tech news, AI breakthroughs and trending repos, with every note here available offline. Install it and carry your semester in your pocket →
 {% endembed %}
 
 {% embed url="https://discord.com/invite/AQ7PNzdCnC" %}
-Join the Discord: peer chat, pitch ideas and startups, team up for hackathons, discussions and more
+Stuck on a topic, hunting for a hackathon team or pitching a startup idea? Your seniors and batchmates are already talking. Jump in →
 {% endembed %}
 
 {% embed url="https://mantavyam.notion.site/18152f7cde8880d699a5f2e65f87374e" %}

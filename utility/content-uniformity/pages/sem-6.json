@@ -10,10 +10,11 @@
   {
    "path": "cse601/README.md",
    "code": "CSE601",
+   "hint": "{% hint style=\"info\" %}\n**CSE601 (B.Tech CSE) and IT601 (B.Tech IT) are one course under two codes:** the same syllabus, taught by the same faculty. Notes, slides, assignments and previous year papers from either page can be used for both.\n\n* Lecture slides, practice questions, assignments and PYQs: [CSE601 / DCCN](../cse601/README.md)\n* Module notes (web and PDF): [IT601 / Computer Networks](../it601/README.md#notes)\n{% endhint %}",
    "raw": [
     {
      "bucket": "notes",
-     "text": "{% hint style=\"info\" %}\nModule notes for these topics (data communications, data link layer, network and transport layers, application layer, network security) are on the [IT601 / Computer Networks](../it601/README.md#notes) page.\n{% endhint %}"
+     "text": "Module notes (web and PDF) for this course are on the [IT601 / Computer Networks](../it601/README.md#notes) page."
     }
    ]
   },
@@ -66,12 +67,7 @@
   {
    "path": "it601/README.md",
    "code": "IT601",
-   "raw": [
-    {
-     "bucket": "resources",
-     "text": "{% hint style=\"info\" %}\nLecture slides, practice questions, assignments and PYQs for the same topics are on the [CSE601 / DCCN](../cse601/README.md) page.\n{% endhint %}"
-    }
-   ]
+   "hint": "{% hint style=\"info\" %}\n**CSE601 (B.Tech CSE) and IT601 (B.Tech IT) are one course under two codes:** the same syllabus, taught by the same faculty. Notes, slides, assignments and previous year papers from either page can be used for both.\n\n* Lecture slides, practice questions, assignments and PYQs: [CSE601 / DCCN](../cse601/README.md)\n* Module notes (web and PDF): [IT601 / Computer Networks](../it601/README.md#notes)\n{% endhint %}"
   },
   {
    "path": "it601/it621.md",
