@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CSE605 M4 · Software Reliability, Testing, and Maintenance</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<style>/* Swiss Internationalism · Klein Blue · adapted from guizang-ppt-skill template-swiss for A4 print */
+:root{
+  --paper:#fafaf8; --paper-rgb:250,250,248;
+  --ink:#0a0a0a; --ink-rgb:10,10,10;
+  --grey-1:#f0f0ee; --grey-2:#d4d4d2; --grey-3:#737373;
+  --accent:#002FA7; --accent-rgb:0,47,167; --accent-on:#ffffff;
+  --text-primary:#0a0a0a; --text-secondary:#525252; --text-helper:#737373;
+  --border-subtle:#e0e0e0; --border-strong:#a3a3a3;
+  --card:#f5f5f4;
+  --sans:"Inter","Helvetica Neue","Helvetica","Arial",system-ui,sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono","SF Mono","Consolas",ui-monospace,monospace;
+  --col:192mm;
+}
+@page{ size:A4; margin:4mm 9mm 9mm 9mm; }
+@page cover{ margin:0; }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:9.6pt; line-height:1.56; font-weight:400;
+  font-feature-settings:"ss01","cv11"; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+strong{font-weight:600}
+em{font-style:italic}
+
+/* ---------- screen preview: A4 sheets ---------- */
+@media print{ :root{--paper:#ffffff} }
+@media screen{
+  body{background:#d4d4d2;padding:10mm 0}
+  .cover,.contents,.sec{width:210mm;margin:0 auto 8mm;background:var(--paper)}
+  .contents,.sec{padding:9mm}
+  .cover{height:297mm}
+}
+
+/* ---------- shared Swiss tokens ---------- */
+.t-cat{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text-helper);line-height:1.3}
+.t-cat.accent{color:var(--accent)}
+.t-meta{font-family:var(--mono);font-size:7.5pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper)}
+.chrome-min{display:flex;justify-content:space-between;gap:6mm;font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper);padding-bottom:3mm;border-bottom:1px solid var(--border-subtle)}
+.card-fill{background:var(--card)}
+.on-accent{color:rgba(255,255,255,.72)!important;border-color:rgba(255,255,255,.22)!important}
+
+/* ---------- S01 cover · IKB full bleed + ASCII field ---------- */
+.cover{page:cover;position:relative;width:210mm;height:296.8mm;background:var(--accent);color:#fff;overflow:hidden}
+.cover canvas.ascii-bg{position:absolute;inset:0;width:100%;height:100%}
+.cover-in{position:relative;z-index:1;height:100%;padding:14mm 12mm 12mm;display:grid;grid-template-rows:auto 1fr auto;gap:10mm}
+.cover-mid{align-self:center;display:flex;flex-direction:column;gap:6mm}
+.cover-title{font-weight:200;font-size:56pt;line-height:.96;letter-spacing:-.035em;color:#fff}
+.cover-title .it{font-style:italic;font-weight:300}
+.cover-foot{display:grid;gap:7mm;border-top:1px solid rgba(255,255,255,.22);padding-top:6mm}
+.cover-kpis{display:grid;grid-template-columns:repeat(3,1fr)}
+.cover-kpis>div{padding:0 6mm;border-left:1px solid rgba(255,255,255,.22)}
+.cover-kpis>div:first-child{padding-left:0;border-left:0}
+.cover-kpis .k{font-weight:200;font-size:34pt;line-height:1;letter-spacing:-.04em;font-feature-settings:"tnum"}
+.cover-kpis .l{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:2mm}
+
+/* ---------- contents · S01 index rows ---------- */
+.contents{margin-bottom:9mm}
+.contents .chrome-min{margin-bottom:9mm}
+.contents-title{font-weight:200;font-size:36pt;line-height:1;letter-spacing:-.035em;margin:2mm 0 7mm}
+.idx{border-top:1px solid var(--ink)}
+.idx-row{display:grid;grid-template-columns:18mm 1fr;gap:4mm;padding:1.9mm 0 2mm;border-bottom:1px solid var(--border-subtle);break-inside:avoid}
+.idx-n{font-weight:200;font-size:19pt;line-height:1;letter-spacing:-.03em;color:var(--accent);font-feature-settings:"tnum"}
+.idx-t{font-weight:400;font-size:11pt;line-height:1.25;letter-spacing:-.01em}
+.idx-s{font-size:7.2pt;line-height:1.45;color:var(--text-secondary);margin-top:1mm}
+.idx-s .sep{color:var(--grey-2);margin:0 1.6mm}
+
+/* ---------- section opener · S03 split adapted ---------- */
+.sec{break-before:auto;margin-top:6mm}
+.contents + main > .sec:first-child,main > .sec:first-child{margin-top:0}
+.open-keep{break-inside:avoid}
+.open-keep > :not(.sec-open){margin-bottom:3.2mm}
+.sec-open{margin-bottom:4mm}
+.sec-open .chrome-min{margin-bottom:3.5mm}
+.open-grid{display:block}
+.open-l{display:grid;grid-template-columns:auto 1fr;gap:5mm;align-items:baseline;margin-bottom:3mm}
+.sec-num{font-weight:200;font-size:34pt;line-height:.9;letter-spacing:-.05em;color:var(--accent);font-feature-settings:"tnum"}
+.sec-title{font-weight:200;font-size:22pt;line-height:1.04;letter-spacing:-.03em}
+.open-r{list-style:none;padding:2.4mm 3.5mm;columns:3;column-gap:6mm}
+.open-r li{display:grid;grid-template-columns:9mm 1fr;font-size:7.2pt;line-height:1.3;font-weight:500;break-inside:avoid;margin-bottom:.8mm}
+.open-r .hn{font-family:var(--mono);font-size:7pt;color:var(--accent);font-weight:600;padding-top:.3mm}
+.open-grid:has(> :only-child){grid-template-columns:1fr}
+
+/* ---------- body typography ---------- */
+.sec-body > *{margin-bottom:3.2mm}
+p{orphans:3;widows:3}
+h3{font-weight:300;font-size:15pt;line-height:1.2;letter-spacing:-.015em;margin:7mm 0 3mm;padding-top:3mm;border-top:1px solid var(--ink)}
+h3 .hn{display:block;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;color:var(--accent);margin-bottom:1.6mm}
+h4{font-weight:600;font-size:10.6pt;line-height:1.3;letter-spacing:-.005em;margin:5mm 0 2mm}
+h4 .hn{font-family:var(--mono);font-size:7.5pt;font-weight:600;color:var(--accent);margin-right:2.4mm;letter-spacing:.08em}
+h5{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary);margin:4mm 0 1.6mm}
+h5 .hn{color:var(--accent);margin-right:2mm}
+.keep{break-inside:avoid}
+.keep > h3,.keep > h4,.keep > h5{margin-top:0}
+.keep{margin-top:6mm}
+.keep:has(> h4),.keep:has(> h5){margin-top:4mm}
+.keep > *:last-child{margin-bottom:0}
+.keep > * + *{margin-top:0}
+h3 + *, h4 + *, h5 + *{margin-top:0}
+
+ul,ol{padding-left:0;list-style:none}
+.sec-body li{position:relative;padding-left:5mm;margin-bottom:1mm}
+.sec-body ul > li::before{content:"";position:absolute;left:.4mm;top:.62em;width:4.4pt;height:4.4pt;background:var(--ink)}
+.sec-body ul ul > li::before{background:var(--grey-2)}
+.sec-body ol{counter-reset:li}
+.sec-body ol > li{counter-increment:li;padding-left:7mm}
+.sec-body ol > li::before{content:counter(li,decimal-leading-zero);position:absolute;left:0;top:.18em;font-family:var(--mono);font-size:7pt;font-weight:600;color:var(--accent)}
+li > ul,li > ol{margin-top:1mm}
+li p{margin:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--grey-1);padding:.2mm 1mm}
+hr{border:0;border-top:1px solid var(--border-subtle);margin:6mm 0}
+
+/* ---------- tables ---------- */
+.tbl{margin:3mm 0 4.5mm}
+table{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.42}
+thead{display:table-header-group}
+th{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--text-secondary);padding:1.6mm 2.4mm 1.6mm 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:1.7mm 2.4mm 1.7mm 0;border-bottom:1px solid var(--border-subtle);vertical-align:top}
+tr{break-inside:avoid}
+td:first-child{font-weight:500}
+td strong{font-weight:600}
+
+/* ---------- blockquotes ---------- */
+blockquote.pyq{border-left:2pt solid var(--accent);padding:1.2mm 0 1.2mm 4mm;margin:1.6mm 0 2.4mm}
+.pyq-meta{display:block;margin:0 0 .6mm}
+.pyq-meta .pyq-tag{display:inline-block;margin-right:2.6mm}
+
+.pyq-meta + ul{margin-bottom:2.2mm}
+blockquote.pyq > :last-child{margin-bottom:0}
+.pyq-tag{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:#fff;background:var(--accent);padding:.5mm 1.6mm}
+.pyq-src{font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+blockquote.pyq li{padding-left:0;font-size:9.2pt;font-weight:500;margin:0}
+blockquote.pyq li::before{display:none}
+blockquote.note{background:var(--card);padding:3.4mm 4mm;margin:3mm 0 4mm;box-decoration-break:clone}
+blockquote.note > :last-child{margin-bottom:0}
+
+/* ---------- figures ---------- */
+figure{margin:4mm 0 5mm}
+figure.img,figure.mermaid,.fig-unit{break-inside:avoid}
+.fig-unit{position:relative;margin:4mm 0 5mm}
+.fig-unit > *{margin-bottom:2.6mm}
+.fig-unit > figure{margin:2mm 0 3mm}
+.fig-unit > :last-child{margin-bottom:0}
+figure.ascii,figure.code{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+figure.img{display:table;margin-left:auto;margin-right:auto;min-width:96mm;max-width:100%}
+figure.img .frame{background:var(--paper);border-top:2pt solid var(--accent);padding-top:3mm;text-align:center}
+figure.img img{display:block;margin:0 auto;max-width:100%;max-height:92mm;width:auto;height:auto;object-fit:contain}
+figcaption{display:grid;grid-template-columns:auto 1fr;gap:3mm;align-items:baseline;margin-top:2mm;padding-top:1.6mm;border-top:1px solid var(--border-subtle)}
+.fig-idx{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:var(--accent)}
+.fig-cap{font-size:7.8pt;line-height:1.45;color:var(--text-secondary)}
+.fig-cap a{color:var(--text-secondary);text-decoration:underline;text-decoration-color:var(--grey-2)}
+figure.mermaid{background:var(--card);padding:5mm 5mm 3mm}
+figure.mermaid svg{display:block;max-width:100%;margin:0 auto}
+figure.mermaid figcaption{margin-top:4mm;border-top-color:var(--grey-2)}
+figure.ascii{background:var(--card);padding:4mm 4.5mm}
+figure.ascii pre{font-family:var(--mono);line-height:1.38;white-space:pre;overflow:visible;color:var(--ink);font-variant-ligatures:none}
+figure.code{border-top:1px solid var(--ink);background:var(--card)}
+.code-lang{display:block;border:0;margin:0;padding:1.6mm 4mm 0;font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+figure.code pre{font-family:var(--mono);font-size:7.8pt;line-height:1.5;padding:2mm 4mm 3.4mm;white-space:pre-wrap;font-variant-ligatures:none}
+
+/* ---------- math ---------- */
+.katex{font-size:1.08em}
+.math-block{margin:3mm 0 4mm;padding:2.6mm 0 2.6mm 4mm;border-left:1px solid var(--grey-2);overflow:hidden}
+.math-block .katex-display{margin:0;text-align:left}
+.math-block .katex-display > .katex{text-align:left}
+
+/* ---------- sources ---------- */
+.sec.sources .sec-body{columns:2;column-gap:8mm}
+.sec.sources li{font-size:7.4pt;line-height:1.45;break-inside:avoid;color:var(--text-secondary)}
+.src-head{margin-bottom:7mm;padding-bottom:3mm;border-bottom:1px solid var(--ink)}
+.src-title{font-weight:200;font-size:28pt;letter-spacing:-.03em;line-height:1.1}
+.sec.sources a{overflow-wrap:break-word}
+
+/* ---------- optimiser markers (invisible, extractable) ---------- */
+figure.img,figure.mermaid,.open-keep,.fig-unit,.keep,.sec-body h3,.sec-body h4,.sec-body h5{position:relative}
+.brk{break-before:page}
+.mk{position:absolute;left:0;top:0;font-size:1pt;line-height:1;color:#ffffff;opacity:.01;pointer-events:none;user-select:none}
+
+/* ---------- contents · indented outline ---------- */
+.contents-title{margin-bottom:5mm}
+.outline{border-top:1px solid var(--ink);padding-top:3mm;columns:2;column-gap:9mm;column-rule:1px solid var(--border-subtle)}
+.outline ul{list-style:none;padding:0;margin:0}
+.outline li{margin:0;padding:0}
+.outline > ul > li.o1{break-inside:avoid;padding:2mm 0 2.4mm 9mm;position:relative;border-bottom:1px solid var(--border-subtle);font-size:11pt;font-weight:500;line-height:1.3;letter-spacing:-.005em}
+.outline .on{position:absolute;left:0;top:2.2mm;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.08em;color:var(--accent)}
+.outline li li{font-size:8.8pt;font-weight:400;color:var(--text-primary);padding-left:4mm;position:relative;line-height:1.4;margin-top:.5mm}
+.outline li li::before{content:"";position:absolute;left:.2mm;top:.55em;width:3pt;height:3pt;background:var(--ink)}
+.outline > ul > li > ul{margin-top:1.2mm}
+.outline li li li{font-size:8pt;color:var(--text-secondary)}
+.outline li li li::before{background:var(--grey-2)}
+.outline li li li li{font-size:7.6pt}
+
+/* ---------- headings reserve room for ~3 lines (Firefox ignores break-after:avoid) ---------- */
+.sec-body h3{break-inside:avoid;padding-bottom:12mm!important;margin-bottom:-9mm!important}
+.sec-body h4{break-inside:avoid;padding-bottom:10mm!important;margin-bottom:-8mm!important}
+.sec-body h5{break-inside:avoid;padding-bottom:9mm!important;margin-bottom:-7.4mm!important}
+.sec-body .keep > h3,.sec-body .keep > h4,.sec-body .keep > h5{padding-bottom:0!important;margin-bottom:3mm!important}
+
+/* ---------- rows of narrow images ---------- */
+.fig-row{display:flex;justify-content:center;align-items:flex-start;gap:6mm;margin:4mm 0 5mm;break-inside:avoid;position:relative}
+.fig-row > .fig-unit{margin:0;flex:0 1 auto}
+.fig-row figure.img{min-width:0;margin:0}
+.fig-row figure.img figcaption{max-width:90mm}
+
+/* ---------- Vaultscapes branding ---------- */
+.flow{padding-top:10mm;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.brand-hdr{position:fixed;top:1mm;right:0;z-index:5;display:flex;align-items:center;gap:3.2mm;font-family:var(--mono);font-size:6.6pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.brand-hdr a{color:var(--text-helper);text-decoration:none}
+.brand-hdr .mk-logo img{display:block;height:6.2mm;width:auto}
+.brand-wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:132mm;opacity:.045;z-index:1;pointer-events:none}
+.cover{z-index:10}
+.cover-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:4mm;border-bottom:1px solid rgba(255,255,255,.22)}
+.cover-wm img{display:block;height:8.5mm;width:auto}
+.cover-code{font-weight:200;font-size:72pt;line-height:.9;letter-spacing:-.045em;color:#fff;font-feature-settings:"tnum"}
+.cover-subject{font-weight:300;font-size:26pt;line-height:1.1;letter-spacing:-.02em;color:#fff;margin-top:4mm}
+.cover-module{font-weight:300;font-style:italic;font-size:19pt;line-height:1.2;letter-spacing:-.01em;color:rgba(255,255,255,.88);margin-top:5mm;max-width:150mm}
+.cover-module .cm-no{display:block;font-style:normal;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:2mm}
+.cover-pitch p{font-size:9.6pt;line-height:1.55;color:rgba(255,255,255,.88);max-width:150mm;font-weight:300}
+.cover-cta{display:flex;align-items:center;gap:6mm;margin-top:4mm}
+.cover-cta .btn{display:inline-block;background:#fff;color:var(--accent);font-family:var(--mono);font-size:8pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:2.6mm 5mm;text-decoration:none}
+.cover-cta .demo{color:#fff;font-size:9.6pt;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(255,255,255,.5)}
+.cover-links{display:flex;gap:6mm}
+.cover-links a{color:rgba(255,255,255,.72);text-decoration:none}
+.cover-foot{gap:6mm}
+@media screen{ .brand-hdr{position:absolute} .brand-wm{display:none} .flow{padding-top:0} }
+
+.fig-unit.full figure.img{display:block;min-width:100%}
+.fig-unit.full figure.img img{width:100%}
+
+.fig-unit.big figure.img{min-width:100%}
+</style>
+
+<!-- vs-head -->
+<link rel="stylesheet" href="../../assets/chrome.css">
+<link rel="stylesheet" href="../../assets/notes-web.css">
+<script src="../../assets/site.js" defer></script>
+<!-- /vs-head -->
+</head><body>
+<!-- vs-nav -->
+<nav class="vs-nav" aria-label="Vaultscapes"><div class="in"><div class="g"><a class="brand" href="../../" aria-label="Vaultscapes home"><img src="../../assets/img/wordmark-white.svg" alt="Vaultscapes" width="98" height="17"></a><span class="sep">/</span><a class="crumb" href="../">Sem 6</a><span class="sep">/</span><a class="crumb" href="./">CSE605</a><span class="sep">/</span><span class="crumb">M04</span></div><div class="g r"><a class="h" href="">PDF ↗</a><a class="h" href="">⤓</a><a class="pg" href="m3-software-requirement-analysis-design-and-coding.html" title="Software Requirement Analysis, Design, and Coding">← M03</a><a class="pg" href="m5-object-modeling-and-uml-diagrams.html" title="Object Modeling &amp; UML Diagrams">M05 →</a></div></div></nav>
+<!-- /vs-nav -->
+
+
+<section class="cover">
+  <canvas class="ascii-bg" aria-hidden="true"></canvas>
+  <div class="cover-in">
+    <div class="cover-top">
+      <a class="cover-wm" href="https://vaultscapes.in/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjkyLjcgMjk2LjAiIHdpZHRoPSIxNjkyLjciIGhlaWdodD0iMjk2LjAiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwIDIyOC4wMCkiPjxnIGNvbG9yPSIjZmZmZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwMCAtMTg4LjAwMCkgc2NhbGUoMS4wNTg4MjQpIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjZmZmZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDQuOTQgMCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMDAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0Mi40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTYwIDgwMEM2NyA3MjAgNjkgNjc3IDY5IDU5NFYzNDBDNjkgNTQgMjAyIC0yMCAzOTkgLTIwQzU4MiAtMjAgNjY5IDc4IDY2OSAzNDBWNTk0QzY2OSA2NzcgNjcxIDcyMCA2NzggODAwSDY0MUM2NDggNzIwIDY1MCA2NzcgNjUwIDU5NFYzNDBDNjUwIDk1IDU3MyAxMCA0MjIgMTBDMjY0IDEwIDIwNiAxMDUgMjA2IDM0MFY1OTRDMjA2IDY3NyAyMDggNzIwIDIxNSA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkwLjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNzIgODAwQzc5IDcyMCA4MSA2NzcgODEgNTk0VjIwNkM4MSAxMjMgNzggODAgNzAgMEg1NTFMNTg0IDY3QzQ2MCAyNSAzOTcgMTkgMjk0IDE5SDIxOFY1OTRDMjE4IDY3NyAyMjAgNzIwIDIyNyA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDE0LjgwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNjk5IDgwMEgyMEw3MiA3MzFDMTU2IDc3NCAyMjggNzgxIDI3OSA3ODFIMjkxVjIwNkMyOTEgMTIzIDI4OSA4MCAyODIgMEg0MzdDNDMwIDgwIDQyOCAxMjMgNDI4IDIwNlY3ODFINDQwQzQ5MSA3ODEgNTYzIDc3NCA2NDcgNzMxWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1OC42MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTQwIDIzNUMxMTkgNDYgMjM3IC0yMCAzODkgLTIwQzUxNiAtMjAgNjI0IDQ2IDYyNCAxODRDNjI0IDMxNCA1MzEgMzc3IDM1MSA1MDNDMjE3IDU5NiAxNjYgNjMwIDE2NiA2OTlDMTY2IDc1OSAyMTUgODAxIDI5NyA4MDFDNDI2IDgwMSA0NzggNjk1IDUwMiA1OTBMNjAzIDYzMUM1MjIgNzYxIDQyOCA4MjAgMzA0IDgyMEMxODMgODIwIDg5IDc2MiA4OSA2NTFDODkgNTQ2IDE1MiA0OTYgMzA1IDM4NkM0NjEgMjc0IDU0NyAyMTggNTQ3IDEzNkM1NDcgNDYgNDg2IC0xIDM5OCAtMUMyNjYgLTEgMTY4IDEyMSAxNDEgMjg5WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MS40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTgyOCAzMzdDNzgzIDEzOCA2NzIgMjEgNTA3IDIxQzMwMSAyMSAyMDggMjAzIDIwOCA0MTlDMjA4IDYzMCAzMDYgODAxIDQ2NyA4MDFDNTg2IDgwMSA2NDkgNjk1IDY3NiA1NTdMODA3IDU5NEM3MzkgNzM0IDYyOSA4MjAgNDY3IDgyMEMyNDIgODIwIDYwIDY1OSA2MCA0MTBDNjAgMTYxIDIxNSAtMjAgNDcwIC0yMEM2NzggLTIwIDc5NSAxMTkgODQ0IDMzN1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NjguMjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMTAuNjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik03MCAwSDIyNUMyMTggODAgMjE2IDEyMyAyMTYgMjA2VjM3MEgyODhDNDc0IDM3MCA2MzcgNDA4IDYzNyA1ODVDNjM3IDc2MiA0NzQgODAwIDI4OCA4MDBINzBDNzcgNzIwIDc5IDY3NyA3OSA1OTRWMjA2Qzc5IDEyMyA3NyA4MCA3MCAwWk0yMTYgMzg5Vjc4MUgyODdDMzk2IDc4MSA0OTggNzQxIDQ5OCA1ODVDNDk4IDQyOSAzOTYgMzg5IDI4NyAzODlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE0OC4wMCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTcwIDgwMEM3OCA3MjAgODEgNjc3IDgxIDU5NFYyMDZDODEgMTIzIDc4IDgwIDcwIDBINTcyTDYwNSA2N0M0ODIgMjUgNDE4IDE5IDMxNiAxOUgyMTdWNDEzSDI3NkMzMjkgNDEzIDM4MyA0MTMgNDc2IDQwM1Y0NDJDMzgzIDQzMiAzMjkgNDMyIDI3NiA0MzJIMjE3Vjc4MUgzMDVDMzU2IDc4MSA0NDYgNzc0IDUyOSA3MzFMNTgxIDgwMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjc1LjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNDAgMjM1QzExOSA0NiAyMzcgLTIwIDM4OSAtMjBDNTE2IC0yMCA2MjQgNDYgNjI0IDE4NEM2MjQgMzE0IDUzMSAzNzcgMzUxIDUwM0MyMTcgNTk2IDE2NiA2MzAgMTY2IDY5OUMxNjYgNzU5IDIxNSA4MDEgMjk3IDgwMUM0MjYgODAxIDQ3OCA2OTUgNTAyIDU5MEw2MDMgNjMxQzUyMiA3NjEgNDI4IDgyMCAzMDQgODIwQzE4MyA4MjAgODkgNzYyIDg5IDY1MUM4OSA1NDYgMTUyIDQ5NiAzMDUgMzg2QzQ2MSAyNzQgNTQ3IDIxOCA1NDcgMTM2QzU0NyA0NiA0ODYgLTEgMzk4IC0xQzI2NiAtMSAxNjggMTIxIDE0MSAyODlaIi8+PC9nPjwvZz48L3N2Zz4=" alt="Vaultscapes"></a>
+      <span class="t-meta on-accent">B.Tech Y3 · Semester 6</span>
+    </div>
+    <div class="cover-mid">
+      <div class="cover-code">CSE605</div>
+      <div class="cover-subject">Software Engineering</div>
+      <div class="cover-module"><span class="cm-no">Module 04</span>Software Reliability, Testing, and Maintenance</div>
+    </div>
+    <div class="cover-foot">
+      <div class="cover-kpis">
+        <div><div class="k">06</div><div class="l">Sections</div></div>
+        <div><div class="k">00</div><div class="l">PYQ links</div></div>
+        <div><div class="k">00</div><div class="l">Figures</div></div>
+      </div>
+      <div class="cover-pitch">
+        <p>From scattered chaos to structured clarity. Vaultscapes is built for how students learn and designed for how institutions scale—curated semester resources, PYQs, and an AI knowledge base, all in one place.</p>
+        <div class="cover-cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">Get it on Android</a><a class="demo" href="https://youtu.be/OgTFFl5Nnuo?si=uig056UwmFmHs_0p">Watch Demo</a></div>
+      </div>
+      <div class="cover-links t-meta on-accent"><a href="https://mantavyam.gitbook.io/vaultscapes/sem-6">Vault</a><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">App</a><a href="https://vaultscapes.in/">Website</a></div>
+    </div>
+  </div>
+</section>
+<div class="brand-hdr"><a href="https://mantavyam.gitbook.io/vaultscapes/sem-6">Vault</a><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">App</a><a href="https://vaultscapes.in/">Website</a><a class="mk-logo" href="https://vaultscapes.in/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDQuMCAyMjguMCIgd2lkdGg9IjI0NC4wIiBoZWlnaHQ9IjIyOC4wIj48ZyBjb2xvcj0iIzAwMkZBNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIuMDAwIDEyLjAwMCkgc2NhbGUoMS4wMDAwMDApIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48L3N2Zz4=" alt="Vaultscapes"></a></div>
+<img class="brand-wm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjkyLjcgMjk2LjAiIHdpZHRoPSIxNjkyLjciIGhlaWdodD0iMjk2LjAiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwIDIyOC4wMCkiPjxnIGNvbG9yPSIjMGEwYTBhIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwMCAtMTg4LjAwMCkgc2NhbGUoMS4wNTg4MjQpIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjMGEwYTBhIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDQuOTQgMCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMDAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0Mi40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTYwIDgwMEM2NyA3MjAgNjkgNjc3IDY5IDU5NFYzNDBDNjkgNTQgMjAyIC0yMCAzOTkgLTIwQzU4MiAtMjAgNjY5IDc4IDY2OSAzNDBWNTk0QzY2OSA2NzcgNjcxIDcyMCA2NzggODAwSDY0MUM2NDggNzIwIDY1MCA2NzcgNjUwIDU5NFYzNDBDNjUwIDk1IDU3MyAxMCA0MjIgMTBDMjY0IDEwIDIwNiAxMDUgMjA2IDM0MFY1OTRDMjA2IDY3NyAyMDggNzIwIDIxNSA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkwLjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNzIgODAwQzc5IDcyMCA4MSA2NzcgODEgNTk0VjIwNkM4MSAxMjMgNzggODAgNzAgMEg1NTFMNTg0IDY3QzQ2MCAyNSAzOTcgMTkgMjk0IDE5SDIxOFY1OTRDMjE4IDY3NyAyMjAgNzIwIDIyNyA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDE0LjgwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNjk5IDgwMEgyMEw3MiA3MzFDMTU2IDc3NCAyMjggNzgxIDI3OSA3ODFIMjkxVjIwNkMyOTEgMTIzIDI4OSA4MCAyODIgMEg0MzdDNDMwIDgwIDQyOCAxMjMgNDI4IDIwNlY3ODFINDQwQzQ5MSA3ODEgNTYzIDc3NCA2NDcgNzMxWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1OC42MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTQwIDIzNUMxMTkgNDYgMjM3IC0yMCAzODkgLTIwQzUxNiAtMjAgNjI0IDQ2IDYyNCAxODRDNjI0IDMxNCA1MzEgMzc3IDM1MSA1MDNDMjE3IDU5NiAxNjYgNjMwIDE2NiA2OTlDMTY2IDc1OSAyMTUgODAxIDI5NyA4MDFDNDI2IDgwMSA0NzggNjk1IDUwMiA1OTBMNjAzIDYzMUM1MjIgNzYxIDQyOCA4MjAgMzA0IDgyMEMxODMgODIwIDg5IDc2MiA4OSA2NTFDODkgNTQ2IDE1MiA0OTYgMzA1IDM4NkM0NjEgMjc0IDU0NyAyMTggNTQ3IDEzNkM1NDcgNDYgNDg2IC0xIDM5OCAtMUMyNjYgLTEgMTY4IDEyMSAxNDEgMjg5WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MS40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTgyOCAzMzdDNzgzIDEzOCA2NzIgMjEgNTA3IDIxQzMwMSAyMSAyMDggMjAzIDIwOCA0MTlDMjA4IDYzMCAzMDYgODAxIDQ2NyA4MDFDNTg2IDgwMSA2NDkgNjk1IDY3NiA1NTdMODA3IDU5NEM3MzkgNzM0IDYyOSA4MjAgNDY3IDgyMEMyNDIgODIwIDYwIDY1OSA2MCA0MTBDNjAgMTYxIDIxNSAtMjAgNDcwIC0yMEM2NzggLTIwIDc5NSAxMTkgODQ0IDMzN1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NjguMjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMTAuNjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik03MCAwSDIyNUMyMTggODAgMjE2IDEyMyAyMTYgMjA2VjM3MEgyODhDNDc0IDM3MCA2MzcgNDA4IDYzNyA1ODVDNjM3IDc2MiA0NzQgODAwIDI4OCA4MDBINzBDNzcgNzIwIDc5IDY3NyA3OSA1OTRWMjA2Qzc5IDEyMyA3NyA4MCA3MCAwWk0yMTYgMzg5Vjc4MUgyODdDMzk2IDc4MSA0OTggNzQxIDQ5OCA1ODVDNDk4IDQyOSAzOTYgMzg5IDI4NyAzODlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE0OC4wMCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTcwIDgwMEM3OCA3MjAgODEgNjc3IDgxIDU5NFYyMDZDODEgMTIzIDc4IDgwIDcwIDBINTcyTDYwNSA2N0M0ODIgMjUgNDE4IDE5IDMxNiAxOUgyMTdWNDEzSDI3NkMzMjkgNDEzIDM4MyA0MTMgNDc2IDQwM1Y0NDJDMzgzIDQzMiAzMjkgNDMyIDI3NiA0MzJIMjE3Vjc4MUgzMDVDMzU2IDc4MSA0NDYgNzc0IDUyOSA3MzFMNTgxIDgwMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjc1LjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNDAgMjM1QzExOSA0NiAyMzcgLTIwIDM4OSAtMjBDNTE2IC0yMCA2MjQgNDYgNjI0IDE4NEM2MjQgMzE0IDUzMSAzNzcgMzUxIDUwM0MyMTcgNTk2IDE2NiA2MzAgMTY2IDY5OUMxNjYgNzU5IDIxNSA4MDEgMjk3IDgwMUM0MjYgODAxIDQ3OCA2OTUgNTAyIDU5MEw2MDMgNjMxQzUyMiA3NjEgNDI4IDgyMCAzMDQgODIwQzE4MyA4MjAgODkgNzYyIDg5IDY1MUM4OSA1NDYgMTUyIDQ5NiAzMDUgMzg2QzQ2MSAyNzQgNTQ3IDIxOCA1NDcgMTM2QzU0NyA0NiA0ODYgLTEgMzk4IC0xQzI2NiAtMSAxNjggMTIxIDE0MSAyODlaIi8+PC9nPjwvZz48L3N2Zz4=" alt="" aria-hidden="true">
+<div class="flow">
+
+<section class="contents">
+  <div class="chrome-min"><span>CSE605 · Module 04</span><span>Contents</span></div>
+  <div class="t-cat accent">Index</div>
+  <h2 class="contents-title">Contents</h2>
+  <div class="outline"><ul>
+<li class="o1"><span class="on">01</span>Software Reliability
+<ul>
+<li>Definition and Key Metrics</li>
+<li>Software Reliability Testing</li>
+<li>Testing Methodologies for Reliability</li>
+<li>Objectives of Reliability Testing</li>
+</ul>
+</li>
+<li class="o1"><span class="on">02</span>Software Faults, Failures, and Reliability Models
+<ul>
+<li>Faults vs. Failures</li>
+<li>Classifications of Software Failures</li>
+<li>Software Reliability Models</li>
+</ul>
+</li>
+<li class="o1"><span class="on">03</span>Software Testing Methodologies
+<ul>
+<li>Functional (Black-Box) Testing</li>
+<li>Decision Table Testing</li>
+<li>Cause-Effect Graphing</li>
+<li>Structural (White-Box) Testing</li>
+</ul>
+</li>
+<li class="o1"><span class="on">04</span>Levels of Testing
+<ul>
+<li>Unit Testing</li>
+<li>Integration Testing</li>
+<li>System Testing</li>
+<li>Acceptance Testing</li>
+</ul>
+</li>
+<li class="o1"><span class="on">05</span>Debugging and Testing Tools
+<ul>
+<li>Debugging</li>
+<li>Software Testing Tools</li>
+</ul>
+</li>
+<li class="o1"><span class="on">06</span>Software Maintenance and Re-engineering
+<ul>
+<li>Management of Maintenance</li>
+<li>Software Maintenance Models</li>
+<li>Reverse Engineering</li>
+<li>Trade-offs of Software Maintenance</li>
+<li>Software Re-engineering</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<main><section class="sec" id="s1"><div class="open-keep"><span class="mk">QQS01QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>CSE605 · Module 04 · Software Reliability, Testing, and Maintenance</span><span>Section 01 / 06</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">01</div><h2 class="sec-title">Software Reliability</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">1.1</span><span>Definition and Key Metrics</span></li><li><span class="hn">1.2</span><span>Software Reliability Testing</span></li><li><span class="hn">1.3</span><span>Testing Methodologies for Reliability</span></li><li><span class="hn">1.4</span><span>Objectives of Reliability Testing</span></li></ol>
+      </div>
+    </header></div><div class="sec-body"><h3 class="numbered" data-hid="H001"><span class="mk">QQH001QQ</span><span class="hn">1.1</span><span class="ht">Definition and Key Metrics</span></h3><p>Software reliability is the probability that a software system will operate without failure for a specified period of time in a defined environment. Unlike hardware reliability, software reliability is not physical; instead, it depends heavily on the design and human factors during development.</p><h4 data-hid="H002"><span class="mk">QQH002QQ</span>Key Elements of Software Reliability</h4><ul>
+<li>The probability of failure-free operation.</li>
+<li>A specific length of time the software is expected to operate without a major failure.</li>
+<li>A specified operational environment in which the software is run.</li>
+</ul><h4 data-hid="H003"><span class="mk">QQH003QQ</span>Primary Metrics of Reliability</h4><ul>
+<li><strong>Mean Time to Failure (MTTF):</strong> The average time elapsed between consecutive system failures.</li>
+<li><strong>Mean Time to Repair (MTTR):</strong> The average time it takes to fix the software and restore it to service after a failure occurs.</li>
+<li><strong>Failure Rate (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span></span></span></span>):</strong> The number of system failures occurring per unit of time.</li>
+</ul><hr><h3 class="numbered" data-hid="H004"><span class="mk">QQH004QQ</span><span class="hn">1.2</span><span class="ht">Software Reliability Testing</span></h3><p>Software reliability testing is a testing technique that analyzes the capacity of software to perform its desired function persistently and without errors for a prolonged period of time. It determines and fixes problems that can cause the software to fail or become unusable.</p><p>This testing is segregated into three functional groups:</p><ol>
+<li><strong>Modeling</strong></li>
+<li><strong>Measurement</strong></li>
+<li><strong>Improvement</strong></li>
+</ol><h4 data-hid="H005"><span class="mk">QQH005QQ</span>Purpose and Importance</h4><ul>
+<li>Identifies if the software can execute without bugs for a particular duration of time in a fixed environment.</li>
+<li>Confirms whether the software performs as expected and is reliable to use.</li>
+<li>Serves as a critical part of testing by confirming if the system meets customer requirements over an extended period.</li>
+<li>Enables the detection of deep defects—such as performance bottlenecks and memory leaks—that may go unnoticed during standard functional testing.</li>
+</ul><hr><h3 class="numbered" data-hid="H006"><span class="mk">QQH006QQ</span><span class="hn">1.3</span><span class="ht">Testing Methodologies for Reliability</span></h3><ul>
+<li><strong>Stress Testing:</strong> Analyzes the capacity of the software under a heavy workload that exceeds normal operating limits.</li>
+<li><strong>Endurance Testing:</strong> Performed during performance testing to verify whether the software can withstand its expected load over a prolonged period.</li>
+<li><strong>Recovery Testing:</strong> Tests how effectively the software recovers from crashes, hardware failures, and other unanticipated circumstances.</li>
+<li><strong>Environmental Testing:</strong> Verifies if the software functions correctly across various environmental configurations (such as changes in temperature, humidity, vibrations, etc.).</li>
+<li><strong>Performance Testing:</strong> Validates the speed, responsiveness, and stability of the software under workload conditions.</li>
+<li><strong>Regression Testing:</strong> Verifies that code modifications, updates, or bug fixes do not introduce new defects into existing features.</li>
+<li><strong>Fault Tree Analysis (FTA):</strong> Evaluates the root factors leading to software failure by determining potential failure modes and analyzing the logical paths linking them.</li>
+</ul><hr><h3 class="numbered" data-hid="H007"><span class="mk">QQH007QQ</span><span class="hn">1.4</span><span class="ht">Objectives of Reliability Testing</span></h3><ul>
+<li>Determines the permanent structure of repeated errors in the software.</li>
+<li>Counts the total number of failures encountered during a specific period.</li>
+<li>Identifies the underlying root causes of software failures.</li>
+<li>Facilitates performance testing of various software components after resolving known bugs.</li>
+<li>Builds stakeholder and customer trust by delivering a dependable, high-quality product.</li>
+<li>Analyzes whether the software can be used consistently without compromising security, reliability, performance, or dependability.</li>
+<li>Ensures that, in the absence of unforeseen shutdowns or degradation, the software maintains a constant performance level under designated operating conditions.</li>
+</ul></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sec" id="s2"><div class="open-keep"><span class="mk">QQS02QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>CSE605 · Module 04 · Software Reliability, Testing, and Maintenance</span><span>Section 02 / 06</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">02</div><h2 class="sec-title">Software Faults, Failures, and Reliability Models</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">2.1</span><span>Faults vs. Failures</span></li><li><span class="hn">2.2</span><span>Classifications of Software Failures</span></li><li><span class="hn">2.3</span><span>Software Reliability Models</span></li></ol>
+      </div>
+    </header></div><div class="sec-body"><h3 class="numbered" data-hid="H008"><span class="mk">QQH008QQ</span><span class="hn">2.1</span><span class="ht">Faults vs. Failures</span></h3><p>The existence of faults (defects in the code) causes software failures during execution. However, the presence of a defect does not always guarantee that a system will fail.</p><ul>
+<li><strong>System Failures:</strong> These are critical events, and recovering from them is expensive because they can damage both software and hardware. In the worst-case scenario, hardware components can be entirely destroyed.</li>
+<li><strong>Definition of Failure:</strong> If a program fails to meet the specified user requirements it was designed to fulfill, it is classified as a software failure.</li>
+<li><strong>Common Causes:</strong> Software failures are caused by bugs, ambiguities, oversights, misinterpretations of design criteria, careless coding, insufficient testing, or unexpected software usage.</li>
+</ul><hr><h3 class="numbered" data-hid="H009"><span class="mk">QQH009QQ</span><span class="hn">2.2</span><span class="ht">Classifications of Software Failures</span></h3><div class="tbl"><table>
+<thead>
+<tr>
+<th>Failure Type</th>
+<th>Description &amp; Impact</th>
+<th>Mitigation / Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Transient Failure</strong></td>
+<td>Occurs only with specific input values that typically fall outside the system's normal acceptable range.</td>
+<td>Avoided by testing the software with both valid and invalid input ranges.</td>
+</tr>
+<tr>
+<td><strong>Permanent Failure</strong></td>
+<td>Affects all input values. It is typically caused by an internal function call containing an error, such as an infinite loop.</td>
+<td>Causes complete system failure once physical limits (such as memory or processing power) are exceeded.</td>
+</tr>
+<tr>
+<td><strong>Recoverable Failure</strong></td>
+<td>The system temporarily hangs, stops responding to user commands, or goes blank.</td>
+<td>The system eventually self-corrects, resolves the internal conflict, and resumes normal operations.</td>
+</tr>
+<tr>
+<td><strong>Unrecoverable Failure</strong></td>
+<td>Causes significant, lasting damage. The system cannot recover on its own.</td>
+<td>Requires a complete system restart and can cause unpredictable behavior in other active applications or destroy hardware.</td>
+</tr>
+<tr>
+<td><strong>Cosmic Failure</strong></td>
+<td>The least harmful class of failure. It does not corrupt other software or hardware components.</td>
+<td>Causes minor inconveniences (such as a frozen mouse cursor) without generating incorrect results or data corruption.</td>
+</tr>
+</tbody>
+</table></div><hr><h3 class="numbered" data-hid="H010"><span class="mk">QQH010QQ</span><span class="hn">2.3</span><span class="ht">Software Reliability Models</span></h3><p>Software reliability models estimate software quality over execution time. Most are based on a <strong>Non-Homogeneous Poisson Process (NHPP)</strong>, which describes the reliability growth of a system over time, where the number of failures changes as a function of time.</p><p>The two primary execution time models were developed by <strong>J.D. Musa</strong>:</p><figure class="ascii"><pre style="font-size:8.20pt">                              ┌─────────────────────────────┐
+                              │  Software Reliability Models │
+                              └──────────────┬──────────────┘
+                                             │
+                      ┌──────────────────────┴──────────────────────┐
+                      ▼                                             ▼
+          ┌───────────────────────┐                     ┌───────────────────────┐
+          │      Basic Model      │                     │  Logarithmic Poisson  │
+          └───────────────────────┘                     └───────────────────────┘
+          • Finite total faults.                        • Infinite total faults.
+          • Linear decrease in                          • Exponential decrease in
+            failure intensity.                            failure intensity.
+          • Constant decay per fix.                     • Highly realistic for
+                                                          complex software.</pre></figure><h4 data-hid="H011"><span class="mk">QQH011QQ</span>The Basic Execution Time Model (Musa-Okumoto)</h4><ul>
+<li><strong>Fault Assumption:</strong> Assumes a finite number of total faults in the system.</li>
+<li><strong>Failure Intensity:</strong> Assumes a linear decrease in failure intensity as faults are identified and fixed. Each corrected fault reduces the failure intensity by a constant amount.</li>
+<li><strong>Operational Focus:</strong> Focuses on predicting how long a software system can run reliably without encountering errors over time. It balances the system's ability to operate without errors (Mean Time Between Failures, or MTBF) with its ability to recover quickly from errors (Mean Time to Repair, or MTTR), taking into account redundancy, fault tolerance, and recovery mechanisms.</li>
+</ul><h4 data-hid="H012"><span class="mk">QQH012QQ</span>The Logarithmic Poisson Execution Time Model (LPETM)</h4><ul>
+<li><strong>Fault Assumption:</strong> Assumes an infinite number of potential faults in the system.</li>
+<li><strong>Failure Intensity:</strong> Assumes a decreasing exponential reduction in failure intensity. This means early bug fixes reduce failure intensity significantly, while later fixes have a progressively smaller impact.</li>
+<li><strong>Operational Focus:</strong> This model is highly effective for complex systems, as it accounts for both the fault removal process (defect detection/correction) and software reliability growth over time. It allows reliability engineers to calculate metrics like MTBF and make predictions based on fault arrival rates, detection rates, and defect removal efficiency.</li>
+</ul></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sec" id="s3"><div class="open-keep"><span class="mk">QQS03QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>CSE605 · Module 04 · Software Reliability, Testing, and Maintenance</span><span>Section 03 / 06</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">03</div><h2 class="sec-title">Software Testing Methodologies</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">3.1</span><span>Functional (Black-Box) Testing</span></li><li><span class="hn">3.2</span><span>Decision Table Testing</span></li><li><span class="hn">3.3</span><span>Cause-Effect Graphing</span></li><li><span class="hn">3.4</span><span>Structural (White-Box) Testing</span></li></ol>
+      </div>
+    </header><p>Software testing techniques are broadly categorized into <strong>Functional (Black-Box)</strong> and <strong>Structural (White-Box)</strong> testing, executed across different hierarchical levels of the software development lifecycle.</p></div><div class="sec-body"><figure class="ascii"><pre style="font-size:8.20pt">┌─────────────────────────────────────────────────────────────────────────┐
+│                           Testing Methodologies                         │
+├────────────────────────────────────┬────────────────────────────────────┤
+│     Functional (Black-Box)         │       Structural (White-Box)       │
+├────────────────────────────────────┼────────────────────────────────────┤
+│ • Focuses on external behavior.     │ • Focuses on internal code logic.  │
+│ • No source code access needed.    │ • Requires code and architecture.  │
+│ • Performed by independent testers.│ • Performed by developers.         │
+│ • ECP, BVA, Decision Tables.       │ • Statement, Branch, Path coverage.│
+└────────────────────────────────────┴────────────────────────────────────┘</pre></figure><hr><h3 class="numbered" data-hid="H013"><span class="mk">QQH013QQ</span><span class="hn">3.1</span><span class="ht">Functional (Black-Box) Testing</span></h3><p>Functional testing validates an application against its specified requirements from the end-user's perspective, without looking at its internal code structure.</p><ul>
+<li><strong>Primary Focus:</strong> Input/output behavior, user interfaces, and overall system functionality.</li>
+<li><strong>Knowledge Required:</strong> None of the internal code or implementation language.</li>
+<li><strong>Performed By:</strong> Independent software testing teams.</li>
+<li><strong>Core Techniques:</strong> Equivalence Class Partitioning (ECP), Boundary Value Analysis (BVA), and Error Guessing.</li>
+</ul><h4 data-hid="H014"><span class="mk">QQH014QQ</span>Equivalence Class Partitioning (ECP)</h4><p>ECP divides input data into ranges or sets called equivalence classes. The tester assumes that all values within a given class will produce the same system behavior. Testing a single representative value from each class is sufficient to validate the entire class.</p><ul>
+<li><strong>Valid Equivalence Classes:</strong> Inputs that the system is designed to accept and process correctly.</li>
+<li><strong>Invalid Equivalence Classes:</strong> Inputs that the system is expected to reject or handle with error messages.</li>
+<li><strong>Key Benefit:</strong> Reduces the total number of test cases required, making testing highly efficient while maintaining broad coverage.</li>
+</ul><p><strong>ECP Password Length Example</strong></p><p>An application requires a numeric password with a length of <strong>8 to 12 characters</strong> (inclusive).</p><figure class="ascii"><pre style="font-size:8.20pt">   Invalid Class (&lt; 8)             Valid Class (8 to 12)             Invalid Class (&gt; 12)
+ ───────────────────────[=========================================]───────────────────────
+   e.g., "1234" (Len: 4)           e.g., "567890234" (Len: 9)        e.g., "4536278654329" (Len: 13)</pre></figure><h4 data-hid="H015"><span class="mk">QQH015QQ</span>Boundary Value Analysis (BVA)</h4><p>BVA focuses on the boundaries of input ranges. Software is statistically most likely to fail at the extreme upper and lower limits of its input ranges. BVA is used alongside ECP to test boundary values, values just inside the boundaries, and values just outside them.</p><p><strong>BVA Age Field Example</strong></p><p>An application allows users aged <strong>20 to 50 years</strong> (inclusive) to submit a form.</p><ul>
+<li><strong>Minimum Value (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">min</span></span></span></span>):</strong> 20</li>
+<li><strong>Maximum Value (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ma</span><span class="mord mathnormal">x</span></span></span></span>):</strong> 50</li>
+</ul><p>The BVA test value distribution is mapped as follows:</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Class Type</th>
+<th>BVA Range Variable</th>
+<th>Selected Test Value</th>
+<th>Expected System Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Invalid Value</strong></td>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7429em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">min</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></td>
+<td>19</td>
+<td>Rejected (Error)</td>
+</tr>
+<tr>
+<td><strong>Boundary Value (Valid)</strong></td>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">min</span></span></span></span></td>
+<td>20</td>
+<td>Accepted (Success)</td>
+</tr>
+<tr>
+<td><strong>Boundary Value (Valid)</strong></td>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7429em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">min</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></td>
+<td>21</td>
+<td>Accepted (Success)</td>
+</tr>
+<tr>
+<td><strong>Nominal Value (Valid)</strong></td>
+<td>Middle Value</td>
+<td>30</td>
+<td>Accepted (Success)</td>
+</tr>
+<tr>
+<td><strong>Boundary Value (Valid)</strong></td>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">ma</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></td>
+<td>49</td>
+<td>Accepted (Success)</td>
+</tr>
+<tr>
+<td><strong>Boundary Value (Valid)</strong></td>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ma</span><span class="mord mathnormal">x</span></span></span></span></td>
+<td>50</td>
+<td>Accepted (Success)</td>
+</tr>
+<tr>
+<td><strong>Invalid Value</strong></td>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">ma</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></td>
+<td>51</td>
+<td>Rejected (Error)</td>
+</tr>
+</tbody>
+</table></div><hr><h3 class="numbered" data-hid="H016"><span class="mk">QQH016QQ</span><span class="hn">3.2</span><span class="ht">Decision Table Testing</span></h3><p>A decision table is a structured, visual representation used to specify which actions the system should perform based on a combination of different inputs or conditions. It is also called a <strong>cause-effect table</strong>.</p><ul>
+<li><strong>Relationship to Cause-Effect Graphing:</strong> Decision tables are often derived from cause-effect graphs to map complex logical combinations to test cases.</li>
+<li><strong>Implementation:</strong> The logical flows represented in decision tables can be implemented in code using conditional statements (<code>if-then-else</code> or <code>switch-case</code>).</li>
+</ul><h4 data-hid="H017"><span class="mk">QQH017QQ</span>Decision Table Matrix Template</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Conditions</th>
+<th style="text-align:center">Step 1</th>
+<th style="text-align:center">Step 2</th>
+<th style="text-align:center">Step 3</th>
+<th style="text-align:center">Step 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Condition 1</strong></td>
+<td style="text-align:center">Y</td>
+<td style="text-align:center">Y</td>
+<td style="text-align:center">N</td>
+<td style="text-align:center">N</td>
+</tr>
+<tr>
+<td><strong>Condition 2</strong></td>
+<td style="text-align:center">Y</td>
+<td style="text-align:center">N</td>
+<td style="text-align:center">Y</td>
+<td style="text-align:center">N</td>
+</tr>
+<tr>
+<td><strong>Condition 3</strong></td>
+<td style="text-align:center">Y</td>
+<td style="text-align:center">N</td>
+<td style="text-align:center">N</td>
+<td style="text-align:center">Y</td>
+</tr>
+<tr>
+<td><strong>Condition 4</strong></td>
+<td style="text-align:center">N</td>
+<td style="text-align:center">Y</td>
+<td style="text-align:center">Y</td>
+<td style="text-align:center">N</td>
+</tr>
+</tbody>
+</table></div><h4 data-hid="H018"><span class="mk">QQH018QQ</span>Advantages of Decision Tables</h4><ul>
+<li><strong>Easy Conversion:</strong> Simplifies converting complex business flows into concrete test scenarios.</li>
+<li><strong>Iterative Design:</strong> Supports iterative refinement, meaning early tables can serve as inputs for more complex tables as design requirements evolve.</li>
+<li><strong>Simplicity:</strong> Highly intuitive, allowing developers, testers, and business analysts to easily design test cases.</li>
+<li><strong>Complete Coverage:</strong> Helps reduce missed test scenarios and minimize rework.</li>
+<li><strong>Completeness Property:</strong> Guarantees that every possible combination of conditions is considered.</li>
+</ul><hr><h3 class="numbered" data-hid="H019"><span class="mk">QQH019QQ</span><span class="hn">3.3</span><span class="ht">Cause-Effect Graphing</span></h3><p>Cause-Effect Graphing is a functional testing technique that uses a graphical representation to map combinations of input conditions (causes) to their resulting actions (effects). This graph is then converted into a decision table to generate test cases.</p><h4 data-hid="H020"><span class="mk">QQH020QQ</span>Why Cause-Effect Graphing is Used</h4><p>Standard techniques like BVA and ECP evaluate inputs in isolation and do not consider combinations of inputs. Cause-Effect Graphing addresses this gap by testing critical system behavior driven by combined input conditions.</p><h4 data-hid="H021"><span class="mk">QQH021QQ</span>Steps to Derive Test Cases using Cause-Effect Graphing</h4><ol>
+<li><strong>Division of Specification:</strong> Large specifications are broken down into smaller, manageable sections because complete cause-effect graphs for large systems can become overly complex.</li>
+<li><strong>Identification of Causes and Effects:</strong> Systematically identify all distinct inputs (causes) and outputs (effects) within the specification.</li>
+<li><strong>Transforming Specifications into a Graph:</strong> Link causes and effects together using Boolean logic (AND, OR, NOT) to construct the graph. Constraints between inputs or outputs are also added at this stage.</li>
+<li><strong>Conversion into a Decision Table:</strong> Convert the completed graph into a limited-entry decision table.</li>
+<li><strong>Deriving Test Cases:</strong> Convert each column of the decision table into an individual test case.</li>
+</ol><hr><h3 class="numbered" data-hid="H022"><span class="mk">QQH022QQ</span><span class="hn">3.4</span><span class="ht">Structural (White-Box) Testing</span></h3><p>Structural testing uses the internal logic and code design of the software to guide testing. It is performed by team members who are familiar with the development phase and have access to the source code.</p><ul>
+<li><strong>Primary Focus:</strong> Statement coverage, branch/decision coverage, data paths, and internal structures.</li>
+<li><strong>Knowledge Required:</strong> Programming languages, database design, and software architecture.</li>
+<li><strong>Performed By:</strong> Software developers.</li>
+</ul><h4 data-hid="H023"><span class="mk">QQH023QQ</span>Path Testing</h4><p>Path testing aims to execute all independent paths of execution through a program's control flow. Developers build a <strong>Control Flow Graph (CFG)</strong> to determine the minimum number of test cases needed to execute every statement and branch, often using metrics like <strong>Cyclomatic Complexity</strong>.</p><p><strong>Key Path Testing Concepts</strong></p><ul>
+<li><strong>Control Flow Graph:</strong> A graphical representation of program code where statements are mapped to nodes, and the flow of control is mapped to directed edges.</li>
+<li><strong>Decision to Decision (DD) Path:</strong> Segments of a control flow graph broken down and collapsed into individual nodes to simplify path analysis.</li>
+<li><strong>Independent Paths:</strong> A path through a DD-path graph that introduces at least one new edge or node not covered by other execution paths.</li>
+</ul><p><strong>Path Testing Trade-Offs</strong></p><ul>
+<li><strong>Advantages:</strong>
+<ul>
+<li>Reduces redundant test scenarios.</li>
+<li>Focuses directly on the internal logic of the program.</li>
+<li>Provides a structured approach to test case design.</li>
+</ul>
+</li>
+<li><strong>Disadvantages:</strong>
+<ul>
+<li>Requires a high level of programming knowledge and code access.</li>
+<li>The number of test cases increases significantly as code complexity grows.</li>
+<li>Designing paths for highly complex code can be time-consuming.</li>
+<li>If a path contains errors, some conditional statements or scenarios may still be skipped.</li>
+</ul>
+</li>
+</ul><h4 data-hid="H024"><span class="mk">QQH024QQ</span>Data Flow Testing</h4><p>Data flow testing is a structural testing method that selects test paths based on where variables are defined and where they are used (referenced) in the program.</p><ul>
+<li><strong>Key Focus Areas:</strong>
+<ul>
+<li>Statements where variables are assigned values (definitions).</li>
+<li>Statements where these values are read, modified, or output (uses).</li>
+</ul>
+</li>
+<li><strong>Goal:</strong> By analyzing the control flow graph, this technique identifies issues such as unused variables, double definitions, or variables used before they are defined.</li>
+<li><em>Note: Data flow testing analyzes code variables and is unrelated to functional Data Flow Diagrams (DFDs).</em></li>
+</ul><h4 data-hid="H025"><span class="mk">QQH025QQ</span>Mutation Testing</h4><p>Mutation testing is a white-box testing technique used to evaluate the quality of existing test cases. It works by making small, deliberate modifications (mutations) to the source code. If the existing test cases fail when run against the mutated code, the mutation is "killed," indicating the tests are effective. If the tests pass, the mutation "survives," indicating the test suite has gaps.</p><ul>
+<li><strong>History:</strong> Introduced by <strong>Richard Lipton</strong> in 1971. Although historically limited by high execution costs, it is now widely used for languages like Java and XML.</li>
+</ul><p><strong>Primary Objectives of Mutation Testing</strong></p><ul>
+<li>Identify code segments that are not adequately tested.</li>
+<li>Discover hidden defects that are missed by other testing methods.</li>
+<li>Identify new types of errors or bugs.</li>
+<li>Calculate a <strong>Mutation Score</strong> to evaluate test suite effectiveness.</li>
+<li>Analyze how errors propagate through the application's runtime flow.</li>
+</ul></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sec" id="s4"><div class="open-keep"><span class="mk">QQS04QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>CSE605 · Module 04 · Software Reliability, Testing, and Maintenance</span><span>Section 04 / 06</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">04</div><h2 class="sec-title">Levels of Testing</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">4.1</span><span>Unit Testing</span></li><li><span class="hn">4.2</span><span>Integration Testing</span></li><li><span class="hn">4.3</span><span>System Testing</span></li><li><span class="hn">4.4</span><span>Acceptance Testing</span></li></ol>
+      </div>
+    </header><p>Testing is carried out across four main levels, following a hierarchical approach:</p></div><div class="sec-body"><figure class="ascii"><pre style="font-size:8.20pt">                  ┌────────────────────────────────────────┐
+                  │          4. Acceptance Testing         │  (End-user validation)
+                  └───────────────────┬────────────────────┘
+                                      │
+                  ┌───────────────────▼────────────────────┐
+                  │            3. System Testing           │  (Whole integrated system)
+                  └───────────────────┬────────────────────┘
+                                      │
+                  ┌───────────────────▼────────────────────┐
+                  │          2. Integration Testing        │  (Interface interactions)
+                  └───────────────────┬────────────────────┘
+                                      │
+                  ┌───────────────────▼────────────────────┐
+                  │             1. Unit Testing            │  (Isolated components)
+                  └────────────────────────────────────────┘</pre></figure><hr><h3 class="numbered" data-hid="H026"><span class="mk">QQH026QQ</span><span class="hn">4.1</span><span class="ht">Unit Testing</span></h3><p>Unit testing checks if a specific function, method, or small class in an application works correctly.</p><ul>
+<li><strong>Implementation:</strong> The test feeds inputs to the function and verifies that the output matches the expected result.</li>
+<li><strong>Test Cases:</strong> Multiple test cases are written for a single function to cover different execution paths.</li>
+<li><strong>Isolation:</strong> Unit tests must run independently. They should not depend on external databases, networks, or file systems. Developers use <strong>data stubs</strong> and mock objects to simulate these dependencies.</li>
+<li><strong>Ownership:</strong> Primarily written and executed by developers because it requires direct access to code logic.</li>
+</ul><h4 data-hid="H027"><span class="mk">QQH027QQ</span>Unit Testing Strategies</h4><ul>
+<li><strong>Logic Checks:</strong> Verify that calculations are correct and follow expected execution paths for valid inputs.</li>
+<li><strong>Boundary Checks:</strong> Verify how the unit handles normal, edge-case, and invalid inputs. For example, if a function accepts integers from 3 to 7:
+<ul>
+<li><em>Normal input:</em> 5</li>
+<li><em>Edge-case input:</em> 3 or 7</li>
+<li><em>Invalid input:</em> 9</li>
+</ul>
+</li>
+<li><strong>Error Handling:</strong> Verify that the code handles errors gracefully (e.g., prompting for new input instead of crashing).</li>
+<li><strong>Object-Oriented Checks:</strong> Confirm that an object's state updates correctly after executing its methods.</li>
+</ul><hr><h3 class="numbered" data-hid="H028"><span class="mk">QQH028QQ</span><span class="hn">4.2</span><span class="ht">Integration Testing</span></h3><p>Integration testing verifies the interactions and data exchange between different software modules.</p><ul>
+<li><strong>Primary Focus:</strong> Interface integrity. It checks for bugs that occur when independently developed modules are combined.</li>
+<li><strong>Sequence:</strong> Performed after individual units have passed unit testing.</li>
+<li><strong>Execution Strategy:</strong> Can be performed incrementally (module-by-module) following a defined sequence rather than combining all components at once.</li>
+<li><strong>Goal:</strong> Exposes interface conflicts and data formatting mismatches between integrating components.</li>
+</ul><h4 data-hid="H029"><span class="mk">QQH029QQ</span>Steps to Conduct Integration Testing</h4><ol>
+<li>Identify the components to be integrated and tested.</li>
+<li>Determine the specific integration test objectives.</li>
+<li>Define the required test data.</li>
+<li>Design the integration test cases.</li>
+<li>Develop test automation scripts.</li>
+<li>Configure the testing environment.</li>
+<li>Execute the tests.</li>
+<li>Evaluate the results against expected interface behaviors.</li>
+</ol><hr><h3 class="numbered" data-hid="H030"><span class="mk">QQH030QQ</span><span class="hn">4.3</span><span class="ht">System Testing</span></h3><p>System testing evaluates a completely integrated software product to ensure it complies with both functional and non-functional requirements.</p><ul>
+<li><strong>Input:</strong> Receives components that have successfully passed integration testing.</li>
+<li><strong>Scope:</strong> Focuses on detecting defects across the entire system, verifying its design, end-to-end behavior, and customer expectations.</li>
+<li><strong>Evaluation Baseline:</strong> Conducted against System Requirement Specifications (SRS) and Functional Requirement Specifications (FRS).</li>
+<li><strong>Boundary Limits:</strong> Tests the system beyond the standard limits defined in the SRS to ensure stability under unexpected conditions.</li>
+<li><strong>Independence:</strong> Performed by an independent QA testing team to ensure objective, impartial evaluations.</li>
+<li><strong>Execution Timing:</strong> Performed after integration testing and before user acceptance testing.</li>
+</ul><hr><h3 class="numbered" data-hid="H031"><span class="mk">QQH031QQ</span><span class="hn">4.4</span><span class="ht">Acceptance Testing</span></h3><p>Acceptance testing is the final level of testing. It is performed by the customer, client, or end-users before the software is deployed to production.</p><ul>
+<li><strong>Focus:</strong> Validates that the software meets business needs, workflows, and user requirements.</li>
+<li><strong>Type:</strong> Primarily black-box testing, often referred to as <strong>User Acceptance Testing (UAT)</strong>.</li>
+</ul></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sec" id="s5"><div class="open-keep"><span class="mk">QQS05QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>CSE605 · Module 04 · Software Reliability, Testing, and Maintenance</span><span>Section 05 / 06</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">05</div><h2 class="sec-title">Debugging and Testing Tools</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">5.1</span><span>Debugging</span></li><li><span class="hn">5.2</span><span>Software Testing Tools</span></li></ol>
+      </div>
+    </header></div><div class="sec-body"><h3 class="numbered" data-hid="H032"><span class="mk">QQH032QQ</span><span class="hn">5.1</span><span class="ht">Debugging</span></h3><p>Debugging is the process of identifying, analyzing, and resolving errors (bugs) in a software system to ensure it functions correctly. It is distinct from testing: testers identify the presence of a bug, while developers diagnose and resolve it.</p><figure class="ascii"><pre style="font-size:8.20pt">┌──────────────┐      ┌──────────────┐      ┌──────────────┐      ┌──────────────┐
+│ 1. Reproduce │ ───► │  2. Locate   │ ───► │  3. Analyze  │ ───► │  4. Resolve  │
+│  the defect  │      │  the code    │      │  root cause  │      │  the issue   │
+└──────────────┘      └──────────────┘      └──────────────┘      └──────┬───────┘
+                                                                         │
+                      ┌──────────────┐      ┌──────────────┐             │
+                      │ 6. Document  │ ◄─── │ 5. Validate  │ ◄───────────┘
+                      │  resolution  │      │  the fix     │
+                      └──────────────┘      └──────────────┘</pre></figure><h4 data-hid="H033"><span class="mk">QQH033QQ</span>Steps in the Debugging Process</h4><ol>
+<li><strong>Reproduce the Bug:</strong> Recreate the exact conditions under which the error occurred to observe the failure and gather diagnostics.</li>
+<li><strong>Locate the Bug:</strong> Pinpoint the specific module, function, or line of code responsible for the issue using debuggers and log files.</li>
+<li><strong>Identify the Root Cause:</strong> Analyze the program logic to understand <em>why</em> the bug occurred under those specific conditions.</li>
+<li><strong>Fix the Bug:</strong> Modify the source code to resolve the problem.</li>
+<li><strong>Validate the Fix:</strong> Run targeted tests (unit, integration, and regression tests) to confirm the bug is fixed without introducing new issues.</li>
+<li><strong>Document the Process:</strong> Record details about the bug, its cause, and the solution to help the team resolve similar issues in the future.</li>
+</ol><h4 data-hid="H034"><span class="mk">QQH034QQ</span>Debugging Tooling Categories</h4><ul>
+<li><strong>Integrated Development Environments (IDEs):</strong> Visual Studio, Eclipse, and PyCharm offer built-in debuggers with support for breakpoints, step-by-step execution, and variable inspection.</li>
+<li><strong>Standalone Debuggers:</strong> Powerful command-line tools like GDB (GNU Debugger) that provide advanced low-level control.</li>
+<li><strong>Memory Debuggers:</strong> Tools like Valgrind that help developers identify memory leaks, buffer overflows, and pointer errors.</li>
+<li><strong>Browser Developer Tools:</strong> Tools like Chrome DevTools used to debug web applications by inspecting HTML, CSS, and executing JavaScript breakpoints.</li>
+</ul><hr><h3 class="numbered" data-hid="H035"><span class="mk">QQH035QQ</span><span class="hn">5.2</span><span class="ht">Software Testing Tools</span></h3><p>Software testing tools automate, manage, and streamline testing processes to ensure product quality, speed up execution, and maintain consistency.</p><h4 data-hid="H036"><span class="mk">QQH036QQ</span>Major Categories of Software Testing Tools</h4><div class="tbl"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Primary Purpose</th>
+<th>Common Industry Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Test Management</strong></td>
+<td>Plan testing activities, organize test cases, track progress, and log quality status.</td>
+<td>Jira, TestRail, Zephyr</td>
+</tr>
+<tr>
+<td><strong>Automation Testing</strong></td>
+<td>Execute repetitive test cases automatically to increase speed and consistency. Includes script-based and codeless tools.</td>
+<td>Selenium, Appium, Cypress</td>
+</tr>
+<tr>
+<td><strong>Performance &amp; Load</strong></td>
+<td>Evaluate system performance under various workloads and stress conditions to find bottlenecks.</td>
+<td>Apache JMeter, LoadRunner</td>
+</tr>
+<tr>
+<td><strong>Bug &amp; Issue Tracking</strong></td>
+<td>Log, prioritize, assign, and track software defects throughout their lifecycle.</td>
+<td>Jira, Bugzilla, Asana</td>
+</tr>
+<tr>
+<td><strong>Security Testing</strong></td>
+<td>Scan code and running applications to identify vulnerabilities and protect against attacks.</td>
+<td>OWASP ZAP, Burp Suite, SonarQube</td>
+</tr>
+<tr>
+<td><strong>Unit Testing Frameworks</strong></td>
+<td>Provide libraries and runtimes for developers to execute isolated unit tests.</td>
+<td>JUnit (Java), NUnit (.NET), PyTest (Python)</td>
+</tr>
+<tr>
+<td><strong>API Testing</strong></td>
+<td>Verify the functionality, performance, and reliability of APIs and web services.</td>
+<td>Postman, SoapUI</td>
+</tr>
+</tbody>
+</table></div></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sec" id="s6"><div class="open-keep"><span class="mk">QQS06QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>CSE605 · Module 04 · Software Reliability, Testing, and Maintenance</span><span>Section 06 / 06</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">06</div><h2 class="sec-title">Software Maintenance and Re-engineering</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">6.1</span><span>Management of Maintenance</span></li><li><span class="hn">6.2</span><span>Software Maintenance Models</span></li><li><span class="hn">6.3</span><span>Reverse Engineering</span></li><li><span class="hn">6.4</span><span>Trade-offs of Software Maintenance</span></li><li><span class="hn">6.5</span><span>Software Re-engineering</span></li></ol>
+      </div>
+    </header></div><div class="sec-body"><h3 class="numbered" data-hid="H037"><span class="mk">QQH037QQ</span><span class="hn">6.1</span><span class="ht">Management of Maintenance</span></h3><p>Software maintenance is a continuous process that occurs throughout the entire life cycle of a software system. Its goal is to keep the software operating correctly, efficiently, and securely as user needs and environments change.</p><h4 data-hid="H038"><span class="mk">QQH038QQ</span>Key Aspects of Maintenance Management</h4><ul>
+<li><strong>Scope of Work:</strong> Includes fixing bugs, adding new features, improving performance, and updating the software to remain compatible with new hardware or operating systems.</li>
+<li><strong>Cost Considerations:</strong> Maintenance can be complex and costly, especially for large, legacy systems. These costs and efforts should be accounted for during initial project planning.</li>
+<li><strong>Operational Readiness:</strong> Requires a well-defined maintenance process that includes robust testing, version control, and clear communication with stakeholders.</li>
+<li><strong>Maintenance Plan:</strong> A successful plan should include regular preventive activities like backups, security updates, and performance tuning.</li>
+</ul><hr><h3 class="numbered" data-hid="H039"><span class="mk">QQH039QQ</span><span class="hn">6.2</span><span class="ht">Software Maintenance Models</span></h3><p>Software maintenance models provide structured approaches to managing, updating, and improving software after deployment.</p><h4 data-hid="H040"><span class="mk">QQH040QQ</span>Categories of Maintenance Activity</h4><ul>
+<li><strong>Corrective:</strong> Fixing defects discovered after the software is released.</li>
+<li><strong>Adaptive:</strong> Modifying the software to keep it compatible with changing environments (such as a new OS or database).</li>
+<li><strong>Perfective:</strong> Enhancing performance, improving maintainability, or adding new user requirements.</li>
+<li><strong>Preventive:</strong> Updating the software to prevent future issues and improve long-term reliability.</li>
+</ul><h4 data-hid="H041"><span class="mk">QQH041QQ</span>Core Maintenance Models</h4><ul>
+<li><strong>Quick-Fix Model:</strong> An ad-hoc, rapid approach used to address urgent problems immediately. While cost-effective for small, urgent issues, its long-term use can lead to unstructured, uncoordinated code.</li>
+<li><strong>Iterative Enhancement Model:</strong> Involves modifying existing software by systematically analyzing the current system, implementing changes, and updating documentation in iterative cycles. Highly effective for major system modernizations.</li>
+<li><strong>Boehm’s Model:</strong> A closed-loop maintenance model that uses a metric called <strong>Annual Change Traffic (ACT)</strong>—the fraction of software instructions changed or added per year—to estimate maintenance cost and effort.</li>
+<li><strong>Reuse-Oriented Model:</strong> Focuses on identifying and isolating reusable components from an existing system and adapting them to meet new or modified requirements.</li>
+<li><strong>Full-Reuse Model:</strong> A variation of the reuse-oriented model that maximizes the reuse of existing components to minimize the cost of developing new features.</li>
+</ul><hr><h3 class="numbered" data-hid="H042"><span class="mk">QQH042QQ</span><span class="hn">6.3</span><span class="ht">Reverse Engineering</span></h3><p>Software Reverse Engineering is the process of analyzing a product's source code to reconstruct its design and requirements specifications. It is increasingly important for legacy systems that lack documentation, are highly unstructured, or have degraded due to years of ad-hoc maintenance.</p><figure class="ascii"><pre style="font-size:8.20pt">       [Target Legacy System (Source Code Only)]
+                         │
+                         ▼
+             ┌───────────────────────┐
+             │  Reverse Engineering  │
+             └───────────┬───────────┘
+                         │
+        ┌────────────────┴────────────────┐
+        ▼                                 ▼
+┌──────────────────────┐          ┌──────────────────────┐
+│  Design &amp; Structure  │          │ System Specification │
+│      Recovery        │          │      Documents       │
+└──────────────────────┘          └──────────────────────┘</pre></figure><h4 data-hid="H043"><span class="mk">QQH043QQ</span>Why Reverse Engineering is Used</h4><ul>
+<li>To generate accurate documentation for undocumented legacy systems.</li>
+<li>To recover lost design information.</li>
+<li>To support ongoing software maintenance.</li>
+<li>To identify and isolate reusable software components.</li>
+<li>To discover security flaws, vulnerabilities, or bugs.</li>
+<li>To implement modern processes and improve overall system efficiency.</li>
+</ul><h4 data-hid="H044"><span class="mk">QQH044QQ</span>Key Use Cases</h4><ul>
+<li><strong>Software Design &amp; Enhancements:</strong> Enables developers to add features to existing applications without requiring the original design documents.</li>
+<li><strong>Malware Analysis:</strong> Used by security teams to dissect virus or malware behavior, identify security gaps, and develop countermeasures.</li>
+<li><strong>Legacy System Care:</strong> Helps teams understand and maintain systems that are no longer supported by their original developers.</li>
+<li><strong>Intellectual Property Protection:</strong> Helps detect and prevent software theft by verifying whether copyrighted code has been used without authorization.</li>
+</ul><hr><h3 class="numbered" data-hid="H045"><span class="mk">QQH045QQ</span><span class="hn">6.4</span><span class="ht">Trade-offs of Software Maintenance</span></h3><h4 data-hid="H046"><span class="mk">QQH046QQ</span>Advantages</h4><ul>
+<li><strong>Improved Quality:</strong> Regular maintenance ensures that the software continues to function correctly and meet user needs.</li>
+<li><strong>Enhanced Security:</strong> Regular security patches protect the system against new threats and exploits.</li>
+<li><strong>Increased User Satisfaction:</strong> Keeping features up-to-date helps maintain user engagement and adoption.</li>
+<li><strong>Extended Software Life:</strong> Proper maintenance extends the useful life of a system, reducing the need for expensive, from-scratch replacements.</li>
+<li><strong>Cost Savings:</strong> Preventing major failures early lowers the total cost of software ownership.</li>
+</ul><h4 data-hid="H047"><span class="mk">QQH047QQ</span>Disadvantages</h4><ul>
+<li><strong>High Cost:</strong> Maintenance requires ongoing investments of time, developer expertise, and support resources.</li>
+<li><strong>Schedule Disruptions:</strong> Applying updates can cause temporary system downtime or disrupt normal business operations.</li>
+<li><strong>System Complexity:</strong> Modifying complex, highly integrated legacy code requires specialized knowledge and carries high operational risk.</li>
+<li><strong>Risk of New Bugs:</strong> Adding features or fixing existing bugs can introduce new defects, highlighting the importance of thorough regression testing.</li>
+<li><strong>User Resistance:</strong> Users may resist UI or workflow changes, which can impact adoption.</li>
+<li><strong>Compatibility Issues:</strong> Updates can sometimes introduce compatibility issues with external hardware, databases, or third-party software.</li>
+</ul><hr><h3 class="numbered" data-hid="H048"><span class="mk">QQH048QQ</span><span class="hn">6.5</span><span class="ht">Software Re-engineering</span></h3><p>Software Re-engineering involves examining and altering an existing software system to rebuild it in a new, more modern form. This process improves code quality, customer satisfaction, and delivery speed, making the application more maintainable and efficient.</p><p>It typically involves restructuring the code or redesigning the system architecture rather than starting completely from scratch.</p><h4 data-hid="H049"><span class="mk">QQH049QQ</span>Steps in Software Re-engineering</h4><ol>
+<li><strong>Decide:</strong> Identify which components of the system require re-engineering (e.g., the entire application or just high-maintenance modules).</li>
+<li><strong>Reverse Engineer:</strong> Analyze the existing application to understand its current functional behavior and design.</li>
+<li><strong>Restructure Code:</strong> Modify the code structure as needed (for example, migrating procedural code to an object-oriented architecture).</li>
+<li><strong>Restructure Data:</strong> Clean and reorganize the underlying database structures where required.</li>
+<li><strong>Forward Engineer:</strong> Apply forward engineering principles to generate the newly re-engineered, modernized software.</li>
+</ol><h4 data-hid="H050"><span class="mk">QQH050QQ</span>Key Benefits of Re-engineering</h4><ul>
+<li><strong>Boosted Productivity:</strong> Code and database optimizations lead to faster processing times and improved system performance.</li>
+<li><strong>Business Continuity:</strong> Allows organizations to keep using key legacy business logic while development and testing are underway.</li>
+<li><strong>Improvement Opportunities:</strong> Provides an opportunity to refine system features, add modern capabilities, and adopt up-to-date technologies.</li>
+<li><strong>Reduced Risk:</strong> Enhancing an existing, proven system reduces the risk of project failure compared to developing a complex system from scratch.</li>
+<li><strong>Time Savings:</strong> Leveraging the existing system's logic and architecture saves significant development time.</li>
+<li><strong>Optimization:</strong> Ongoing optimization reduces code complexity and makes the system easier to maintain over time.</li>
+</ul><hr></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</main>
+</div>
+<script>(function () {
+  // Static ASCII breathing field (print version of the Swiss template's IKB cover field)
+  var RAMP = ' .·:-=+*#%@';
+  function draw(c) {
+    var r = c.getBoundingClientRect(), dpr = 3;
+    c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+    var g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, r.width, r.height);
+    var cw = 9, ch = 13;
+    g.font = '500 10px "JetBrains Mono", monospace'; g.textBaseline = 'top';
+    var cols = Math.ceil(r.width / cw), rows = Math.ceil(r.height / ch);
+    for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+      var u = x / cols, v = y / rows;
+      var n = Math.sin(u * 7.1 + Math.cos(v * 3.3) * 1.7) * Math.cos(v * 5.2 - u * 2.4) +
+              0.55 * Math.sin((u + v) * 11.0 + 1.3);
+      // denser toward lower right, fading toward the title area (upper left)
+      var w = Math.min(1, Math.max(0, (u * 0.9 + v * 0.45) - 0.62) * 1.9);
+      // keep the stats row (bottom ~22%) and the header band clear
+      if (v > 0.70) w *= Math.max(0, 1 - (v - 0.70) / 0.06);
+      if (v < 0.10) w *= Math.max(0, v / 0.10);
+      var d = (n * 0.5 + 0.5) * w;
+      if (d < 0.08) continue;
+      var k = Math.min(RAMP.length - 1, Math.floor(d * RAMP.length));
+      g.fillStyle = 'rgba(255,255,255,' + (0.18 + d * 0.5).toFixed(3) + ')';
+      g.fillText(RAMP[k], x * cw, y * ch);
+    }
+  }
+  function all() { document.querySelectorAll('canvas.ascii-bg').forEach(draw); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(all); else window.addEventListener('load', all);
+  window.addEventListener('beforeprint', all);
+})();
+</script>
+
+<!-- vs-foot -->
+<footer class="vs-foot"><div class="in"><div class="c1"><a class="wm" href="../../"><img src="../../assets/img/wordmark-ikb.svg" alt="Vaultscapes"></a><p>An organised collection of academic resources: semester notes, PYQs and interactive labs, built by students for students.</p></div><div class="c2"><span class="lbl">Explore</span><a href="https://mantavyam.gitbook.io/vaultscapes">Vault ↗</a><a href="https://vaultscapes.in/">Website ↗</a><a href="https://github.com/mantavyam/vaultscapesDB">GitHub ↗</a></div><div class="c3"><span class="lbl">Get the app</span><a class="gp" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" width="162" height="48"></a><a class="vs-btn" href="https://mantavyam.gitbook.io/vaultscapes">Open the Vault</a></div></div><div class="base"><span>Vaultscapes</span><span>B.Tech CSE + IT</span></div></footer>
+<!-- /vs-foot -->
+</body></html>

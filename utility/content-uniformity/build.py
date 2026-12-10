@@ -337,7 +337,7 @@ def notes_table(items):
                 row = [cell(x['label'])]
                 if has_web:
                     row.append(f'[🌐]({x["web"]})' if x.get('web') else '—')
-                row.append(f'[🔗]({x["view"]})')
+                row.append(f'[🔗]({x["view"]})' if x['view'] else '—')
                 if has_dl:
                     row.append(f'[\\[⤓\\]]({x["dl"]})' if x['dl'] else '—')
                 out.append('| ' + ' | '.join(row) + ' |')
@@ -705,7 +705,48 @@ def build_model(sem, cfg, csvrows, tags, owner):
         f = sorted([x for x in m['b'][k] if x['type'] == 'file'], key=lambda x: natkey(x['label']))
         m['b'][k] = f + [x for x in m['b'][k] if x['type'] != 'file']
     m['modules'] = OrderedDict(sorted(m['modules'].items(), key=lambda kv: natkey(kv[0])))
+    attach_web(m, sem, cfg['code'])
     return m
+
+
+SITE_URL = 'https://mantavyam.github.io/vaultscapesDB'
+
+
+def web_notes(sem, code):
+    """Module notes published on the site (visual-labs/assets/notes.json) -> [(no, title, web url, pdf drive id)]."""
+    f = HERE.parent.parent / 'visual-labs' / 'assets' / 'notes.json'
+    if not f.exists():
+        return []
+    out = []
+    for s in json.loads(f.read_text(encoding='utf-8'))['subjects']:
+        if s['semester'] == sem and s['code'] == code:
+            for mod in s['modules']:
+                pid = re.search(r'/d/([\w-]+)|id=([\w-]+)', mod.get('pdf') or '')
+                out.append((mod['no'], mod['title'], f'{SITE_URL}/{sem}/{code.lower()}/{mod["file"]}',
+                            (pid.group(1) or pid.group(2)) if pid else None))
+    return out
+
+
+def attach_web(m, sem, code):
+    """Notes rows get a Web link: on the Drive PDF of the same module, or as a web-only row (PDF '—').
+    Old plain links to these site pages are dropped (the Web column replaces them)."""
+    mods = web_notes(sem, code)
+    if not mods:
+        return
+    urls = {u for _, _, u, _ in mods}
+    for k in m['b']:
+        m['b'][k] = [x for x in m['b'][k] if x.get('url') not in urls]
+    for v in m['modules'].values():
+        v['items'] = [x for x in v['items'] if x.get('url') not in urls]
+    for no, title, url, pid in mods:
+        item = m.get('byk', {}).get(f'drive:{pid}') if pid else None
+        if item:
+            item['web'] = url
+        else:
+            words = re.sub(r'[^A-Za-z0-9+]+', '-', title.replace('&', '+')).strip('-')
+            m['b']['notes'].append({'key': 'webnote:' + url, 'type': 'file', 'label': f'{code}-M{no}-Notes-{words}',
+                                    'view': None, 'dl': None, 'web': url})
+    m['b']['notes'].sort(key=lambda x: natkey(x['label']))
 
 
 def render_verbatim(sem, cfg, csvrows, tags):

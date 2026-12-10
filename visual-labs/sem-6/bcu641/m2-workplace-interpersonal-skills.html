@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>BCU641 M2 · Workplace Interpersonal Skills</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<style>/* Swiss Internationalism · Klein Blue · adapted from guizang-ppt-skill template-swiss for A4 print */
+:root{
+  --paper:#fafaf8; --paper-rgb:250,250,248;
+  --ink:#0a0a0a; --ink-rgb:10,10,10;
+  --grey-1:#f0f0ee; --grey-2:#d4d4d2; --grey-3:#737373;
+  --accent:#002FA7; --accent-rgb:0,47,167; --accent-on:#ffffff;
+  --text-primary:#0a0a0a; --text-secondary:#525252; --text-helper:#737373;
+  --border-subtle:#e0e0e0; --border-strong:#a3a3a3;
+  --card:#f5f5f4;
+  --sans:"Inter","Helvetica Neue","Helvetica","Arial",system-ui,sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono","SF Mono","Consolas",ui-monospace,monospace;
+  --col:192mm;
+}
+@page{ size:A4; margin:4mm 9mm 9mm 9mm; }
+@page cover{ margin:0; }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:9.6pt; line-height:1.56; font-weight:400;
+  font-feature-settings:"ss01","cv11"; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+strong{font-weight:600}
+em{font-style:italic}
+
+/* ---------- screen preview: A4 sheets ---------- */
+@media print{ :root{--paper:#ffffff} }
+@media screen{
+  body{background:#d4d4d2;padding:10mm 0}
+  .cover,.contents,.sec{width:210mm;margin:0 auto 8mm;background:var(--paper)}
+  .contents,.sec{padding:9mm}
+  .cover{height:297mm}
+}
+
+/* ---------- shared Swiss tokens ---------- */
+.t-cat{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text-helper);line-height:1.3}
+.t-cat.accent{color:var(--accent)}
+.t-meta{font-family:var(--mono);font-size:7.5pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper)}
+.chrome-min{display:flex;justify-content:space-between;gap:6mm;font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper);padding-bottom:3mm;border-bottom:1px solid var(--border-subtle)}
+.card-fill{background:var(--card)}
+.on-accent{color:rgba(255,255,255,.72)!important;border-color:rgba(255,255,255,.22)!important}
+
+/* ---------- S01 cover · IKB full bleed + ASCII field ---------- */
+.cover{page:cover;position:relative;width:210mm;height:296.8mm;background:var(--accent);color:#fff;overflow:hidden}
+.cover canvas.ascii-bg{position:absolute;inset:0;width:100%;height:100%}
+.cover-in{position:relative;z-index:1;height:100%;padding:14mm 12mm 12mm;display:grid;grid-template-rows:auto 1fr auto;gap:10mm}
+.cover-mid{align-self:center;display:flex;flex-direction:column;gap:6mm}
+.cover-title{font-weight:200;font-size:56pt;line-height:.96;letter-spacing:-.035em;color:#fff}
+.cover-title .it{font-style:italic;font-weight:300}
+.cover-foot{display:grid;gap:7mm;border-top:1px solid rgba(255,255,255,.22);padding-top:6mm}
+.cover-kpis{display:grid;grid-template-columns:repeat(3,1fr)}
+.cover-kpis>div{padding:0 6mm;border-left:1px solid rgba(255,255,255,.22)}
+.cover-kpis>div:first-child{padding-left:0;border-left:0}
+.cover-kpis .k{font-weight:200;font-size:34pt;line-height:1;letter-spacing:-.04em;font-feature-settings:"tnum"}
+.cover-kpis .l{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:2mm}
+
+/* ---------- contents · S01 index rows ---------- */
+.contents{margin-bottom:9mm}
+.contents .chrome-min{margin-bottom:9mm}
+.contents-title{font-weight:200;font-size:36pt;line-height:1;letter-spacing:-.035em;margin:2mm 0 7mm}
+.idx{border-top:1px solid var(--ink)}
+.idx-row{display:grid;grid-template-columns:18mm 1fr;gap:4mm;padding:1.9mm 0 2mm;border-bottom:1px solid var(--border-subtle);break-inside:avoid}
+.idx-n{font-weight:200;font-size:19pt;line-height:1;letter-spacing:-.03em;color:var(--accent);font-feature-settings:"tnum"}
+.idx-t{font-weight:400;font-size:11pt;line-height:1.25;letter-spacing:-.01em}
+.idx-s{font-size:7.2pt;line-height:1.45;color:var(--text-secondary);margin-top:1mm}
+.idx-s .sep{color:var(--grey-2);margin:0 1.6mm}
+
+/* ---------- section opener · S03 split adapted ---------- */
+.sec{break-before:auto;margin-top:6mm}
+.contents + main > .sec:first-child,main > .sec:first-child{margin-top:0}
+.open-keep{break-inside:avoid}
+.open-keep > :not(.sec-open){margin-bottom:3.2mm}
+.sec-open{margin-bottom:4mm}
+.sec-open .chrome-min{margin-bottom:3.5mm}
+.open-grid{display:block}
+.open-l{display:grid;grid-template-columns:auto 1fr;gap:5mm;align-items:baseline;margin-bottom:3mm}
+.sec-num{font-weight:200;font-size:34pt;line-height:.9;letter-spacing:-.05em;color:var(--accent);font-feature-settings:"tnum"}
+.sec-title{font-weight:200;font-size:22pt;line-height:1.04;letter-spacing:-.03em}
+.open-r{list-style:none;padding:2.4mm 3.5mm;columns:3;column-gap:6mm}
+.open-r li{display:grid;grid-template-columns:9mm 1fr;font-size:7.2pt;line-height:1.3;font-weight:500;break-inside:avoid;margin-bottom:.8mm}
+.open-r .hn{font-family:var(--mono);font-size:7pt;color:var(--accent);font-weight:600;padding-top:.3mm}
+.open-grid:has(> :only-child){grid-template-columns:1fr}
+
+/* ---------- body typography ---------- */
+.sec-body > *{margin-bottom:3.2mm}
+p{orphans:3;widows:3}
+h3{font-weight:300;font-size:15pt;line-height:1.2;letter-spacing:-.015em;margin:7mm 0 3mm;padding-top:3mm;border-top:1px solid var(--ink)}
+h3 .hn{display:block;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;color:var(--accent);margin-bottom:1.6mm}
+h4{font-weight:600;font-size:10.6pt;line-height:1.3;letter-spacing:-.005em;margin:5mm 0 2mm}
+h4 .hn{font-family:var(--mono);font-size:7.5pt;font-weight:600;color:var(--accent);margin-right:2.4mm;letter-spacing:.08em}
+h5{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary);margin:4mm 0 1.6mm}
+h5 .hn{color:var(--accent);margin-right:2mm}
+.keep{break-inside:avoid}
+.keep > h3,.keep > h4,.keep > h5{margin-top:0}
+.keep{margin-top:6mm}
+.keep:has(> h4),.keep:has(> h5){margin-top:4mm}
+.keep > *:last-child{margin-bottom:0}
+.keep > * + *{margin-top:0}
+h3 + *, h4 + *, h5 + *{margin-top:0}
+
+ul,ol{padding-left:0;list-style:none}
+.sec-body li{position:relative;padding-left:5mm;margin-bottom:1mm}
+.sec-body ul > li::before{content:"";position:absolute;left:.4mm;top:.62em;width:4.4pt;height:4.4pt;background:var(--ink)}
+.sec-body ul ul > li::before{background:var(--grey-2)}
+.sec-body ol{counter-reset:li}
+.sec-body ol > li{counter-increment:li;padding-left:7mm}
+.sec-body ol > li::before{content:counter(li,decimal-leading-zero);position:absolute;left:0;top:.18em;font-family:var(--mono);font-size:7pt;font-weight:600;color:var(--accent)}
+li > ul,li > ol{margin-top:1mm}
+li p{margin:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--grey-1);padding:.2mm 1mm}
+hr{border:0;border-top:1px solid var(--border-subtle);margin:6mm 0}
+
+/* ---------- tables ---------- */
+.tbl{margin:3mm 0 4.5mm}
+table{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.42}
+thead{display:table-header-group}
+th{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--text-secondary);padding:1.6mm 2.4mm 1.6mm 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:1.7mm 2.4mm 1.7mm 0;border-bottom:1px solid var(--border-subtle);vertical-align:top}
+tr{break-inside:avoid}
+td:first-child{font-weight:500}
+td strong{font-weight:600}
+
+/* ---------- blockquotes ---------- */
+blockquote.pyq{border-left:2pt solid var(--accent);padding:1.2mm 0 1.2mm 4mm;margin:1.6mm 0 2.4mm}
+.pyq-meta{display:block;margin:0 0 .6mm}
+.pyq-meta .pyq-tag{display:inline-block;margin-right:2.6mm}
+
+.pyq-meta + ul{margin-bottom:2.2mm}
+blockquote.pyq > :last-child{margin-bottom:0}
+.pyq-tag{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:#fff;background:var(--accent);padding:.5mm 1.6mm}
+.pyq-src{font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+blockquote.pyq li{padding-left:0;font-size:9.2pt;font-weight:500;margin:0}
+blockquote.pyq li::before{display:none}
+blockquote.note{background:var(--card);padding:3.4mm 4mm;margin:3mm 0 4mm;box-decoration-break:clone}
+blockquote.note > :last-child{margin-bottom:0}
+
+/* ---------- figures ---------- */
+figure{margin:4mm 0 5mm}
+figure.img,figure.mermaid,.fig-unit{break-inside:avoid}
+.fig-unit{position:relative;margin:4mm 0 5mm}
+.fig-unit > *{margin-bottom:2.6mm}
+.fig-unit > figure{margin:2mm 0 3mm}
+.fig-unit > :last-child{margin-bottom:0}
+figure.ascii,figure.code{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+figure.img{display:table;margin-left:auto;margin-right:auto;min-width:96mm;max-width:100%}
+figure.img .frame{background:var(--paper);border-top:2pt solid var(--accent);padding-top:3mm;text-align:center}
+figure.img img{display:block;margin:0 auto;max-width:100%;max-height:92mm;width:auto;height:auto;object-fit:contain}
+figcaption{display:grid;grid-template-columns:auto 1fr;gap:3mm;align-items:baseline;margin-top:2mm;padding-top:1.6mm;border-top:1px solid var(--border-subtle)}
+.fig-idx{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:var(--accent)}
+.fig-cap{font-size:7.8pt;line-height:1.45;color:var(--text-secondary)}
+.fig-cap a{color:var(--text-secondary);text-decoration:underline;text-decoration-color:var(--grey-2)}
+figure.mermaid{background:var(--card);padding:5mm 5mm 3mm}
+figure.mermaid svg{display:block;max-width:100%;margin:0 auto}
+figure.mermaid figcaption{margin-top:4mm;border-top-color:var(--grey-2)}
+figure.ascii{background:var(--card);padding:4mm 4.5mm}
+figure.ascii pre{font-family:var(--mono);line-height:1.38;white-space:pre;overflow:visible;color:var(--ink);font-variant-ligatures:none}
+figure.code{border-top:1px solid var(--ink);background:var(--card)}
+.code-lang{display:block;border:0;margin:0;padding:1.6mm 4mm 0;font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+figure.code pre{font-family:var(--mono);font-size:7.8pt;line-height:1.5;padding:2mm 4mm 3.4mm;white-space:pre-wrap;font-variant-ligatures:none}
+
+/* ---------- math ---------- */
+.katex{font-size:1.08em}
+.math-block{margin:3mm 0 4mm;padding:2.6mm 0 2.6mm 4mm;border-left:1px solid var(--grey-2);overflow:hidden}
+.math-block .katex-display{margin:0;text-align:left}
+.math-block .katex-display > .katex{text-align:left}
+
+/* ---------- sources ---------- */
+.sec.sources .sec-body{columns:2;column-gap:8mm}
+.sec.sources li{font-size:7.4pt;line-height:1.45;break-inside:avoid;color:var(--text-secondary)}
+.src-head{margin-bottom:7mm;padding-bottom:3mm;border-bottom:1px solid var(--ink)}
+.src-title{font-weight:200;font-size:28pt;letter-spacing:-.03em;line-height:1.1}
+.sec.sources a{overflow-wrap:break-word}
+
+/* ---------- optimiser markers (invisible, extractable) ---------- */
+figure.img,figure.mermaid,.open-keep,.fig-unit,.keep,.sec-body h3,.sec-body h4,.sec-body h5{position:relative}
+.brk{break-before:page}
+.mk{position:absolute;left:0;top:0;font-size:1pt;line-height:1;color:#ffffff;opacity:.01;pointer-events:none;user-select:none}
+
+/* ---------- contents · indented outline ---------- */
+.contents-title{margin-bottom:5mm}
+.outline{border-top:1px solid var(--ink);padding-top:3mm;columns:2;column-gap:9mm;column-rule:1px solid var(--border-subtle)}
+.outline ul{list-style:none;padding:0;margin:0}
+.outline li{margin:0;padding:0}
+.outline > ul > li.o1{break-inside:avoid;padding:2mm 0 2.4mm 9mm;position:relative;border-bottom:1px solid var(--border-subtle);font-size:11pt;font-weight:500;line-height:1.3;letter-spacing:-.005em}
+.outline .on{position:absolute;left:0;top:2.2mm;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.08em;color:var(--accent)}
+.outline li li{font-size:8.8pt;font-weight:400;color:var(--text-primary);padding-left:4mm;position:relative;line-height:1.4;margin-top:.5mm}
+.outline li li::before{content:"";position:absolute;left:.2mm;top:.55em;width:3pt;height:3pt;background:var(--ink)}
+.outline > ul > li > ul{margin-top:1.2mm}
+.outline li li li{font-size:8pt;color:var(--text-secondary)}
+.outline li li li::before{background:var(--grey-2)}
+.outline li li li li{font-size:7.6pt}
+
+/* ---------- headings reserve room for ~3 lines (Firefox ignores break-after:avoid) ---------- */
+.sec-body h3{break-inside:avoid;padding-bottom:12mm!important;margin-bottom:-9mm!important}
+.sec-body h4{break-inside:avoid;padding-bottom:10mm!important;margin-bottom:-8mm!important}
+.sec-body h5{break-inside:avoid;padding-bottom:9mm!important;margin-bottom:-7.4mm!important}
+.sec-body .keep > h3,.sec-body .keep > h4,.sec-body .keep > h5{padding-bottom:0!important;margin-bottom:3mm!important}
+
+/* ---------- rows of narrow images ---------- */
+.fig-row{display:flex;justify-content:center;align-items:flex-start;gap:6mm;margin:4mm 0 5mm;break-inside:avoid;position:relative}
+.fig-row > .fig-unit{margin:0;flex:0 1 auto}
+.fig-row figure.img{min-width:0;margin:0}
+.fig-row figure.img figcaption{max-width:90mm}
+
+/* ---------- Vaultscapes branding ---------- */
+.flow{padding-top:10mm;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.brand-hdr{position:fixed;top:1mm;right:0;z-index:5;display:flex;align-items:center;gap:3.2mm;font-family:var(--mono);font-size:6.6pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.brand-hdr a{color:var(--text-helper);text-decoration:none}
+.brand-hdr .mk-logo img{display:block;height:6.2mm;width:auto}
+.brand-wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:132mm;opacity:.045;z-index:1;pointer-events:none}
+.cover{z-index:10}
+.cover-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:4mm;border-bottom:1px solid rgba(255,255,255,.22)}
+.cover-wm img{display:block;height:8.5mm;width:auto}
+.cover-code{font-weight:200;font-size:72pt;line-height:.9;letter-spacing:-.045em;color:#fff;font-feature-settings:"tnum"}
+.cover-subject{font-weight:300;font-size:26pt;line-height:1.1;letter-spacing:-.02em;color:#fff;margin-top:4mm}
+.cover-module{font-weight:300;font-style:italic;font-size:19pt;line-height:1.2;letter-spacing:-.01em;color:rgba(255,255,255,.88);margin-top:5mm;max-width:150mm}
+.cover-module .cm-no{display:block;font-style:normal;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:2mm}
+.cover-pitch p{font-size:9.6pt;line-height:1.55;color:rgba(255,255,255,.88);max-width:150mm;font-weight:300}
+.cover-cta{display:flex;align-items:center;gap:6mm;margin-top:4mm}
+.cover-cta .btn{display:inline-block;background:#fff;color:var(--accent);font-family:var(--mono);font-size:8pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:2.6mm 5mm;text-decoration:none}
+.cover-cta .demo{color:#fff;font-size:9.6pt;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(255,255,255,.5)}
+.cover-links{display:flex;gap:6mm}
+.cover-links a{color:rgba(255,255,255,.72);text-decoration:none}
+.cover-foot{gap:6mm}
+@media screen{ .brand-hdr{position:absolute} .brand-wm{display:none} .flow{padding-top:0} }
+
+.fig-unit.full figure.img{display:block;min-width:100%}
+.fig-unit.full figure.img img{width:100%}
+
+.fig-unit.big figure.img{min-width:100%}
+</style>
+
+<!-- vs-head -->
+<link rel="stylesheet" href="../../assets/chrome.css">
+<link rel="stylesheet" href="../../assets/notes-web.css">
+<script src="../../assets/site.js" defer></script>
+<!-- /vs-head -->
+</head><body>
+<!-- vs-nav -->
+<nav class="vs-nav" aria-label="Vaultscapes"><div class="in"><div class="g"><a class="brand" href="../../" aria-label="Vaultscapes home"><img src="../../assets/img/wordmark-white.svg" alt="Vaultscapes" width="98" height="17"></a><span class="sep">/</span><a class="crumb" href="../">Sem 6</a><span class="sep">/</span><a class="crumb" href="./">BCU641</a><span class="sep">/</span><span class="crumb">M02</span></div><div class="g r"><a class="h" href="https://drive.google.com/file/d/1XtTw5yvFyUzH16RyUiwn_mKY2xTOCNDo/view?usp=drivesdk">PDF ↗</a><a class="h" href="https://drive.google.com/uc?export=download&amp;id=1XtTw5yvFyUzH16RyUiwn_mKY2xTOCNDo">⤓</a><a class="pg" href="m1-social-communication-essentials.html" title="Social Communication Essentials">← M01</a><a class="pg" href="m3-verbal-ability.html" title="Verbal Ability">M03 →</a></div></div></nav>
+<!-- /vs-nav -->
+
+
+<section class="cover">
+  <canvas class="ascii-bg" aria-hidden="true"></canvas>
+  <div class="cover-in">
+    <div class="cover-top">
+      <a class="cover-wm" href="https://vaultscapes.in/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjkyLjcgMjk2LjAiIHdpZHRoPSIxNjkyLjciIGhlaWdodD0iMjk2LjAiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwIDIyOC4wMCkiPjxnIGNvbG9yPSIjZmZmZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwMCAtMTg4LjAwMCkgc2NhbGUoMS4wNTg4MjQpIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjZmZmZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDQuOTQgMCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMDAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0Mi40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTYwIDgwMEM2NyA3MjAgNjkgNjc3IDY5IDU5NFYzNDBDNjkgNTQgMjAyIC0yMCAzOTkgLTIwQzU4MiAtMjAgNjY5IDc4IDY2OSAzNDBWNTk0QzY2OSA2NzcgNjcxIDcyMCA2NzggODAwSDY0MUM2NDggNzIwIDY1MCA2NzcgNjUwIDU5NFYzNDBDNjUwIDk1IDU3MyAxMCA0MjIgMTBDMjY0IDEwIDIwNiAxMDUgMjA2IDM0MFY1OTRDMjA2IDY3NyAyMDggNzIwIDIxNSA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkwLjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNzIgODAwQzc5IDcyMCA4MSA2NzcgODEgNTk0VjIwNkM4MSAxMjMgNzggODAgNzAgMEg1NTFMNTg0IDY3QzQ2MCAyNSAzOTcgMTkgMjk0IDE5SDIxOFY1OTRDMjE4IDY3NyAyMjAgNzIwIDIyNyA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDE0LjgwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNjk5IDgwMEgyMEw3MiA3MzFDMTU2IDc3NCAyMjggNzgxIDI3OSA3ODFIMjkxVjIwNkMyOTEgMTIzIDI4OSA4MCAyODIgMEg0MzdDNDMwIDgwIDQyOCAxMjMgNDI4IDIwNlY3ODFINDQwQzQ5MSA3ODEgNTYzIDc3NCA2NDcgNzMxWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1OC42MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTQwIDIzNUMxMTkgNDYgMjM3IC0yMCAzODkgLTIwQzUxNiAtMjAgNjI0IDQ2IDYyNCAxODRDNjI0IDMxNCA1MzEgMzc3IDM1MSA1MDNDMjE3IDU5NiAxNjYgNjMwIDE2NiA2OTlDMTY2IDc1OSAyMTUgODAxIDI5NyA4MDFDNDI2IDgwMSA0NzggNjk1IDUwMiA1OTBMNjAzIDYzMUM1MjIgNzYxIDQyOCA4MjAgMzA0IDgyMEMxODMgODIwIDg5IDc2MiA4OSA2NTFDODkgNTQ2IDE1MiA0OTYgMzA1IDM4NkM0NjEgMjc0IDU0NyAyMTggNTQ3IDEzNkM1NDcgNDYgNDg2IC0xIDM5OCAtMUMyNjYgLTEgMTY4IDEyMSAxNDEgMjg5WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MS40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTgyOCAzMzdDNzgzIDEzOCA2NzIgMjEgNTA3IDIxQzMwMSAyMSAyMDggMjAzIDIwOCA0MTlDMjA4IDYzMCAzMDYgODAxIDQ2NyA4MDFDNTg2IDgwMSA2NDkgNjk1IDY3NiA1NTdMODA3IDU5NEM3MzkgNzM0IDYyOSA4MjAgNDY3IDgyMEMyNDIgODIwIDYwIDY1OSA2MCA0MTBDNjAgMTYxIDIxNSAtMjAgNDcwIC0yMEM2NzggLTIwIDc5NSAxMTkgODQ0IDMzN1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NjguMjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMTAuNjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik03MCAwSDIyNUMyMTggODAgMjE2IDEyMyAyMTYgMjA2VjM3MEgyODhDNDc0IDM3MCA2MzcgNDA4IDYzNyA1ODVDNjM3IDc2MiA0NzQgODAwIDI4OCA4MDBINzBDNzcgNzIwIDc5IDY3NyA3OSA1OTRWMjA2Qzc5IDEyMyA3NyA4MCA3MCAwWk0yMTYgMzg5Vjc4MUgyODdDMzk2IDc4MSA0OTggNzQxIDQ5OCA1ODVDNDk4IDQyOSAzOTYgMzg5IDI4NyAzODlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE0OC4wMCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTcwIDgwMEM3OCA3MjAgODEgNjc3IDgxIDU5NFYyMDZDODEgMTIzIDc4IDgwIDcwIDBINTcyTDYwNSA2N0M0ODIgMjUgNDE4IDE5IDMxNiAxOUgyMTdWNDEzSDI3NkMzMjkgNDEzIDM4MyA0MTMgNDc2IDQwM1Y0NDJDMzgzIDQzMiAzMjkgNDMyIDI3NiA0MzJIMjE3Vjc4MUgzMDVDMzU2IDc4MSA0NDYgNzc0IDUyOSA3MzFMNTgxIDgwMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjc1LjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNDAgMjM1QzExOSA0NiAyMzcgLTIwIDM4OSAtMjBDNTE2IC0yMCA2MjQgNDYgNjI0IDE4NEM2MjQgMzE0IDUzMSAzNzcgMzUxIDUwM0MyMTcgNTk2IDE2NiA2MzAgMTY2IDY5OUMxNjYgNzU5IDIxNSA4MDEgMjk3IDgwMUM0MjYgODAxIDQ3OCA2OTUgNTAyIDU5MEw2MDMgNjMxQzUyMiA3NjEgNDI4IDgyMCAzMDQgODIwQzE4MyA4MjAgODkgNzYyIDg5IDY1MUM4OSA1NDYgMTUyIDQ5NiAzMDUgMzg2QzQ2MSAyNzQgNTQ3IDIxOCA1NDcgMTM2QzU0NyA0NiA0ODYgLTEgMzk4IC0xQzI2NiAtMSAxNjggMTIxIDE0MSAyODlaIi8+PC9nPjwvZz48L3N2Zz4=" alt="Vaultscapes"></a>
+      <span class="t-meta on-accent">B.Tech Y3 · Semester 6</span>
+    </div>
+    <div class="cover-mid">
+      <div class="cover-code">BCU641</div>
+      <div class="cover-subject">Communication Skills</div>
+      <div class="cover-module"><span class="cm-no">Module 02</span>Workplace Interpersonal Skills</div>
+    </div>
+    <div class="cover-foot">
+      <div class="cover-kpis">
+        <div><div class="k">04</div><div class="l">Sections</div></div>
+        <div><div class="k">00</div><div class="l">PYQ links</div></div>
+        <div><div class="k">00</div><div class="l">Figures</div></div>
+      </div>
+      <div class="cover-pitch">
+        <p>From scattered chaos to structured clarity. Vaultscapes is built for how students learn and designed for how institutions scale—curated semester resources, PYQs, and an AI knowledge base, all in one place.</p>
+        <div class="cover-cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">Get it on Android</a><a class="demo" href="https://youtu.be/OgTFFl5Nnuo?si=uig056UwmFmHs_0p">Watch Demo</a></div>
+      </div>
+      <div class="cover-links t-meta on-accent"><a href="https://mantavyam.gitbook.io/vaultscapes/sem-6">Vault</a><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">App</a><a href="https://vaultscapes.in/">Website</a></div>
+    </div>
+  </div>
+</section>
+<div class="brand-hdr"><a href="https://mantavyam.gitbook.io/vaultscapes/sem-6">Vault</a><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">App</a><a href="https://vaultscapes.in/">Website</a><a class="mk-logo" href="https://vaultscapes.in/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDQuMCAyMjguMCIgd2lkdGg9IjI0NC4wIiBoZWlnaHQ9IjIyOC4wIj48ZyBjb2xvcj0iIzAwMkZBNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIuMDAwIDEyLjAwMCkgc2NhbGUoMS4wMDAwMDApIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48L3N2Zz4=" alt="Vaultscapes"></a></div>
+<img class="brand-wm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjkyLjcgMjk2LjAiIHdpZHRoPSIxNjkyLjciIGhlaWdodD0iMjk2LjAiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwIDIyOC4wMCkiPjxnIGNvbG9yPSIjMGEwYTBhIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwMCAtMTg4LjAwMCkgc2NhbGUoMS4wNTg4MjQpIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjMGEwYTBhIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDQuOTQgMCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMDAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0Mi40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTYwIDgwMEM2NyA3MjAgNjkgNjc3IDY5IDU5NFYzNDBDNjkgNTQgMjAyIC0yMCAzOTkgLTIwQzU4MiAtMjAgNjY5IDc4IDY2OSAzNDBWNTk0QzY2OSA2NzcgNjcxIDcyMCA2NzggODAwSDY0MUM2NDggNzIwIDY1MCA2NzcgNjUwIDU5NFYzNDBDNjUwIDk1IDU3MyAxMCA0MjIgMTBDMjY0IDEwIDIwNiAxMDUgMjA2IDM0MFY1OTRDMjA2IDY3NyAyMDggNzIwIDIxNSA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkwLjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNzIgODAwQzc5IDcyMCA4MSA2NzcgODEgNTk0VjIwNkM4MSAxMjMgNzggODAgNzAgMEg1NTFMNTg0IDY3QzQ2MCAyNSAzOTcgMTkgMjk0IDE5SDIxOFY1OTRDMjE4IDY3NyAyMjAgNzIwIDIyNyA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDE0LjgwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNjk5IDgwMEgyMEw3MiA3MzFDMTU2IDc3NCAyMjggNzgxIDI3OSA3ODFIMjkxVjIwNkMyOTEgMTIzIDI4OSA4MCAyODIgMEg0MzdDNDMwIDgwIDQyOCAxMjMgNDI4IDIwNlY3ODFINDQwQzQ5MSA3ODEgNTYzIDc3NCA2NDcgNzMxWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1OC42MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTQwIDIzNUMxMTkgNDYgMjM3IC0yMCAzODkgLTIwQzUxNiAtMjAgNjI0IDQ2IDYyNCAxODRDNjI0IDMxNCA1MzEgMzc3IDM1MSA1MDNDMjE3IDU5NiAxNjYgNjMwIDE2NiA2OTlDMTY2IDc1OSAyMTUgODAxIDI5NyA4MDFDNDI2IDgwMSA0NzggNjk1IDUwMiA1OTBMNjAzIDYzMUM1MjIgNzYxIDQyOCA4MjAgMzA0IDgyMEMxODMgODIwIDg5IDc2MiA4OSA2NTFDODkgNTQ2IDE1MiA0OTYgMzA1IDM4NkM0NjEgMjc0IDU0NyAyMTggNTQ3IDEzNkM1NDcgNDYgNDg2IC0xIDM5OCAtMUMyNjYgLTEgMTY4IDEyMSAxNDEgMjg5WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MS40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTgyOCAzMzdDNzgzIDEzOCA2NzIgMjEgNTA3IDIxQzMwMSAyMSAyMDggMjAzIDIwOCA0MTlDMjA4IDYzMCAzMDYgODAxIDQ2NyA4MDFDNTg2IDgwMSA2NDkgNjk1IDY3NiA1NTdMODA3IDU5NEM3MzkgNzM0IDYyOSA4MjAgNDY3IDgyMEMyNDIgODIwIDYwIDY1OSA2MCA0MTBDNjAgMTYxIDIxNSAtMjAgNDcwIC0yMEM2NzggLTIwIDc5NSAxMTkgODQ0IDMzN1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NjguMjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMTAuNjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik03MCAwSDIyNUMyMTggODAgMjE2IDEyMyAyMTYgMjA2VjM3MEgyODhDNDc0IDM3MCA2MzcgNDA4IDYzNyA1ODVDNjM3IDc2MiA0NzQgODAwIDI4OCA4MDBINzBDNzcgNzIwIDc5IDY3NyA3OSA1OTRWMjA2Qzc5IDEyMyA3NyA4MCA3MCAwWk0yMTYgMzg5Vjc4MUgyODdDMzk2IDc4MSA0OTggNzQxIDQ5OCA1ODVDNDk4IDQyOSAzOTYgMzg5IDI4NyAzODlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE0OC4wMCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTcwIDgwMEM3OCA3MjAgODEgNjc3IDgxIDU5NFYyMDZDODEgMTIzIDc4IDgwIDcwIDBINTcyTDYwNSA2N0M0ODIgMjUgNDE4IDE5IDMxNiAxOUgyMTdWNDEzSDI3NkMzMjkgNDEzIDM4MyA0MTMgNDc2IDQwM1Y0NDJDMzgzIDQzMiAzMjkgNDMyIDI3NiA0MzJIMjE3Vjc4MUgzMDVDMzU2IDc4MSA0NDYgNzc0IDUyOSA3MzFMNTgxIDgwMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjc1LjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNDAgMjM1QzExOSA0NiAyMzcgLTIwIDM4OSAtMjBDNTE2IC0yMCA2MjQgNDYgNjI0IDE4NEM2MjQgMzE0IDUzMSAzNzcgMzUxIDUwM0MyMTcgNTk2IDE2NiA2MzAgMTY2IDY5OUMxNjYgNzU5IDIxNSA4MDEgMjk3IDgwMUM0MjYgODAxIDQ3OCA2OTUgNTAyIDU5MEw2MDMgNjMxQzUyMiA3NjEgNDI4IDgyMCAzMDQgODIwQzE4MyA4MjAgODkgNzYyIDg5IDY1MUM4OSA1NDYgMTUyIDQ5NiAzMDUgMzg2QzQ2MSAyNzQgNTQ3IDIxOCA1NDcgMTM2QzU0NyA0NiA0ODYgLTEgMzk4IC0xQzI2NiAtMSAxNjggMTIxIDE0MSAyODlaIi8+PC9nPjwvZz48L3N2Zz4=" alt="" aria-hidden="true">
+<div class="flow">
+
+<section class="contents">
+  <div class="chrome-min"><span>BCU641 · Module 02</span><span>Contents</span></div>
+  <div class="t-cat accent">Index</div>
+  <h2 class="contents-title">Contents</h2>
+  <div class="outline"><ul>
+<li class="o1"><span class="on">01</span>Workplace Communication
+<ul>
+<li>Social Communication in the Workplace</li>
+<li>Employee Feedback</li>
+<li>Comparative Evaluation: Performance vs. Satisfaction Assessments <code>[TABLE]</code></li>
+<li>Communication Simulation</li>
+</ul>
+</li>
+<li class="o1"><span class="on">02</span>Humour and Entertainment in Communication
+<ul>
+<li>Humour in Communication: The Use of Puns</li>
+<li>Entertainment and Communication (Infotainment)</li>
+</ul>
+</li>
+<li class="o1"><span class="on">03</span>Social Networking
+<ul>
+<li>Key Dimensions of Professional Social Networking</li>
+</ul>
+</li>
+<li class="o1"><span class="on">04</span>Review Questions</li>
+</ul>
+</div>
+</section>
+<main><section class="sec" id="s1"><div class="open-keep"><span class="mk">QQS01QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>BCU641 · Module 02 · Workplace Interpersonal Skills</span><span>Section 01 / 04</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">01</div><h2 class="sec-title">Workplace Communication</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">1.1</span><span>Social Communication in the Workplace</span></li><li><span class="hn">1.2</span><span>Employee Feedback</span></li><li><span class="hn">1.3</span><span>Comparative Evaluation: Performance vs. Satisfaction Assessments [TABLE]</span></li><li><span class="hn">1.4</span><span>Communication Simulation</span></li></ol>
+      </div>
+    </header><p>Effective workplace communication underpins organizational productivity, team cohesion, and employee engagement. In engineering and technical sectors, communication is not merely the transmission of data; it is the mechanism by which collaborative problem-solving, psychological safety, and innovation occur.</p></div><div class="sec-body"><figure class="ascii"><pre style="font-size:8.20pt">┌────────────────────────────────────────────────────────┐
+│             WORKPLACE COMMUNICATION SYSTEM             │
+├───────────────────────────┬────────────────────────────┤
+│   Task-Oriented Flow      │     Relation-Oriented Flow │
+│   - Project updates       │     - Peer support         │
+│   - Technical specs       │     - Team bonding         │
+│   - Deliverables          │     - Cultural cohesion    │
+└───────────────────────────┴────────────────────────────┘</pre></figure><hr><h3 class="numbered" data-hid="H001"><span class="mk">QQH001QQ</span><span class="hn">1.1</span><span class="ht">Social Communication in the Workplace</span></h3><p>Social communication in a professional environment refers to the interpersonal exchanges that build connections, establish cultural norms, and foster collaboration. Unlike strictly task-oriented communication, social communication focuses on the relational aspects of work.</p><p><strong>The Concept of Psychological Safety</strong></p><p>Coined by Amy Edmondson, <strong>psychological safety</strong> is the shared belief that a team is safe for interpersonal risk-taking. Social communication is the primary vehicle for building this safety:</p><ul>
+<li><strong>Encouraging Divergent Ideas:</strong> Team members feel secure sharing unconventional technical solutions without fear of ridicule.</li>
+<li><strong>Admitting Failure:</strong> Open conversations about errors allow teams to conduct blameless post-mortems and learn from mistakes.</li>
+<li><strong>Active Inclusivity:</strong> Ensuring all team members—regardless of hierarchy or personality type—have an equal opportunity to speak during meetings.</li>
+</ul><p><strong>Task-Oriented vs. Relation-Oriented Communication</strong></p><p>A healthy workplace balances two primary communication pathways:</p><ul>
+<li><strong>Task-Oriented Communication:</strong> Focuses on goals, processes, technical requirements, timelines, and outputs.</li>
+<li><strong>Relation-Oriented Communication:</strong> Focuses on empathy, mutual support, professional growth, and team cohesion.</li>
+</ul><hr><h3 class="numbered" data-hid="H002"><span class="mk">QQH002QQ</span><span class="hn">1.2</span><span class="ht">Employee Feedback</span></h3><p>Feedback is a dynamic control loop within an organization. Without structured feedback channels, processes stall, misalignment grows, and morale declines.</p><figure class="ascii"><pre style="font-size:8.20pt">       [Establish Standards] ───&gt; [Observe Performance]
+                ▲                         │
+                │                         ▼
+       [Adjust &amp; Support] &lt;─── [Deliver Constructive Feedback]</pre></figure><p><strong>Assessing Employee Performance</strong></p><p>Performance assessments measure an employee's output, quality of work, and alignment with organizational goals.</p><ol>
+<li><strong>Feedback Delivery Model: The SBI (Situation-Behavior-Impact) Framework</strong><br>
+To keep performance feedback objective and actionable, managers often use the <strong>SBI Model</strong>:
+<ul>
+<li><strong>Situation:</strong> Define the specific time and place of the occurrence.<br>
+&amp;#xNAN;<em>Example:</em> "During yesterday's software sprint planning meeting..."</li>
+<li><strong>Behavior:</strong> Describe the observable behavior without assuming intent or making personal judgments.<br>
+&amp;#xNAN;<em>Example:</em> "...you interrupted colleagues three times while they were presenting alternative API structures."</li>
+<li><strong>Impact:</strong> Explain the consequence of the behavior on the team or project.<br>
+&amp;#xNAN;<em>Example:</em> "...which caused the team to lose focus and left two junior developers feeling hesitant to share their suggestions."</li>
+</ul>
+</li>
+<li><strong>360-Degree Feedback Systems</strong><br>
+A comprehensive appraisal method that gathers performance data from multiple directions:</li>
+</ol><figure class="ascii"><pre style="font-size:8.20pt">                          ┌───────────────┐
+                          │  Supervisors  │
+                          └───────┬───────┘
+                                  │
+                                  ▼
+    ┌───────────┐         ┌───────────────┐         ┌───────────┐
+    │   Peers   ├────────►│   EMPLOYEE    │◄────────┤ Clients   │
+    └───────────┘         └───────┬───────┘         └───────────┘
+                                  │
+                                  ▼
+                          ┌───────────────┐
+                          │ Direct Reports│
+                          └───────────────┘</pre></figure><ul>
+<li><strong>Self-Evaluation:</strong> Employees reflect on their own strengths and growth areas.</li>
+<li><strong>Peer Reviews:</strong> Colleagues offer insight into day-to-day collaboration and teamwork.</li>
+<li><strong>Downward Appraisal:</strong> Supervisors evaluate goals, deliverables, and technical competency.</li>
+<li><strong>Upward Appraisal:</strong> Direct reports share anonymous feedback on leadership and guidance.</li>
+</ul><hr><p><strong>Assessing Employee Satisfaction</strong></p><p>Employee satisfaction assessments measure morale, workplace culture, and engagement. Organizations use several tools to track these metrics:</p><ol>
+<li><strong>Employee Net Promoter Score (eNPS):</strong><br>
+Measures loyalty by asking a single question: <em>"On a scale of 0 to 10, how likely are you to recommend this organization as a place of work?"</em>
+<ul>
+<li><strong>Promoters (9–10):</strong> Highly satisfied, highly engaged.</li>
+<li><strong>Passives (7–8):</strong> Neutral, satisfied but not emotionally invested.</li>
+<li><strong>Detractors (0–6):</strong> Dissatisfied, potential turnover risks.</li>
+<li><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">eNPS</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.0833em;"></span><span class="mord">%</span><span class="mord text"><span class="mord">&nbsp;Promoters</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">%</span><span class="mord text"><span class="mord">&nbsp;Detractors</span></span></span></span></span></span></li>
+</ul>
+</li>
+<li><strong>Pulse Surveys:</strong><br>
+Frequent, short questionnaires (typically 3 to 5 questions) sent weekly or bi-weekly. These offer quick, real-time insights into team morale during high-stress project phases.</li>
+<li><strong>Stay and Exit Interviews:</strong>
+<ul>
+<li><em>Stay Interviews:</em> Conversations with current, high-performing employees to understand what keeps them at the company.</li>
+<li><em>Exit Interviews:</em> Discussions with departing employees to gather candid feedback on workplace challenges, management issues, or cultural friction.</li>
+</ul>
+</li>
+</ol><hr><h3 class="numbered" data-hid="H003"><span class="mk">QQH003QQ</span><span class="hn">1.3</span><span class="ht">Comparative Evaluation: Performance vs. Satisfaction Assessments <code>[TABLE]</code></span></h3><div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Performance Assessment</th>
+<th>Satisfaction Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Primary Focus</strong></td>
+<td>Task completion, output quality, and competency.</td>
+<td>Employee sentiment, motivation, and mental well-being.</td>
+</tr>
+<tr>
+<td><strong>Direction of Flow</strong></td>
+<td>Often downward (management to employee) or multi-source.</td>
+<td>Upward (employee to management) or anonymous.</td>
+</tr>
+<tr>
+<td><strong>Primary Metric</strong></td>
+<td>KPIs, OKRs, project delivery timelines, accuracy.</td>
+<td>Retention rates, eNPS, engagement indexes, satisfaction scores.</td>
+</tr>
+<tr>
+<td><strong>Common Frequency</strong></td>
+<td>Annual, bi-annual, or quarterly reviews.</td>
+<td>Monthly pulse surveys, weekly check-ins, exit touchpoints.</td>
+</tr>
+<tr>
+<td><strong>Actionable Outcome</strong></td>
+<td>Promotions, training plans, compensation adjustments.</td>
+<td>Cultural changes, policy adjustments, leadership training.</td>
+</tr>
+</tbody>
+</table></div><hr><h3 class="numbered" data-hid="H004"><span class="mk">QQH004QQ</span><span class="hn">1.4</span><span class="ht">Communication Simulation</span></h3><p><strong>Definition and Purpose</strong></p><p>A <strong>communication simulation</strong> is a structured, experiential learning exercise where participants practice real-world communication scenarios in a risk-free environment.</p><figure class="ascii"><pre style="font-size:8.20pt">[Briefing &amp; Setup] ──&gt; [Immersive Simulation] ──&gt; [Structured Debrief] ──&gt; [Skill Integration]</pre></figure><p><strong>Application in Technical and Engineering Education</strong></p><p>For B.Tech students and engineering professionals, technical ability must be paired with clear communication. Simulations help bridge this gap in several scenarios:</p><ul>
+<li><strong>Crisis Management Simulation:</strong> Practicing how to communicate during a critical system outage, security breach, or infrastructure failure. Participants learn to coordinate internally while providing calm, clear updates to external stakeholders.</li>
+<li><strong>The Client Pitch:</strong> Simulating a high-stakes meeting where engineers present complex technical architecture to non-technical corporate clients, translating technical jargon into clear business value.</li>
+<li><strong>Conflict Resolution Role-play:</strong> Simulating a disagreement between a quality assurance team and a software development team regarding release timelines, emphasizing mutual respect and collaborative compromise.</li>
+</ul></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sec" id="s2"><div class="open-keep"><span class="mk">QQS02QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>BCU641 · Module 02 · Workplace Interpersonal Skills</span><span>Section 02 / 04</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">02</div><h2 class="sec-title">Humour and Entertainment in Communication</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">2.1</span><span>Humour in Communication: The Use of Puns</span></li><li><span class="hn">2.2</span><span>Entertainment and Communication (Infotainment)</span></li></ol>
+      </div>
+    </header><p>Humor and entertainment are powerful tools for capturing attention, lowering social barriers, and improving information retention. However, their use requires a clear understanding of context, audience, and professional boundaries.</p></div><div class="sec-body"><hr><h3 class="numbered" data-hid="H005"><span class="mk">QQH005QQ</span><span class="hn">2.1</span><span class="ht">Humour in Communication: The Use of Puns</span></h3><p>Humor is often explained by the <strong>Incongruity Theory</strong>, which states that humor occurs when there is a mismatch between what we expect to happen and what actually happens. The mind experiences a brief cognitive surprise, resolves the mismatch, and finds it amusing.</p><figure class="ascii"><pre style="font-size:7.83pt">[Expectation Pattern A] ───&gt; [Sudden Pivot to Pattern B] ───&gt; [Cognitive Resolution] ───&gt; [Laughter/Engagement]</pre></figure><p><strong>The Role of Puns (Paronomasia)</strong></p><p>A pun is a wordplay that exploits multiple meanings of a term, or of similar-sounding words, for humorous effect.</p><ul>
+<li><strong>Homophonic Puns:</strong> Play on words that sound identical but have different spellings and meanings.<br>
+&amp;#xNAN;<em>Example:</em> "Our server engineer went to a beach because she wanted to monitor the <em>currents</em>."</li>
+<li><strong>Homographic Puns:</strong> Play on words that are spelled the same but have different meanings and pronunciations.<br>
+&amp;#xNAN;<em>Example:</em> "The project manager decided to <em>present</em> the <em>present</em> to the client."</li>
+<li><strong>Double Entendre:</strong> A phrase that can be understood in two ways, where one meaning is literal and the other is often cheeky or suggestive.</li>
+</ul><p><strong>The Professional Humour Threshold <code>[TABLE]</code></strong></p><p>Humor can build rapport, but it can also create tension if used inappropriately.</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Constructive Professional Humour</th>
+<th>High-Risk/Destructive Humour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Intent &amp; Focus</strong></td>
+<td>Self-deprecating (within limits), inclusive, and situational.</td>
+<td>Targeted, sarcastic, exclusionary, or personal.</td>
+</tr>
+<tr>
+<td><strong>Impact on Team</strong></td>
+<td>Lowers stress, breaks tension, and encourages creativity.</td>
+<td>Creates anxiety, alienates colleagues, or lowers psychological safety.</td>
+</tr>
+<tr>
+<td><strong>Subject Matter</strong></td>
+<td>Shared project challenges, everyday absurdities, or benign puns.</td>
+<td>Demographics, personal traits, politics, religion, or off-color jokes.</td>
+</tr>
+<tr>
+<td><strong>Appropriate Venues</strong></td>
+<td>Informal team stand-ups, icebreakers, and casual chats.</td>
+<td>Formal presentations, performance reviews, and client pitches.</td>
+</tr>
+</tbody>
+</table></div><hr><h3 class="numbered" data-hid="H006"><span class="mk">QQH006QQ</span><span class="hn">2.2</span><span class="ht">Entertainment and Communication (Infotainment)</span></h3><p><strong>Infotainment</strong> is a portmanteau of "information" and "entertainment." It is the practice of presenting factual, educational, or news-related content using entertainment techniques to maximize engagement.</p><figure class="ascii"><pre style="font-size:8.20pt">                  ┌───────────────────────────────┐
+                  │      THE INFOTAINMENT MIX     │
+                  └──────────────┬────────────────┘
+                                 │
+         ┌───────────────────────┴───────────────────────┐
+         ▼                                               ▼
+┌─────────────────┐                             ┌─────────────────┐
+│   INFORMATION   │                             │  ENTERTAINMENT  │
+│  - Hard Facts   │                             │  - Storytelling │
+│  - Data Points  │                             │  - Visuals      │
+│  - Core Message │                             │  - Pacing       │
+└─────────────────┘                             └─────────────────┘</pre></figure><p><strong>Infotainment and Social Media</strong></p><p>Social media has made infotainment the primary format for public learning and professional branding.</p><ul>
+<li><strong>Algorithmic Drivers:</strong> Platforms like YouTube, TikTok, and LinkedIn prioritize watch time, click-through rates, and interaction. Dry, academic information is often overlooked in favor of highly visual, narrative-driven content.</li>
+<li><strong>Micro-Learning:</strong> Short-form video platforms package complex concepts (such as explaining blockchain technology or memory allocation) into 60-second, high-energy tutorials.</li>
+<li><strong>Cognitive Loading Considerations:</strong> While infotainment makes complex ideas accessible, it can oversimplify nuanced topics. Audiences may feel they understand a subject when they have actually only engaged with a simplified version.</li>
+</ul><p><strong>Entertainment in Journalism</strong></p><p>The line between journalism and entertainment has blurred, giving rise to distinct formats:</p><figure class="ascii"><pre style="font-size:8.20pt">Traditional Journalism (Hard News) &lt;───────[ Infotainment Spectrum ]───────&gt; Sensationalism (Soft News)</pre></figure><ul>
+<li><strong>Soft News vs. Hard News:</strong> Traditional hard news focuses on factual reporting of events (such as policy changes or economics). Soft news incorporates human interest stories, celebrity updates, and lifestyle trends, prioritizing emotional resonance over civic impact.</li>
+<li><strong>The Rise of Edutainment:</strong> Documentaries, investigative podcasts, and interactive data journalism (such as interactive charts and maps) use storytelling structures to keep audiences engaged with complex topics like climate change or supply chain economics.</li>
+<li><strong>Ethical Challenges:</strong> The pressure to entertain can lead to sensationalism, selective reporting, or "clickbait" headlines, which can erode public trust in media institutions.</li>
+</ul></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sec" id="s3"><div class="open-keep"><span class="mk">QQS03QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>BCU641 · Module 02 · Workplace Interpersonal Skills</span><span>Section 03 / 04</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">03</div><h2 class="sec-title">Social Networking</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">3.1</span><span>Key Dimensions of Professional Social Networking</span></li></ol>
+      </div>
+    </header><p>Social networking has transformed how professional relationships are built and maintained. In the modern workforce, an engineer's online profile functions as an active, public CV and a channel for professional exchange.</p></div><div class="sec-body"><figure class="ascii"><pre style="font-size:8.20pt">                        ┌────────────────────────┐
+                        │    ONLINE PERSISTANCE  │
+                        └───────────┬────────────┘
+                                    │
+           ┌────────────────────────┴────────────────────────┐
+           ▼                                                 ▼
+┌────────────────────────┐                        ┌────────────────────────┐
+│  Professional Domain   │                        │    Personal Domain     │
+│  - Technical articles  │                        │  - Personal opinions   │
+│  - Industry trends     │                        │  - Casual experiences  │
+│  - Career achievements │                        │  - Private events      │
+└────────────────────────┘                        └────────────────────────┘</pre></figure><h3 class="numbered" data-hid="H007"><span class="mk">QQH007QQ</span><span class="hn">3.1</span><span class="ht">Key Dimensions of Professional Social Networking</span></h3><ol>
+<li><strong>Platform Distinctions:</strong>
+<ul>
+<li><strong>LinkedIn:</strong> Focused on career history, technical discussions, industry news, and recruiting.</li>
+<li><strong>GitHub/StackOverflow:</strong> Social coding platforms where programmers build reputation and showcase practical skills through contributions and discussions.</li>
+<li><strong>X (formerly Twitter):</strong> Used for real-time engagement with industry leaders, technical debates, and quick updates.</li>
+</ul>
+</li>
+<li><strong>Boundary Management (Separation of Public and Private):</strong>
+<ul>
+<li><strong>The Integration Strategy:</strong> Merging professional and personal personas online. While this can make an individual feel more authentic and accessible, it requires careful filtering to ensure personal opinions do not negatively affect their professional standing.</li>
+<li><strong>The Segmentation Strategy:</strong> Keeping professional and personal personas strictly separate by using different platforms, privacy settings, and usernames. This approach protects personal privacy but may reduce opportunities for casual professional networking.</li>
+</ul>
+</li>
+<li><strong>Netiquette on Professional Networks:</strong>
+<ul>
+<li><em>Constructive Dialogue:</em> Frame disagreements around technical details rather than personal attacks.</li>
+<li><em>Value-driven Posting:</em> Share useful insights, tutorials, or lessons learned, rather than focusing purely on self-promotion.</li>
+<li><em>Attribution and Integrity:</em> Give clear credit when sharing code, designs, or ideas developed by others.</li>
+</ul>
+</li>
+</ol></div></section>
+
+
+
+
+<section class="sec" id="s4"><div class="open-keep"><span class="mk">QQS04QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>BCU641 · Module 02 · Workplace Interpersonal Skills</span><span>Section 04 / 04</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">04</div><h2 class="sec-title">Review Questions</h2></div>
+        
+      </div>
+    </header></div><div class="sec-body"><ol>
+<li><strong>Practical Application of Feedback:</strong> Using the SBI (Situation-Behavior-Impact) framework, write a sample feedback script addressing a team member who missed two consecutive software deployment deadlines.</li>
+<li><strong>Critical Analysis of Infotainment:</strong> Discuss the advantages and disadvantages of using social media infotainment (such as short educational videos) to teach complex programming paradigms to engineering students.</li>
+<li><strong>Reflective Essay on Humor:</strong> Explain the psychological mechanisms of a homophonic pun. What criteria should a professional use to determine if a joke is appropriate for a cross-cultural team meeting?</li>
+</ol></div></section>
+
+</main>
+</div>
+<script>(function () {
+  // Static ASCII breathing field (print version of the Swiss template's IKB cover field)
+  var RAMP = ' .·:-=+*#%@';
+  function draw(c) {
+    var r = c.getBoundingClientRect(), dpr = 3;
+    c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+    var g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, r.width, r.height);
+    var cw = 9, ch = 13;
+    g.font = '500 10px "JetBrains Mono", monospace'; g.textBaseline = 'top';
+    var cols = Math.ceil(r.width / cw), rows = Math.ceil(r.height / ch);
+    for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+      var u = x / cols, v = y / rows;
+      var n = Math.sin(u * 7.1 + Math.cos(v * 3.3) * 1.7) * Math.cos(v * 5.2 - u * 2.4) +
+              0.55 * Math.sin((u + v) * 11.0 + 1.3);
+      // denser toward lower right, fading toward the title area (upper left)
+      var w = Math.min(1, Math.max(0, (u * 0.9 + v * 0.45) - 0.62) * 1.9);
+      // keep the stats row (bottom ~22%) and the header band clear
+      if (v > 0.70) w *= Math.max(0, 1 - (v - 0.70) / 0.06);
+      if (v < 0.10) w *= Math.max(0, v / 0.10);
+      var d = (n * 0.5 + 0.5) * w;
+      if (d < 0.08) continue;
+      var k = Math.min(RAMP.length - 1, Math.floor(d * RAMP.length));
+      g.fillStyle = 'rgba(255,255,255,' + (0.18 + d * 0.5).toFixed(3) + ')';
+      g.fillText(RAMP[k], x * cw, y * ch);
+    }
+  }
+  function all() { document.querySelectorAll('canvas.ascii-bg').forEach(draw); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(all); else window.addEventListener('load', all);
+  window.addEventListener('beforeprint', all);
+})();
+</script>
+
+<!-- vs-foot -->
+<footer class="vs-foot"><div class="in"><div class="c1"><a class="wm" href="../../"><img src="../../assets/img/wordmark-ikb.svg" alt="Vaultscapes"></a><p>An organised collection of academic resources: semester notes, PYQs and interactive labs, built by students for students.</p></div><div class="c2"><span class="lbl">Explore</span><a href="https://mantavyam.gitbook.io/vaultscapes">Vault ↗</a><a href="https://vaultscapes.in/">Website ↗</a><a href="https://github.com/mantavyam/vaultscapesDB">GitHub ↗</a></div><div class="c3"><span class="lbl">Get the app</span><a class="gp" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" width="162" height="48"></a><a class="vs-btn" href="https://mantavyam.gitbook.io/vaultscapes">Open the Vault</a></div></div><div class="base"><span>Vaultscapes</span><span>B.Tech CSE + IT</span></div></footer>
+<!-- /vs-foot -->
+</body></html>

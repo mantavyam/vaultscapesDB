@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>BCU641 M1 · Social Communication Essentials</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<style>/* Swiss Internationalism · Klein Blue · adapted from guizang-ppt-skill template-swiss for A4 print */
+:root{
+  --paper:#fafaf8; --paper-rgb:250,250,248;
+  --ink:#0a0a0a; --ink-rgb:10,10,10;
+  --grey-1:#f0f0ee; --grey-2:#d4d4d2; --grey-3:#737373;
+  --accent:#002FA7; --accent-rgb:0,47,167; --accent-on:#ffffff;
+  --text-primary:#0a0a0a; --text-secondary:#525252; --text-helper:#737373;
+  --border-subtle:#e0e0e0; --border-strong:#a3a3a3;
+  --card:#f5f5f4;
+  --sans:"Inter","Helvetica Neue","Helvetica","Arial",system-ui,sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono","SF Mono","Consolas",ui-monospace,monospace;
+  --col:192mm;
+}
+@page{ size:A4; margin:4mm 9mm 9mm 9mm; }
+@page cover{ margin:0; }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:9.6pt; line-height:1.56; font-weight:400;
+  font-feature-settings:"ss01","cv11"; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+strong{font-weight:600}
+em{font-style:italic}
+
+/* ---------- screen preview: A4 sheets ---------- */
+@media print{ :root{--paper:#ffffff} }
+@media screen{
+  body{background:#d4d4d2;padding:10mm 0}
+  .cover,.contents,.sec{width:210mm;margin:0 auto 8mm;background:var(--paper)}
+  .contents,.sec{padding:9mm}
+  .cover{height:297mm}
+}
+
+/* ---------- shared Swiss tokens ---------- */
+.t-cat{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text-helper);line-height:1.3}
+.t-cat.accent{color:var(--accent)}
+.t-meta{font-family:var(--mono);font-size:7.5pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper)}
+.chrome-min{display:flex;justify-content:space-between;gap:6mm;font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper);padding-bottom:3mm;border-bottom:1px solid var(--border-subtle)}
+.card-fill{background:var(--card)}
+.on-accent{color:rgba(255,255,255,.72)!important;border-color:rgba(255,255,255,.22)!important}
+
+/* ---------- S01 cover · IKB full bleed + ASCII field ---------- */
+.cover{page:cover;position:relative;width:210mm;height:296.8mm;background:var(--accent);color:#fff;overflow:hidden}
+.cover canvas.ascii-bg{position:absolute;inset:0;width:100%;height:100%}
+.cover-in{position:relative;z-index:1;height:100%;padding:14mm 12mm 12mm;display:grid;grid-template-rows:auto 1fr auto;gap:10mm}
+.cover-mid{align-self:center;display:flex;flex-direction:column;gap:6mm}
+.cover-title{font-weight:200;font-size:56pt;line-height:.96;letter-spacing:-.035em;color:#fff}
+.cover-title .it{font-style:italic;font-weight:300}
+.cover-foot{display:grid;gap:7mm;border-top:1px solid rgba(255,255,255,.22);padding-top:6mm}
+.cover-kpis{display:grid;grid-template-columns:repeat(3,1fr)}
+.cover-kpis>div{padding:0 6mm;border-left:1px solid rgba(255,255,255,.22)}
+.cover-kpis>div:first-child{padding-left:0;border-left:0}
+.cover-kpis .k{font-weight:200;font-size:34pt;line-height:1;letter-spacing:-.04em;font-feature-settings:"tnum"}
+.cover-kpis .l{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:2mm}
+
+/* ---------- contents · S01 index rows ---------- */
+.contents{margin-bottom:9mm}
+.contents .chrome-min{margin-bottom:9mm}
+.contents-title{font-weight:200;font-size:36pt;line-height:1;letter-spacing:-.035em;margin:2mm 0 7mm}
+.idx{border-top:1px solid var(--ink)}
+.idx-row{display:grid;grid-template-columns:18mm 1fr;gap:4mm;padding:1.9mm 0 2mm;border-bottom:1px solid var(--border-subtle);break-inside:avoid}
+.idx-n{font-weight:200;font-size:19pt;line-height:1;letter-spacing:-.03em;color:var(--accent);font-feature-settings:"tnum"}
+.idx-t{font-weight:400;font-size:11pt;line-height:1.25;letter-spacing:-.01em}
+.idx-s{font-size:7.2pt;line-height:1.45;color:var(--text-secondary);margin-top:1mm}
+.idx-s .sep{color:var(--grey-2);margin:0 1.6mm}
+
+/* ---------- section opener · S03 split adapted ---------- */
+.sec{break-before:auto;margin-top:6mm}
+.contents + main > .sec:first-child,main > .sec:first-child{margin-top:0}
+.open-keep{break-inside:avoid}
+.open-keep > :not(.sec-open){margin-bottom:3.2mm}
+.sec-open{margin-bottom:4mm}
+.sec-open .chrome-min{margin-bottom:3.5mm}
+.open-grid{display:block}
+.open-l{display:grid;grid-template-columns:auto 1fr;gap:5mm;align-items:baseline;margin-bottom:3mm}
+.sec-num{font-weight:200;font-size:34pt;line-height:.9;letter-spacing:-.05em;color:var(--accent);font-feature-settings:"tnum"}
+.sec-title{font-weight:200;font-size:22pt;line-height:1.04;letter-spacing:-.03em}
+.open-r{list-style:none;padding:2.4mm 3.5mm;columns:3;column-gap:6mm}
+.open-r li{display:grid;grid-template-columns:9mm 1fr;font-size:7.2pt;line-height:1.3;font-weight:500;break-inside:avoid;margin-bottom:.8mm}
+.open-r .hn{font-family:var(--mono);font-size:7pt;color:var(--accent);font-weight:600;padding-top:.3mm}
+.open-grid:has(> :only-child){grid-template-columns:1fr}
+
+/* ---------- body typography ---------- */
+.sec-body > *{margin-bottom:3.2mm}
+p{orphans:3;widows:3}
+h3{font-weight:300;font-size:15pt;line-height:1.2;letter-spacing:-.015em;margin:7mm 0 3mm;padding-top:3mm;border-top:1px solid var(--ink)}
+h3 .hn{display:block;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;color:var(--accent);margin-bottom:1.6mm}
+h4{font-weight:600;font-size:10.6pt;line-height:1.3;letter-spacing:-.005em;margin:5mm 0 2mm}
+h4 .hn{font-family:var(--mono);font-size:7.5pt;font-weight:600;color:var(--accent);margin-right:2.4mm;letter-spacing:.08em}
+h5{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary);margin:4mm 0 1.6mm}
+h5 .hn{color:var(--accent);margin-right:2mm}
+.keep{break-inside:avoid}
+.keep > h3,.keep > h4,.keep > h5{margin-top:0}
+.keep{margin-top:6mm}
+.keep:has(> h4),.keep:has(> h5){margin-top:4mm}
+.keep > *:last-child{margin-bottom:0}
+.keep > * + *{margin-top:0}
+h3 + *, h4 + *, h5 + *{margin-top:0}
+
+ul,ol{padding-left:0;list-style:none}
+.sec-body li{position:relative;padding-left:5mm;margin-bottom:1mm}
+.sec-body ul > li::before{content:"";position:absolute;left:.4mm;top:.62em;width:4.4pt;height:4.4pt;background:var(--ink)}
+.sec-body ul ul > li::before{background:var(--grey-2)}
+.sec-body ol{counter-reset:li}
+.sec-body ol > li{counter-increment:li;padding-left:7mm}
+.sec-body ol > li::before{content:counter(li,decimal-leading-zero);position:absolute;left:0;top:.18em;font-family:var(--mono);font-size:7pt;font-weight:600;color:var(--accent)}
+li > ul,li > ol{margin-top:1mm}
+li p{margin:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--grey-1);padding:.2mm 1mm}
+hr{border:0;border-top:1px solid var(--border-subtle);margin:6mm 0}
+
+/* ---------- tables ---------- */
+.tbl{margin:3mm 0 4.5mm}
+table{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.42}
+thead{display:table-header-group}
+th{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--text-secondary);padding:1.6mm 2.4mm 1.6mm 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:1.7mm 2.4mm 1.7mm 0;border-bottom:1px solid var(--border-subtle);vertical-align:top}
+tr{break-inside:avoid}
+td:first-child{font-weight:500}
+td strong{font-weight:600}
+
+/* ---------- blockquotes ---------- */
+blockquote.pyq{border-left:2pt solid var(--accent);padding:1.2mm 0 1.2mm 4mm;margin:1.6mm 0 2.4mm}
+.pyq-meta{display:block;margin:0 0 .6mm}
+.pyq-meta .pyq-tag{display:inline-block;margin-right:2.6mm}
+
+.pyq-meta + ul{margin-bottom:2.2mm}
+blockquote.pyq > :last-child{margin-bottom:0}
+.pyq-tag{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:#fff;background:var(--accent);padding:.5mm 1.6mm}
+.pyq-src{font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+blockquote.pyq li{padding-left:0;font-size:9.2pt;font-weight:500;margin:0}
+blockquote.pyq li::before{display:none}
+blockquote.note{background:var(--card);padding:3.4mm 4mm;margin:3mm 0 4mm;box-decoration-break:clone}
+blockquote.note > :last-child{margin-bottom:0}
+
+/* ---------- figures ---------- */
+figure{margin:4mm 0 5mm}
+figure.img,figure.mermaid,.fig-unit{break-inside:avoid}
+.fig-unit{position:relative;margin:4mm 0 5mm}
+.fig-unit > *{margin-bottom:2.6mm}
+.fig-unit > figure{margin:2mm 0 3mm}
+.fig-unit > :last-child{margin-bottom:0}
+figure.ascii,figure.code{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+figure.img{display:table;margin-left:auto;margin-right:auto;min-width:96mm;max-width:100%}
+figure.img .frame{background:var(--paper);border-top:2pt solid var(--accent);padding-top:3mm;text-align:center}
+figure.img img{display:block;margin:0 auto;max-width:100%;max-height:92mm;width:auto;height:auto;object-fit:contain}
+figcaption{display:grid;grid-template-columns:auto 1fr;gap:3mm;align-items:baseline;margin-top:2mm;padding-top:1.6mm;border-top:1px solid var(--border-subtle)}
+.fig-idx{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:var(--accent)}
+.fig-cap{font-size:7.8pt;line-height:1.45;color:var(--text-secondary)}
+.fig-cap a{color:var(--text-secondary);text-decoration:underline;text-decoration-color:var(--grey-2)}
+figure.mermaid{background:var(--card);padding:5mm 5mm 3mm}
+figure.mermaid svg{display:block;max-width:100%;margin:0 auto}
+figure.mermaid figcaption{margin-top:4mm;border-top-color:var(--grey-2)}
+figure.ascii{background:var(--card);padding:4mm 4.5mm}
+figure.ascii pre{font-family:var(--mono);line-height:1.38;white-space:pre;overflow:visible;color:var(--ink);font-variant-ligatures:none}
+figure.code{border-top:1px solid var(--ink);background:var(--card)}
+.code-lang{display:block;border:0;margin:0;padding:1.6mm 4mm 0;font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+figure.code pre{font-family:var(--mono);font-size:7.8pt;line-height:1.5;padding:2mm 4mm 3.4mm;white-space:pre-wrap;font-variant-ligatures:none}
+
+/* ---------- math ---------- */
+.katex{font-size:1.08em}
+.math-block{margin:3mm 0 4mm;padding:2.6mm 0 2.6mm 4mm;border-left:1px solid var(--grey-2);overflow:hidden}
+.math-block .katex-display{margin:0;text-align:left}
+.math-block .katex-display > .katex{text-align:left}
+
+/* ---------- sources ---------- */
+.sec.sources .sec-body{columns:2;column-gap:8mm}
+.sec.sources li{font-size:7.4pt;line-height:1.45;break-inside:avoid;color:var(--text-secondary)}
+.src-head{margin-bottom:7mm;padding-bottom:3mm;border-bottom:1px solid var(--ink)}
+.src-title{font-weight:200;font-size:28pt;letter-spacing:-.03em;line-height:1.1}
+.sec.sources a{overflow-wrap:break-word}
+
+/* ---------- optimiser markers (invisible, extractable) ---------- */
+figure.img,figure.mermaid,.open-keep,.fig-unit,.keep,.sec-body h3,.sec-body h4,.sec-body h5{position:relative}
+.brk{break-before:page}
+.mk{position:absolute;left:0;top:0;font-size:1pt;line-height:1;color:#ffffff;opacity:.01;pointer-events:none;user-select:none}
+
+/* ---------- contents · indented outline ---------- */
+.contents-title{margin-bottom:5mm}
+.outline{border-top:1px solid var(--ink);padding-top:3mm;columns:2;column-gap:9mm;column-rule:1px solid var(--border-subtle)}
+.outline ul{list-style:none;padding:0;margin:0}
+.outline li{margin:0;padding:0}
+.outline > ul > li.o1{break-inside:avoid;padding:2mm 0 2.4mm 9mm;position:relative;border-bottom:1px solid var(--border-subtle);font-size:11pt;font-weight:500;line-height:1.3;letter-spacing:-.005em}
+.outline .on{position:absolute;left:0;top:2.2mm;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.08em;color:var(--accent)}
+.outline li li{font-size:8.8pt;font-weight:400;color:var(--text-primary);padding-left:4mm;position:relative;line-height:1.4;margin-top:.5mm}
+.outline li li::before{content:"";position:absolute;left:.2mm;top:.55em;width:3pt;height:3pt;background:var(--ink)}
+.outline > ul > li > ul{margin-top:1.2mm}
+.outline li li li{font-size:8pt;color:var(--text-secondary)}
+.outline li li li::before{background:var(--grey-2)}
+.outline li li li li{font-size:7.6pt}
+
+/* ---------- headings reserve room for ~3 lines (Firefox ignores break-after:avoid) ---------- */
+.sec-body h3{break-inside:avoid;padding-bottom:12mm!important;margin-bottom:-9mm!important}
+.sec-body h4{break-inside:avoid;padding-bottom:10mm!important;margin-bottom:-8mm!important}
+.sec-body h5{break-inside:avoid;padding-bottom:9mm!important;margin-bottom:-7.4mm!important}
+.sec-body .keep > h3,.sec-body .keep > h4,.sec-body .keep > h5{padding-bottom:0!important;margin-bottom:3mm!important}
+
+/* ---------- rows of narrow images ---------- */
+.fig-row{display:flex;justify-content:center;align-items:flex-start;gap:6mm;margin:4mm 0 5mm;break-inside:avoid;position:relative}
+.fig-row > .fig-unit{margin:0;flex:0 1 auto}
+.fig-row figure.img{min-width:0;margin:0}
+.fig-row figure.img figcaption{max-width:90mm}
+
+/* ---------- Vaultscapes branding ---------- */
+.flow{padding-top:10mm;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.brand-hdr{position:fixed;top:1mm;right:0;z-index:5;display:flex;align-items:center;gap:3.2mm;font-family:var(--mono);font-size:6.6pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.brand-hdr a{color:var(--text-helper);text-decoration:none}
+.brand-hdr .mk-logo img{display:block;height:6.2mm;width:auto}
+.brand-wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:132mm;opacity:.045;z-index:1;pointer-events:none}
+.cover{z-index:10}
+.cover-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:4mm;border-bottom:1px solid rgba(255,255,255,.22)}
+.cover-wm img{display:block;height:8.5mm;width:auto}
+.cover-code{font-weight:200;font-size:72pt;line-height:.9;letter-spacing:-.045em;color:#fff;font-feature-settings:"tnum"}
+.cover-subject{font-weight:300;font-size:26pt;line-height:1.1;letter-spacing:-.02em;color:#fff;margin-top:4mm}
+.cover-module{font-weight:300;font-style:italic;font-size:19pt;line-height:1.2;letter-spacing:-.01em;color:rgba(255,255,255,.88);margin-top:5mm;max-width:150mm}
+.cover-module .cm-no{display:block;font-style:normal;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:2mm}
+.cover-pitch p{font-size:9.6pt;line-height:1.55;color:rgba(255,255,255,.88);max-width:150mm;font-weight:300}
+.cover-cta{display:flex;align-items:center;gap:6mm;margin-top:4mm}
+.cover-cta .btn{display:inline-block;background:#fff;color:var(--accent);font-family:var(--mono);font-size:8pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:2.6mm 5mm;text-decoration:none}
+.cover-cta .demo{color:#fff;font-size:9.6pt;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(255,255,255,.5)}
+.cover-links{display:flex;gap:6mm}
+.cover-links a{color:rgba(255,255,255,.72);text-decoration:none}
+.cover-foot{gap:6mm}
+@media screen{ .brand-hdr{position:absolute} .brand-wm{display:none} .flow{padding-top:0} }
+
+.fig-unit.full figure.img{display:block;min-width:100%}
+.fig-unit.full figure.img img{width:100%}
+
+.fig-unit.big figure.img{min-width:100%}
+</style>
+
+<!-- vs-head -->
+<link rel="stylesheet" href="../../assets/chrome.css">
+<link rel="stylesheet" href="../../assets/notes-web.css">
+<script src="../../assets/site.js" defer></script>
+<!-- /vs-head -->
+</head><body>
+<!-- vs-nav -->
+<nav class="vs-nav" aria-label="Vaultscapes"><div class="in"><div class="g"><a class="brand" href="../../" aria-label="Vaultscapes home"><img src="../../assets/img/wordmark-white.svg" alt="Vaultscapes" width="98" height="17"></a><span class="sep">/</span><a class="crumb" href="../">Sem 6</a><span class="sep">/</span><a class="crumb" href="./">BCU641</a><span class="sep">/</span><span class="crumb">M01</span></div><div class="g r"><a class="h" href="https://drive.google.com/file/d/1QBkNG-EPj3Y-CW9v_OiARB5H9rguyY2V/view?usp=drivesdk">PDF ↗</a><a class="h" href="https://drive.google.com/uc?export=download&amp;id=1QBkNG-EPj3Y-CW9v_OiARB5H9rguyY2V">⤓</a><span class="pg x">← Prev</span><a class="pg" href="m2-workplace-interpersonal-skills.html" title="Workplace Interpersonal Skills">M02 →</a></div></div></nav>
+<!-- /vs-nav -->
+
+
+<section class="cover">
+  <canvas class="ascii-bg" aria-hidden="true"></canvas>
+  <div class="cover-in">
+    <div class="cover-top">
+      <a class="cover-wm" href="https://vaultscapes.in/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjkyLjcgMjk2LjAiIHdpZHRoPSIxNjkyLjciIGhlaWdodD0iMjk2LjAiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwIDIyOC4wMCkiPjxnIGNvbG9yPSIjZmZmZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwMCAtMTg4LjAwMCkgc2NhbGUoMS4wNTg4MjQpIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjZmZmZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDQuOTQgMCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMDAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0Mi40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTYwIDgwMEM2NyA3MjAgNjkgNjc3IDY5IDU5NFYzNDBDNjkgNTQgMjAyIC0yMCAzOTkgLTIwQzU4MiAtMjAgNjY5IDc4IDY2OSAzNDBWNTk0QzY2OSA2NzcgNjcxIDcyMCA2NzggODAwSDY0MUM2NDggNzIwIDY1MCA2NzcgNjUwIDU5NFYzNDBDNjUwIDk1IDU3MyAxMCA0MjIgMTBDMjY0IDEwIDIwNiAxMDUgMjA2IDM0MFY1OTRDMjA2IDY3NyAyMDggNzIwIDIxNSA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkwLjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNzIgODAwQzc5IDcyMCA4MSA2NzcgODEgNTk0VjIwNkM4MSAxMjMgNzggODAgNzAgMEg1NTFMNTg0IDY3QzQ2MCAyNSAzOTcgMTkgMjk0IDE5SDIxOFY1OTRDMjE4IDY3NyAyMjAgNzIwIDIyNyA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDE0LjgwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNjk5IDgwMEgyMEw3MiA3MzFDMTU2IDc3NCAyMjggNzgxIDI3OSA3ODFIMjkxVjIwNkMyOTEgMTIzIDI4OSA4MCAyODIgMEg0MzdDNDMwIDgwIDQyOCAxMjMgNDI4IDIwNlY3ODFINDQwQzQ5MSA3ODEgNTYzIDc3NCA2NDcgNzMxWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1OC42MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTQwIDIzNUMxMTkgNDYgMjM3IC0yMCAzODkgLTIwQzUxNiAtMjAgNjI0IDQ2IDYyNCAxODRDNjI0IDMxNCA1MzEgMzc3IDM1MSA1MDNDMjE3IDU5NiAxNjYgNjMwIDE2NiA2OTlDMTY2IDc1OSAyMTUgODAxIDI5NyA4MDFDNDI2IDgwMSA0NzggNjk1IDUwMiA1OTBMNjAzIDYzMUM1MjIgNzYxIDQyOCA4MjAgMzA0IDgyMEMxODMgODIwIDg5IDc2MiA4OSA2NTFDODkgNTQ2IDE1MiA0OTYgMzA1IDM4NkM0NjEgMjc0IDU0NyAyMTggNTQ3IDEzNkM1NDcgNDYgNDg2IC0xIDM5OCAtMUMyNjYgLTEgMTY4IDEyMSAxNDEgMjg5WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MS40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTgyOCAzMzdDNzgzIDEzOCA2NzIgMjEgNTA3IDIxQzMwMSAyMSAyMDggMjAzIDIwOCA0MTlDMjA4IDYzMCAzMDYgODAxIDQ2NyA4MDFDNTg2IDgwMSA2NDkgNjk1IDY3NiA1NTdMODA3IDU5NEM3MzkgNzM0IDYyOSA4MjAgNDY3IDgyMEMyNDIgODIwIDYwIDY1OSA2MCA0MTBDNjAgMTYxIDIxNSAtMjAgNDcwIC0yMEM2NzggLTIwIDc5NSAxMTkgODQ0IDMzN1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NjguMjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMTAuNjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik03MCAwSDIyNUMyMTggODAgMjE2IDEyMyAyMTYgMjA2VjM3MEgyODhDNDc0IDM3MCA2MzcgNDA4IDYzNyA1ODVDNjM3IDc2MiA0NzQgODAwIDI4OCA4MDBINzBDNzcgNzIwIDc5IDY3NyA3OSA1OTRWMjA2Qzc5IDEyMyA3NyA4MCA3MCAwWk0yMTYgMzg5Vjc4MUgyODdDMzk2IDc4MSA0OTggNzQxIDQ5OCA1ODVDNDk4IDQyOSAzOTYgMzg5IDI4NyAzODlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE0OC4wMCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTcwIDgwMEM3OCA3MjAgODEgNjc3IDgxIDU5NFYyMDZDODEgMTIzIDc4IDgwIDcwIDBINTcyTDYwNSA2N0M0ODIgMjUgNDE4IDE5IDMxNiAxOUgyMTdWNDEzSDI3NkMzMjkgNDEzIDM4MyA0MTMgNDc2IDQwM1Y0NDJDMzgzIDQzMiAzMjkgNDMyIDI3NiA0MzJIMjE3Vjc4MUgzMDVDMzU2IDc4MSA0NDYgNzc0IDUyOSA3MzFMNTgxIDgwMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjc1LjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNDAgMjM1QzExOSA0NiAyMzcgLTIwIDM4OSAtMjBDNTE2IC0yMCA2MjQgNDYgNjI0IDE4NEM2MjQgMzE0IDUzMSAzNzcgMzUxIDUwM0MyMTcgNTk2IDE2NiA2MzAgMTY2IDY5OUMxNjYgNzU5IDIxNSA4MDEgMjk3IDgwMUM0MjYgODAxIDQ3OCA2OTUgNTAyIDU5MEw2MDMgNjMxQzUyMiA3NjEgNDI4IDgyMCAzMDQgODIwQzE4MyA4MjAgODkgNzYyIDg5IDY1MUM4OSA1NDYgMTUyIDQ5NiAzMDUgMzg2QzQ2MSAyNzQgNTQ3IDIxOCA1NDcgMTM2QzU0NyA0NiA0ODYgLTEgMzk4IC0xQzI2NiAtMSAxNjggMTIxIDE0MSAyODlaIi8+PC9nPjwvZz48L3N2Zz4=" alt="Vaultscapes"></a>
+      <span class="t-meta on-accent">B.Tech Y3 · Semester 6</span>
+    </div>
+    <div class="cover-mid">
+      <div class="cover-code">BCU641</div>
+      <div class="cover-subject">Communication Skills</div>
+      <div class="cover-module"><span class="cm-no">Module 01</span>Social Communication Essentials</div>
+    </div>
+    <div class="cover-foot">
+      <div class="cover-kpis">
+        <div><div class="k">04</div><div class="l">Sections</div></div>
+        <div><div class="k">00</div><div class="l">PYQ links</div></div>
+        <div><div class="k">00</div><div class="l">Figures</div></div>
+      </div>
+      <div class="cover-pitch">
+        <p>From scattered chaos to structured clarity. Vaultscapes is built for how students learn and designed for how institutions scale—curated semester resources, PYQs, and an AI knowledge base, all in one place.</p>
+        <div class="cover-cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">Get it on Android</a><a class="demo" href="https://youtu.be/OgTFFl5Nnuo?si=uig056UwmFmHs_0p">Watch Demo</a></div>
+      </div>
+      <div class="cover-links t-meta on-accent"><a href="https://mantavyam.gitbook.io/vaultscapes/sem-6">Vault</a><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">App</a><a href="https://vaultscapes.in/">Website</a></div>
+    </div>
+  </div>
+</section>
+<div class="brand-hdr"><a href="https://mantavyam.gitbook.io/vaultscapes/sem-6">Vault</a><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">App</a><a href="https://vaultscapes.in/">Website</a><a class="mk-logo" href="https://vaultscapes.in/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDQuMCAyMjguMCIgd2lkdGg9IjI0NC4wIiBoZWlnaHQ9IjIyOC4wIj48ZyBjb2xvcj0iIzAwMkZBNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIuMDAwIDEyLjAwMCkgc2NhbGUoMS4wMDAwMDApIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48L3N2Zz4=" alt="Vaultscapes"></a></div>
+<img class="brand-wm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjkyLjcgMjk2LjAiIHdpZHRoPSIxNjkyLjciIGhlaWdodD0iMjk2LjAiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwIDIyOC4wMCkiPjxnIGNvbG9yPSIjMGEwYTBhIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwMCAtMTg4LjAwMCkgc2NhbGUoMS4wNTg4MjQpIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjMGEwYTBhIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDQuOTQgMCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMDAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0Mi40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTYwIDgwMEM2NyA3MjAgNjkgNjc3IDY5IDU5NFYzNDBDNjkgNTQgMjAyIC0yMCAzOTkgLTIwQzU4MiAtMjAgNjY5IDc4IDY2OSAzNDBWNTk0QzY2OSA2NzcgNjcxIDcyMCA2NzggODAwSDY0MUM2NDggNzIwIDY1MCA2NzcgNjUwIDU5NFYzNDBDNjUwIDk1IDU3MyAxMCA0MjIgMTBDMjY0IDEwIDIwNiAxMDUgMjA2IDM0MFY1OTRDMjA2IDY3NyAyMDggNzIwIDIxNSA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkwLjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNzIgODAwQzc5IDcyMCA4MSA2NzcgODEgNTk0VjIwNkM4MSAxMjMgNzggODAgNzAgMEg1NTFMNTg0IDY3QzQ2MCAyNSAzOTcgMTkgMjk0IDE5SDIxOFY1OTRDMjE4IDY3NyAyMjAgNzIwIDIyNyA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDE0LjgwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNjk5IDgwMEgyMEw3MiA3MzFDMTU2IDc3NCAyMjggNzgxIDI3OSA3ODFIMjkxVjIwNkMyOTEgMTIzIDI4OSA4MCAyODIgMEg0MzdDNDMwIDgwIDQyOCAxMjMgNDI4IDIwNlY3ODFINDQwQzQ5MSA3ODEgNTYzIDc3NCA2NDcgNzMxWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1OC42MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTQwIDIzNUMxMTkgNDYgMjM3IC0yMCAzODkgLTIwQzUxNiAtMjAgNjI0IDQ2IDYyNCAxODRDNjI0IDMxNCA1MzEgMzc3IDM1MSA1MDNDMjE3IDU5NiAxNjYgNjMwIDE2NiA2OTlDMTY2IDc1OSAyMTUgODAxIDI5NyA4MDFDNDI2IDgwMSA0NzggNjk1IDUwMiA1OTBMNjAzIDYzMUM1MjIgNzYxIDQyOCA4MjAgMzA0IDgyMEMxODMgODIwIDg5IDc2MiA4OSA2NTFDODkgNTQ2IDE1MiA0OTYgMzA1IDM4NkM0NjEgMjc0IDU0NyAyMTggNTQ3IDEzNkM1NDcgNDYgNDg2IC0xIDM5OCAtMUMyNjYgLTEgMTY4IDEyMSAxNDEgMjg5WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MS40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTgyOCAzMzdDNzgzIDEzOCA2NzIgMjEgNTA3IDIxQzMwMSAyMSAyMDggMjAzIDIwOCA0MTlDMjA4IDYzMCAzMDYgODAxIDQ2NyA4MDFDNTg2IDgwMSA2NDkgNjk1IDY3NiA1NTdMODA3IDU5NEM3MzkgNzM0IDYyOSA4MjAgNDY3IDgyMEMyNDIgODIwIDYwIDY1OSA2MCA0MTBDNjAgMTYxIDIxNSAtMjAgNDcwIC0yMEM2NzggLTIwIDc5NSAxMTkgODQ0IDMzN1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NjguMjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMTAuNjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik03MCAwSDIyNUMyMTggODAgMjE2IDEyMyAyMTYgMjA2VjM3MEgyODhDNDc0IDM3MCA2MzcgNDA4IDYzNyA1ODVDNjM3IDc2MiA0NzQgODAwIDI4OCA4MDBINzBDNzcgNzIwIDc5IDY3NyA3OSA1OTRWMjA2Qzc5IDEyMyA3NyA4MCA3MCAwWk0yMTYgMzg5Vjc4MUgyODdDMzk2IDc4MSA0OTggNzQxIDQ5OCA1ODVDNDk4IDQyOSAzOTYgMzg5IDI4NyAzODlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE0OC4wMCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTcwIDgwMEM3OCA3MjAgODEgNjc3IDgxIDU5NFYyMDZDODEgMTIzIDc4IDgwIDcwIDBINTcyTDYwNSA2N0M0ODIgMjUgNDE4IDE5IDMxNiAxOUgyMTdWNDEzSDI3NkMzMjkgNDEzIDM4MyA0MTMgNDc2IDQwM1Y0NDJDMzgzIDQzMiAzMjkgNDMyIDI3NiA0MzJIMjE3Vjc4MUgzMDVDMzU2IDc4MSA0NDYgNzc0IDUyOSA3MzFMNTgxIDgwMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjc1LjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNDAgMjM1QzExOSA0NiAyMzcgLTIwIDM4OSAtMjBDNTE2IC0yMCA2MjQgNDYgNjI0IDE4NEM2MjQgMzE0IDUzMSAzNzcgMzUxIDUwM0MyMTcgNTk2IDE2NiA2MzAgMTY2IDY5OUMxNjYgNzU5IDIxNSA4MDEgMjk3IDgwMUM0MjYgODAxIDQ3OCA2OTUgNTAyIDU5MEw2MDMgNjMxQzUyMiA3NjEgNDI4IDgyMCAzMDQgODIwQzE4MyA4MjAgODkgNzYyIDg5IDY1MUM4OSA1NDYgMTUyIDQ5NiAzMDUgMzg2QzQ2MSAyNzQgNTQ3IDIxOCA1NDcgMTM2QzU0NyA0NiA0ODYgLTEgMzk4IC0xQzI2NiAtMSAxNjggMTIxIDE0MSAyODlaIi8+PC9nPjwvZz48L3N2Zz4=" alt="" aria-hidden="true">
+<div class="flow">
+
+<section class="contents">
+  <div class="chrome-min"><span>BCU641 · Module 01</span><span>Contents</span></div>
+  <div class="t-cat accent">Index</div>
+  <h2 class="contents-title">Contents</h2>
+  <div class="outline"><ul>
+<li class="o1"><span class="on">01</span>Building Relationships
+<ul>
+<li>Small Talk and Building Rapport</li>
+<li>Expanding Social and Corporate Associations</li>
+</ul>
+</li>
+<li class="o1"><span class="on">02</span>Informal Communication
+<ul>
+<li>Grapevine Communication</li>
+<li>Chat (Digital and Interpersonal)</li>
+</ul>
+</li>
+<li class="o1"><span class="on">03</span>Comparative Summary: Formal vs. Informal Communication Channels <code>[TABLE]</code></li>
+<li class="o1"><span class="on">04</span>Review Questions</li>
+</ul>
+</div>
+</section>
+<main><section class="sec" id="s1"><div class="open-keep"><span class="mk">QQS01QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>BCU641 · Module 01 · Social Communication Essentials</span><span>Section 01 / 04</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">01</div><h2 class="sec-title">Building Relationships</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">1.1</span><span>Small Talk and Building Rapport</span></li><li><span class="hn">1.2</span><span>Expanding Social and Corporate Associations</span></li></ol>
+      </div>
+    </header></div><div class="sec-body"><p>In both social and professional spheres, the ability to build and sustain relationships is a foundational competency. For engineering professionals, technical expertise must be paired with strong interpersonal skills to facilitate teamwork, project management, and client collaboration. Relationship building begins with initial contact and progresses through structured phases of rapport and networking.</p><figure class="ascii"><pre style="font-size:8.05pt">[Initial Contact / Small Talk] ──&gt; [Establishing Rapport] ──&gt; [Developing Trust] ──&gt; [Long-Term Association]</pre></figure><hr><h3 class="numbered" data-hid="H001"><span class="mk">QQH001QQ</span><span class="hn">1.1</span><span class="ht">Small Talk and Building Rapport</span></h3><p><strong>Small Talk: Definition and Purpose</strong></p><p>Small talk is the polite, informal conversation that occurs when people first meet or during transitions in professional settings. While often dismissed as superficial, it serves several critical functions:</p><ul>
+<li><strong>Icebreaking:</strong> Reduces initial conversational tension and lowers social barriers.</li>
+<li><strong>Assessment:</strong> Allows parties to gauge each other's mood, temperament, and communication style.</li>
+<li><strong>Transitioning:</strong> Acts as a bridge to deep, substantive, or task-oriented professional discussions.</li>
+</ul><p><strong>The ARE Method of Small Talk</strong></p><p>A structured approach to mastering small talk is the <strong>ARE Method</strong> (Anchor, Reveal, Encourage):</p><figure class="ascii"><pre style="font-size:8.20pt">+---------------------------------------------------------------------------------+
+|                                 THE ARE METHOD                                  |
++---------------------------------------------------------------------------------+
+|  1. ANCHOR: Make an observation about the shared physical environment/context.  |
+|     Example: "The design of this conference hall is highly ergonomic."          |
++----------------------+----------------------------------------------------------+
+                       |
+                       v
++---------------------------------------------------------------------------------+
+|  2. REVEAL: Share a personal insight, perspective, or brief detail related to   |
+|     the anchor to show vulnerability and build trust.                           |
+|     Example: "I always look at structural layouts because of my civil           |
+|     engineering background."                                                    |
++----------------------+----------------------------------------------------------+
+                       |
+                       v
++---------------------------------------------------------------------------------+
+|  3. ENCOURAGE: Ask an open-ended question to invite the other person to respond. |
+|     Example: "What did you think of the keynote speaker's opening remarks?"     |
++---------------------------------------------------------------------------------+</pre></figure><p><strong>Rapport: Definition and Core Pillars</strong></p><p>Rapport is a state of mutual trust, harmony, and understanding between two or more people. It transforms transactional communication into a relational exchange. Building rapport relies on three main pillars:</p><figure class="ascii"><pre style="font-size:8.20pt">                  ┌───────────────────────────────┐
+                  │      PILLARS OF RAPPORT       │
+                  └──────────────┬────────────────┘
+                                 │
+         ┌───────────────────────┼───────────────────────┐
+         ▼                       ▼                       ▼
+┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
+│ Active Listening│     │    Empathy      │     │    Mirroring    │
+│  Undivided attention│ │Understanding perspectives││Reflecting non-verbal│
+│   and confirmation  │ │  without judgment       ││ behaviors subtly   │
+└─────────────────┘     └─────────────────┘     └─────────────────┘</pre></figure><ol>
+<li><strong>Active Listening:</strong> This involves giving full attention to the speaker, processing their message, and confirming understanding before responding.
+<ul>
+<li><em>Technique:</em> Paraphrase the speaker's key points (e.g., "So, if I understand correctly, your primary concern with the prototype is its power efficiency?").</li>
+</ul>
+</li>
+<li><strong>Empathy:</strong> The cognitive and emotional capacity to understand another person's perspective, challenges, and feelings without immediate judgment.</li>
+<li><strong>Mirroring and Matching:</strong> Subtly aligning your non-verbal cues (posture, voice tone, pacing, gestures) with those of the other person to create subconscious comfort.
+<ul>
+<li><em>Caution:</em> Over-mirroring can appear artificial or mocking. It must be subtle and natural.</li>
+</ul>
+</li>
+</ol><p><strong>Non-Verbal Framework for Rapport: The SOLER Technique</strong></p><p>Non-verbal communication accounts for a significant portion of rapport-building. The <strong>SOLER</strong> framework provides a structured approach to open non-verbal behavior:</p><ul>
+<li><strong>S - Squarely Face:</strong> Sit or stand facing the person, showing your complete engagement in the interaction.</li>
+<li><strong>O - Open Posture:</strong> Keep arms and legs uncrossed to signal receptivity and accessibility.</li>
+<li><strong>L - Lean Forward:</strong> Lean slightly toward the speaker to demonstrate active interest in their message.</li>
+<li><strong>E - Eye Contact:</strong> Maintain comfortable, non-intrusive eye contact to establish sincerity and trust.</li>
+<li><strong>R - Relaxed:</strong> Avoid fidgeting, checking devices, or displaying visible tension, which can signal impatience or discomfort.</li>
+</ul><hr><h3 class="numbered" data-hid="H002"><span class="mk">QQH002QQ</span><span class="hn">1.2</span><span class="ht">Expanding Social and Corporate Associations</span></h3><p><strong>Social vs. Corporate Networks</strong></p><p>Expanding associations involves building a web of contacts across social and professional domains. While social associations are often based on shared personal interests, corporate associations are strategic and centered on mutual professional value.</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Social Associations</th>
+<th>Corporate Associations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Primary Goal</strong></td>
+<td>Personal fulfillment, emotional support, shared hobbies.</td>
+<td>Career growth, resource sharing, knowledge exchange, collaboration.</td>
+</tr>
+<tr>
+<td><strong>Nature of Bond</strong></td>
+<td>Informal, emotionally driven, voluntary.</td>
+<td>Formal, objective-oriented, performance-influenced.</td>
+</tr>
+<tr>
+<td><strong>Primary Venue</strong></td>
+<td>Clubs, community groups, personal gatherings.</td>
+<td>Workplace, professional conferences, LinkedIn, industry seminars.</td>
+</tr>
+<tr>
+<td><strong>Communication Style</strong></td>
+<td>Unstructured, highly casual, personal.</td>
+<td>Structured, professional, polite, and industry-specific.</td>
+</tr>
+</tbody>
+</table></div><p><strong>Strategies for Expanding Associations</strong></p><ol>
+<li><strong>Crafting and Delivering an Elevator Pitch:</strong> A concise, persuasive introduction designed to explain who you are, what you do, and the value you provide within the span of an elevator ride (typically 30–60 seconds).
+<ul>
+<li><em>Structure:</em> <strong>Hook</strong> (engaging statement) <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span> <strong>Problem Statement</strong> (what challenge you solve) <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span> <strong>Your Solution/Role</strong> (how you address it) <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span> <strong>Value Proposition</strong> (unique benefit) <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span> <strong>Call to Action</strong> (next step, e.g., exchanging contact info).</li>
+</ul>
+</li>
+<li><strong>Strategic Networking at Conferences and Seminars:</strong>
+<ul>
+<li><em>Preparation:</em> Research speakers, attendees, and key topics beforehand.</li>
+<li><em>Engagement:</em> Ask thoughtful questions during Q&amp;A sessions to establish credibility.</li>
+<li><em>Follow-Up:</em> Reach out via professional platforms (such as email or LinkedIn) within 24 to 48 hours of the initial meeting, referencing a specific detail from your conversation.</li>
+</ul>
+</li>
+<li><strong>Digital Professional Networking (LinkedIn Best Practices):</strong>
+<ul>
+<li>Maintain a clear, professional profile picture and a headline that emphasizes your value proposition over just a job title.</li>
+<li>Personalize connection requests by explaining <em>why</em> you want to connect.</li>
+<li>Share, comment on, and write insightful content related to your technical field to build domain authority.</li>
+</ul>
+</li>
+</ol><p><strong>The Role of Emotional Intelligence (EQ) in Networking</strong></p><p>Daniel Goleman’s emotional intelligence model identifies five key components that facilitate effective long-term professional associations:</p><figure class="ascii"><pre style="font-size:8.20pt">+---------------------------------------------------------------------------------+
+|                            COMPONENTS OF EMOTIONAL INTELLIGENCE                 |
++---------------------------------------------------------------------------------+
+|  1. Self-Awareness: Recognizing your own emotions and their effect on others.   |
++---------------------------------------------------------------------------------+
+                                         |
+                                         v
++---------------------------------------------------------------------------------+
+|  2. Self-Regulation: Managing disruptive impulses and thinking before acting.   |
++---------------------------------------------------------------------------------+
+                                         |
+                                         v
++---------------------------------------------------------------------------------+
+|  3. Motivation: Pursuing goals with energy, persistence, and focus.             |
++---------------------------------------------------------------------------------+
+                                         |
+                                         v
++---------------------------------------------------------------------------------+
+|  4. Empathy: Understanding the emotional makeup of other people.                 |
++---------------------------------------------------------------------------------+
+                                         |
+                                         v
++---------------------------------------------------------------------------------+
+|  5. Social Skills: Finding common ground and building rapport.                  |
++---------------------------------------------------------------------------------+</pre></figure></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sec" id="s2"><div class="open-keep"><span class="mk">QQS02QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>BCU641 · Module 01 · Social Communication Essentials</span><span>Section 02 / 04</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">02</div><h2 class="sec-title">Informal Communication</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">2.1</span><span>Grapevine Communication</span></li><li><span class="hn">2.2</span><span>Chat (Digital and Interpersonal)</span></li></ol>
+      </div>
+    </header><p>While formal communication follows official organizational hierarchies and channels, informal communication operates dynamically alongside them. Informal communication is natural, spontaneous, and essential for workplace cohesion, though it requires careful navigation.</p></div><div class="sec-body"><hr><h3 class="numbered" data-hid="H003"><span class="mk">QQH003QQ</span><span class="hn">2.1</span><span class="ht">Grapevine Communication</span></h3><p><strong>Definition and Origin</strong></p><p>Grapevine communication refers to the informal, unofficial, and unstructured communication network within an organization. It bypasses formal lines of authority and flows in every direction—upward, downward, horizontally, and diagonally. The term originated during the American Civil War when telegraph lines were strung loosely through trees, resembling grapevine tendrils, which often resulted in distorted or unreliable transmissions.</p><p><strong>Four Primary Grapevine Patterns</strong></p><p>Grapevine networks typically manifest in one of four distinct structural patterns:</p><figure class="ascii"><pre style="font-size:8.20pt">1. SINGLE STRAND                 2. GOSSIP                         3. PROBABILITY
+                                 
+     (A)                               (B)                                (B)
+      │                               ▲   │                               ▲
+      ▼                             ┌─┘   ▼                             ┌─┘   
+     (B)                         (C)◄── (A) ──►(D)                   (C)◄── (A) ──►(D)
+      │                             │   ▲   │                         │       │   
+      ▼                             ▼   │   ▼                         ▼       ▼   
+     (C)                         (F)◄───┴──►(E)                      (F)     (E)
+      │                                                            (Tells   (Tells
+      ▼                                                            random)  random)
+     (D)                                 
+ (Sequential                      (One tells all                  (Random, selective
+ transmission)                     indiscriminately)                distribution)
+
+4. CLUSTER
+                 ┌─────────── (A) ───────────┐
+                 │                           │
+                 ▼                           ▼
+                (B)                         (C) [Informer]
+                 │                           │
+         ┌───────┴───────┐           ┌───────┴───────┐
+         ▼               ▼           ▼               ▼
+        (D)             (E)         (F)             (G) [Informer]
+                                                     │
+                                             ┌───────┴───────┐
+                                             ▼               ▼
+                                            (H)             (I)
+ (Selective sharing with trusted contacts; most common organizational pattern)</pre></figure><ol>
+<li><strong>Single Strand Chain:</strong> Information travels from one person to another in a straight, sequential line (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span>). The longer the chain, the higher the risk of message distortion.</li>
+<li><strong>Gossip Chain:</strong> One individual acts as the central source and shares information with everyone else in their circle (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span> tells <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span>, etc.). This pattern is common for non-work-related personal news.</li>
+<li><strong>Probability Chain:</strong> An individual randomly shares information with others, who in turn pass it on to others at random (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span> tells <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span>; <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span> randomly tells <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span>). The flow of information is non-selective and unpredictable.</li>
+<li><strong>Cluster Chain:</strong> An individual shares information with a selected group of trusted colleagues. Some of these recipients then pass it on to another selected group of trusted individuals. This is the most common pattern in workplace environments.</li>
+</ol><figure class="ascii"><pre style="font-size:8.20pt">       [A] ───&gt; (Selected Trusties: B, C)
+                 │
+                 ├───&gt; [B] ───&gt; (Selected Trusties: D, E)
+                 └───&gt; [C] ───&gt; (Stays silent)</pre></figure><p><strong>Analytical Comparison of Grapevine Patterns <code>[TABLE]</code></strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Single Strand</th>
+<th>Gossip</th>
+<th>Probability</th>
+<th>Cluster</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Structure</strong></td>
+<td>Linear and sequential.</td>
+<td>Hub-and-spoke (centralized).</td>
+<td>Random and unstructured.</td>
+<td>Selective grouping.</td>
+</tr>
+<tr>
+<td><strong>Speed</strong></td>
+<td>Slow to moderate.</td>
+<td>Very rapid.</td>
+<td>Moderate.</td>
+<td>Rapid.</td>
+</tr>
+<tr>
+<td><strong>Accuracy</strong></td>
+<td>Lowest (due to cumulative distortion).</td>
+<td>High from source, but open to bias.</td>
+<td>Low and highly variable.</td>
+<td>High within trusted nodes.</td>
+</tr>
+<tr>
+<td><strong>Common Use Case</strong></td>
+<td>Casual, step-by-step storytelling.</td>
+<td>Sharing social news or personal updates.</td>
+<td>Unimportant, casual topics.</td>
+<td>Professional secrets, strategic tips, or policy rumors.</td>
+</tr>
+<tr>
+<td><strong>Organizational Impact</strong></td>
+<td>Minimal, as it fizzles out quickly.</td>
+<td>Can lead to personal conflict or exclusion.</td>
+<td>Generates workplace noise and distractions.</td>
+<td>Strongly shapes cultural dynamics and opinions.</td>
+</tr>
+</tbody>
+</table></div><p><strong>Advantages and Disadvantages of the Grapevine</strong></p><figure class="ascii"><pre style="font-size:8.20pt">+---------------------------------------------------------------------------------+
+|                           ADVANTAGES OF THE GRAPEVINE                           |
++---------------------------------------------------------------------------------+
+|  * Rapid Feedback: Allows managers to quickly gauge employee reactions.        |
+|  * Emotional Release: Helps employees vent anxieties and build solidarity.      |
+|  * Fills Information Gaps: Clarifies ambiguous formal communications.           |
++---------------------------------------------------------------------------------+
+                                         |
+                                         v
++---------------------------------------------------------------------------------+
+|                         DISADVANTAGES OF THE GRAPEVINE                          |
++---------------------------------------------------------------------------------+
+|  * Error and Distortion: Messages are easily altered and lack documentation.    |
+|  * Rumor Spreading: Can foster workplace toxicity, mistrust, and panic.         |
+|  * Leakage of Secrets: Sensitive proprietary data can be exposed prematurely.  |
++---------------------------------------------------------------------------------+</pre></figure><p><strong>Strategic Management of the Grapevine</strong></p><p>Managers cannot eliminate the grapevine, but they can guide it to keep it productive:</p><ul>
+<li><strong>Prompt and Transparent Communication:</strong> Share official information quickly to prevent rumors from filling the silence.</li>
+<li><strong>Active Monitoring:</strong> Identify key informal leaders (the "hubs" of cluster chains) and feed them accurate information to share.</li>
+<li><strong>Clarification and Corrections:</strong> Address damaging rumors directly with facts and data in town halls or team meetings.</li>
+<li><strong>Open-Door Policy:</strong> Create accessible channels for employees to clarify informal news without fear of reprisal.</li>
+</ul><hr><h3 class="numbered" data-hid="H004"><span class="mk">QQH004QQ</span><span class="hn">2.2</span><span class="ht">Chat (Digital and Interpersonal)</span></h3><p><strong>The Evolution of "Chat"</strong></p><p>In contemporary business communication, "chat" refers to two related concepts:</p><ol>
+<li><strong>Interpersonal Chat:</strong> Spontaneous, face-to-face casual conversations near water coolers, breakrooms, or hallway corridors.</li>
+<li><strong>Digital Chat:</strong> Real-time, text-based communication via corporate tools (such as Slack, Microsoft Teams, or Google Chat). These platforms bridge the gap between formal email and casual verbal exchanges.</li>
+</ol><p><strong>Structural Comparison: Chat vs. Formal Written Communication <code>[TABLE]</code></strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Digital/Interpersonal Chat</th>
+<th>Formal Written Communication (Email, Report)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Syntax &amp; Grammar</strong></td>
+<td>Conversational, abbreviated, accepts emojis.</td>
+<td>Structured, grammatically precise, formal vocabulary.</td>
+</tr>
+<tr>
+<td><strong>Response Time</strong></td>
+<td>Near-instantaneous (Synchronous/Asynchronous hybrid).</td>
+<td>Delayed, deliberate (Asynchronous).</td>
+</tr>
+<tr>
+<td><strong>Formatting</strong></td>
+<td>Short paragraphs, bullet points, single sentences.</td>
+<td>Dense paragraphs, formal salutations, sign-offs, attachments.</td>
+</tr>
+<tr>
+<td><strong>Audit Trail</strong></td>
+<td>Searchable but often highly fragmented and conversational.</td>
+<td>Systematically archived, legally binding, highly structured.</td>
+</tr>
+<tr>
+<td><strong>Primary Goal</strong></td>
+<td>Quick alignment, brief coordination, social bonding.</td>
+<td>Directives, project documentation, official approvals, policy delivery.</td>
+</tr>
+</tbody>
+</table></div><p><strong>Workplace Netiquette for Digital Chat</strong></p><p>While digital chat is informal, professional standards still apply to maintain a respectful and productive work environment:</p><figure class="ascii"><pre style="font-size:8.20pt">                  ┌───────────────────────────────┐
+                  │      DIGITAL CHAT RULES       │
+                  └──────────────┬────────────────┘
+                                 │
+         ┌───────────────────────┼───────────────────────┐
+         ▼                       ▼                       ▼
+┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
+│ Use Threading   │     │ Avoid "Hi"      │     │ Respect Working │
+│Keep replies     │     │Send the full    │     │ Hours           │
+│organized in context│  │request at once  │     │Don't expect late│
+│                 │     │                 │     │night responses  │
+└─────────────────┘     └─────────────────┘     └─────────────────┘</pre></figure><ul>
+<li><strong>Avoid "Hi" pinging:</strong> Do not send just "Hi" or "Hello" and wait for a response. State your full question or request in your initial message to save time.</li>
+<li><strong>Use Threaded Conversations:</strong> Keep channel discussions organized by replying in threads to avoid cluttering main chat windows.</li>
+<li><strong>Maintain Professional Boundaries:</strong> Avoid overly casual slang, sensitive humor, or excessive emojis that could be misinterpreted.</li>
+<li><strong>Understand Status Indicators:</strong> Respect indicators like "Do Not Disturb," "In a Meeting," or "Away" to protect your colleagues' focused working time.</li>
+</ul></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sec" id="s3"><div class="open-keep"><span class="mk">QQS03QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>BCU641 · Module 01 · Social Communication Essentials</span><span>Section 03 / 04</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">03</div><h2 class="sec-title">Comparative Summary: Formal vs. Informal Communication Channels [TABLE]</h2></div>
+        
+      </div>
+    </header><p>To consolidate Module 1, this table compares the key characteristics of formal and informal communication systems within a professional organization.</p></div><div class="sec-body"><div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Formal Communication (Directives, Official Emails, Reports)</th>
+<th>Informal Communication (Grapevine, Team Chats, Casual Talk)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Origin and Design</strong></td>
+<td>Deliberately planned and structured by organizational hierarchy.</td>
+<td>Spontaneous, emerging from natural social interactions.</td>
+</tr>
+<tr>
+<td><strong>Path of Travel</strong></td>
+<td>Follows established chains of command (vertical, horizontal).</td>
+<td>Moves fluidly in any direction, bypassing formal structures.</td>
+</tr>
+<tr>
+<td><strong>Speed of Delivery</strong></td>
+<td>Relatively slow due to necessary reviews and approvals.</td>
+<td>Extremely fast, spreading rapidly across teams.</td>
+</tr>
+<tr>
+<td><strong>Traceability &amp; Record</strong></td>
+<td>Leaves a clear, documented audit trail for accountability.</td>
+<td>Often verbal or highly fragmented, making it hard to trace.</td>
+</tr>
+<tr>
+<td><strong>Authenticity &amp; Control</strong></td>
+<td>Authorized, controlled, and verifiable by leadership.</td>
+<td>Subject to distortion, embellishment, and bias.</td>
+</tr>
+<tr>
+<td><strong>Primary Function</strong></td>
+<td>Coordinates tasks, conveys policy, and assigns responsibility.</td>
+<td>Builds relationships, relieves stress, and shares quick updates.</td>
+</tr>
+</tbody>
+</table></div></div></section>
+
+
+<section class="sec" id="s4"><div class="open-keep"><span class="mk">QQS04QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>BCU641 · Module 01 · Social Communication Essentials</span><span>Section 04 / 04</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">04</div><h2 class="sec-title">Review Questions</h2></div>
+        
+      </div>
+    </header></div><div class="sec-body"><ol>
+<li><strong>Analytical Writing:</strong> Contrast the <em>Gossip Chain</em> and the <em>Cluster Chain</em> patterns of grapevine communication. Why is the Cluster Chain considered more common and influential in professional organizations?</li>
+<li><strong>Scenario-Based Application:</strong> An engineering project manager notices team morale dropping due to a rumor about potential project cancellations. Explain how the manager can use active listening, empathy, and strategic grapevine management to resolve this issue.</li>
+<li><strong>Digital Communication Etiquette:</strong> Discuss three common pitfalls of modern enterprise chat tools (e.g., Slack, MS Teams) and propose a set of netiquette rules to address them.</li>
+</ol></div></section>
+
+</main>
+</div>
+<script>(function () {
+  // Static ASCII breathing field (print version of the Swiss template's IKB cover field)
+  var RAMP = ' .·:-=+*#%@';
+  function draw(c) {
+    var r = c.getBoundingClientRect(), dpr = 3;
+    c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+    var g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, r.width, r.height);
+    var cw = 9, ch = 13;
+    g.font = '500 10px "JetBrains Mono", monospace'; g.textBaseline = 'top';
+    var cols = Math.ceil(r.width / cw), rows = Math.ceil(r.height / ch);
+    for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+      var u = x / cols, v = y / rows;
+      var n = Math.sin(u * 7.1 + Math.cos(v * 3.3) * 1.7) * Math.cos(v * 5.2 - u * 2.4) +
+              0.55 * Math.sin((u + v) * 11.0 + 1.3);
+      // denser toward lower right, fading toward the title area (upper left)
+      var w = Math.min(1, Math.max(0, (u * 0.9 + v * 0.45) - 0.62) * 1.9);
+      // keep the stats row (bottom ~22%) and the header band clear
+      if (v > 0.70) w *= Math.max(0, 1 - (v - 0.70) / 0.06);
+      if (v < 0.10) w *= Math.max(0, v / 0.10);
+      var d = (n * 0.5 + 0.5) * w;
+      if (d < 0.08) continue;
+      var k = Math.min(RAMP.length - 1, Math.floor(d * RAMP.length));
+      g.fillStyle = 'rgba(255,255,255,' + (0.18 + d * 0.5).toFixed(3) + ')';
+      g.fillText(RAMP[k], x * cw, y * ch);
+    }
+  }
+  function all() { document.querySelectorAll('canvas.ascii-bg').forEach(draw); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(all); else window.addEventListener('load', all);
+  window.addEventListener('beforeprint', all);
+})();
+</script>
+
+<!-- vs-foot -->
+<footer class="vs-foot"><div class="in"><div class="c1"><a class="wm" href="../../"><img src="../../assets/img/wordmark-ikb.svg" alt="Vaultscapes"></a><p>An organised collection of academic resources: semester notes, PYQs and interactive labs, built by students for students.</p></div><div class="c2"><span class="lbl">Explore</span><a href="https://mantavyam.gitbook.io/vaultscapes">Vault ↗</a><a href="https://vaultscapes.in/">Website ↗</a><a href="https://github.com/mantavyam/vaultscapesDB">GitHub ↗</a></div><div class="c3"><span class="lbl">Get the app</span><a class="gp" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" width="162" height="48"></a><a class="vs-btn" href="https://mantavyam.gitbook.io/vaultscapes">Open the Vault</a></div></div><div class="base"><span>Vaultscapes</span><span>B.Tech CSE + IT</span></div></footer>
+<!-- /vs-foot -->
+</body></html>

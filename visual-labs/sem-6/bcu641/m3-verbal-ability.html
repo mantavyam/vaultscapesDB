@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>BCU641 M3 · Verbal Ability</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<style>/* Swiss Internationalism · Klein Blue · adapted from guizang-ppt-skill template-swiss for A4 print */
+:root{
+  --paper:#fafaf8; --paper-rgb:250,250,248;
+  --ink:#0a0a0a; --ink-rgb:10,10,10;
+  --grey-1:#f0f0ee; --grey-2:#d4d4d2; --grey-3:#737373;
+  --accent:#002FA7; --accent-rgb:0,47,167; --accent-on:#ffffff;
+  --text-primary:#0a0a0a; --text-secondary:#525252; --text-helper:#737373;
+  --border-subtle:#e0e0e0; --border-strong:#a3a3a3;
+  --card:#f5f5f4;
+  --sans:"Inter","Helvetica Neue","Helvetica","Arial",system-ui,sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono","SF Mono","Consolas",ui-monospace,monospace;
+  --col:192mm;
+}
+@page{ size:A4; margin:4mm 9mm 9mm 9mm; }
+@page cover{ margin:0; }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:9.6pt; line-height:1.56; font-weight:400;
+  font-feature-settings:"ss01","cv11"; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+strong{font-weight:600}
+em{font-style:italic}
+
+/* ---------- screen preview: A4 sheets ---------- */
+@media print{ :root{--paper:#ffffff} }
+@media screen{
+  body{background:#d4d4d2;padding:10mm 0}
+  .cover,.contents,.sec{width:210mm;margin:0 auto 8mm;background:var(--paper)}
+  .contents,.sec{padding:9mm}
+  .cover{height:297mm}
+}
+
+/* ---------- shared Swiss tokens ---------- */
+.t-cat{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text-helper);line-height:1.3}
+.t-cat.accent{color:var(--accent)}
+.t-meta{font-family:var(--mono);font-size:7.5pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper)}
+.chrome-min{display:flex;justify-content:space-between;gap:6mm;font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper);padding-bottom:3mm;border-bottom:1px solid var(--border-subtle)}
+.card-fill{background:var(--card)}
+.on-accent{color:rgba(255,255,255,.72)!important;border-color:rgba(255,255,255,.22)!important}
+
+/* ---------- S01 cover · IKB full bleed + ASCII field ---------- */
+.cover{page:cover;position:relative;width:210mm;height:296.8mm;background:var(--accent);color:#fff;overflow:hidden}
+.cover canvas.ascii-bg{position:absolute;inset:0;width:100%;height:100%}
+.cover-in{position:relative;z-index:1;height:100%;padding:14mm 12mm 12mm;display:grid;grid-template-rows:auto 1fr auto;gap:10mm}
+.cover-mid{align-self:center;display:flex;flex-direction:column;gap:6mm}
+.cover-title{font-weight:200;font-size:56pt;line-height:.96;letter-spacing:-.035em;color:#fff}
+.cover-title .it{font-style:italic;font-weight:300}
+.cover-foot{display:grid;gap:7mm;border-top:1px solid rgba(255,255,255,.22);padding-top:6mm}
+.cover-kpis{display:grid;grid-template-columns:repeat(3,1fr)}
+.cover-kpis>div{padding:0 6mm;border-left:1px solid rgba(255,255,255,.22)}
+.cover-kpis>div:first-child{padding-left:0;border-left:0}
+.cover-kpis .k{font-weight:200;font-size:34pt;line-height:1;letter-spacing:-.04em;font-feature-settings:"tnum"}
+.cover-kpis .l{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:2mm}
+
+/* ---------- contents · S01 index rows ---------- */
+.contents{margin-bottom:9mm}
+.contents .chrome-min{margin-bottom:9mm}
+.contents-title{font-weight:200;font-size:36pt;line-height:1;letter-spacing:-.035em;margin:2mm 0 7mm}
+.idx{border-top:1px solid var(--ink)}
+.idx-row{display:grid;grid-template-columns:18mm 1fr;gap:4mm;padding:1.9mm 0 2mm;border-bottom:1px solid var(--border-subtle);break-inside:avoid}
+.idx-n{font-weight:200;font-size:19pt;line-height:1;letter-spacing:-.03em;color:var(--accent);font-feature-settings:"tnum"}
+.idx-t{font-weight:400;font-size:11pt;line-height:1.25;letter-spacing:-.01em}
+.idx-s{font-size:7.2pt;line-height:1.45;color:var(--text-secondary);margin-top:1mm}
+.idx-s .sep{color:var(--grey-2);margin:0 1.6mm}
+
+/* ---------- section opener · S03 split adapted ---------- */
+.sec{break-before:auto;margin-top:6mm}
+.contents + main > .sec:first-child,main > .sec:first-child{margin-top:0}
+.open-keep{break-inside:avoid}
+.open-keep > :not(.sec-open){margin-bottom:3.2mm}
+.sec-open{margin-bottom:4mm}
+.sec-open .chrome-min{margin-bottom:3.5mm}
+.open-grid{display:block}
+.open-l{display:grid;grid-template-columns:auto 1fr;gap:5mm;align-items:baseline;margin-bottom:3mm}
+.sec-num{font-weight:200;font-size:34pt;line-height:.9;letter-spacing:-.05em;color:var(--accent);font-feature-settings:"tnum"}
+.sec-title{font-weight:200;font-size:22pt;line-height:1.04;letter-spacing:-.03em}
+.open-r{list-style:none;padding:2.4mm 3.5mm;columns:3;column-gap:6mm}
+.open-r li{display:grid;grid-template-columns:9mm 1fr;font-size:7.2pt;line-height:1.3;font-weight:500;break-inside:avoid;margin-bottom:.8mm}
+.open-r .hn{font-family:var(--mono);font-size:7pt;color:var(--accent);font-weight:600;padding-top:.3mm}
+.open-grid:has(> :only-child){grid-template-columns:1fr}
+
+/* ---------- body typography ---------- */
+.sec-body > *{margin-bottom:3.2mm}
+p{orphans:3;widows:3}
+h3{font-weight:300;font-size:15pt;line-height:1.2;letter-spacing:-.015em;margin:7mm 0 3mm;padding-top:3mm;border-top:1px solid var(--ink)}
+h3 .hn{display:block;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;color:var(--accent);margin-bottom:1.6mm}
+h4{font-weight:600;font-size:10.6pt;line-height:1.3;letter-spacing:-.005em;margin:5mm 0 2mm}
+h4 .hn{font-family:var(--mono);font-size:7.5pt;font-weight:600;color:var(--accent);margin-right:2.4mm;letter-spacing:.08em}
+h5{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary);margin:4mm 0 1.6mm}
+h5 .hn{color:var(--accent);margin-right:2mm}
+.keep{break-inside:avoid}
+.keep > h3,.keep > h4,.keep > h5{margin-top:0}
+.keep{margin-top:6mm}
+.keep:has(> h4),.keep:has(> h5){margin-top:4mm}
+.keep > *:last-child{margin-bottom:0}
+.keep > * + *{margin-top:0}
+h3 + *, h4 + *, h5 + *{margin-top:0}
+
+ul,ol{padding-left:0;list-style:none}
+.sec-body li{position:relative;padding-left:5mm;margin-bottom:1mm}
+.sec-body ul > li::before{content:"";position:absolute;left:.4mm;top:.62em;width:4.4pt;height:4.4pt;background:var(--ink)}
+.sec-body ul ul > li::before{background:var(--grey-2)}
+.sec-body ol{counter-reset:li}
+.sec-body ol > li{counter-increment:li;padding-left:7mm}
+.sec-body ol > li::before{content:counter(li,decimal-leading-zero);position:absolute;left:0;top:.18em;font-family:var(--mono);font-size:7pt;font-weight:600;color:var(--accent)}
+li > ul,li > ol{margin-top:1mm}
+li p{margin:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--grey-1);padding:.2mm 1mm}
+hr{border:0;border-top:1px solid var(--border-subtle);margin:6mm 0}
+
+/* ---------- tables ---------- */
+.tbl{margin:3mm 0 4.5mm}
+table{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.42}
+thead{display:table-header-group}
+th{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--text-secondary);padding:1.6mm 2.4mm 1.6mm 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:1.7mm 2.4mm 1.7mm 0;border-bottom:1px solid var(--border-subtle);vertical-align:top}
+tr{break-inside:avoid}
+td:first-child{font-weight:500}
+td strong{font-weight:600}
+
+/* ---------- blockquotes ---------- */
+blockquote.pyq{border-left:2pt solid var(--accent);padding:1.2mm 0 1.2mm 4mm;margin:1.6mm 0 2.4mm}
+.pyq-meta{display:block;margin:0 0 .6mm}
+.pyq-meta .pyq-tag{display:inline-block;margin-right:2.6mm}
+
+.pyq-meta + ul{margin-bottom:2.2mm}
+blockquote.pyq > :last-child{margin-bottom:0}
+.pyq-tag{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:#fff;background:var(--accent);padding:.5mm 1.6mm}
+.pyq-src{font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+blockquote.pyq li{padding-left:0;font-size:9.2pt;font-weight:500;margin:0}
+blockquote.pyq li::before{display:none}
+blockquote.note{background:var(--card);padding:3.4mm 4mm;margin:3mm 0 4mm;box-decoration-break:clone}
+blockquote.note > :last-child{margin-bottom:0}
+
+/* ---------- figures ---------- */
+figure{margin:4mm 0 5mm}
+figure.img,figure.mermaid,.fig-unit{break-inside:avoid}
+.fig-unit{position:relative;margin:4mm 0 5mm}
+.fig-unit > *{margin-bottom:2.6mm}
+.fig-unit > figure{margin:2mm 0 3mm}
+.fig-unit > :last-child{margin-bottom:0}
+figure.ascii,figure.code{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+figure.img{display:table;margin-left:auto;margin-right:auto;min-width:96mm;max-width:100%}
+figure.img .frame{background:var(--paper);border-top:2pt solid var(--accent);padding-top:3mm;text-align:center}
+figure.img img{display:block;margin:0 auto;max-width:100%;max-height:92mm;width:auto;height:auto;object-fit:contain}
+figcaption{display:grid;grid-template-columns:auto 1fr;gap:3mm;align-items:baseline;margin-top:2mm;padding-top:1.6mm;border-top:1px solid var(--border-subtle)}
+.fig-idx{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:var(--accent)}
+.fig-cap{font-size:7.8pt;line-height:1.45;color:var(--text-secondary)}
+.fig-cap a{color:var(--text-secondary);text-decoration:underline;text-decoration-color:var(--grey-2)}
+figure.mermaid{background:var(--card);padding:5mm 5mm 3mm}
+figure.mermaid svg{display:block;max-width:100%;margin:0 auto}
+figure.mermaid figcaption{margin-top:4mm;border-top-color:var(--grey-2)}
+figure.ascii{background:var(--card);padding:4mm 4.5mm}
+figure.ascii pre{font-family:var(--mono);line-height:1.38;white-space:pre;overflow:visible;color:var(--ink);font-variant-ligatures:none}
+figure.code{border-top:1px solid var(--ink);background:var(--card)}
+.code-lang{display:block;border:0;margin:0;padding:1.6mm 4mm 0;font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+figure.code pre{font-family:var(--mono);font-size:7.8pt;line-height:1.5;padding:2mm 4mm 3.4mm;white-space:pre-wrap;font-variant-ligatures:none}
+
+/* ---------- math ---------- */
+.katex{font-size:1.08em}
+.math-block{margin:3mm 0 4mm;padding:2.6mm 0 2.6mm 4mm;border-left:1px solid var(--grey-2);overflow:hidden}
+.math-block .katex-display{margin:0;text-align:left}
+.math-block .katex-display > .katex{text-align:left}
+
+/* ---------- sources ---------- */
+.sec.sources .sec-body{columns:2;column-gap:8mm}
+.sec.sources li{font-size:7.4pt;line-height:1.45;break-inside:avoid;color:var(--text-secondary)}
+.src-head{margin-bottom:7mm;padding-bottom:3mm;border-bottom:1px solid var(--ink)}
+.src-title{font-weight:200;font-size:28pt;letter-spacing:-.03em;line-height:1.1}
+.sec.sources a{overflow-wrap:break-word}
+
+/* ---------- optimiser markers (invisible, extractable) ---------- */
+figure.img,figure.mermaid,.open-keep,.fig-unit,.keep,.sec-body h3,.sec-body h4,.sec-body h5{position:relative}
+.brk{break-before:page}
+.mk{position:absolute;left:0;top:0;font-size:1pt;line-height:1;color:#ffffff;opacity:.01;pointer-events:none;user-select:none}
+
+/* ---------- contents · indented outline ---------- */
+.contents-title{margin-bottom:5mm}
+.outline{border-top:1px solid var(--ink);padding-top:3mm;columns:2;column-gap:9mm;column-rule:1px solid var(--border-subtle)}
+.outline ul{list-style:none;padding:0;margin:0}
+.outline li{margin:0;padding:0}
+.outline > ul > li.o1{break-inside:avoid;padding:2mm 0 2.4mm 9mm;position:relative;border-bottom:1px solid var(--border-subtle);font-size:11pt;font-weight:500;line-height:1.3;letter-spacing:-.005em}
+.outline .on{position:absolute;left:0;top:2.2mm;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.08em;color:var(--accent)}
+.outline li li{font-size:8.8pt;font-weight:400;color:var(--text-primary);padding-left:4mm;position:relative;line-height:1.4;margin-top:.5mm}
+.outline li li::before{content:"";position:absolute;left:.2mm;top:.55em;width:3pt;height:3pt;background:var(--ink)}
+.outline > ul > li > ul{margin-top:1.2mm}
+.outline li li li{font-size:8pt;color:var(--text-secondary)}
+.outline li li li::before{background:var(--grey-2)}
+.outline li li li li{font-size:7.6pt}
+
+/* ---------- headings reserve room for ~3 lines (Firefox ignores break-after:avoid) ---------- */
+.sec-body h3{break-inside:avoid;padding-bottom:12mm!important;margin-bottom:-9mm!important}
+.sec-body h4{break-inside:avoid;padding-bottom:10mm!important;margin-bottom:-8mm!important}
+.sec-body h5{break-inside:avoid;padding-bottom:9mm!important;margin-bottom:-7.4mm!important}
+.sec-body .keep > h3,.sec-body .keep > h4,.sec-body .keep > h5{padding-bottom:0!important;margin-bottom:3mm!important}
+
+/* ---------- rows of narrow images ---------- */
+.fig-row{display:flex;justify-content:center;align-items:flex-start;gap:6mm;margin:4mm 0 5mm;break-inside:avoid;position:relative}
+.fig-row > .fig-unit{margin:0;flex:0 1 auto}
+.fig-row figure.img{min-width:0;margin:0}
+.fig-row figure.img figcaption{max-width:90mm}
+
+/* ---------- Vaultscapes branding ---------- */
+.flow{padding-top:10mm;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.brand-hdr{position:fixed;top:1mm;right:0;z-index:5;display:flex;align-items:center;gap:3.2mm;font-family:var(--mono);font-size:6.6pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.brand-hdr a{color:var(--text-helper);text-decoration:none}
+.brand-hdr .mk-logo img{display:block;height:6.2mm;width:auto}
+.brand-wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:132mm;opacity:.045;z-index:1;pointer-events:none}
+.cover{z-index:10}
+.cover-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:4mm;border-bottom:1px solid rgba(255,255,255,.22)}
+.cover-wm img{display:block;height:8.5mm;width:auto}
+.cover-code{font-weight:200;font-size:72pt;line-height:.9;letter-spacing:-.045em;color:#fff;font-feature-settings:"tnum"}
+.cover-subject{font-weight:300;font-size:26pt;line-height:1.1;letter-spacing:-.02em;color:#fff;margin-top:4mm}
+.cover-module{font-weight:300;font-style:italic;font-size:19pt;line-height:1.2;letter-spacing:-.01em;color:rgba(255,255,255,.88);margin-top:5mm;max-width:150mm}
+.cover-module .cm-no{display:block;font-style:normal;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:2mm}
+.cover-pitch p{font-size:9.6pt;line-height:1.55;color:rgba(255,255,255,.88);max-width:150mm;font-weight:300}
+.cover-cta{display:flex;align-items:center;gap:6mm;margin-top:4mm}
+.cover-cta .btn{display:inline-block;background:#fff;color:var(--accent);font-family:var(--mono);font-size:8pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:2.6mm 5mm;text-decoration:none}
+.cover-cta .demo{color:#fff;font-size:9.6pt;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(255,255,255,.5)}
+.cover-links{display:flex;gap:6mm}
+.cover-links a{color:rgba(255,255,255,.72);text-decoration:none}
+.cover-foot{gap:6mm}
+@media screen{ .brand-hdr{position:absolute} .brand-wm{display:none} .flow{padding-top:0} }
+
+.fig-unit.full figure.img{display:block;min-width:100%}
+.fig-unit.full figure.img img{width:100%}
+
+.fig-unit.big figure.img{min-width:100%}
+</style>
+
+<!-- vs-head -->
+<link rel="stylesheet" href="../../assets/chrome.css">
+<link rel="stylesheet" href="../../assets/notes-web.css">
+<script src="../../assets/site.js" defer></script>
+<!-- /vs-head -->
+</head><body>
+<!-- vs-nav -->
+<nav class="vs-nav" aria-label="Vaultscapes"><div class="in"><div class="g"><a class="brand" href="../../" aria-label="Vaultscapes home"><img src="../../assets/img/wordmark-white.svg" alt="Vaultscapes" width="98" height="17"></a><span class="sep">/</span><a class="crumb" href="../">Sem 6</a><span class="sep">/</span><a class="crumb" href="./">BCU641</a><span class="sep">/</span><span class="crumb">M03</span></div><div class="g r"><a class="h" href="https://drive.google.com/file/d/1V37iPiA3YUd9oEAQtira8nhnbz5vn3ik/view?usp=drivesdk">PDF ↗</a><a class="h" href="https://drive.google.com/uc?export=download&amp;id=1V37iPiA3YUd9oEAQtira8nhnbz5vn3ik">⤓</a><a class="pg" href="m2-workplace-interpersonal-skills.html" title="Workplace Interpersonal Skills">← M02</a><a class="pg" href="m4-prose.html" title="Prose">M04 →</a></div></div></nav>
+<!-- /vs-nav -->
+
+
+<section class="cover">
+  <canvas class="ascii-bg" aria-hidden="true"></canvas>
+  <div class="cover-in">
+    <div class="cover-top">
+      <a class="cover-wm" href="https://vaultscapes.in/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjkyLjcgMjk2LjAiIHdpZHRoPSIxNjkyLjciIGhlaWdodD0iMjk2LjAiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwIDIyOC4wMCkiPjxnIGNvbG9yPSIjZmZmZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwMCAtMTg4LjAwMCkgc2NhbGUoMS4wNTg4MjQpIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjZmZmZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDQuOTQgMCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMDAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0Mi40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTYwIDgwMEM2NyA3MjAgNjkgNjc3IDY5IDU5NFYzNDBDNjkgNTQgMjAyIC0yMCAzOTkgLTIwQzU4MiAtMjAgNjY5IDc4IDY2OSAzNDBWNTk0QzY2OSA2NzcgNjcxIDcyMCA2NzggODAwSDY0MUM2NDggNzIwIDY1MCA2NzcgNjUwIDU5NFYzNDBDNjUwIDk1IDU3MyAxMCA0MjIgMTBDMjY0IDEwIDIwNiAxMDUgMjA2IDM0MFY1OTRDMjA2IDY3NyAyMDggNzIwIDIxNSA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkwLjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNzIgODAwQzc5IDcyMCA4MSA2NzcgODEgNTk0VjIwNkM4MSAxMjMgNzggODAgNzAgMEg1NTFMNTg0IDY3QzQ2MCAyNSAzOTcgMTkgMjk0IDE5SDIxOFY1OTRDMjE4IDY3NyAyMjAgNzIwIDIyNyA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDE0LjgwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNjk5IDgwMEgyMEw3MiA3MzFDMTU2IDc3NCAyMjggNzgxIDI3OSA3ODFIMjkxVjIwNkMyOTEgMTIzIDI4OSA4MCAyODIgMEg0MzdDNDMwIDgwIDQyOCAxMjMgNDI4IDIwNlY3ODFINDQwQzQ5MSA3ODEgNTYzIDc3NCA2NDcgNzMxWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1OC42MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTQwIDIzNUMxMTkgNDYgMjM3IC0yMCAzODkgLTIwQzUxNiAtMjAgNjI0IDQ2IDYyNCAxODRDNjI0IDMxNCA1MzEgMzc3IDM1MSA1MDNDMjE3IDU5NiAxNjYgNjMwIDE2NiA2OTlDMTY2IDc1OSAyMTUgODAxIDI5NyA4MDFDNDI2IDgwMSA0NzggNjk1IDUwMiA1OTBMNjAzIDYzMUM1MjIgNzYxIDQyOCA4MjAgMzA0IDgyMEMxODMgODIwIDg5IDc2MiA4OSA2NTFDODkgNTQ2IDE1MiA0OTYgMzA1IDM4NkM0NjEgMjc0IDU0NyAyMTggNTQ3IDEzNkM1NDcgNDYgNDg2IC0xIDM5OCAtMUMyNjYgLTEgMTY4IDEyMSAxNDEgMjg5WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MS40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTgyOCAzMzdDNzgzIDEzOCA2NzIgMjEgNTA3IDIxQzMwMSAyMSAyMDggMjAzIDIwOCA0MTlDMjA4IDYzMCAzMDYgODAxIDQ2NyA4MDFDNTg2IDgwMSA2NDkgNjk1IDY3NiA1NTdMODA3IDU5NEM3MzkgNzM0IDYyOSA4MjAgNDY3IDgyMEMyNDIgODIwIDYwIDY1OSA2MCA0MTBDNjAgMTYxIDIxNSAtMjAgNDcwIC0yMEM2NzggLTIwIDc5NSAxMTkgODQ0IDMzN1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NjguMjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMTAuNjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik03MCAwSDIyNUMyMTggODAgMjE2IDEyMyAyMTYgMjA2VjM3MEgyODhDNDc0IDM3MCA2MzcgNDA4IDYzNyA1ODVDNjM3IDc2MiA0NzQgODAwIDI4OCA4MDBINzBDNzcgNzIwIDc5IDY3NyA3OSA1OTRWMjA2Qzc5IDEyMyA3NyA4MCA3MCAwWk0yMTYgMzg5Vjc4MUgyODdDMzk2IDc4MSA0OTggNzQxIDQ5OCA1ODVDNDk4IDQyOSAzOTYgMzg5IDI4NyAzODlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE0OC4wMCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTcwIDgwMEM3OCA3MjAgODEgNjc3IDgxIDU5NFYyMDZDODEgMTIzIDc4IDgwIDcwIDBINTcyTDYwNSA2N0M0ODIgMjUgNDE4IDE5IDMxNiAxOUgyMTdWNDEzSDI3NkMzMjkgNDEzIDM4MyA0MTMgNDc2IDQwM1Y0NDJDMzgzIDQzMiAzMjkgNDMyIDI3NiA0MzJIMjE3Vjc4MUgzMDVDMzU2IDc4MSA0NDYgNzc0IDUyOSA3MzFMNTgxIDgwMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjc1LjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNDAgMjM1QzExOSA0NiAyMzcgLTIwIDM4OSAtMjBDNTE2IC0yMCA2MjQgNDYgNjI0IDE4NEM2MjQgMzE0IDUzMSAzNzcgMzUxIDUwM0MyMTcgNTk2IDE2NiA2MzAgMTY2IDY5OUMxNjYgNzU5IDIxNSA4MDEgMjk3IDgwMUM0MjYgODAxIDQ3OCA2OTUgNTAyIDU5MEw2MDMgNjMxQzUyMiA3NjEgNDI4IDgyMCAzMDQgODIwQzE4MyA4MjAgODkgNzYyIDg5IDY1MUM4OSA1NDYgMTUyIDQ5NiAzMDUgMzg2QzQ2MSAyNzQgNTQ3IDIxOCA1NDcgMTM2QzU0NyA0NiA0ODYgLTEgMzk4IC0xQzI2NiAtMSAxNjggMTIxIDE0MSAyODlaIi8+PC9nPjwvZz48L3N2Zz4=" alt="Vaultscapes"></a>
+      <span class="t-meta on-accent">B.Tech Y3 · Semester 6</span>
+    </div>
+    <div class="cover-mid">
+      <div class="cover-code">BCU641</div>
+      <div class="cover-subject">Communication Skills</div>
+      <div class="cover-module"><span class="cm-no">Module 03</span>Verbal Ability</div>
+    </div>
+    <div class="cover-foot">
+      <div class="cover-kpis">
+        <div><div class="k">04</div><div class="l">Sections</div></div>
+        <div><div class="k">00</div><div class="l">PYQ links</div></div>
+        <div><div class="k">00</div><div class="l">Figures</div></div>
+      </div>
+      <div class="cover-pitch">
+        <p>From scattered chaos to structured clarity. Vaultscapes is built for how students learn and designed for how institutions scale—curated semester resources, PYQs, and an AI knowledge base, all in one place.</p>
+        <div class="cover-cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">Get it on Android</a><a class="demo" href="https://youtu.be/OgTFFl5Nnuo?si=uig056UwmFmHs_0p">Watch Demo</a></div>
+      </div>
+      <div class="cover-links t-meta on-accent"><a href="https://mantavyam.gitbook.io/vaultscapes/sem-6">Vault</a><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">App</a><a href="https://vaultscapes.in/">Website</a></div>
+    </div>
+  </div>
+</section>
+<div class="brand-hdr"><a href="https://mantavyam.gitbook.io/vaultscapes/sem-6">Vault</a><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">App</a><a href="https://vaultscapes.in/">Website</a><a class="mk-logo" href="https://vaultscapes.in/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDQuMCAyMjguMCIgd2lkdGg9IjI0NC4wIiBoZWlnaHQ9IjIyOC4wIj48ZyBjb2xvcj0iIzAwMkZBNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIuMDAwIDEyLjAwMCkgc2NhbGUoMS4wMDAwMDApIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48L3N2Zz4=" alt="Vaultscapes"></a></div>
+<img class="brand-wm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjkyLjcgMjk2LjAiIHdpZHRoPSIxNjkyLjciIGhlaWdodD0iMjk2LjAiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwIDIyOC4wMCkiPjxnIGNvbG9yPSIjMGEwYTBhIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwMCAtMTg4LjAwMCkgc2NhbGUoMS4wNTg4MjQpIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjMGEwYTBhIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDQuOTQgMCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMDAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0Mi40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTYwIDgwMEM2NyA3MjAgNjkgNjc3IDY5IDU5NFYzNDBDNjkgNTQgMjAyIC0yMCAzOTkgLTIwQzU4MiAtMjAgNjY5IDc4IDY2OSAzNDBWNTk0QzY2OSA2NzcgNjcxIDcyMCA2NzggODAwSDY0MUM2NDggNzIwIDY1MCA2NzcgNjUwIDU5NFYzNDBDNjUwIDk1IDU3MyAxMCA0MjIgMTBDMjY0IDEwIDIwNiAxMDUgMjA2IDM0MFY1OTRDMjA2IDY3NyAyMDggNzIwIDIxNSA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkwLjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNzIgODAwQzc5IDcyMCA4MSA2NzcgODEgNTk0VjIwNkM4MSAxMjMgNzggODAgNzAgMEg1NTFMNTg0IDY3QzQ2MCAyNSAzOTcgMTkgMjk0IDE5SDIxOFY1OTRDMjE4IDY3NyAyMjAgNzIwIDIyNyA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDE0LjgwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNjk5IDgwMEgyMEw3MiA3MzFDMTU2IDc3NCAyMjggNzgxIDI3OSA3ODFIMjkxVjIwNkMyOTEgMTIzIDI4OSA4MCAyODIgMEg0MzdDNDMwIDgwIDQyOCAxMjMgNDI4IDIwNlY3ODFINDQwQzQ5MSA3ODEgNTYzIDc3NCA2NDcgNzMxWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1OC42MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTQwIDIzNUMxMTkgNDYgMjM3IC0yMCAzODkgLTIwQzUxNiAtMjAgNjI0IDQ2IDYyNCAxODRDNjI0IDMxNCA1MzEgMzc3IDM1MSA1MDNDMjE3IDU5NiAxNjYgNjMwIDE2NiA2OTlDMTY2IDc1OSAyMTUgODAxIDI5NyA4MDFDNDI2IDgwMSA0NzggNjk1IDUwMiA1OTBMNjAzIDYzMUM1MjIgNzYxIDQyOCA4MjAgMzA0IDgyMEMxODMgODIwIDg5IDc2MiA4OSA2NTFDODkgNTQ2IDE1MiA0OTYgMzA1IDM4NkM0NjEgMjc0IDU0NyAyMTggNTQ3IDEzNkM1NDcgNDYgNDg2IC0xIDM5OCAtMUMyNjYgLTEgMTY4IDEyMSAxNDEgMjg5WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MS40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTgyOCAzMzdDNzgzIDEzOCA2NzIgMjEgNTA3IDIxQzMwMSAyMSAyMDggMjAzIDIwOCA0MTlDMjA4IDYzMCAzMDYgODAxIDQ2NyA4MDFDNTg2IDgwMSA2NDkgNjk1IDY3NiA1NTdMODA3IDU5NEM3MzkgNzM0IDYyOSA4MjAgNDY3IDgyMEMyNDIgODIwIDYwIDY1OSA2MCA0MTBDNjAgMTYxIDIxNSAtMjAgNDcwIC0yMEM2NzggLTIwIDc5NSAxMTkgODQ0IDMzN1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NjguMjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMTAuNjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik03MCAwSDIyNUMyMTggODAgMjE2IDEyMyAyMTYgMjA2VjM3MEgyODhDNDc0IDM3MCA2MzcgNDA4IDYzNyA1ODVDNjM3IDc2MiA0NzQgODAwIDI4OCA4MDBINzBDNzcgNzIwIDc5IDY3NyA3OSA1OTRWMjA2Qzc5IDEyMyA3NyA4MCA3MCAwWk0yMTYgMzg5Vjc4MUgyODdDMzk2IDc4MSA0OTggNzQxIDQ5OCA1ODVDNDk4IDQyOSAzOTYgMzg5IDI4NyAzODlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE0OC4wMCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTcwIDgwMEM3OCA3MjAgODEgNjc3IDgxIDU5NFYyMDZDODEgMTIzIDc4IDgwIDcwIDBINTcyTDYwNSA2N0M0ODIgMjUgNDE4IDE5IDMxNiAxOUgyMTdWNDEzSDI3NkMzMjkgNDEzIDM4MyA0MTMgNDc2IDQwM1Y0NDJDMzgzIDQzMiAzMjkgNDMyIDI3NiA0MzJIMjE3Vjc4MUgzMDVDMzU2IDc4MSA0NDYgNzc0IDUyOSA3MzFMNTgxIDgwMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjc1LjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNDAgMjM1QzExOSA0NiAyMzcgLTIwIDM4OSAtMjBDNTE2IC0yMCA2MjQgNDYgNjI0IDE4NEM2MjQgMzE0IDUzMSAzNzcgMzUxIDUwM0MyMTcgNTk2IDE2NiA2MzAgMTY2IDY5OUMxNjYgNzU5IDIxNSA4MDEgMjk3IDgwMUM0MjYgODAxIDQ3OCA2OTUgNTAyIDU5MEw2MDMgNjMxQzUyMiA3NjEgNDI4IDgyMCAzMDQgODIwQzE4MyA4MjAgODkgNzYyIDg5IDY1MUM4OSA1NDYgMTUyIDQ5NiAzMDUgMzg2QzQ2MSAyNzQgNTQ3IDIxOCA1NDcgMTM2QzU0NyA0NiA0ODYgLTEgMzk4IC0xQzI2NiAtMSAxNjggMTIxIDE0MSAyODlaIi8+PC9nPjwvZz48L3N2Zz4=" alt="" aria-hidden="true">
+<div class="flow">
+
+<section class="contents">
+  <div class="chrome-min"><span>BCU641 · Module 03</span><span>Contents</span></div>
+  <div class="t-cat accent">Index</div>
+  <h2 class="contents-title">Contents</h2>
+  <div class="outline"><ul>
+<li class="o1"><span class="on">01</span>Vocabulary
+<ul>
+<li>Antonyms and Synonyms</li>
+<li>Idioms, Phrases, and Analogy</li>
+</ul>
+</li>
+<li class="o1"><span class="on">02</span>Grammar and Syntax
+<ul>
+<li>Active and Passive Voice</li>
+<li>Sentence Order (Coherence and Parajumbles)</li>
+<li>Error Sorting</li>
+</ul>
+</li>
+<li class="o1"><span class="on">03</span>Reading Comprehension
+<ul>
+<li>Strategic Reading Methodologies</li>
+<li>The SQ3R Method for Comprehension</li>
+<li>Core Question Categories in Reading Comprehension</li>
+</ul>
+</li>
+<li class="o1"><span class="on">04</span>Review Questions</li>
+</ul>
+</div>
+</section>
+<main><section class="sec" id="s1"><div class="open-keep"><span class="mk">QQS01QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>BCU641 · Module 03 · Verbal Ability</span><span>Section 01 / 04</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">01</div><h2 class="sec-title">Vocabulary</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">1.1</span><span>Antonyms and Synonyms</span></li><li><span class="hn">1.2</span><span>Idioms, Phrases, and Analogy</span></li></ol>
+      </div>
+    </header><p>A precise vocabulary is essential for clear technical and professional communication. For engineering professionals, mastering vocabulary involves more than just memorizing word lists; it requires an understanding of semantic nuance, context, and logical relationships.</p></div><div class="sec-body"><hr><h3 class="numbered" data-hid="H001"><span class="mk">QQH001QQ</span><span class="hn">1.1</span><span class="ht">Antonyms and Synonyms</span></h3><p><strong>Understanding Lexical Nuance</strong></p><p>Words with similar dictionary definitions (synonyms) often carry different connotations, levels of formality, or technical suitability. Selecting the right word depends heavily on context.</p><figure class="ascii"><pre style="font-size:8.20pt">       ┌────────────────────────────────────────────────────────┐
+       │                   SEMANTIC SPECTRUM                    │
+       ├────────────────────────────────────────────────────────┤
+       │  Obstinate  &lt;───────── Stubborn ─────────&gt; Resolute    │
+       │  (Pejorative)         (Neutral)           (Appreciative)│
+       └────────────────────────────────────────────────────────┘</pre></figure><ul>
+<li><strong>Connotation:</strong> The emotional or social associations a word carries. For example, <em>obstinate</em> (negative), <em>stubborn</em> (neutral/informal), and <em>resolute</em> (positive/formal) all mean "unyielding," but they convey very different attitudes.</li>
+<li><strong>Collocation:</strong> Words that naturally go together. You <em>conduct</em> an experiment, but you <em>perform</em> a task or <em>run</em> a simulation.</li>
+</ul><p><strong>Key Academic and Technical Vocabulary <code>[TABLE]</code></strong></p><p>The table below showcases high-frequency vocabulary useful in technical, academic, and professional environments, along with synonyms, antonyms, and contextual applications.</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Base Word</th>
+<th>Part of Speech</th>
+<th>Technical/Academic Synonym</th>
+<th>Antonym</th>
+<th>Contextual Engineering/Business Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ambiguous</strong></td>
+<td>Adj.</td>
+<td>Equivocal, Vague</td>
+<td>Explicit, Lucid</td>
+<td>"The system requirements document was too <strong>ambiguous</strong>, leading to integration errors during testing."</td>
+</tr>
+<tr>
+<td><strong>Mitigate</strong></td>
+<td>Verb</td>
+<td>Alleviate, Attenuate</td>
+<td>Aggravate, Exacerbate</td>
+<td>"We can <strong>mitigate</strong> thermal stress in the microprocessor by adding a copper heat sink."</td>
+</tr>
+<tr>
+<td><strong>Redundant</strong></td>
+<td>Adj.</td>
+<td>Superfluous, Iterative</td>
+<td>Essential, Scant</td>
+<td>"The database uses <strong>redundant</strong> storage arrays to ensure complete data recovery in a crash."</td>
+</tr>
+<tr>
+<td><strong>Pragmatic</strong></td>
+<td>Adj.</td>
+<td>Empirical, Practical</td>
+<td>Idealistic, Theoretical</td>
+<td>"The team took a <strong>pragmatic</strong> approach, choosing a proven legacy framework over an untested new language."</td>
+</tr>
+<tr>
+<td><strong>Coherent</strong></td>
+<td>Adj.</td>
+<td>Systematic, Congruous</td>
+<td>Disjointed, Chaotic</td>
+<td>"The technical manual must provide a <strong>coherent</strong> explanation of the calibration sequence."</td>
+</tr>
+<tr>
+<td><strong>Obsolete</strong></td>
+<td>Adj.</td>
+<td>Antiquated, Outmoded</td>
+<td>State-of-the-art, Current</td>
+<td>"Vacuum tubes became <strong>obsolete</strong> in mainstream computing after the invention of the silicon transistor."</td>
+</tr>
+</tbody>
+</table></div><hr><h3 class="numbered" data-hid="H002"><span class="mk">QQH002QQ</span><span class="hn">1.2</span><span class="ht">Idioms, Phrases, and Analogy</span></h3><p><strong>Idioms vs. Phrasal Verbs</strong></p><ul>
+<li><strong>Idiom:</strong> An expression whose figurative meaning cannot be understood from the literal definition of its individual words (e.g., <em>to bite the bullet</em> means to face a difficult situation with courage).</li>
+<li><strong>Phrasal Verb:</strong> A phrase combining a verb and a preposition or adverb that creates a new meaning (e.g., <em>to carry out</em> means to execute; <em>to phase out</em> means to gradually discontinue).</li>
+</ul><p><strong>Common Business and Engineering Idiomatic Expressions <code>[TABLE]</code></strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Idiom/Phrase</th>
+<th>Meaning</th>
+<th>Workplace Contextual Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Back to the drawing board</strong></td>
+<td>To start planning a failed project or design over again from the beginning.</td>
+<td>"Our stress test failed, so it is back to the drawing board for the chassis design."</td>
+</tr>
+<tr>
+<td><strong>On the same page</strong></td>
+<td>Thinking in a similar way or having the same understanding of a situation.</td>
+<td>"Before we meet with the client, we must ensure our development and marketing teams are on the same page."</td>
+</tr>
+<tr>
+<td><strong>At the eleventh hour</strong></td>
+<td>At the last possible moment before a deadline or major event.</td>
+<td>"The QA team found a critical bug at the eleventh hour, delaying the software release."</td>
+</tr>
+<tr>
+<td><strong>Bottleneck</strong></td>
+<td>A point of congestion in a system or process that slows everything down.</td>
+<td>"A lack of computing power in our testing servers created a major bottleneck in our deployment pipeline."</td>
+</tr>
+<tr>
+<td><strong>Low-hanging fruit</strong></td>
+<td>Tasks, goals, or problems that are easy to address or achieve.</td>
+<td>"Optimizing the image assets is low-hanging fruit that will quickly improve our website's loading speed."</td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>Verbal Analogies</strong></p><p>Verbal analogies test your ability to identify relationships between pairs of words. An analogy is written as:</p><div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">Word&nbsp;A</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">Word&nbsp;B</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">::</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">Word&nbsp;C</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">Word&nbsp;D</span></span></span></span></span></span></div><p><em>(read as "A is to B as C is to D")</em></p><figure class="ascii"><pre style="font-size:8.20pt">[Determine the exact relationship between A and B] ───&gt; [Apply that same relationship to C and D]</pre></figure><p><strong>Common Analogy Relationships</strong></p><ol>
+<li><strong>Synonymy / Antonymy:</strong> <em>Transient : Permanent :: Ephemeral : Eternal</em> (Antonyms)</li>
+<li><strong>Part-to-Whole:</strong> <em>Piston : Engine :: Key : Keyboard</em></li>
+<li><strong>Cause and Effect:</strong> <em>Friction : Heat :: Inertia : Resistance</em></li>
+<li><strong>Tool to Operator/Function:</strong> <em>Scalpel : Surgeon :: Oscilloscope : Electrical Engineer</em></li>
+<li><strong>Degree of Intensity:</strong> <em>Cool : Frigid :: Warm : Torrid</em></li>
+<li><strong>Product to Source:</strong> <em>Paper : Timber :: Plastic : Petroleum</em></li>
+</ol><p><strong>Systematic Method for Solving Analogies</strong></p><ul>
+<li><strong>Step 1:</strong> Create a clear, specific sentence defining the relationship between the first pair of words.
+<ul>
+<li><em>Example pair:</em> <code>Thermometer : Temperature</code></li>
+<li><em>Relationship sentence:</em> "A thermometer is an instrument used to measure temperature."</li>
+</ul>
+</li>
+<li><strong>Step 2:</strong> Apply this sentence structure to the choices, keeping the order of the words identical.
+<ul>
+<li><em>Option:</em> <code>Barometer : Pressure</code></li>
+<li><em>Test:</em> "A barometer is an instrument used to measure pressure." (Valid match)</li>
+</ul>
+</li>
+</ul></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sec" id="s2"><div class="open-keep"><span class="mk">QQS02QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>BCU641 · Module 03 · Verbal Ability</span><span>Section 02 / 04</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">02</div><h2 class="sec-title">Grammar and Syntax</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">2.1</span><span>Active and Passive Voice</span></li><li><span class="hn">2.2</span><span>Sentence Order (Coherence and Parajumbles)</span></li><li><span class="hn">2.3</span><span>Error Sorting</span></li></ol>
+      </div>
+    </header><p>Clear grammar and syntax ensure that technical documentation, specifications, and business emails are unambiguous and easy to read.</p></div><div class="sec-body"><hr><h3 class="numbered" data-hid="H003"><span class="mk">QQH003QQ</span><span class="hn">2.1</span><span class="ht">Active and Passive Voice</span></h3><p>The choice between active and passive voice shapes the tone, clarity, and focus of your writing.</p><figure class="ascii"><pre style="font-size:8.20pt">Active:   [Subject/Agent] ───────────&gt; [Action/Verb] ───────────&gt; [Object/Receiver]
+          "The engineer calibrated the sensor."
+
+Passive:  [Object/Receiver] ─────────&gt; [Action/Verb] ───────────&gt; [by Subject/Agent (Optional)]
+          "The sensor was calibrated by the engineer."</pre></figure><p><strong>Structural Formulas</strong></p><ul>
+<li><strong>Active Voice:</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Subject</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">Verb</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Object</span></span></span></span></span>
+<ul>
+<li><em>Example:</em> "The compiler detected three syntax errors."</li>
+</ul>
+</li>
+<li><strong>Passive Voice:</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Object</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">Form&nbsp;of&nbsp;’to&nbsp;be’</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Past&nbsp;Participle&nbsp;of&nbsp;Verb</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord text"><span class="mord">by&nbsp;</span></span><span class="mord text"><span class="mord">Subject</span></span><span class="mclose">]</span></span></span></span>
+<ul>
+<li><em>Example:</em> "Three syntax errors were detected by the compiler."</li>
+</ul>
+</li>
+</ul><p><strong>Voice in Technical and Engineering Writing <code>[TABLE]</code></strong></p><p>While creative writing often favors the active voice for energy and directness, technical and scientific writing frequently balances both.</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Active Voice</th>
+<th>Passive Voice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Primary Focus</strong></td>
+<td>The agent or person performing the action.</td>
+<td>The process, result, or object receiving the action.</td>
+</tr>
+<tr>
+<td><strong>Tone</strong></td>
+<td>Direct, dynamic, and personal.</td>
+<td>Objective, detached, and impersonal.</td>
+</tr>
+<tr>
+<td><strong>Best Used For</strong></td>
+<td>Action items, emails, user manuals, and executive summaries.</td>
+<td>Lab reports, experimental procedures, methodology, and incident reports.</td>
+</tr>
+<tr>
+<td><strong>Example</strong></td>
+<td>"Our development team optimized the algorithm to reduce latency."</td>
+<td>"The algorithm was optimized to reduce latency."</td>
+</tr>
+<tr>
+<td><strong>Advantage</strong></td>
+<td>Shorter sentences, clear ownership of actions.</td>
+<td>Focuses on facts and processes, keeping the writer's personal perspective out of the text.</td>
+</tr>
+</tbody>
+</table></div><hr><h3 class="numbered" data-hid="H004"><span class="mk">QQH004QQ</span><span class="hn">2.2</span><span class="ht">Sentence Order (Coherence and Parajumbles)</span></h3><p>Sentence ordering exercises require arranging a jumbled group of sentences into a logical, coherent paragraph. Coherence relies on structural and logical connectors.</p><figure class="ascii"><pre style="font-size:8.20pt">                  ┌───────────────────────────────┐
+                  │      COHERENCE CONNECTORS     │
+                  └──────────────┬────────────────┘
+                                 │
+         ┌───────────────────────┼───────────────────────┐
+         ▼                       ▼                       ▼
+┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
+│ Pronoun-Noun    │     │ Chronological   │     │ Cause-and-Effect│
+│  Referencing    │     │   Transitions   │     │    Logical      │
+└─────────────────┘     └─────────────────┘     └─────────────────┘</pre></figure><p><strong>Key Coherence Strategies</strong></p><ol>
+<li><strong>Pronoun-Antecedent Links:</strong> A sentence containing a pronoun (such as <em>he</em>, <em>she</em>, <em>it</em>, <em>they</em>, <em>this</em>, or <em>these</em>) must follow the sentence that introduces the corresponding noun (antecedent).
+<ul>
+<li><em>Sentence 1:</em> "The team developed a new polymer."</li>
+<li><em>Sentence 2:</em> "<strong>It</strong> can withstand temperatures up to <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">40</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mord text"><span class="mord">C</span></span></span></span></span>." (Sentence 2 must follow Sentence 1).</li>
+</ul>
+</li>
+<li><strong>Chronological and Process Order:</strong> Arrange steps in the order they occur.
+<ul>
+<li><em>Example:</em> Initialize system <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span> Collect data <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span> Analyze outputs <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span> Generate report.</li>
+</ul>
+</li>
+<li><strong>General-to-Specific Pattern (Deductive Flow):</strong> Start with broad, introductory concepts before moving to specific examples, data, or conclusions.</li>
+<li><strong>Transition Words as Logical Signposts:</strong>
+<ul>
+<li><em>Contrast:</em> However, conversely, on the other hand.</li>
+<li><em>Addition:</em> Furthermore, in addition, moreover.</li>
+<li><em>Consequence:</em> Therefore, consequently, as a result.</li>
+</ul>
+</li>
+</ol><hr><h3 class="numbered" data-hid="H005"><span class="mk">QQH005QQ</span><span class="hn">2.3</span><span class="ht">Error Sorting</span></h3><p>Error sorting involves identifying and correcting syntactic and grammatical errors. In technical contexts, grammatical errors can obscure meaning, leading to project delays or misunderstandings.</p><p><strong>Key Grammatical Errors in Technical Writing</strong></p><p><strong>1. Subject-Verb Agreement (SVA)</strong></p><p>A verb must agree in number (singular or plural) with its true grammatical subject, regardless of any modifying phrases in between.</p><ul>
+<li><em>Incorrect:</em> "The <strong>efficiency</strong> of the solar cells, despite several design modifications, <strong>have</strong> declined."</li>
+<li><em>Correct:</em> "The <strong>efficiency</strong> of the solar cells, despite several design modifications, <strong>has</strong> declined." (The subject is the singular noun <em>efficiency</em>, not the plural <em>solar cells</em>).</li>
+</ul><p><strong>2. Dangling and Misplaced Modifiers</strong></p><p>A modifier must be placed adjacent to the noun it describes. A modifier "dangles" when the noun it is meant to describe is missing from the sentence.</p><ul>
+<li><em>Incorrect:</em> "Using a digital multimeter, the voltage was measured." (This implies the voltage was using the multimeter).</li>
+<li><em>Correct:</em> "Using a digital multimeter, <strong>the technician</strong> measured the voltage."</li>
+</ul><p><strong>3. Lack of Parallel Structure</strong></p><p>Items in a list or series must use the same grammatical form. This is especially important when writing bulleted technical specifications.</p><ul>
+<li><em>Incorrect:</em> "The duties of the systems administrator include installing software, monitoring network traffic, and <strong>database maintenance</strong>."</li>
+<li><em>Correct:</em> "The duties of the systems administrator include <strong>installing</strong> software, <strong>monitoring</strong> network traffic, and <strong>maintaining</strong> the database." (Parallel use of gerunds: <em>installing</em>, <em>monitoring</em>, <em>maintaining</em>).</li>
+</ul><hr><p><strong>Grammatical Error Correction Matrix <code>[TABLE]</code></strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Error Category</th>
+<th>Incorrect Sentence</th>
+<th>Grammatical Diagnostic</th>
+<th>Corrected Sentence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pronoun-Antecedent</strong></td>
+<td>"Every engineer must submit <strong>their</strong> project report by Friday."</td>
+<td>"Every" is singular; "their" is plural.</td>
+<td>"Every engineer must submit <strong>his or her</strong> project report by Friday," OR "Engineers must submit <strong>their</strong> project reports by Friday."</td>
+</tr>
+<tr>
+<td><strong>Tense Inconsistency</strong></td>
+<td>"The program loaded successfully and <strong>runs</strong> without memory leaks."</td>
+<td>Mixing past tense ("loaded") and present tense ("runs") in the same sequence.</td>
+<td>"The program loaded successfully and <strong>ran</strong> without memory leaks," OR "The program loads successfully and <strong>runs</strong> without memory leaks."</td>
+</tr>
+<tr>
+<td><strong>Run-on Sentence</strong></td>
+<td>"The server crashed, we lost three hours of data."</td>
+<td>Comma splice; joining two independent clauses with only a comma.</td>
+<td>"The server crashed; we lost three hours of data," OR "The server crashed, <strong>and</strong> we lost three hours of data."</td>
+</tr>
+<tr>
+<td><strong>Misplaced Modifier</strong></td>
+<td>"We observed a fault in the circuit <strong>that was completely unexpected</strong>."</td>
+<td>The modifier "that was completely unexpected" is misplaced if it refers to the fault rather than the circuit.</td>
+<td>"We observed a <strong>completely unexpected fault</strong> in the circuit."</td>
+</tr>
+</tbody>
+</table></div></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sec" id="s3"><div class="open-keep"><span class="mk">QQS03QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>BCU641 · Module 03 · Verbal Ability</span><span>Section 03 / 04</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">03</div><h2 class="sec-title">Reading Comprehension</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">3.1</span><span>Strategic Reading Methodologies</span></li><li><span class="hn">3.2</span><span>The SQ3R Method for Comprehension</span></li><li><span class="hn">3.3</span><span>Core Question Categories in Reading Comprehension</span></li></ol>
+      </div>
+    </header><p>Reading comprehension is the ability to process text, understand its meaning, and integrate it with what you already know. In professional and academic settings, this requires active, strategic reading rather than passive skimming.</p></div><div class="sec-body"><hr><h3 class="numbered" data-hid="H006"><span class="mk">QQH006QQ</span><span class="hn">3.1</span><span class="ht">Strategic Reading Methodologies</span></h3><p>To analyze dense academic or technical texts efficiently, you can use three complementary reading speeds:</p><figure class="ascii"><pre style="font-size:8.20pt">┌─────────────────────────────────────────────────────────────────┐
+│                    STRATEGIC READING PROCESS                    │
+├─────────────────────────────────────────────────────────────────┤
+│  1. SKIM: Read quickly to grasp the main topic and structure.   │
+│     (Read titles, abstract, headings, and conclusion).          │
+└───────────────────────────────┬─────────────────────────────────┘
+                                │
+                                v
+┌─────────────────────────────────────────────────────────────────┐
+│  2. SCAN: Search rapidly for specific keywords, data points,    │
+│     or formulas without reading every word.                     │
+└───────────────────────────────┬─────────────────────────────────┘
+                                │
+                                v
+┌─────────────────────────────────────────────────────────────────┐
+│  3. CLOSE READ: Analyze arguments, note key details, assess     │
+│     credibility, and identify logical leaps or biases.          │
+└─────────────────────────────────────────────────────────────────┘</pre></figure><ol>
+<li><strong>Skimming (High-speed, Low-detail):</strong> Reading quickly to grasp the general theme, core argument, and overall structure of a text. This involves reading the abstract, section headings, first and last paragraphs of sections, and diagrams.</li>
+<li><strong>Scanning (Targeted speed):</strong> Scanning the text rapidly to locate specific details, figures, names, keywords, or formulas without reading the surrounding context.</li>
+<li><strong>Close / Critical Reading (Low-speed, High-detail):</strong> Examining a passage carefully to evaluate its logical structure, evidence, tone, and underlying assumptions.</li>
+</ol><hr><h3 class="numbered" data-hid="H007"><span class="mk">QQH007QQ</span><span class="hn">3.2</span><span class="ht">The SQ3R Method for Comprehension</span></h3><p>The <strong>SQ3R Method</strong> is a systematic study framework designed to improve comprehension and memory retention:</p><figure class="ascii"><pre style="font-size:8.20pt">  [Survey] ────&gt; [Question] ────&gt; [Read] ────&gt; [Recite] ────&gt; [Review]</pre></figure><ul>
+<li><strong>Survey (S):</strong> Quickly scan the chapter or article to understand its basic layout, headings, charts, and summaries.</li>
+<li><strong>Question (Q):</strong> Turn headings and subheadings into active questions before reading. For example, if a heading is "Thermal Properties of Polymers," ask yourself: <em>"How do polymers react to high heat, and what determines their melting points?"</em></li>
+<li><strong>Read (R1):</strong> Read the text actively to answer the questions you just generated. Write notes in the margins and highlight key concepts.</li>
+<li><strong>Recite (R2):</strong> After reading a section, summarize its main points in your own words without looking at the text. This helps transfer the information from short-term to long-term memory.</li>
+<li><strong>Review (R3):</strong> Periodically revisit your notes and summaries to reinforce your understanding of the material.</li>
+</ul><hr><h3 class="numbered" data-hid="H008"><span class="mk">QQH008QQ</span><span class="hn">3.3</span><span class="ht">Core Question Categories in Reading Comprehension</span></h3><p>Comprehension tests typically evaluate several cognitive levels through four main types of questions:</p><figure class="ascii"><pre style="font-size:8.20pt">                            ┌────────────────────────┐
+                            │    QUESTION TYPES      │
+                            └───────────┬────────────┘
+                                        │
+           ┌────────────────────────────┼────────────────────────────┐
+           ▼                            ▼                            ▼
+┌─────────────────────┐      ┌─────────────────────┐      ┌─────────────────────┐
+│ Direct / Literal    │      │ Inference-Based     │      │ Vocabulary-in-Context│
+│- Find explicit facts│      │- Read between lines │      │- Define word by clues│
+│- Locate data points │      │- Identify biases    │      │- Analyze context    │
+└─────────────────────┘      └─────────────────────┘      └─────────────────────┘</pre></figure><ol>
+<li><strong>Direct / Literal Questions:</strong> These ask you to locate and identify factual information directly stated in the text.<br>
+&amp;#xNAN;<em>Approach:</em> Locate the relevant keywords in the passage, then read the surrounding sentences to confirm the details.</li>
+<li><strong>Inference-Based Questions:</strong> These require you to read between the lines to draw logical conclusions based on the facts provided, or to identify the author’s implicit tone or bias.<br>
+&amp;#xNAN;<em>Approach:</em> Look for clues, figurative language, and patterns in the text to identify the author's underlying perspective, ensuring your conclusions do not go beyond what the text supports.</li>
+<li><strong>Vocabulary-in-Context Questions:</strong> These ask you to define a specific word as it is used within the passage, recognizing that its meaning may differ from its common definition.<br>
+&amp;#xNAN;<em>Approach:</em> Substitute the target word with potential alternatives to see which one best preserves the overall meaning of the sentence.</li>
+<li><strong>Tone, Theme, and Title Questions:</strong> These require you to evaluate the passage as a whole to determine its main purpose, overarching tone (e.g., objective, critical, optimistic), or the most appropriate title.</li>
+</ol></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sec" id="s4"><div class="open-keep"><span class="mk">QQS04QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>BCU641 · Module 03 · Verbal Ability</span><span>Section 04 / 04</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">04</div><h2 class="sec-title">Review Questions</h2></div>
+        
+      </div>
+    </header></div><div class="sec-body"><ol>
+<li><strong>Analogy Construction:</strong> Create three distinct verbal analogies that reflect relationships common in engineering fields (e.g., part-to-whole, tool-to-operator). Write a short sentence explaining the logical connection for each.</li>
+<li><strong>Grammar Diagnostic and Correction:</strong> Rewrite the following paragraph to correct all issues with passive voice misuse, misplaced modifiers, parallel structure, and subject-verb agreement:
+<ul>
+<li><em>"The testing of the software prototypes were completed by our engineering team. Having run the diagnostic scripts, many memory leaks was discovered by the QA lead. The developers must focus on debugging the code, optimizing the algorithms, and database optimization."</em></li>
+</ul>
+</li>
+<li><strong>Coherence Reconstruction:</strong> Arrange the following sentences into a coherent, logical paragraph. Identify the transition words or pronoun links that helped you determine the correct order:
+<ul>
+<li>A: <em>"Consequently, these materials are widely used in aerospace applications where weight reduction is critical."</em></li>
+<li>B: <em>"Carbon fiber composites, for instance, offer high tensile strength paired with exceptionally low density."</em></li>
+<li>C: <em>"Modern engineering demands materials that are both strong and lightweight."</em></li>
+<li>D: <em>"This unique combination allows structures to handle heavy loads without adding unnecessary mass."</em></li>
+</ul>
+</li>
+</ol></div></section>
+
+</main>
+</div>
+<script>(function () {
+  // Static ASCII breathing field (print version of the Swiss template's IKB cover field)
+  var RAMP = ' .·:-=+*#%@';
+  function draw(c) {
+    var r = c.getBoundingClientRect(), dpr = 3;
+    c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+    var g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, r.width, r.height);
+    var cw = 9, ch = 13;
+    g.font = '500 10px "JetBrains Mono", monospace'; g.textBaseline = 'top';
+    var cols = Math.ceil(r.width / cw), rows = Math.ceil(r.height / ch);
+    for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+      var u = x / cols, v = y / rows;
+      var n = Math.sin(u * 7.1 + Math.cos(v * 3.3) * 1.7) * Math.cos(v * 5.2 - u * 2.4) +
+              0.55 * Math.sin((u + v) * 11.0 + 1.3);
+      // denser toward lower right, fading toward the title area (upper left)
+      var w = Math.min(1, Math.max(0, (u * 0.9 + v * 0.45) - 0.62) * 1.9);
+      // keep the stats row (bottom ~22%) and the header band clear
+      if (v > 0.70) w *= Math.max(0, 1 - (v - 0.70) / 0.06);
+      if (v < 0.10) w *= Math.max(0, v / 0.10);
+      var d = (n * 0.5 + 0.5) * w;
+      if (d < 0.08) continue;
+      var k = Math.min(RAMP.length - 1, Math.floor(d * RAMP.length));
+      g.fillStyle = 'rgba(255,255,255,' + (0.18 + d * 0.5).toFixed(3) + ')';
+      g.fillText(RAMP[k], x * cw, y * ch);
+    }
+  }
+  function all() { document.querySelectorAll('canvas.ascii-bg').forEach(draw); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(all); else window.addEventListener('load', all);
+  window.addEventListener('beforeprint', all);
+})();
+</script>
+
+<!-- vs-foot -->
+<footer class="vs-foot"><div class="in"><div class="c1"><a class="wm" href="../../"><img src="../../assets/img/wordmark-ikb.svg" alt="Vaultscapes"></a><p>An organised collection of academic resources: semester notes, PYQs and interactive labs, built by students for students.</p></div><div class="c2"><span class="lbl">Explore</span><a href="https://mantavyam.gitbook.io/vaultscapes">Vault ↗</a><a href="https://vaultscapes.in/">Website ↗</a><a href="https://github.com/mantavyam/vaultscapesDB">GitHub ↗</a></div><div class="c3"><span class="lbl">Get the app</span><a class="gp" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" width="162" height="48"></a><a class="vs-btn" href="https://mantavyam.gitbook.io/vaultscapes">Open the Vault</a></div></div><div class="base"><span>Vaultscapes</span><span>B.Tech CSE + IT</span></div></footer>
+<!-- /vs-foot -->
+</body></html>

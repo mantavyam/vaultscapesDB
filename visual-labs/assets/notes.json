@@ -191,22 +191,36 @@
       ]
     },
     {
-      "code": "CSE605",
+      "code": "BCU641",
       "semester": "sem-6",
       "modules": [
         {
           "no": 1,
-          "title": "Introduction to Software Engineering",
-          "file": "m1-introduction-to-software-engineering.html",
-          "pdf": "https://drive.google.com/file/d/1-Lf_zBgesebXux8-yIx4luNdLuYM1N1J/view?usp=drivesdk",
-          "download": "https://drive.google.com/uc?export=download&id=1-Lf_zBgesebXux8-yIx4luNdLuYM1N1J"
+          "title": "Social Communication Essentials",
+          "file": "m1-social-communication-essentials.html",
+          "pdf": "https://drive.google.com/file/d/1QBkNG-EPj3Y-CW9v_OiARB5H9rguyY2V/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1QBkNG-EPj3Y-CW9v_OiARB5H9rguyY2V"
         },
         {
           "no": 2,
-          "title": "Software Metrics and Project Planning",
-          "file": "m2-software-metrics-and-project-planning.html",
-          "pdf": "https://drive.google.com/file/d/1S1ToCtbOeT2wlvRRZAMEGc46I7bjGT4H/view?usp=drivesdk",
-          "download": "https://drive.google.com/uc?export=download&id=1S1ToCtbOeT2wlvRRZAMEGc46I7bjGT4H"
+          "title": "Workplace Interpersonal Skills",
+          "file": "m2-workplace-interpersonal-skills.html",
+          "pdf": "https://drive.google.com/file/d/1XtTw5yvFyUzH16RyUiwn_mKY2xTOCNDo/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1XtTw5yvFyUzH16RyUiwn_mKY2xTOCNDo"
+        },
+        {
+          "no": 3,
+          "title": "Verbal Ability",
+          "file": "m3-verbal-ability.html",
+          "pdf": "https://drive.google.com/file/d/1V37iPiA3YUd9oEAQtira8nhnbz5vn3ik/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1V37iPiA3YUd9oEAQtira8nhnbz5vn3ik"
+        },
+        {
+          "no": 4,
+          "title": "Prose",
+          "file": "m4-prose.html",
+          "pdf": "https://drive.google.com/file/d/1-aFxUr3RVNscg1-bOGNXIfohS2qxpir9/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1-aFxUr3RVNscg1-bOGNXIfohS2qxpir9"
         }
       ]
     },
@@ -227,6 +241,68 @@
           "file": "m2-data-link-layer.html",
           "pdf": "https://drive.google.com/file/d/18a6GY5yShctMhxHqKet0AvLSokjVLc6C/view?usp=drivesdk",
           "download": "https://drive.google.com/uc?export=download&id=18a6GY5yShctMhxHqKet0AvLSokjVLc6C"
+        },
+        {
+          "no": 3,
+          "title": "Network & Transport Layer",
+          "file": "m3-network-and-transport-layer.html",
+          "pdf": "https://drive.google.com/file/d/1nX4hMjrJGslQ5nbF7He3ejzil6RZ4LsP/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1nX4hMjrJGslQ5nbF7He3ejzil6RZ4LsP"
+        },
+        {
+          "no": 4,
+          "title": "Application Layer",
+          "file": "m4-application-layer.html",
+          "pdf": "https://drive.google.com/file/d/1ARK8FJ6Vkd7rjax29EM3vhOmJiTS43sJ/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1ARK8FJ6Vkd7rjax29EM3vhOmJiTS43sJ"
+        },
+        {
+          "no": 5,
+          "title": "Network Security",
+          "file": "m5-network-security.html",
+          "pdf": "https://drive.google.com/file/d/1B97uZGapy_V-scos_6xYVILG9EE_9evI/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1B97uZGapy_V-scos_6xYVILG9EE_9evI"
+        }
+      ]
+    },
+    {
+      "code": "CSE605",
+      "semester": "sem-6",
+      "modules": [
+        {
+          "no": 1,
+          "title": "Introduction to Software Engineering",
+          "file": "m1-introduction-to-software-engineering.html",
+          "pdf": "https://drive.google.com/file/d/1-Lf_zBgesebXux8-yIx4luNdLuYM1N1J/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1-Lf_zBgesebXux8-yIx4luNdLuYM1N1J"
+        },
+        {
+          "no": 2,
+          "title": "Software Metrics and Project Planning",
+          "file": "m2-software-metrics-and-project-planning.html",
+          "pdf": "https://drive.google.com/file/d/1S1ToCtbOeT2wlvRRZAMEGc46I7bjGT4H/view?usp=drivesdk",
+          "download": "https://drive.google.com/uc?export=download&id=1S1ToCtbOeT2wlvRRZAMEGc46I7bjGT4H"
+        },
+        {
+          "no": 3,
+          "title": "Software Requirement Analysis, Design, and Coding",
+          "file": "m3-software-requirement-analysis-design-and-coding.html",
+          "pdf": "",
+          "download": ""
+        },
+        {
+          "no": 4,
+          "title": "Software Reliability, Testing, and Maintenance",
+          "file": "m4-software-reliability-testing-and-maintenance.html",
+          "pdf": "",
+          "download": ""
+        },
+        {
+          "no": 5,
+          "title": "Object Modeling & UML Diagrams",
+          "file": "m5-object-modeling-and-uml-diagrams.html",
+          "pdf": "",
+          "download": ""
         }
       ]
     }

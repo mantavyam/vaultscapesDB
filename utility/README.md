@@ -6,7 +6,8 @@ Start here. Each pipeline has its own detailed doc.
 |---|---|---|
 | Markdown notes → Swiss IKB A4 PDF, with figure-placement optimisation | `notes-pdf/` (Node, Firefox, poppler) | [`notes-pdf/HANDOVER.md`](notes-pdf/HANDOVER.md) |
 | Hand-made notes HTML (e.g. Sem 6) → Swiss IKB web notes | `legacy-notes/convert.py` | the section below |
-| Copy notes HTML into the website and register them | `add-notes.py` | docstring |
+| Hand-written GitBook module-notes pages (e.g. Sem 6 `cse605/m3.md`) → notes-pdf Markdown, then web notes | `notes-pdf/from-gitbook.py`, then `notes-pdf/build.js` | the section below |
+| Copy notes HTML into the website and register them (merges by module number) | `add-notes.py` | docstring |
 | Render the GitHub Pages site (`visual-labs/`) | `build-visual-labs.py` | docstring and `visual-labs/README.md` |
 | Add an interactive visual lab page | `add-visual-lab.sh` | script header |
 | Uniform GitBook pages per semester, Drive rename CSV, Colab renamer | `content-uniformity/` | [`content-uniformity/README.md`](content-uniformity/README.md) |
@@ -71,6 +72,21 @@ python3 utility/build-visual-labs.py
 ```
 
 For another semester's hand-made HTML, add `FILES` entries. Check the heading map by printing each file's headings, and check the result in a browser at 1280 px and 390 px.
+
+## GitBook notes pages → web notes (`notes-pdf/from-gitbook.py`)
+
+Some semesters kept module notes as GitBook child pages (Sem 6: CSE605 M2–M5, IT601 M3–M5, BCU641 M1–M4). The user wants them on the site instead, listed in the subject page's Notes table, and gone from GitBook.
+
+1. Copy each page to `DATASTORE/<SEMDIR>/GITBOOK-NOTES/original/<CODE>-m<n>.md` (the archive), then convert:
+   `python3 utility/notes-pdf/from-gitbook.py <page.md> <CODE> "<Subject>" DATASTORE/<SEMDIR>/GITBOOK-NOTES/md/<CODE>`
+   - Sections and topics are renumbered for the notes contract. The old table of contents, "Topics Covered" / "Syllabus Overview" blocks, `**Course:**` / `**Instructor:**` lines and notes about source slides are dropped (no meta lines).
+   - GitBook's escaping inside LaTeX (`\[`, `\_`, `\}`, `\$$`) is undone so KaTeX parses it.
+2. Build the HTML: `cd utility/notes-pdf && VS_SEM=6 VS_YEAR=3 node build.js <md> <out.html>`. It must print no KaTeX errors.
+3. Write `notes.csv` (Name = HTML file stem; Original/Downloadable Link = the module's Drive PDF if one exists, else empty), then run `add-notes.py` and `build-visual-labs.py`.
+4. Delete the GitBook pages and their SUMMARY.md lines.
+5. The page builder (`content-uniformity/build.py`) reads `visual-labs/assets/notes.json`. It puts the 🌐 link on the module's Drive PDF row, or adds a web-only row (PDF `—`).
+
+Before publishing a page whose module is already on the site, compare the content, not just the headings. Sem 6 CSE605 M2 differed: its extra material was merged into the legacy source HTML (`NOTES-Y3S6/CSE605-SE_Module2_Notes.html`) and re-converted with `legacy-notes/convert.py`.
 
 ## Working rules for agents in this repo
 

@@ -1,0 +1,3940 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>IT601 M4 · Application Layer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<style>/* Swiss Internationalism · Klein Blue · adapted from guizang-ppt-skill template-swiss for A4 print */
+:root{
+  --paper:#fafaf8; --paper-rgb:250,250,248;
+  --ink:#0a0a0a; --ink-rgb:10,10,10;
+  --grey-1:#f0f0ee; --grey-2:#d4d4d2; --grey-3:#737373;
+  --accent:#002FA7; --accent-rgb:0,47,167; --accent-on:#ffffff;
+  --text-primary:#0a0a0a; --text-secondary:#525252; --text-helper:#737373;
+  --border-subtle:#e0e0e0; --border-strong:#a3a3a3;
+  --card:#f5f5f4;
+  --sans:"Inter","Helvetica Neue","Helvetica","Arial",system-ui,sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono","SF Mono","Consolas",ui-monospace,monospace;
+  --col:192mm;
+}
+@page{ size:A4; margin:4mm 9mm 9mm 9mm; }
+@page cover{ margin:0; }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:9.6pt; line-height:1.56; font-weight:400;
+  font-feature-settings:"ss01","cv11"; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+strong{font-weight:600}
+em{font-style:italic}
+
+/* ---------- screen preview: A4 sheets ---------- */
+@media print{ :root{--paper:#ffffff} }
+@media screen{
+  body{background:#d4d4d2;padding:10mm 0}
+  .cover,.contents,.sec{width:210mm;margin:0 auto 8mm;background:var(--paper)}
+  .contents,.sec{padding:9mm}
+  .cover{height:297mm}
+}
+
+/* ---------- shared Swiss tokens ---------- */
+.t-cat{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text-helper);line-height:1.3}
+.t-cat.accent{color:var(--accent)}
+.t-meta{font-family:var(--mono);font-size:7.5pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper)}
+.chrome-min{display:flex;justify-content:space-between;gap:6mm;font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-helper);padding-bottom:3mm;border-bottom:1px solid var(--border-subtle)}
+.card-fill{background:var(--card)}
+.on-accent{color:rgba(255,255,255,.72)!important;border-color:rgba(255,255,255,.22)!important}
+
+/* ---------- S01 cover · IKB full bleed + ASCII field ---------- */
+.cover{page:cover;position:relative;width:210mm;height:296.8mm;background:var(--accent);color:#fff;overflow:hidden}
+.cover canvas.ascii-bg{position:absolute;inset:0;width:100%;height:100%}
+.cover-in{position:relative;z-index:1;height:100%;padding:14mm 12mm 12mm;display:grid;grid-template-rows:auto 1fr auto;gap:10mm}
+.cover-mid{align-self:center;display:flex;flex-direction:column;gap:6mm}
+.cover-title{font-weight:200;font-size:56pt;line-height:.96;letter-spacing:-.035em;color:#fff}
+.cover-title .it{font-style:italic;font-weight:300}
+.cover-foot{display:grid;gap:7mm;border-top:1px solid rgba(255,255,255,.22);padding-top:6mm}
+.cover-kpis{display:grid;grid-template-columns:repeat(3,1fr)}
+.cover-kpis>div{padding:0 6mm;border-left:1px solid rgba(255,255,255,.22)}
+.cover-kpis>div:first-child{padding-left:0;border-left:0}
+.cover-kpis .k{font-weight:200;font-size:34pt;line-height:1;letter-spacing:-.04em;font-feature-settings:"tnum"}
+.cover-kpis .l{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:2mm}
+
+/* ---------- contents · S01 index rows ---------- */
+.contents{margin-bottom:9mm}
+.contents .chrome-min{margin-bottom:9mm}
+.contents-title{font-weight:200;font-size:36pt;line-height:1;letter-spacing:-.035em;margin:2mm 0 7mm}
+.idx{border-top:1px solid var(--ink)}
+.idx-row{display:grid;grid-template-columns:18mm 1fr;gap:4mm;padding:1.9mm 0 2mm;border-bottom:1px solid var(--border-subtle);break-inside:avoid}
+.idx-n{font-weight:200;font-size:19pt;line-height:1;letter-spacing:-.03em;color:var(--accent);font-feature-settings:"tnum"}
+.idx-t{font-weight:400;font-size:11pt;line-height:1.25;letter-spacing:-.01em}
+.idx-s{font-size:7.2pt;line-height:1.45;color:var(--text-secondary);margin-top:1mm}
+.idx-s .sep{color:var(--grey-2);margin:0 1.6mm}
+
+/* ---------- section opener · S03 split adapted ---------- */
+.sec{break-before:auto;margin-top:6mm}
+.contents + main > .sec:first-child,main > .sec:first-child{margin-top:0}
+.open-keep{break-inside:avoid}
+.open-keep > :not(.sec-open){margin-bottom:3.2mm}
+.sec-open{margin-bottom:4mm}
+.sec-open .chrome-min{margin-bottom:3.5mm}
+.open-grid{display:block}
+.open-l{display:grid;grid-template-columns:auto 1fr;gap:5mm;align-items:baseline;margin-bottom:3mm}
+.sec-num{font-weight:200;font-size:34pt;line-height:.9;letter-spacing:-.05em;color:var(--accent);font-feature-settings:"tnum"}
+.sec-title{font-weight:200;font-size:22pt;line-height:1.04;letter-spacing:-.03em}
+.open-r{list-style:none;padding:2.4mm 3.5mm;columns:3;column-gap:6mm}
+.open-r li{display:grid;grid-template-columns:9mm 1fr;font-size:7.2pt;line-height:1.3;font-weight:500;break-inside:avoid;margin-bottom:.8mm}
+.open-r .hn{font-family:var(--mono);font-size:7pt;color:var(--accent);font-weight:600;padding-top:.3mm}
+.open-grid:has(> :only-child){grid-template-columns:1fr}
+
+/* ---------- body typography ---------- */
+.sec-body > *{margin-bottom:3.2mm}
+p{orphans:3;widows:3}
+h3{font-weight:300;font-size:15pt;line-height:1.2;letter-spacing:-.015em;margin:7mm 0 3mm;padding-top:3mm;border-top:1px solid var(--ink)}
+h3 .hn{display:block;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.15em;color:var(--accent);margin-bottom:1.6mm}
+h4{font-weight:600;font-size:10.6pt;line-height:1.3;letter-spacing:-.005em;margin:5mm 0 2mm}
+h4 .hn{font-family:var(--mono);font-size:7.5pt;font-weight:600;color:var(--accent);margin-right:2.4mm;letter-spacing:.08em}
+h5{font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary);margin:4mm 0 1.6mm}
+h5 .hn{color:var(--accent);margin-right:2mm}
+.keep{break-inside:avoid}
+.keep > h3,.keep > h4,.keep > h5{margin-top:0}
+.keep{margin-top:6mm}
+.keep:has(> h4),.keep:has(> h5){margin-top:4mm}
+.keep > *:last-child{margin-bottom:0}
+.keep > * + *{margin-top:0}
+h3 + *, h4 + *, h5 + *{margin-top:0}
+
+ul,ol{padding-left:0;list-style:none}
+.sec-body li{position:relative;padding-left:5mm;margin-bottom:1mm}
+.sec-body ul > li::before{content:"";position:absolute;left:.4mm;top:.62em;width:4.4pt;height:4.4pt;background:var(--ink)}
+.sec-body ul ul > li::before{background:var(--grey-2)}
+.sec-body ol{counter-reset:li}
+.sec-body ol > li{counter-increment:li;padding-left:7mm}
+.sec-body ol > li::before{content:counter(li,decimal-leading-zero);position:absolute;left:0;top:.18em;font-family:var(--mono);font-size:7pt;font-weight:600;color:var(--accent)}
+li > ul,li > ol{margin-top:1mm}
+li p{margin:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--grey-1);padding:.2mm 1mm}
+hr{border:0;border-top:1px solid var(--border-subtle);margin:6mm 0}
+
+/* ---------- tables ---------- */
+.tbl{margin:3mm 0 4.5mm}
+table{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.42}
+thead{display:table-header-group}
+th{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--text-secondary);padding:1.6mm 2.4mm 1.6mm 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:1.7mm 2.4mm 1.7mm 0;border-bottom:1px solid var(--border-subtle);vertical-align:top}
+tr{break-inside:avoid}
+td:first-child{font-weight:500}
+td strong{font-weight:600}
+
+/* ---------- blockquotes ---------- */
+blockquote.pyq{border-left:2pt solid var(--accent);padding:1.2mm 0 1.2mm 4mm;margin:1.6mm 0 2.4mm}
+.pyq-meta{display:block;margin:0 0 .6mm}
+.pyq-meta .pyq-tag{display:inline-block;margin-right:2.6mm}
+
+.pyq-meta + ul{margin-bottom:2.2mm}
+blockquote.pyq > :last-child{margin-bottom:0}
+.pyq-tag{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:#fff;background:var(--accent);padding:.5mm 1.6mm}
+.pyq-src{font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+blockquote.pyq li{padding-left:0;font-size:9.2pt;font-weight:500;margin:0}
+blockquote.pyq li::before{display:none}
+blockquote.note{background:var(--card);padding:3.4mm 4mm;margin:3mm 0 4mm;box-decoration-break:clone}
+blockquote.note > :last-child{margin-bottom:0}
+
+/* ---------- figures ---------- */
+figure{margin:4mm 0 5mm}
+figure.img,figure.mermaid,.fig-unit{break-inside:avoid}
+.fig-unit{position:relative;margin:4mm 0 5mm}
+.fig-unit > *{margin-bottom:2.6mm}
+.fig-unit > figure{margin:2mm 0 3mm}
+.fig-unit > :last-child{margin-bottom:0}
+figure.ascii,figure.code{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+figure.img{display:table;margin-left:auto;margin-right:auto;min-width:96mm;max-width:100%}
+figure.img .frame{background:var(--paper);border-top:2pt solid var(--accent);padding-top:3mm;text-align:center}
+figure.img img{display:block;margin:0 auto;max-width:100%;max-height:92mm;width:auto;height:auto;object-fit:contain}
+figcaption{display:grid;grid-template-columns:auto 1fr;gap:3mm;align-items:baseline;margin-top:2mm;padding-top:1.6mm;border-top:1px solid var(--border-subtle)}
+.fig-idx{font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;color:var(--accent)}
+.fig-cap{font-size:7.8pt;line-height:1.45;color:var(--text-secondary)}
+.fig-cap a{color:var(--text-secondary);text-decoration:underline;text-decoration-color:var(--grey-2)}
+figure.mermaid{background:var(--card);padding:5mm 5mm 3mm}
+figure.mermaid svg{display:block;max-width:100%;margin:0 auto}
+figure.mermaid figcaption{margin-top:4mm;border-top-color:var(--grey-2)}
+figure.ascii{background:var(--card);padding:4mm 4.5mm}
+figure.ascii pre{font-family:var(--mono);line-height:1.38;white-space:pre;overflow:visible;color:var(--ink);font-variant-ligatures:none}
+figure.code{border-top:1px solid var(--ink);background:var(--card)}
+.code-lang{display:block;border:0;margin:0;padding:1.6mm 4mm 0;font-family:var(--mono);font-size:6.8pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+figure.code pre{font-family:var(--mono);font-size:7.8pt;line-height:1.5;padding:2mm 4mm 3.4mm;white-space:pre-wrap;font-variant-ligatures:none}
+
+/* ---------- math ---------- */
+.katex{font-size:1.08em}
+.math-block{margin:3mm 0 4mm;padding:2.6mm 0 2.6mm 4mm;border-left:1px solid var(--grey-2);overflow:hidden}
+.math-block .katex-display{margin:0;text-align:left}
+.math-block .katex-display > .katex{text-align:left}
+
+/* ---------- sources ---------- */
+.sec.sources .sec-body{columns:2;column-gap:8mm}
+.sec.sources li{font-size:7.4pt;line-height:1.45;break-inside:avoid;color:var(--text-secondary)}
+.src-head{margin-bottom:7mm;padding-bottom:3mm;border-bottom:1px solid var(--ink)}
+.src-title{font-weight:200;font-size:28pt;letter-spacing:-.03em;line-height:1.1}
+.sec.sources a{overflow-wrap:break-word}
+
+/* ---------- optimiser markers (invisible, extractable) ---------- */
+figure.img,figure.mermaid,.open-keep,.fig-unit,.keep,.sec-body h3,.sec-body h4,.sec-body h5{position:relative}
+.brk{break-before:page}
+.mk{position:absolute;left:0;top:0;font-size:1pt;line-height:1;color:#ffffff;opacity:.01;pointer-events:none;user-select:none}
+
+/* ---------- contents · indented outline ---------- */
+.contents-title{margin-bottom:5mm}
+.outline{border-top:1px solid var(--ink);padding-top:3mm;columns:2;column-gap:9mm;column-rule:1px solid var(--border-subtle)}
+.outline ul{list-style:none;padding:0;margin:0}
+.outline li{margin:0;padding:0}
+.outline > ul > li.o1{break-inside:avoid;padding:2mm 0 2.4mm 9mm;position:relative;border-bottom:1px solid var(--border-subtle);font-size:11pt;font-weight:500;line-height:1.3;letter-spacing:-.005em}
+.outline .on{position:absolute;left:0;top:2.2mm;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.08em;color:var(--accent)}
+.outline li li{font-size:8.8pt;font-weight:400;color:var(--text-primary);padding-left:4mm;position:relative;line-height:1.4;margin-top:.5mm}
+.outline li li::before{content:"";position:absolute;left:.2mm;top:.55em;width:3pt;height:3pt;background:var(--ink)}
+.outline > ul > li > ul{margin-top:1.2mm}
+.outline li li li{font-size:8pt;color:var(--text-secondary)}
+.outline li li li::before{background:var(--grey-2)}
+.outline li li li li{font-size:7.6pt}
+
+/* ---------- headings reserve room for ~3 lines (Firefox ignores break-after:avoid) ---------- */
+.sec-body h3{break-inside:avoid;padding-bottom:12mm!important;margin-bottom:-9mm!important}
+.sec-body h4{break-inside:avoid;padding-bottom:10mm!important;margin-bottom:-8mm!important}
+.sec-body h5{break-inside:avoid;padding-bottom:9mm!important;margin-bottom:-7.4mm!important}
+.sec-body .keep > h3,.sec-body .keep > h4,.sec-body .keep > h5{padding-bottom:0!important;margin-bottom:3mm!important}
+
+/* ---------- rows of narrow images ---------- */
+.fig-row{display:flex;justify-content:center;align-items:flex-start;gap:6mm;margin:4mm 0 5mm;break-inside:avoid;position:relative}
+.fig-row > .fig-unit{margin:0;flex:0 1 auto}
+.fig-row figure.img{min-width:0;margin:0}
+.fig-row figure.img figcaption{max-width:90mm}
+
+/* ---------- Vaultscapes branding ---------- */
+.flow{padding-top:10mm;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.brand-hdr{position:fixed;top:1mm;right:0;z-index:5;display:flex;align-items:center;gap:3.2mm;font-family:var(--mono);font-size:6.6pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.brand-hdr a{color:var(--text-helper);text-decoration:none}
+.brand-hdr .mk-logo img{display:block;height:6.2mm;width:auto}
+.brand-wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:132mm;opacity:.045;z-index:1;pointer-events:none}
+.cover{z-index:10}
+.cover-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:4mm;border-bottom:1px solid rgba(255,255,255,.22)}
+.cover-wm img{display:block;height:8.5mm;width:auto}
+.cover-code{font-weight:200;font-size:72pt;line-height:.9;letter-spacing:-.045em;color:#fff;font-feature-settings:"tnum"}
+.cover-subject{font-weight:300;font-size:26pt;line-height:1.1;letter-spacing:-.02em;color:#fff;margin-top:4mm}
+.cover-module{font-weight:300;font-style:italic;font-size:19pt;line-height:1.2;letter-spacing:-.01em;color:rgba(255,255,255,.88);margin-top:5mm;max-width:150mm}
+.cover-module .cm-no{display:block;font-style:normal;font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:2mm}
+.cover-pitch p{font-size:9.6pt;line-height:1.55;color:rgba(255,255,255,.88);max-width:150mm;font-weight:300}
+.cover-cta{display:flex;align-items:center;gap:6mm;margin-top:4mm}
+.cover-cta .btn{display:inline-block;background:#fff;color:var(--accent);font-family:var(--mono);font-size:8pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:2.6mm 5mm;text-decoration:none}
+.cover-cta .demo{color:#fff;font-size:9.6pt;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(255,255,255,.5)}
+.cover-links{display:flex;gap:6mm}
+.cover-links a{color:rgba(255,255,255,.72);text-decoration:none}
+.cover-foot{gap:6mm}
+@media screen{ .brand-hdr{position:absolute} .brand-wm{display:none} .flow{padding-top:0} }
+
+.fig-unit.full figure.img{display:block;min-width:100%}
+.fig-unit.full figure.img img{width:100%}
+
+.fig-unit.big figure.img{min-width:100%}
+</style>
+
+<!-- vs-head -->
+<link rel="stylesheet" href="../../assets/chrome.css">
+<link rel="stylesheet" href="../../assets/notes-web.css">
+<script src="../../assets/site.js" defer></script>
+<!-- /vs-head -->
+</head><body>
+<!-- vs-nav -->
+<nav class="vs-nav" aria-label="Vaultscapes"><div class="in"><div class="g"><a class="brand" href="../../" aria-label="Vaultscapes home"><img src="../../assets/img/wordmark-white.svg" alt="Vaultscapes" width="98" height="17"></a><span class="sep">/</span><a class="crumb" href="../">Sem 6</a><span class="sep">/</span><a class="crumb" href="./">IT601</a><span class="sep">/</span><span class="crumb">M04</span></div><div class="g r"><a class="h" href="https://drive.google.com/file/d/1ARK8FJ6Vkd7rjax29EM3vhOmJiTS43sJ/view?usp=drivesdk">PDF ↗</a><a class="h" href="https://drive.google.com/uc?export=download&amp;id=1ARK8FJ6Vkd7rjax29EM3vhOmJiTS43sJ">⤓</a><a class="pg" href="m3-network-and-transport-layer.html" title="Network &amp; Transport Layer">← M03</a><a class="pg" href="m5-network-security.html" title="Network Security">M05 →</a></div></div></nav>
+<!-- /vs-nav -->
+
+
+<section class="cover">
+  <canvas class="ascii-bg" aria-hidden="true"></canvas>
+  <div class="cover-in">
+    <div class="cover-top">
+      <a class="cover-wm" href="https://vaultscapes.in/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjkyLjcgMjk2LjAiIHdpZHRoPSIxNjkyLjciIGhlaWdodD0iMjk2LjAiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwIDIyOC4wMCkiPjxnIGNvbG9yPSIjZmZmZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwMCAtMTg4LjAwMCkgc2NhbGUoMS4wNTg4MjQpIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjZmZmZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDQuOTQgMCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMDAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0Mi40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTYwIDgwMEM2NyA3MjAgNjkgNjc3IDY5IDU5NFYzNDBDNjkgNTQgMjAyIC0yMCAzOTkgLTIwQzU4MiAtMjAgNjY5IDc4IDY2OSAzNDBWNTk0QzY2OSA2NzcgNjcxIDcyMCA2NzggODAwSDY0MUM2NDggNzIwIDY1MCA2NzcgNjUwIDU5NFYzNDBDNjUwIDk1IDU3MyAxMCA0MjIgMTBDMjY0IDEwIDIwNiAxMDUgMjA2IDM0MFY1OTRDMjA2IDY3NyAyMDggNzIwIDIxNSA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkwLjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNzIgODAwQzc5IDcyMCA4MSA2NzcgODEgNTk0VjIwNkM4MSAxMjMgNzggODAgNzAgMEg1NTFMNTg0IDY3QzQ2MCAyNSAzOTcgMTkgMjk0IDE5SDIxOFY1OTRDMjE4IDY3NyAyMjAgNzIwIDIyNyA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDE0LjgwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNjk5IDgwMEgyMEw3MiA3MzFDMTU2IDc3NCAyMjggNzgxIDI3OSA3ODFIMjkxVjIwNkMyOTEgMTIzIDI4OSA4MCAyODIgMEg0MzdDNDMwIDgwIDQyOCAxMjMgNDI4IDIwNlY3ODFINDQwQzQ5MSA3ODEgNTYzIDc3NCA2NDcgNzMxWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1OC42MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTQwIDIzNUMxMTkgNDYgMjM3IC0yMCAzODkgLTIwQzUxNiAtMjAgNjI0IDQ2IDYyNCAxODRDNjI0IDMxNCA1MzEgMzc3IDM1MSA1MDNDMjE3IDU5NiAxNjYgNjMwIDE2NiA2OTlDMTY2IDc1OSAyMTUgODAxIDI5NyA4MDFDNDI2IDgwMSA0NzggNjk1IDUwMiA1OTBMNjAzIDYzMUM1MjIgNzYxIDQyOCA4MjAgMzA0IDgyMEMxODMgODIwIDg5IDc2MiA4OSA2NTFDODkgNTQ2IDE1MiA0OTYgMzA1IDM4NkM0NjEgMjc0IDU0NyAyMTggNTQ3IDEzNkM1NDcgNDYgNDg2IC0xIDM5OCAtMUMyNjYgLTEgMTY4IDEyMSAxNDEgMjg5WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MS40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTgyOCAzMzdDNzgzIDEzOCA2NzIgMjEgNTA3IDIxQzMwMSAyMSAyMDggMjAzIDIwOCA0MTlDMjA4IDYzMCAzMDYgODAxIDQ2NyA4MDFDNTg2IDgwMSA2NDkgNjk1IDY3NiA1NTdMODA3IDU5NEM3MzkgNzM0IDYyOSA4MjAgNDY3IDgyMEMyNDIgODIwIDYwIDY1OSA2MCA0MTBDNjAgMTYxIDIxNSAtMjAgNDcwIC0yMEM2NzggLTIwIDc5NSAxMTkgODQ0IDMzN1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NjguMjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMTAuNjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik03MCAwSDIyNUMyMTggODAgMjE2IDEyMyAyMTYgMjA2VjM3MEgyODhDNDc0IDM3MCA2MzcgNDA4IDYzNyA1ODVDNjM3IDc2MiA0NzQgODAwIDI4OCA4MDBINzBDNzcgNzIwIDc5IDY3NyA3OSA1OTRWMjA2Qzc5IDEyMyA3NyA4MCA3MCAwWk0yMTYgMzg5Vjc4MUgyODdDMzk2IDc4MSA0OTggNzQxIDQ5OCA1ODVDNDk4IDQyOSAzOTYgMzg5IDI4NyAzODlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE0OC4wMCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTcwIDgwMEM3OCA3MjAgODEgNjc3IDgxIDU5NFYyMDZDODEgMTIzIDc4IDgwIDcwIDBINTcyTDYwNSA2N0M0ODIgMjUgNDE4IDE5IDMxNiAxOUgyMTdWNDEzSDI3NkMzMjkgNDEzIDM4MyA0MTMgNDc2IDQwM1Y0NDJDMzgzIDQzMiAzMjkgNDMyIDI3NiA0MzJIMjE3Vjc4MUgzMDVDMzU2IDc4MSA0NDYgNzc0IDUyOSA3MzFMNTgxIDgwMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjc1LjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNDAgMjM1QzExOSA0NiAyMzcgLTIwIDM4OSAtMjBDNTE2IC0yMCA2MjQgNDYgNjI0IDE4NEM2MjQgMzE0IDUzMSAzNzcgMzUxIDUwM0MyMTcgNTk2IDE2NiA2MzAgMTY2IDY5OUMxNjYgNzU5IDIxNSA4MDEgMjk3IDgwMUM0MjYgODAxIDQ3OCA2OTUgNTAyIDU5MEw2MDMgNjMxQzUyMiA3NjEgNDI4IDgyMCAzMDQgODIwQzE4MyA4MjAgODkgNzYyIDg5IDY1MUM4OSA1NDYgMTUyIDQ5NiAzMDUgMzg2QzQ2MSAyNzQgNTQ3IDIxOCA1NDcgMTM2QzU0NyA0NiA0ODYgLTEgMzk4IC0xQzI2NiAtMSAxNjggMTIxIDE0MSAyODlaIi8+PC9nPjwvZz48L3N2Zz4=" alt="Vaultscapes"></a>
+      <span class="t-meta on-accent">B.Tech Y3 · Semester 6</span>
+    </div>
+    <div class="cover-mid">
+      <div class="cover-code">IT601</div>
+      <div class="cover-subject">Computer Networks</div>
+      <div class="cover-module"><span class="cm-no">Module 04</span>Application Layer</div>
+    </div>
+    <div class="cover-foot">
+      <div class="cover-kpis">
+        <div><div class="k">05</div><div class="l">Sections</div></div>
+        <div><div class="k">00</div><div class="l">PYQ links</div></div>
+        <div><div class="k">00</div><div class="l">Figures</div></div>
+      </div>
+      <div class="cover-pitch">
+        <p>From scattered chaos to structured clarity. Vaultscapes is built for how students learn and designed for how institutions scale—curated semester resources, PYQs, and an AI knowledge base, all in one place.</p>
+        <div class="cover-cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">Get it on Android</a><a class="demo" href="https://youtu.be/OgTFFl5Nnuo?si=uig056UwmFmHs_0p">Watch Demo</a></div>
+      </div>
+      <div class="cover-links t-meta on-accent"><a href="https://mantavyam.gitbook.io/vaultscapes/sem-6">Vault</a><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">App</a><a href="https://vaultscapes.in/">Website</a></div>
+    </div>
+  </div>
+</section>
+<div class="brand-hdr"><a href="https://mantavyam.gitbook.io/vaultscapes/sem-6">Vault</a><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes">App</a><a href="https://vaultscapes.in/">Website</a><a class="mk-logo" href="https://vaultscapes.in/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDQuMCAyMjguMCIgd2lkdGg9IjI0NC4wIiBoZWlnaHQ9IjIyOC4wIj48ZyBjb2xvcj0iIzAwMkZBNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIuMDAwIDEyLjAwMCkgc2NhbGUoMS4wMDAwMDApIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48L3N2Zz4=" alt="Vaultscapes"></a></div>
+<img class="brand-wm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjkyLjcgMjk2LjAiIHdpZHRoPSIxNjkyLjciIGhlaWdodD0iMjk2LjAiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwIDIyOC4wMCkiPjxnIGNvbG9yPSIjMGEwYTBhIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwMCAtMTg4LjAwMCkgc2NhbGUoMS4wNTg4MjQpIj48ZyBpZD0idmF1bHRzY2FwZXMtbWFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0MCAtMTQ4KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEyIj48cGF0aCBkPSJNMjA5IDI2NCBMMTUyLjIgMTU3LjUgTDE5MC43IDE1Ny41IEwyMzEgMjM1LjQgTDI2OSAxNjIiLz48cGF0aCBkPSJNMzAzLjEgMjQwIEwzNDUuOCAxNTcuNSBMMzA4LjggMTU3LjUgTDI2Ni43IDIzNSBMMjg2LjkgMjY4LjcgTDI0OS42IDM0MC44IEwyMzEgMzA0IEwyNTIuOCAyNjQiLz48L2c+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIyNjkiIGN5PSIxNjIiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjIwOS41IiBjeT0iMjY0LjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjMwMy41IiBjeT0iMjQwLjUiIHI9IjkuNSIvPjxjaXJjbGUgY3g9IjI1Mi44IiBjeT0iMjY0IiByPSI5LjUiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjMGEwYTBhIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDQuOTQgMCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMDAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0Mi40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTYwIDgwMEM2NyA3MjAgNjkgNjc3IDY5IDU5NFYzNDBDNjkgNTQgMjAyIC0yMCAzOTkgLTIwQzU4MiAtMjAgNjY5IDc4IDY2OSAzNDBWNTk0QzY2OSA2NzcgNjcxIDcyMCA2NzggODAwSDY0MUM2NDggNzIwIDY1MCA2NzcgNjUwIDU5NFYzNDBDNjUwIDk1IDU3MyAxMCA0MjIgMTBDMjY0IDEwIDIwNiAxMDUgMjA2IDM0MFY1OTRDMjA2IDY3NyAyMDggNzIwIDIxNSA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkwLjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNzIgODAwQzc5IDcyMCA4MSA2NzcgODEgNTk0VjIwNkM4MSAxMjMgNzggODAgNzAgMEg1NTFMNTg0IDY3QzQ2MCAyNSAzOTcgMTkgMjk0IDE5SDIxOFY1OTRDMjE4IDY3NyAyMjAgNzIwIDIyNyA4MDBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDE0LjgwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNjk5IDgwMEgyMEw3MiA3MzFDMTU2IDc3NCAyMjggNzgxIDI3OSA3ODFIMjkxVjIwNkMyOTEgMTIzIDI4OSA4MCAyODIgMEg0MzdDNDMwIDgwIDQyOCAxMjMgNDI4IDIwNlY3ODFINDQwQzQ5MSA3ODEgNTYzIDc3NCA2NDcgNzMxWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1OC42MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTQwIDIzNUMxMTkgNDYgMjM3IC0yMCAzODkgLTIwQzUxNiAtMjAgNjI0IDQ2IDYyNCAxODRDNjI0IDMxNCA1MzEgMzc3IDM1MSA1MDNDMjE3IDU5NiAxNjYgNjMwIDE2NiA2OTlDMTY2IDc1OSAyMTUgODAxIDI5NyA4MDFDNDI2IDgwMSA0NzggNjk1IDUwMiA1OTBMNjAzIDYzMUM1MjIgNzYxIDQyOCA4MjAgMzA0IDgyMEMxODMgODIwIDg5IDc2MiA4OSA2NTFDODkgNTQ2IDE1MiA0OTYgMzA1IDM4NkM0NjEgMjc0IDU0NyAyMTggNTQ3IDEzNkM1NDcgNDYgNDg2IC0xIDM5OCAtMUMyNjYgLTEgMTY4IDEyMSAxNDEgMjg5WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MS40MCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTgyOCAzMzdDNzgzIDEzOCA2NzIgMjEgNTA3IDIxQzMwMSAyMSAyMDggMjAzIDIwOCA0MTlDMjA4IDYzMCAzMDYgODAxIDQ2NyA4MDFDNTg2IDgwMSA2NDkgNjk1IDY3NiA1NTdMODA3IDU5NEM3MzkgNzM0IDYyOSA4MjAgNDY3IDgyMEMyNDIgODIwIDYwIDY1OSA2MCA0MTBDNjAgMTYxIDIxNSAtMjAgNDcwIC0yMEM2NzggLTIwIDc5NSAxMTkgODQ0IDMzN1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NjguMjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik02MTcgMTE0IDQyNiA4MDBIMjYzQzI3MSA3NzQgMjcwIDc2MSAyNjQgNzM2TDg4IDEwNUM3NyA2OCA3MyA0NyA1MCAwSDg0Qzg4IDQ1IDk2IDY4IDEwNyAxMDZMMTU4IDI4OEg0MjNMNDcyIDExNEM0ODUgNjggNDkxIDQ4IDQ5NCAwSDY2MkM2NDEgMzkgNjMxIDY0IDYxNyAxMTRaTTE2MyAzMDcgMjkwIDc2NSA0MTggMzA3WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMTAuNjAgMCkgc2NhbGUoMC4yMDAwMCAtMC4yMDAwMCkiIGQ9Ik03MCAwSDIyNUMyMTggODAgMjE2IDEyMyAyMTYgMjA2VjM3MEgyODhDNDc0IDM3MCA2MzcgNDA4IDYzNyA1ODVDNjM3IDc2MiA0NzQgODAwIDI4OCA4MDBINzBDNzcgNzIwIDc5IDY3NyA3OSA1OTRWMjA2Qzc5IDEyMyA3NyA4MCA3MCAwWk0yMTYgMzg5Vjc4MUgyODdDMzk2IDc4MSA0OTggNzQxIDQ5OCA1ODVDNDk4IDQyOSAzOTYgMzg5IDI4NyAzODlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE0OC4wMCAwKSBzY2FsZSgwLjIwMDAwIC0wLjIwMDAwKSIgZD0iTTcwIDgwMEM3OCA3MjAgODEgNjc3IDgxIDU5NFYyMDZDODEgMTIzIDc4IDgwIDcwIDBINTcyTDYwNSA2N0M0ODIgMjUgNDE4IDE5IDMxNiAxOUgyMTdWNDEzSDI3NkMzMjkgNDEzIDM4MyA0MTMgNDc2IDQwM1Y0NDJDMzgzIDQzMiAzMjkgNDMyIDI3NiA0MzJIMjE3Vjc4MUgzMDVDMzU2IDc4MSA0NDYgNzc0IDUyOSA3MzFMNTgxIDgwMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjc1LjAwIDApIHNjYWxlKDAuMjAwMDAgLTAuMjAwMDApIiBkPSJNNDAgMjM1QzExOSA0NiAyMzcgLTIwIDM4OSAtMjBDNTE2IC0yMCA2MjQgNDYgNjI0IDE4NEM2MjQgMzE0IDUzMSAzNzcgMzUxIDUwM0MyMTcgNTk2IDE2NiA2MzAgMTY2IDY5OUMxNjYgNzU5IDIxNSA4MDEgMjk3IDgwMUM0MjYgODAxIDQ3OCA2OTUgNTAyIDU5MEw2MDMgNjMxQzUyMiA3NjEgNDI4IDgyMCAzMDQgODIwQzE4MyA4MjAgODkgNzYyIDg5IDY1MUM4OSA1NDYgMTUyIDQ5NiAzMDUgMzg2QzQ2MSAyNzQgNTQ3IDIxOCA1NDcgMTM2QzU0NyA0NiA0ODYgLTEgMzk4IC0xQzI2NiAtMSAxNjggMTIxIDE0MSAyODlaIi8+PC9nPjwvZz48L3N2Zz4=" alt="" aria-hidden="true">
+<div class="flow">
+
+<section class="contents">
+  <div class="chrome-min"><span>IT601 · Module 04</span><span>Contents</span></div>
+  <div class="t-cat accent">Index</div>
+  <h2 class="contents-title">Contents</h2>
+  <div class="outline"><ul>
+<li class="o1"><span class="on">01</span>Domain Name System (DNS)
+<ul>
+<li>Domain Name Space</li>
+<li>DNS in the Internet</li>
+</ul>
+</li>
+<li class="o1"><span class="on">02</span>Web and Browsing
+<ul>
+<li>World Wide Web (WWW)</li>
+<li>Web Server</li>
+<li>HTTP (HyperText Transfer Protocol)</li>
+</ul>
+</li>
+<li class="o1"><span class="on">03</span>Email Services
+<ul>
+<li>Electronic Mail — Architecture and Components</li>
+<li>SMTP (Simple Mail Transfer Protocol)</li>
+<li>POP (Post Office Protocol)</li>
+<li>IMAP (Internet Message Access Protocol)</li>
+</ul>
+</li>
+<li class="o1"><span class="on">04</span>File and Remote Access
+<ul>
+<li>FTP (File Transfer Protocol)</li>
+<li>NFS (Network File System)</li>
+<li>Telnet</li>
+<li>SSH (Secure Shell)</li>
+</ul>
+</li>
+<li class="o1"><span class="on">05</span>Network Management and Utilities
+<ul>
+<li>SNMP (Simple Network Management Protocol)</li>
+<li>DHCP (Dynamic Host Configuration Protocol)</li>
+<li>NTP (Network Time Protocol)</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<main><section class="sec" id="s1"><div class="open-keep"><span class="mk">QQS01QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>IT601 · Module 04 · Application Layer</span><span>Section 01 / 05</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">01</div><h2 class="sec-title">Domain Name System (DNS)</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">1.1</span><span>Domain Name Space</span></li><li><span class="hn">1.2</span><span>DNS in the Internet</span></li></ol>
+      </div>
+    </header></div><div class="sec-body"><h3 class="numbered" data-hid="H001"><span class="mk">QQH001QQ</span><span class="hn">1.1</span><span class="ht">Domain Name Space</span></h3><p><strong>Why Names Instead of Addresses?</strong></p><p>Every device on the Internet is identified by a numeric IP address (e.g., <code>142.250.64.78</code>). While routers and machines work exclusively with these numbers, humans find it far easier to remember symbolic names like <code>www.google.com</code>. The <strong>Domain Name System (DNS)</strong> is the globally distributed mechanism that maps human-readable names to IP addresses and vice versa. It is defined in RFC 1034 and RFC 1035.</p><p>DNS is not a single server — it is a distributed, hierarchical database spread across tens of thousands of servers worldwide. No single machine holds all mappings; instead, the database is partitioned into zones, and each zone is managed by an authoritative server.</p><hr><p><strong>Structure of the Domain Name Space</strong></p><p>The domain name space is organised as an <strong>inverted tree</strong> (root at the top, leaves at the bottom). Each node in the tree has a <strong>label</strong> — a string of at most 63 characters. The full name of any node is called its <strong>Fully Qualified Domain Name (FQDN)</strong> and is formed by concatenating all labels from the node up to the root, separated by dots.</p><figure class="ascii"><pre style="font-size:8.20pt">                          . (root)
+                          |
+        +---------+-------+---------+---------+
+        |         |                 |         |
+       com       edu               org        net
+        |         |                 |
+     google     mit              wikipedia
+        |         |
+       www      www</pre></figure><ul>
+<li>The <strong>root</strong> is an unnamed node represented by a single dot (<code>.</code>).</li>
+<li><strong>Top-Level Domains (TLDs)</strong> are immediately below the root.</li>
+<li><strong>Second-level domains</strong> are registered by organisations (e.g., <code>google</code> under <code>com</code>).</li>
+<li><strong>Subdomains</strong> extend further (e.g., <code>www</code>, <code>mail</code>, <code>ftp</code>).</li>
+</ul><p>An FQDN always ends with a dot representing the root, though this trailing dot is usually omitted in everyday use:</p><figure class="ascii"><pre style="font-size:8.20pt">www.google.com.   &lt;-- FQDN (trailing dot = root)
+www.google.com    &lt;-- common notation (implied root)</pre></figure><p>The maximum length of a complete domain name is <strong>255 characters</strong>.</p><hr><p><strong>Types of Top-Level Domains (TLDs)</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>TLD Category</th>
+<th>Description</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Generic TLDs (gTLDs)</strong></td>
+<td>Originally restricted to specific organisations; now open</td>
+<td><code>.com</code>, <code>.org</code>, <code>.net</code>, <code>.edu</code>, <code>.gov</code>, <code>.mil</code></td>
+</tr>
+<tr>
+<td><strong>Country-Code TLDs (ccTLDs)</strong></td>
+<td>Two-letter codes assigned per ISO 3166-1 country standard</td>
+<td><code>.in</code> (India), <code>.uk</code> (UK), <code>.jp</code> (Japan)</td>
+</tr>
+<tr>
+<td><strong>New gTLDs</strong></td>
+<td>Introduced post-2012; over 1,200 approved</td>
+<td><code>.app</code>, <code>.blog</code>, <code>.bank</code>, <code>.shop</code></td>
+</tr>
+<tr>
+<td><strong>Infrastructure TLD</strong></td>
+<td>Reserved by IANA for technical use</td>
+<td><code>.arpa</code> (used for reverse DNS)</td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>Domain Names — Rules and Conventions</strong></p><ul>
+<li>Labels are case-insensitive: <code>Google.COM</code> is the same as <code>google.com</code>.</li>
+<li>Labels may contain letters, digits, and hyphens, but must not start or end with a hyphen.</li>
+<li>Each label is at most 63 characters.</li>
+<li>The full domain name is at most 255 characters including dots.</li>
+</ul><hr><p><strong>Zones and Delegation</strong></p><p>The domain name space is divided into non-overlapping <strong>zones</strong>. A zone is a contiguous portion of the tree that is administered by a particular entity. When an organisation owns a domain, it is responsible for maintaining the zone file for that domain.</p><p><strong>Delegation</strong> is the process by which a parent zone grants authority over a subtree to a child zone. For example, ICANN delegates <code>.com</code> to Verisign, which in turn allows organisations to register second-level domains. Once <code>google.com</code> is registered, Google itself becomes authoritative for everything under <code>google.com</code>.</p><figure class="ascii"><pre style="font-size:8.20pt">Zone: root (.)
+  Delegates: .com, .org, .net, .edu, ...
+
+Zone: .com
+  Delegates: google.com, amazon.com, ...
+
+Zone: google.com
+  Maintains: www.google.com, mail.google.com, ...</pre></figure><p>Each zone must have at least:</p><ul>
+<li>A <strong>primary (master) name server</strong> — holds the original, editable copy of the zone file.</li>
+<li>One or more <strong>secondary (slave) name servers</strong> — hold read-only copies obtained from the primary via <strong>zone transfer</strong>. These provide redundancy and load distribution.</li>
+</ul><hr><p><strong>Resource Records (RRs)</strong></p><p>The zone file stores <strong>resource records</strong>. Each RR has the format:</p><figure class="ascii"><pre style="font-size:8.20pt">Name    TTL    Class    Type    RData</pre></figure><div class="tbl"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>Domain name this record applies to</td>
+</tr>
+<tr>
+<td><strong>TTL</strong></td>
+<td>Time-To-Live in seconds; how long resolvers may cache this record</td>
+</tr>
+<tr>
+<td><strong>Class</strong></td>
+<td>Network class; almost always <code>IN</code> (Internet)</td>
+</tr>
+<tr>
+<td><strong>Type</strong></td>
+<td>Record type (A, AAAA, MX, etc.)</td>
+</tr>
+<tr>
+<td><strong>RData</strong></td>
+<td>The actual data; format depends on Type</td>
+</tr>
+</tbody>
+</table></div><p><strong>Common DNS Record Types:</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Full Name</th>
+<th>Purpose</th>
+<th>Example RData</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>Address</td>
+<td>Maps hostname to IPv4 address</td>
+<td><code>142.250.64.78</code></td>
+</tr>
+<tr>
+<td><strong>AAAA</strong></td>
+<td>IPv6 Address</td>
+<td>Maps hostname to IPv6 address</td>
+<td><code>2607:f8b0:4004::200e</code></td>
+</tr>
+<tr>
+<td><strong>CNAME</strong></td>
+<td>Canonical Name</td>
+<td>Alias; points one name to another</td>
+<td><code>www</code> → <code>webserver.google.com</code></td>
+</tr>
+<tr>
+<td><strong>MX</strong></td>
+<td>Mail Exchange</td>
+<td>Identifies mail server for a domain</td>
+<td>Priority + <code>smtp.google.com</code></td>
+</tr>
+<tr>
+<td><strong>NS</strong></td>
+<td>Name Server</td>
+<td>Identifies authoritative name servers for a zone</td>
+<td><code>ns1.google.com</code></td>
+</tr>
+<tr>
+<td><strong>PTR</strong></td>
+<td>Pointer</td>
+<td>Reverse DNS; maps IP to hostname</td>
+<td>Used in <code>.arpa</code> zones</td>
+</tr>
+<tr>
+<td><strong>SOA</strong></td>
+<td>Start of Authority</td>
+<td>Contains metadata about the zone</td>
+<td>Serial, refresh, retry, expire, minimum TTL</td>
+</tr>
+<tr>
+<td><strong>TXT</strong></td>
+<td>Text</td>
+<td>Arbitrary text; used for SPF, DKIM, domain verification</td>
+<td><code>"v=spf1 include:..."</code></td>
+</tr>
+<tr>
+<td><strong>SRV</strong></td>
+<td>Service</td>
+<td>Locates services by protocol and domain</td>
+<td>Used by SIP, XMPP</td>
+</tr>
+</tbody>
+</table></div><p><strong>Example SOA Record:</strong></p><figure class="ascii"><pre style="font-size:8.20pt">google.com.   IN   SOA   ns1.google.com.   dns-admin.google.com. (
+                          2024010101   ; Serial number
+                          3600         ; Refresh (1 hour)
+                          900          ; Retry (15 min)
+                          604800       ; Expire (1 week)
+                          300 )        ; Minimum TTL (5 min)</pre></figure><ul>
+<li><strong>Serial</strong>: Version number of the zone file; secondary servers compare this to detect updates.</li>
+<li><strong>Refresh</strong>: How often secondaries check the primary for updates.</li>
+<li><strong>Retry</strong>: How long a secondary waits before retrying a failed refresh.</li>
+<li><strong>Expire</strong>: If a secondary cannot contact the primary for this duration, it stops serving the zone.</li>
+<li><strong>Minimum TTL</strong>: Default TTL for records in the zone; also the negative caching TTL (RFC 2308).</li>
+</ul><h3 class="numbered" data-hid="H002"><span class="mk">QQH002QQ</span><span class="hn">1.2</span><span class="ht">DNS in the Internet</span></h3><p><strong>DNS as a Distributed System</strong></p><p>DNS operates as a <strong>client-server application</strong>. The client side is called a <strong>resolver</strong> — a library or daemon running on every internet-connected host. When an application (e.g., a browser) needs to resolve <code>www.example.com</code>, it calls the resolver, which queries DNS servers on the application's behalf and returns an IP address.</p><p>DNS queries and responses are typically carried over <strong>UDP port 53</strong> for performance (short, single-packet exchanges). <strong>TCP port 53</strong> is used when:</p><ul>
+<li>The response exceeds 512 bytes (traditional limit; raised to 4096 bytes by EDNS0).</li>
+<li>Zone transfers occur between primary and secondary name servers.</li>
+</ul><hr><p><strong>Hierarchy of DNS Servers</strong></p><p>DNS servers are organised into three levels:</p><p><strong>1. Root Name Servers</strong></p><p>There are <strong>13 logical root name server addresses</strong> (labelled <code>a.root-servers.net</code> through <code>m.root-servers.net</code>), operated by 12 independent organisations. In reality, these 13 addresses are served by hundreds of physical machines worldwide using <strong>anycast routing</strong> — a query reaches the nearest physical instance automatically.</p><p>Root servers know nothing about individual domain names. They know only which servers are authoritative for each TLD.</p><p><strong>2. TLD Name Servers</strong></p><p>These are authoritative for top-level domains. For example, Verisign operates the TLD servers for <code>.com</code> and <code>.net</code>. A TLD server knows which name servers are authoritative for each second-level domain registered under that TLD.</p><p><strong>3. Authoritative Name Servers</strong></p><p>These are the servers that hold the actual DNS records for a domain. Every domain must have at least two authoritative name servers for redundancy. These servers provide the final, definitive answers to queries.</p><p><strong>4. Local (Recursive) Resolver</strong></p><p>This is not part of the DNS hierarchy per se, but is the first point of contact for clients. Also called a <strong>recursive resolver</strong> or <strong>full-service resolver</strong>. It is typically operated by an ISP, a company's IT department, or a public DNS provider (e.g., Google's <code>8.8.8.8</code>, Cloudflare's <code>1.1.1.1</code>).</p><hr><p><strong>DNS Resolution — Step-by-Step</strong></p><p>There are two modes of resolution:</p><p><strong>Recursive Query:</strong> The client asks a resolver to do all the work and return a complete answer. The resolver accepts full responsibility.</p><p><strong>Iterative Query:</strong> The server, instead of doing the full lookup, returns a referral — a pointer to another server that might know more. The resolver must follow each referral itself.</p><p>In practice: the <strong>client always sends a recursive query to its local resolver</strong>. The local resolver then typically performs <strong>iterative queries</strong> to the DNS hierarchy.</p><p><strong>Example: Resolving <code>www.cs.mit.edu</code></strong></p><figure class="ascii"><pre style="font-size:8.20pt">Client                Local Resolver        Root Server       .edu TLD Server     mit.edu Auth Server
+  |                        |                     |                   |                    |
+  |--- recursive query ---&gt;|                     |                   |                    |
+  |   "www.cs.mit.edu?"    |                     |                   |                    |
+  |                        |--- iterative query-&gt;|                   |                    |
+  |                        |   "www.cs.mit.edu?" |                   |                    |
+  |                        |&lt;-- referral --------|                   |                    |
+  |                        |   "Ask .edu TLD at ns1.edu"            |                    |
+  |                        |--- iterative query ----------------------&gt;|                  |
+  |                        |   "www.cs.mit.edu?"                    |                    |
+  |                        |&lt;-- referral -----------------------------|                   |
+  |                        |   "Ask mit.edu auth at ns1.mit.edu"    |                    |
+  |                        |--- iterative query -------------------------------------------&gt;|
+  |                        |   "www.cs.mit.edu?"                                         |
+  |                        |&lt;-- answer (A record: 18.9.22.69) -----------------------------|
+  |&lt;--- answer ------------|                     |                   |                    |
+  |   "18.9.22.69"         |                     |                   |                    |</pre></figure><p><strong>Step-by-step breakdown:</strong></p><ol>
+<li>The application calls <code>getaddrinfo("www.cs.mit.edu")</code> (or similar system call).</li>
+<li>The <strong>local resolver</strong> checks its <strong>cache</strong>. If the record is cached and the TTL has not expired, it returns immediately.</li>
+<li>If not cached, the local resolver queries a <strong>root name server</strong>: "Who is authoritative for <code>www.cs.mit.edu</code>?"</li>
+<li>The root server responds with a referral: "I don't know, but here are the <code>.edu</code> TLD servers."</li>
+<li>The local resolver queries the <strong><code>.edu</code> TLD server</strong>: "Who is authoritative for <code>cs.mit.edu</code>?"</li>
+<li>The TLD server responds with a referral: "Here are the authoritative servers for <code>mit.edu</code>."</li>
+<li>The local resolver queries the <strong><code>mit.edu</code> authoritative server</strong>: "What is the IP address of <code>www.cs.mit.edu</code>?"</li>
+<li>The authoritative server returns the <strong>A record</strong>: <code>18.9.22.69</code>.</li>
+<li>The local resolver <strong>caches</strong> this result (for the duration of the TTL) and returns it to the client.</li>
+</ol><hr><p><strong>DNS Caching</strong></p><p>Caching is fundamental to DNS performance and scalability. Without caching, every single hostname lookup would require traversing the full hierarchy from root to authoritative server — generating enormous load on root and TLD servers.</p><ul>
+<li>Every DNS record carries a <strong>TTL (Time-To-Live)</strong> value in seconds.</li>
+<li>When a resolver caches a record, it starts a countdown from the TTL.</li>
+<li>Once TTL reaches zero, the record is considered <strong>stale</strong> and must be re-fetched.</li>
+<li><strong>Negative caching</strong> (RFC 2308): If a name does not exist (NXDOMAIN response), that negative result is also cached for the SOA's minimum TTL, preventing repeated lookups for non-existent names.</li>
+</ul><p><strong>TTL trade-off:</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Short TTL</th>
+<th>Long TTL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Changes propagate quickly</td>
+<td>Changes propagate slowly</td>
+</tr>
+<tr>
+<td>More DNS queries, higher load</td>
+<td>Fewer DNS queries, lower load</td>
+</tr>
+<tr>
+<td>Good for frequently-changing IPs</td>
+<td>Good for stable servers</td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>Reverse DNS Lookup</strong></p><p>While forward DNS maps name → IP, <strong>reverse DNS</strong> maps IP → name. This is accomplished using the special domain <code>.in-addr.arpa</code> for IPv4 and <code>.ip6.arpa</code> for IPv6.</p><p>For the IP address <code>18.9.22.69</code>, the reverse lookup queries:</p><figure class="ascii"><pre style="font-size:8.20pt">69.22.9.18.in-addr.arpa</pre></figure><p>The octets are reversed so that the DNS hierarchy can delegate in the same left-to-right manner (least specific to most specific). A <strong>PTR record</strong> at that address returns the hostname.</p><p>This is used in email spam filtering, logging, and network diagnostics.</p><hr><p><strong>DNS Message Format</strong></p><p>Every DNS query and response uses the same message structure:</p><figure class="ascii"><pre style="font-size:8.20pt">+-----------------------------+
+|         Header (12 bytes)   |
++-----------------------------+
+|         Question Section    |
++-----------------------------+
+|         Answer Section      |
++-----------------------------+
+|         Authority Section   |
++-----------------------------+
+|         Additional Section  |
++-----------------------------+</pre></figure><p><strong>Header fields (key ones):</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ID</strong></td>
+<td>16 bits</td>
+<td>Matches a response to its query</td>
+</tr>
+<tr>
+<td><strong>QR</strong></td>
+<td>1 bit</td>
+<td>0 = Query, 1 = Response</td>
+</tr>
+<tr>
+<td><strong>OPCODE</strong></td>
+<td>4 bits</td>
+<td>Type of query (0 = standard)</td>
+</tr>
+<tr>
+<td><strong>AA</strong></td>
+<td>1 bit</td>
+<td>Authoritative Answer flag</td>
+</tr>
+<tr>
+<td><strong>TC</strong></td>
+<td>1 bit</td>
+<td>TrunCation flag (message was truncated)</td>
+</tr>
+<tr>
+<td><strong>RD</strong></td>
+<td>1 bit</td>
+<td>Recursion Desired (client requests recursive resolution)</td>
+</tr>
+<tr>
+<td><strong>RA</strong></td>
+<td>1 bit</td>
+<td>Recursion Available (server supports recursion)</td>
+</tr>
+<tr>
+<td><strong>RCODE</strong></td>
+<td>4 bits</td>
+<td>Response code (0=OK, 3=NXDOMAIN, 2=SERVFAIL)</td>
+</tr>
+<tr>
+<td><strong>QDCOUNT</strong></td>
+<td>16 bits</td>
+<td>Number of questions</td>
+</tr>
+<tr>
+<td><strong>ANCOUNT</strong></td>
+<td>16 bits</td>
+<td>Number of answer RRs</td>
+</tr>
+<tr>
+<td><strong>NSCOUNT</strong></td>
+<td>16 bits</td>
+<td>Number of authority RRs</td>
+</tr>
+<tr>
+<td><strong>ARCOUNT</strong></td>
+<td>16 bits</td>
+<td>Number of additional RRs</td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>DNS Security — DNSSEC</strong></p><p>Standard DNS is vulnerable to <strong>cache poisoning</strong> (an attacker injects false records into a resolver's cache, redirecting traffic). <strong>DNSSEC (DNS Security Extensions)</strong> addresses this by adding <strong>digital signatures</strong> to DNS records.</p><ul>
+<li>Each zone signs its records with a private key.</li>
+<li>Resolvers verify signatures using the corresponding public key, which is itself signed by the parent zone — creating a <strong>chain of trust</strong> from the root down.</li>
+<li>DNSSEC does <strong>not</strong> encrypt DNS traffic (it only authenticates it). DNS-over-HTTPS (DoH) and DNS-over-TLS (DoT) provide confidentiality.</li>
+</ul><hr><p>&lt;!-- SECTION 2: WEB --&gt;</p></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sec" id="s2"><div class="open-keep"><span class="mk">QQS02QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>IT601 · Module 04 · Application Layer</span><span>Section 02 / 05</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">02</div><h2 class="sec-title">Web and Browsing</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">2.1</span><span>World Wide Web (WWW)</span></li><li><span class="hn">2.2</span><span>Web Server</span></li><li><span class="hn">2.3</span><span>HTTP (HyperText Transfer Protocol)</span></li></ol>
+      </div>
+    </header></div><div class="sec-body"><h3 class="numbered" data-hid="H003"><span class="mk">QQH003QQ</span><span class="hn">2.1</span><span class="ht">World Wide Web (WWW)</span></h3><p><strong>What is the World Wide Web?</strong></p><p>The <strong>World Wide Web (WWW)</strong> is a distributed, hypermedia information system that operates on top of the Internet. It was invented by <strong>Tim Berners-Lee</strong> at CERN in 1989 and made publicly available in 1991. The Web is not the Internet itself — the Internet is the underlying network infrastructure (cables, routers, protocols), while the Web is one application built on top of it.</p><p>The Web is built on three foundational technologies:</p><ol>
+<li><strong>HTML (HyperText Markup Language)</strong> — the format for encoding and presenting content.</li>
+<li><strong>HTTP (HyperText Transfer Protocol)</strong> — the application-layer protocol for transferring web content.</li>
+<li><strong>URL (Uniform Resource Locator)</strong> — the addressing scheme for identifying resources on the Web.</li>
+</ol><hr><p><strong>Key Concepts</strong></p><p><strong>Hypertext and Hypermedia</strong></p><p>A <strong>hypertext</strong> document contains <strong>links</strong> (hyperlinks) to other documents. Clicking a link causes the browser to retrieve the linked resource. When links connect not just text but also images, audio, video, and other media, the system is called <strong>hypermedia</strong>. The Web is a hypermedia system.</p><p><strong>Web Page and Web Site</strong></p><ul>
+<li>A <strong>web page</strong> is a single document, typically written in HTML, identified by a unique URL.</li>
+<li>A <strong>website</strong> is a collection of related web pages served from the same domain.</li>
+<li>The <strong>home page</strong> or <strong>index page</strong> is the default document returned when a domain is accessed without specifying a specific resource path.</li>
+</ul><hr><p><strong>URL — Uniform Resource Locator</strong></p><p>A URL is the address of a resource on the Web. Its general syntax is:</p><figure class="ascii"><pre style="font-size:8.20pt">scheme://host[:port]/path[?query][#fragment]</pre></figure><div class="tbl"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>scheme</strong></td>
+<td>Protocol to use</td>
+<td><code>https</code>, <code>http</code>, <code>ftp</code></td>
+</tr>
+<tr>
+<td><strong>host</strong></td>
+<td>Domain name or IP of the server</td>
+<td><code>www.example.com</code></td>
+</tr>
+<tr>
+<td><strong>port</strong></td>
+<td>TCP port (optional; defaults: 80 for HTTP, 443 for HTTPS)</td>
+<td><code>:8080</code></td>
+</tr>
+<tr>
+<td><strong>path</strong></td>
+<td>Resource path on the server</td>
+<td><code>/courses/networks/notes.html</code></td>
+</tr>
+<tr>
+<td><strong>query</strong></td>
+<td>Key-value pairs passed to the server</td>
+<td><code>?page=2&amp;lang=en</code></td>
+</tr>
+<tr>
+<td><strong>fragment</strong></td>
+<td>In-page anchor (processed by browser, not sent to server)</td>
+<td><code>#section3</code></td>
+</tr>
+</tbody>
+</table></div><p><strong>Example:</strong></p><figure class="ascii"><pre style="font-size:8.20pt">https://www.cs.mit.edu:443/courses/notes.html?topic=dns#intro
+  |       |               |   |                  |        |
+scheme   host            port path               query  fragment</pre></figure><p>The <strong>URI (Uniform Resource Identifier)</strong> is the broader concept that includes URLs (which locate resources) and URNs (which name resources without specifying location). In common usage, URL and URI are often used interchangeably.</p><hr><p><strong>Evolution of the Web</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Generation</th>
+<th>Name</th>
+<th>Characteristics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Web 1.0</strong></td>
+<td>Static Web</td>
+<td>Read-only; static HTML pages; no user interaction</td>
+</tr>
+<tr>
+<td><strong>Web 2.0</strong></td>
+<td>Social/Dynamic Web</td>
+<td>User-generated content; social media; AJAX; blogs, wikis</td>
+</tr>
+<tr>
+<td><strong>Web 3.0</strong></td>
+<td>Semantic/Decentralised Web</td>
+<td>Machine-readable data; AI integration; blockchain-based decentralisation</td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>How the Web Works — End-to-End Flow</strong></p><p>When a user types <code>https://www.example.com/index.html</code> into a browser:</p><ol>
+<li><strong>DNS Resolution</strong>: The browser resolves <code>www.example.com</code> to an IP address via the DNS system.</li>
+<li><strong>TCP Connection</strong>: The browser opens a TCP connection to the server's IP on port 443 (HTTPS).</li>
+<li><strong>TLS Handshake</strong>: A TLS session is established for encryption (for HTTPS).</li>
+<li><strong>HTTP Request</strong>: The browser sends an HTTP GET request for <code>/index.html</code>.</li>
+<li><strong>HTTP Response</strong>: The server returns the HTML file with status code <code>200 OK</code>.</li>
+<li><strong>Parsing and Rendering</strong>: The browser parses the HTML, discovers linked resources (CSS, JS, images), and sends additional HTTP requests for each.</li>
+<li><strong>Page Display</strong>: After all resources are loaded, the browser renders and displays the complete page.</li>
+</ol><h3 class="numbered" data-hid="H004"><span class="mk">QQH004QQ</span><span class="hn">2.2</span><span class="ht">Web Server</span></h3><p><strong>Definition</strong></p><p>A <strong>web server</strong> is software (and the machine running it) that accepts HTTP/HTTPS requests from clients and returns HTTP responses, typically containing web content (HTML pages, images, CSS, JavaScript files, or data from dynamic applications).</p><p>Prominent web server software includes:</p><ul>
+<li><strong>Apache HTTP Server</strong> — open-source, module-based, widely used.</li>
+<li><strong>Nginx</strong> — event-driven, high-performance; used both as a web server and a reverse proxy.</li>
+<li><strong>Microsoft IIS (Internet Information Services)</strong> — Windows-native.</li>
+<li><strong>LiteSpeed</strong> — commercial; known for speed and cPanel compatibility.</li>
+</ul><hr><p><strong>Core Functions of a Web Server</strong></p><ol>
+<li><strong>Listen</strong> on a TCP port (default 80 for HTTP, 443 for HTTPS) for incoming connections.</li>
+<li><strong>Accept</strong> the TCP connection from the client.</li>
+<li><strong>Parse</strong> the incoming HTTP request (method, URL, headers, body).</li>
+<li><strong>Locate</strong> the requested resource — either a static file from disk or the output of a dynamic application (CGI script, PHP, Node.js, etc.).</li>
+<li><strong>Construct</strong> an HTTP response (status line, headers, body).</li>
+<li><strong>Send</strong> the response back over the TCP connection.</li>
+<li><strong>Log</strong> the request and response for auditing and analysis.</li>
+</ol><hr><p><strong>Static vs. Dynamic Content</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Static Content</th>
+<th>Dynamic Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>What it is</strong></td>
+<td>Pre-existing files served as-is</td>
+<td>Content generated at request time</td>
+</tr>
+<tr>
+<td><strong>Examples</strong></td>
+<td><code>.html</code>, <code>.css</code>, <code>.jpg</code>, <code>.js</code> files</td>
+<td>Database-driven pages, user dashboards</td>
+</tr>
+<tr>
+<td><strong>Processing</strong></td>
+<td>Direct file read from disk</td>
+<td>Execution of server-side code</td>
+</tr>
+<tr>
+<td><strong>Performance</strong></td>
+<td>Very fast; easily cacheable</td>
+<td>Slower; caching requires care</td>
+</tr>
+<tr>
+<td><strong>Technologies</strong></td>
+<td>Pure HTML/CSS/JS</td>
+<td>PHP, Python (Django/Flask), Node.js, Ruby on Rails, Java</td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>Concurrency Models</strong></p><p>A busy web server must handle many simultaneous connections. The main approaches are:</p><ul>
+<li><strong>Process-per-request (forking)</strong>: A new OS process is created for each request. Simple but expensive in memory and process-creation overhead. Used by older CGI.</li>
+<li><strong>Thread-per-request</strong>: A new thread handles each request. Lighter than processes but still limited by thread count. Used by older Apache (prefork + worker MPMs).</li>
+<li><strong>Event-driven / non-blocking I/O</strong>: A single thread (or small thread pool) handles thousands of connections using an event loop. Waiting for I/O does not block other connections. Used by Nginx and Node.js. Highly efficient for I/O-bound workloads.</li>
+</ul><hr><p><strong>Virtual Hosting</strong></p><p>A single web server can host multiple websites using <strong>virtual hosting</strong>:</p><ul>
+<li><strong>Name-based virtual hosting</strong>: The server uses the <code>Host</code> HTTP header to distinguish which site to serve. Multiple domain names share a single IP address. This is the most common form.</li>
+<li><strong>IP-based virtual hosting</strong>: Each website has its own IP address. Requires multiple NICs or multiple IPs on one NIC.</li>
+</ul><p><strong>Example (Nginx name-based virtual hosting config):</strong></p><figure class="code"><figcaption class="code-lang">nginx</figcaption><pre><code>server {
+    listen 80;
+    server_name www.siteA.com;
+    root /var/www/siteA;
+}
+
+server {
+    listen 80;
+    server_name www.siteB.com;
+    root /var/www/siteB;
+}</code></pre></figure><hr><p><strong>Reverse Proxy and Load Balancing</strong></p><p>In production, a web server often sits behind a <strong>reverse proxy</strong> (which may itself be Nginx or a dedicated load balancer). The reverse proxy:</p><ul>
+<li>Distributes incoming requests across multiple backend application servers (<strong>load balancing</strong>).</li>
+<li>Terminates TLS, so backend servers handle only plain HTTP.</li>
+<li>Caches responses to reduce backend load.</li>
+<li>Provides a single entry point for security (firewall, rate-limiting, WAF).</li>
+</ul><figure class="ascii"><pre style="font-size:8.20pt">Client ---&gt; [Reverse Proxy / Load Balancer]
+                     |         |         |
+              [App Server 1] [App Server 2] [App Server 3]</pre></figure><hr><p><strong>Web Server and HTTPS</strong></p><p>For HTTPS, the web server must hold a <strong>TLS certificate</strong> issued by a Certificate Authority (CA). During a TLS handshake:</p><ol>
+<li>The server sends its certificate to the client.</li>
+<li>The client verifies the certificate chain against trusted root CAs.</li>
+<li>Both parties negotiate a symmetric session key.</li>
+<li>All subsequent HTTP traffic is encrypted using that session key.</li>
+</ol><p><strong>Let's Encrypt</strong> is a free, automated CA that has made HTTPS adoption widespread.</p><h3 class="numbered" data-hid="H005"><span class="mk">QQH005QQ</span><span class="hn">2.3</span><span class="ht">HTTP (HyperText Transfer Protocol)</span></h3><p><strong>What is HTTP?</strong></p><p><strong>HTTP (HyperText Transfer Protocol)</strong> is the application-layer protocol that governs communication between web clients (browsers) and web servers. It is a <strong>stateless, request-response protocol</strong> operating over TCP. "Stateless" means each request is independent — the server retains no memory of previous interactions unless state is explicitly managed (e.g., via cookies or sessions).</p><p>HTTP is defined across several RFCs:</p><ul>
+<li><strong>HTTP/1.0</strong> — RFC 1945 (1996)</li>
+<li><strong>HTTP/1.1</strong> — RFC 2616 (1999), updated by RFC 7230–7235 (2014)</li>
+<li><strong>HTTP/2</strong> — RFC 7540 (2015)</li>
+<li><strong>HTTP/3</strong> — RFC 9114 (2022); uses QUIC instead of TCP</li>
+</ul><p>Default port: <strong>80 (HTTP)</strong> and <strong>443 (HTTPS)</strong>.</p><hr><p><strong>HTTP Request Structure</strong></p><p>An HTTP request consists of:</p><figure class="ascii"><pre style="font-size:8.20pt">&lt;Method&gt; &lt;Request-URI&gt; &lt;HTTP-Version&gt;\r\n
+&lt;Header-Field&gt;: &lt;Value&gt;\r\n
+...
+\r\n
+[Message Body]</pre></figure><p><strong>Example GET request:</strong></p><figure class="code"><figcaption class="code-lang">http</figcaption><pre><code>GET /courses/notes.html HTTP/1.1
+Host: www.cs.mit.edu
+User-Agent: Mozilla/5.0
+Accept: text/html,application/xhtml+xml
+Accept-Language: en-US,en;q=0.9
+Connection: keep-alive
+</code></pre></figure><ul>
+<li>The blank line (<code>\r\n</code>) separates headers from the body.</li>
+<li>GET requests have no body.</li>
+</ul><hr><p><strong>HTTP Methods (Verbs)</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+<th>Has Body?</th>
+<th>Idempotent?</th>
+<th>Safe?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GET</strong></td>
+<td>Retrieve a resource</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>POST</strong></td>
+<td>Submit data; create resource</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>PUT</strong></td>
+<td>Replace a resource entirely</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>PATCH</strong></td>
+<td>Partially update a resource</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>DELETE</strong></td>
+<td>Remove a resource</td>
+<td>Optional</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>HEAD</strong></td>
+<td>Same as GET but response has no body; used to check headers/metadata</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>OPTIONS</strong></td>
+<td>List supported methods for a resource</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>CONNECT</strong></td>
+<td>Establish a tunnel (used for HTTPS through a proxy)</td>
+<td>—</td>
+<td>—</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>TRACE</strong></td>
+<td>Echo the request back; used for diagnostics</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li><strong>Safe</strong>: Does not modify server state.</li>
+<li><strong>Idempotent</strong>: Sending the same request multiple times has the same effect as sending it once.</li>
+</ul><hr><p><strong>HTTP Response Structure</strong></p><figure class="ascii"><pre style="font-size:8.20pt">&lt;HTTP-Version&gt; &lt;Status-Code&gt; &lt;Reason-Phrase&gt;\r\n
+&lt;Header-Field&gt;: &lt;Value&gt;\r\n
+...
+\r\n
+[Message Body]</pre></figure><p><strong>Example response:</strong></p><figure class="code"><figcaption class="code-lang">http</figcaption><pre><code>HTTP/1.1 200 OK
+Date: Mon, 23 Jun 2025 10:00:00 GMT
+Server: nginx/1.24.0
+Content-Type: text/html; charset=UTF-8
+Content-Length: 3824
+Connection: keep-alive
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;...</code></pre></figure><hr><p><strong>HTTP Status Codes</strong></p><p>Status codes are three-digit numbers grouped into five classes:</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Range</th>
+<th>Meaning</th>
+<th>Common Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1xx</strong></td>
+<td>100–199</td>
+<td>Informational — request received, continuing</td>
+<td><code>100 Continue</code>, <code>101 Switching Protocols</code></td>
+</tr>
+<tr>
+<td><strong>2xx</strong></td>
+<td>200–299</td>
+<td>Success — request received, understood, accepted</td>
+<td><code>200 OK</code>, <code>201 Created</code>, <code>204 No Content</code></td>
+</tr>
+<tr>
+<td><strong>3xx</strong></td>
+<td>300–399</td>
+<td>Redirection — further action required</td>
+<td><code>301 Moved Permanently</code>, <code>302 Found</code>, <code>304 Not Modified</code></td>
+</tr>
+<tr>
+<td><strong>4xx</strong></td>
+<td>400–499</td>
+<td>Client Error — bad request</td>
+<td><code>400 Bad Request</code>, <code>401 Unauthorized</code>, <code>403 Forbidden</code>, <code>404 Not Found</code>, <code>429 Too Many Requests</code></td>
+</tr>
+<tr>
+<td><strong>5xx</strong></td>
+<td>500–599</td>
+<td>Server Error — server failed</td>
+<td><code>500 Internal Server Error</code>, <code>502 Bad Gateway</code>, <code>503 Service Unavailable</code></td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>Important HTTP Headers</strong></p><p><strong>Request Headers:</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Header</th>
+<th>Purpose</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Host</code></td>
+<td>Target server hostname (mandatory in HTTP/1.1)</td>
+<td><code>Host: www.example.com</code></td>
+</tr>
+<tr>
+<td><code>User-Agent</code></td>
+<td>Client software identification</td>
+<td><code>User-Agent: Mozilla/5.0 ...</code></td>
+</tr>
+<tr>
+<td><code>Accept</code></td>
+<td>Media types client can handle</td>
+<td><code>Accept: text/html, application/json</code></td>
+</tr>
+<tr>
+<td><code>Accept-Encoding</code></td>
+<td>Compression algorithms supported</td>
+<td><code>Accept-Encoding: gzip, deflate, br</code></td>
+</tr>
+<tr>
+<td><code>Authorization</code></td>
+<td>Credentials for authentication</td>
+<td><code>Authorization: Bearer &lt;token&gt;</code></td>
+</tr>
+<tr>
+<td><code>Cookie</code></td>
+<td>Cookies sent to server</td>
+<td><code>Cookie: session_id=abc123</code></td>
+</tr>
+<tr>
+<td><code>Content-Type</code></td>
+<td>Media type of request body</td>
+<td><code>Content-Type: application/json</code></td>
+</tr>
+<tr>
+<td><code>Content-Length</code></td>
+<td>Size of request body in bytes</td>
+<td><code>Content-Length: 256</code></td>
+</tr>
+<tr>
+<td><code>If-Modified-Since</code></td>
+<td>Conditional GET — only return if changed</td>
+<td><code>If-Modified-Since: Sat, 29 Oct 2024 19:43:31 GMT</code></td>
+</tr>
+</tbody>
+</table></div><p><strong>Response Headers:</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Header</th>
+<th>Purpose</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Content-Type</code></td>
+<td>Media type of response body</td>
+<td><code>Content-Type: text/html; charset=UTF-8</code></td>
+</tr>
+<tr>
+<td><code>Content-Length</code></td>
+<td>Size of response body in bytes</td>
+<td><code>Content-Length: 3824</code></td>
+</tr>
+<tr>
+<td><code>Set-Cookie</code></td>
+<td>Instructs client to store a cookie</td>
+<td><code>Set-Cookie: session_id=abc123; HttpOnly</code></td>
+</tr>
+<tr>
+<td><code>Location</code></td>
+<td>Redirect target URL (for 3xx responses)</td>
+<td><code>Location: https://www.example.com/new</code></td>
+</tr>
+<tr>
+<td><code>Cache-Control</code></td>
+<td>Caching directives</td>
+<td><code>Cache-Control: max-age=3600, public</code></td>
+</tr>
+<tr>
+<td><code>ETag</code></td>
+<td>Resource version identifier for caching</td>
+<td><code>ETag: "686897696a7c876b7e"</code></td>
+</tr>
+<tr>
+<td><code>Server</code></td>
+<td>Server software identification</td>
+<td><code>Server: nginx/1.24.0</code></td>
+</tr>
+<tr>
+<td><code>Strict-Transport-Security</code></td>
+<td>Enforces HTTPS for future requests</td>
+<td><code>Strict-Transport-Security: max-age=31536000</code></td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>HTTP/1.0 vs HTTP/1.1 vs HTTP/2 vs HTTP/3</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>HTTP/1.0</th>
+<th>HTTP/1.1</th>
+<th>HTTP/2</th>
+<th>HTTP/3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Connection</strong></td>
+<td>Non-persistent (new TCP per request)</td>
+<td>Persistent (keep-alive by default)</td>
+<td>Persistent + multiplexed</td>
+<td>Multiplexed over QUIC (UDP)</td>
+</tr>
+<tr>
+<td><strong>Multiplexing</strong></td>
+<td>No</td>
+<td>No</td>
+<td>Yes (multiple streams on one connection)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Header Compression</strong></td>
+<td>No</td>
+<td>No</td>
+<td>Yes (HPACK)</td>
+<td>Yes (QPACK)</td>
+</tr>
+<tr>
+<td><strong>Server Push</strong></td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>HOL Blocking</strong></td>
+<td>Yes</td>
+<td>Yes (pipeline partial fix)</td>
+<td>Yes (TCP-level)</td>
+<td>No (QUIC streams independent)</td>
+</tr>
+<tr>
+<td><strong>Transport</strong></td>
+<td>TCP</td>
+<td>TCP</td>
+<td>TCP</td>
+<td>QUIC (UDP)</td>
+</tr>
+<tr>
+<td><strong>Encryption</strong></td>
+<td>Optional</td>
+<td>Optional</td>
+<td>Effectively mandatory</td>
+<td>Mandatory</td>
+</tr>
+</tbody>
+</table></div><p><strong>Head-of-Line (HOL) Blocking:</strong> In HTTP/1.1, if a request stalls, all subsequent requests on that connection are blocked. HTTP/2 solves this at the HTTP level (multiple streams) but TCP itself can still cause HOL blocking. HTTP/3 uses QUIC which eliminates TCP-level HOL blocking.</p><hr><p><strong>Persistent Connections and Pipelining</strong></p><p><strong>HTTP/1.1 Persistent Connection:</strong></p><p>In HTTP/1.0, a new TCP connection was opened for every request/response pair — extremely inefficient due to TCP's three-way handshake overhead. HTTP/1.1 introduced <strong>persistent connections</strong> (keep-alive): the TCP connection remains open after a response, allowing multiple requests to be served on the same connection.</p><figure class="ascii"><pre style="font-size:8.20pt">HTTP/1.0:
+[TCP SYN] --&gt; [TCP SYN-ACK] --&gt; [TCP ACK] --&gt; GET --&gt; Response --&gt; [FIN]
+[TCP SYN] --&gt; [TCP SYN-ACK] --&gt; [TCP ACK] --&gt; GET --&gt; Response --&gt; [FIN]  (for next resource)
+
+HTTP/1.1 (persistent):
+[TCP SYN] --&gt; [TCP SYN-ACK] --&gt; [TCP ACK]
+--&gt; GET (req 1) --&gt; Response (req 1)
+--&gt; GET (req 2) --&gt; Response (req 2)
+--&gt; GET (req 3) --&gt; Response (req 3)
+[FIN]</pre></figure><p><strong>HTTP Pipelining:</strong> Sending multiple requests without waiting for responses. Limited adoption due to complexity of handling out-of-order responses.</p><hr><p><strong>Cookies and Sessions</strong></p><p>HTTP is stateless by design. <strong>Cookies</strong> are a mechanism to maintain state across requests.</p><ol>
+<li>The server sets a cookie via <code>Set-Cookie</code> header in a response.</li>
+<li>The browser stores the cookie and includes it in all future requests to that domain via the <code>Cookie</code> header.</li>
+<li>The server reads the cookie to identify the user or session.</li>
+</ol><p><strong>Cookie attributes:</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Expires</code> / <code>Max-Age</code></td>
+<td>When the cookie expires (session cookie if omitted)</td>
+</tr>
+<tr>
+<td><code>Domain</code></td>
+<td>Which domains receive the cookie</td>
+</tr>
+<tr>
+<td><code>Path</code></td>
+<td>Which URL paths receive the cookie</td>
+</tr>
+<tr>
+<td><code>Secure</code></td>
+<td>Only send over HTTPS</td>
+</tr>
+<tr>
+<td><code>HttpOnly</code></td>
+<td>Not accessible by JavaScript (prevents XSS theft)</td>
+</tr>
+<tr>
+<td><code>SameSite</code></td>
+<td>Controls cross-site sending (Strict/Lax/None)</td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>HTTP Caching</strong></p><p>Caching reduces latency and server load by reusing previously fetched responses.</p><ul>
+<li><strong><code>Cache-Control: max-age=N</code></strong> — the response is fresh for N seconds.</li>
+<li><strong><code>ETag</code></strong> — a hash/identifier for the resource version. The client sends <code>If-None-Match: &lt;etag&gt;</code> on a conditional request; the server returns <code>304 Not Modified</code> if unchanged.</li>
+<li><strong><code>Last-Modified</code></strong> — timestamp of the resource. Client sends <code>If-Modified-Since</code>; server returns <code>304</code> if not changed.</li>
+</ul><hr><p><strong>HTTPS — HTTP over TLS</strong></p><p><strong>HTTPS</strong> is HTTP running over a <strong>TLS (Transport Layer Security)</strong> encrypted connection. TLS replaced the older SSL protocol. HTTPS ensures:</p><ul>
+<li><strong>Confidentiality</strong> — data is encrypted in transit; eavesdroppers cannot read it.</li>
+<li><strong>Integrity</strong> — data cannot be modified in transit without detection.</li>
+<li><strong>Authentication</strong> — the server's identity is verified via its TLS certificate.</li>
+</ul><p>The TLS handshake happens before any HTTP data is exchanged, adding one to two round-trip times to the initial connection establishment (mitigated by TLS session resumption and TLS 1.3 improvements).</p><hr><p>&lt;!-- SECTION 3: EMAIL --&gt;</p></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sec" id="s3"><div class="open-keep"><span class="mk">QQS03QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>IT601 · Module 04 · Application Layer</span><span>Section 03 / 05</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">03</div><h2 class="sec-title">Email Services</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">3.1</span><span>Electronic Mail — Architecture and Components</span></li><li><span class="hn">3.2</span><span>SMTP (Simple Mail Transfer Protocol)</span></li><li><span class="hn">3.3</span><span>POP (Post Office Protocol)</span></li><li><span class="hn">3.4</span><span>IMAP (Internet Message Access Protocol)</span></li></ol>
+      </div>
+    </header></div><div class="sec-body"><h3 class="numbered" data-hid="H006"><span class="mk">QQH006QQ</span><span class="hn">3.1</span><span class="ht">Electronic Mail — Architecture and Components</span></h3><p><strong>Overview</strong></p><p><strong>Electronic mail (email)</strong> is one of the oldest and most widely used Internet applications. It enables asynchronous message delivery between users anywhere in the world. Unlike real-time communication (telephone, chat), email does not require both parties to be online simultaneously — the message is stored until the recipient retrieves it.</p><p>An email address has the format:</p><figure class="ascii"><pre style="font-size:8.20pt">local-part@domain</pre></figure><p>For example: <code>alice@cs.mit.edu</code> — <code>alice</code> is the local part (mailbox name), <code>cs.mit.edu</code> is the domain.</p><hr><p><strong>Core Components of an Email System</strong></p><p>Email involves four distinct components working together:</p><p><strong>1. Mail User Agent (MUA)</strong></p><p>Also called an <strong>email client</strong>. This is the software through which users compose, send, read, and manage email. Examples: Microsoft Outlook, Mozilla Thunderbird, Apple Mail, Gmail web interface.</p><p>The MUA's responsibilities:</p><ul>
+<li>Provide a composition interface.</li>
+<li>Submit outgoing mail to the MTA.</li>
+<li>Retrieve incoming mail from the mail server (via POP3 or IMAP).</li>
+<li>Display and manage messages.</li>
+</ul><p><strong>2. Mail Transfer Agent (MTA)</strong></p><p>Also called a <strong>mail server</strong> or <strong>SMTP server</strong>. The MTA routes and relays email from source to destination. Examples: Postfix, Sendmail, Microsoft Exchange, Exim.</p><p>An MTA:</p><ul>
+<li>Accepts email from MUAs (on port 587, submission) or from other MTAs (on port 25, SMTP relay).</li>
+<li>Looks up the destination domain's MX record via DNS.</li>
+<li>Relays the message to the destination MTA.</li>
+<li>Queues messages when the destination is temporarily unavailable and retries.</li>
+</ul><p><strong>3. Mail Delivery Agent (MDA)</strong></p><p>After the destination MTA receives a message, the MDA delivers it into the recipient's <strong>mailbox</strong> on the local server. Examples: Dovecot (also serves as a mail access server), Procmail. The MDA may apply filters, spam detection, and sorting rules.</p><p><strong>4. Mail Access Agent (MAA) / Mail Store</strong></p><p>The mail store holds messages in <strong>mailboxes</strong> until the recipient retrieves them. The access protocol (POP3 or IMAP) is what the recipient's MUA uses to access this store.</p><hr><p><strong>Email Flow — End-to-End</strong></p><figure class="ascii"><pre style="font-size:8.20pt">Sender (Alice)                                           Recipient (Bob)
+alice@cs.mit.edu                                         bob@gmail.com
+
+[MUA: Outlook]
+    |
+    | SMTP (submission, port 587)
+    v
+[Alice's MTA: smtp.mit.edu]
+    |
+    | DNS: MX lookup for gmail.com --&gt; aspmx.l.google.com
+    | SMTP relay (port 25)
+    v
+[Bob's MTA: aspmx.l.google.com]
+    |
+    | MDA delivers to mailbox
+    v
+[Bob's Mailbox on Gmail servers]
+    |
+    | IMAP (port 993) or POP3 (port 995)
+    v
+[Bob's MUA: Gmail app / browser]</pre></figure><p><strong>Step-by-step:</strong></p><ol>
+<li>Alice composes a message in her MUA and clicks Send.</li>
+<li>The MUA connects to Alice's outgoing SMTP server (<code>smtp.mit.edu</code>, port 587) and submits the message using the <strong>SMTP protocol</strong>. Alice authenticates (username + password).</li>
+<li>Alice's MTA accepts the message and looks up the <strong>MX record</strong> for <code>gmail.com</code> in DNS.</li>
+<li>Alice's MTA opens an SMTP connection (port 25) to Bob's MTA (<code>aspmx.l.google.com</code>) and transfers the message.</li>
+<li>Bob's MTA accepts the message and passes it to the <strong>MDA</strong>, which places it in Bob's mailbox.</li>
+<li>Bob opens his email app, which connects to Gmail's mail server using <strong>IMAP</strong> or <strong>POP3</strong> to retrieve his messages.</li>
+<li>Bob reads Alice's email.</li>
+</ol><hr><p><strong>Email Message Format — RFC 5322</strong></p><p>An email message has two parts separated by a blank line:</p><p><strong>Headers:</strong></p><figure class="ascii"><pre style="font-size:8.20pt">From: Alice Smith &lt;alice@cs.mit.edu&gt;
+To: Bob Jones &lt;bob@gmail.com&gt;
+Subject: Meeting Tomorrow
+Date: Mon, 23 Jun 2025 14:30:00 +0530
+Message-ID: &lt;20250623143000.12345@cs.mit.edu&gt;
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8</pre></figure><p><strong>Body:</strong></p><figure class="ascii"><pre style="font-size:8.20pt">Hi Bob,
+
+Are you available for a meeting tomorrow at 10am?
+
+Regards,
+Alice</pre></figure><hr><p><strong>MIME — Multipurpose Internet Mail Extensions</strong></p><p>The original email format (RFC 822) only supported <strong>7-bit ASCII text</strong>. MIME (RFC 2045–2049) extends this to support:</p><ul>
+<li>Non-ASCII characters (other languages, Unicode)</li>
+<li>Attachments (PDF, Word documents, images, audio, video)</li>
+<li>Multi-part messages (e.g., a message with both plain text and HTML versions)</li>
+</ul><p><strong>Key MIME headers:</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Header</th>
+<th>Purpose</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MIME-Version</code></td>
+<td>Indicates MIME is used</td>
+<td><code>MIME-Version: 1.0</code></td>
+</tr>
+<tr>
+<td><code>Content-Type</code></td>
+<td>Media type of the body or part</td>
+<td><code>Content-Type: multipart/mixed; boundary="---ABC123"</code></td>
+</tr>
+<tr>
+<td><code>Content-Transfer-Encoding</code></td>
+<td>How the data is encoded</td>
+<td><code>base64</code> (for binary), <code>quoted-printable</code> (for text with special chars)</td>
+</tr>
+<tr>
+<td><code>Content-Disposition</code></td>
+<td>Whether content is inline or an attachment</td>
+<td><code>Content-Disposition: attachment; filename="report.pdf"</code></td>
+</tr>
+</tbody>
+</table></div><p><strong>Common MIME types:</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Subtype</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td><code>plain</code></td>
+<td>Plain text</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td><code>html</code></td>
+<td>HTML content</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td><code>jpeg</code>, <code>png</code>, <code>gif</code></td>
+<td>Images</td>
+</tr>
+<tr>
+<td><code>application</code></td>
+<td><code>pdf</code></td>
+<td>PDF document</td>
+</tr>
+<tr>
+<td><code>application</code></td>
+<td><code>octet-stream</code></td>
+<td>Arbitrary binary data</td>
+</tr>
+<tr>
+<td><code>multipart</code></td>
+<td><code>mixed</code></td>
+<td>Multiple parts of different types</td>
+</tr>
+<tr>
+<td><code>multipart</code></td>
+<td><code>alternative</code></td>
+<td>Multiple versions of same content (e.g., plain + HTML)</td>
+</tr>
+</tbody>
+</table></div><p><strong>Example multipart message:</strong></p><figure class="ascii"><pre style="font-size:8.20pt">Content-Type: multipart/mixed; boundary="====BOUNDARY===="
+
+--====BOUNDARY====
+Content-Type: text/plain; charset=UTF-8
+
+Please find the report attached.
+
+--====BOUNDARY====
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="report.pdf"
+
+JVBERi0xLjQKJcfs...
+--====BOUNDARY====--</pre></figure><hr><p><strong>Email Security</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SPF (Sender Policy Framework)</strong></td>
+<td>DNS TXT record listing IPs authorised to send email for a domain. Prevents spoofing of the envelope sender.</td>
+</tr>
+<tr>
+<td><strong>DKIM (DomainKeys Identified Mail)</strong></td>
+<td>The sending MTA signs the message with a private key; the signature is in a header. Receivers verify using the public key in DNS. Ensures message integrity and sender authenticity.</td>
+</tr>
+<tr>
+<td><strong>DMARC (Domain-based Message Authentication, Reporting and Conformance)</strong></td>
+<td>Policy that specifies what to do if SPF and/or DKIM checks fail (none / quarantine / reject). Also enables reporting.</td>
+</tr>
+<tr>
+<td><strong>TLS for SMTP</strong></td>
+<td>Encrypts the SMTP relay connection between MTAs (STARTTLS or SMTPS).</td>
+</tr>
+<tr>
+<td><strong>S/MIME / PGP</strong></td>
+<td>End-to-end encryption and signing of the email body itself.</td>
+</tr>
+</tbody>
+</table></div><h3 class="numbered" data-hid="H007"><span class="mk">QQH007QQ</span><span class="hn">3.2</span><span class="ht">SMTP (Simple Mail Transfer Protocol)</span></h3><p><strong>What is SMTP?</strong></p><p><strong>SMTP (Simple Mail Transfer Protocol)</strong> is the standard protocol for <strong>sending and relaying email</strong> across the Internet. It is defined in RFC 5321 (which obsoletes RFC 2821 and RFC 821). SMTP is a <strong>push protocol</strong> — the sender initiates the connection and pushes mail to the receiver.</p><p><strong>Ports:</strong></p><ul>
+<li><strong>Port 25</strong> — SMTP relay between MTAs (server-to-server). Generally blocked by ISPs for end-users to prevent spam.</li>
+<li><strong>Port 587</strong> — Mail submission: MUA to MTA (requires authentication). The recommended port for client submission.</li>
+<li><strong>Port 465</strong> — SMTPS (SMTP over TLS, implicit TLS). Legacy but still used.</li>
+</ul><hr><p><strong>SMTP is a Text-Based Protocol</strong></p><p>SMTP uses <strong>plain ASCII text commands and responses</strong>. This makes it human-readable and easy to inspect. A command is a short keyword followed by arguments and terminated with CRLF (<code>\r\n</code>). Responses consist of a three-digit code and a human-readable description.</p><hr><p><strong>SMTP Commands</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Syntax</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HELO</code></td>
+<td><code>HELO &lt;domain&gt;</code></td>
+<td>Identify the client (older; HTTP/1.0 equivalent)</td>
+</tr>
+<tr>
+<td><code>EHLO</code></td>
+<td><code>EHLO &lt;domain&gt;</code></td>
+<td>Extended HELO; client announces it supports ESMTP; server replies with supported extensions</td>
+</tr>
+<tr>
+<td><code>MAIL FROM</code></td>
+<td><code>MAIL FROM:&lt;sender@domain&gt;</code></td>
+<td>Begin a mail transaction; specify envelope sender</td>
+</tr>
+<tr>
+<td><code>RCPT TO</code></td>
+<td><code>RCPT TO:&lt;recipient@domain&gt;</code></td>
+<td>Specify a recipient (repeat for multiple recipients)</td>
+</tr>
+<tr>
+<td><code>DATA</code></td>
+<td><code>DATA</code></td>
+<td>Begin the message body; terminated by <code>&lt;CRLF&gt;.&lt;CRLF&gt;</code></td>
+</tr>
+<tr>
+<td><code>QUIT</code></td>
+<td><code>QUIT</code></td>
+<td>Close the connection gracefully</td>
+</tr>
+<tr>
+<td><code>RSET</code></td>
+<td><code>RSET</code></td>
+<td>Abort current mail transaction, reset state</td>
+</tr>
+<tr>
+<td><code>VRFY</code></td>
+<td><code>VRFY &lt;user&gt;</code></td>
+<td>Verify if a mailbox exists (often disabled for privacy)</td>
+</tr>
+<tr>
+<td><code>NOOP</code></td>
+<td><code>NOOP</code></td>
+<td>No operation; keeps the connection alive</td>
+</tr>
+<tr>
+<td><code>STARTTLS</code></td>
+<td><code>STARTTLS</code></td>
+<td>Upgrade the plain connection to TLS (ESMTP extension)</td>
+</tr>
+<tr>
+<td><code>AUTH</code></td>
+<td><code>AUTH &lt;mechanism&gt;</code></td>
+<td>Authenticate the client (PLAIN, LOGIN, CRAM-MD5, etc.)</td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>SMTP Response Codes</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>220</code></td>
+<td>Service ready (server greeting)</td>
+</tr>
+<tr>
+<td><code>221</code></td>
+<td>Service closing; bye</td>
+</tr>
+<tr>
+<td><code>250</code></td>
+<td>Requested action completed successfully</td>
+</tr>
+<tr>
+<td><code>354</code></td>
+<td>Start mail input; end with <code>&lt;CRLF&gt;.&lt;CRLF&gt;</code></td>
+</tr>
+<tr>
+<td><code>421</code></td>
+<td>Service not available; connection closed</td>
+</tr>
+<tr>
+<td><code>450</code></td>
+<td>Mailbox unavailable (try again later)</td>
+</tr>
+<tr>
+<td><code>451</code></td>
+<td>Local error; request aborted</td>
+</tr>
+<tr>
+<td><code>452</code></td>
+<td>Insufficient storage</td>
+</tr>
+<tr>
+<td><code>500</code></td>
+<td>Syntax error, command unrecognised</td>
+</tr>
+<tr>
+<td><code>501</code></td>
+<td>Syntax error in parameters</td>
+</tr>
+<tr>
+<td><code>503</code></td>
+<td>Bad sequence of commands</td>
+</tr>
+<tr>
+<td><code>550</code></td>
+<td>Mailbox unavailable (not found, policy rejection)</td>
+</tr>
+<tr>
+<td><code>551</code></td>
+<td>User not local; forwarding address given</td>
+</tr>
+<tr>
+<td><code>552</code></td>
+<td>Exceeded storage allocation</td>
+</tr>
+<tr>
+<td><code>553</code></td>
+<td>Mailbox name not allowed</td>
+</tr>
+<tr>
+<td><code>554</code></td>
+<td>Transaction failed (e.g., spam policy rejection)</td>
+</tr>
+</tbody>
+</table></div><p>First digit semantics: <strong>2xx = success</strong>, <strong>3xx = partial / continue</strong>, <strong>4xx = transient failure (retry)</strong>, <strong>5xx = permanent failure (do not retry)</strong>.</p><hr><p><strong>SMTP Session — Complete Example</strong></p><figure class="ascii"><pre style="font-size:8.20pt">S: 220 smtp.gmail.com ESMTP ready
+C: EHLO smtp.mit.edu
+S: 250-smtp.gmail.com Hello smtp.mit.edu
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-STARTTLS
+S: 250-AUTH LOGIN PLAIN
+S: 250 SMTPUTF8
+C: STARTTLS
+S: 220 2.0.0 Ready to start TLS
+  ... TLS handshake occurs ...
+C: EHLO smtp.mit.edu
+S: 250-smtp.gmail.com Hello smtp.mit.edu
+S: 250 AUTH LOGIN PLAIN
+C: AUTH PLAIN AHVzZXIAcGFzc3dvcmQ=
+S: 235 2.7.0 Accepted
+C: MAIL FROM:&lt;alice@cs.mit.edu&gt;
+S: 250 2.1.0 OK
+C: RCPT TO:&lt;bob@gmail.com&gt;
+S: 250 2.1.5 OK
+C: DATA
+S: 354 End data with &lt;CR&gt;&lt;LF&gt;.&lt;CR&gt;&lt;LF&gt;
+C: From: Alice &lt;alice@cs.mit.edu&gt;
+C: To: Bob &lt;bob@gmail.com&gt;
+C: Subject: Test Message
+C: Date: Mon, 23 Jun 2025 10:00:00 +0530
+C: MIME-Version: 1.0
+C: Content-Type: text/plain
+C:
+C: Hello Bob, this is a test.
+C: .
+S: 250 2.0.0 OK: queued as MSG12345
+C: QUIT
+S: 221 2.0.0 Bye</pre></figure><hr><p><strong>Envelope vs. Message Headers</strong></p><p>A critical and commonly confused distinction:</p><ul>
+<li>The <strong>envelope</strong> (MAIL FROM / RCPT TO commands) is used by MTAs for routing. It is not part of the email message content. Think of it as the address written on the outside of a physical envelope.</li>
+<li>The <strong>message headers</strong> (From:, To:, Subject:, etc.) are part of the email body itself and are what the user sees in their MUA.</li>
+</ul><p>These can differ — this is how email spoofing works, and why SPF checks the envelope sender, while DKIM authenticates the message header From.</p><hr><p><strong>SMTP and Spam Control</strong></p><p>Because SMTP's original design has no authentication for the envelope sender, spam is a major problem. Mechanisms used to control it include:</p><ul>
+<li><strong>Relay restrictions</strong>: Modern MTAs only relay email for authenticated users or IP addresses within their network.</li>
+<li><strong>Blacklists (DNS Blackhole Lists / DNSBL)</strong>: Real-time databases of known spam sources. An MTA can reject connections from blacklisted IPs.</li>
+<li><strong>Rate limiting</strong>: Limit the number of messages accepted per connection/IP/hour.</li>
+<li><strong>SPF, DKIM, DMARC</strong>: (Described in Section 3.1) authenticate the sending domain.</li>
+<li><strong>Content filtering</strong>: Inspect message body for spam patterns (e.g., SpamAssassin).</li>
+</ul><hr><p><strong>SMTP vs. HTTP (Comparison)</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>SMTP</th>
+<th>HTTP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Direction</strong></td>
+<td>Push (sender initiates)</td>
+<td>Pull (client initiates)</td>
+</tr>
+<tr>
+<td><strong>Transport</strong></td>
+<td>TCP</td>
+<td>TCP (HTTP/3: QUIC/UDP)</td>
+</tr>
+<tr>
+<td><strong>State</strong></td>
+<td>Commands within session; stateless across sessions</td>
+<td>Stateless per request</td>
+</tr>
+<tr>
+<td><strong>Primary Use</strong></td>
+<td>Email transfer</td>
+<td>Web content transfer</td>
+</tr>
+<tr>
+<td><strong>Persistence</strong></td>
+<td>Session-based</td>
+<td>Connection keep-alive</td>
+</tr>
+</tbody>
+</table></div><h3 class="numbered" data-hid="H008"><span class="mk">QQH008QQ</span><span class="hn">3.3</span><span class="ht">POP (Post Office Protocol)</span></h3><p><strong>What is POP?</strong></p><p><strong>POP (Post Office Protocol)</strong> is a protocol used by an email client (MUA) to <strong>retrieve messages from a mail server</strong>. The current version is <strong>POP3</strong>, defined in RFC 1939. POP3 operates on <strong>TCP port 110</strong>; POP3 over TLS (POP3S) uses <strong>port 995</strong>.</p><p>POP3 is a <strong>pull protocol</strong> and a <strong>download-and-delete model</strong>: messages are downloaded from the server to the client, and optionally deleted from the server. Once deleted, messages exist only on the local device.</p><hr><p><strong>POP3 States and Commands</strong></p><p>A POP3 session goes through three states:</p><figure class="ascii"><pre style="font-size:8.20pt">AUTHORIZATION state  --&gt;  TRANSACTION state  --&gt;  UPDATE state
+(authenticate)            (retrieve messages)      (apply deletions, close)</pre></figure><p><strong>AUTHORIZATION State Commands:</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Syntax</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>USER</code></td>
+<td><code>USER &lt;username&gt;</code></td>
+<td>Provide the mailbox username</td>
+</tr>
+<tr>
+<td><code>PASS</code></td>
+<td><code>PASS &lt;password&gt;</code></td>
+<td>Provide the password</td>
+</tr>
+<tr>
+<td><code>APOP</code></td>
+<td><code>APOP &lt;name&gt; &lt;digest&gt;</code></td>
+<td>Authenticate using MD5 digest (avoids sending password in plain text)</td>
+</tr>
+<tr>
+<td><code>QUIT</code></td>
+<td><code>QUIT</code></td>
+<td>Close connection without entering TRANSACTION state</td>
+</tr>
+</tbody>
+</table></div><p><strong>TRANSACTION State Commands:</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Syntax</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>STAT</code></td>
+<td><code>STAT</code></td>
+<td>Returns number of messages and total size</td>
+</tr>
+<tr>
+<td><code>LIST</code></td>
+<td><code>LIST [msg]</code></td>
+<td>List message sizes; if msg given, size of that message</td>
+</tr>
+<tr>
+<td><code>RETR</code></td>
+<td><code>RETR &lt;msg&gt;</code></td>
+<td>Retrieve and return the full message</td>
+</tr>
+<tr>
+<td><code>DELE</code></td>
+<td><code>DELE &lt;msg&gt;</code></td>
+<td>Mark a message for deletion</td>
+</tr>
+<tr>
+<td><code>NOOP</code></td>
+<td><code>NOOP</code></td>
+<td>No operation; keep connection alive</td>
+</tr>
+<tr>
+<td><code>RSET</code></td>
+<td><code>RSET</code></td>
+<td>Unmark all messages marked for deletion</td>
+</tr>
+<tr>
+<td><code>TOP</code></td>
+<td><code>TOP &lt;msg&gt; &lt;n&gt;</code></td>
+<td>Return headers and first n lines of body</td>
+</tr>
+<tr>
+<td><code>UIDL</code></td>
+<td><code>UIDL [msg]</code></td>
+<td>Return unique identifier for message(s)</td>
+</tr>
+<tr>
+<td><code>QUIT</code></td>
+<td><code>QUIT</code></td>
+<td>Enter UPDATE state; deletions committed; connection closes</td>
+</tr>
+</tbody>
+</table></div><p><strong>Responses:</strong></p><ul>
+<li><strong><code>+OK</code></strong> — command succeeded (followed by data if applicable).</li>
+<li><strong><code>-ERR</code></strong> — command failed (followed by a reason).</li>
+</ul><hr><p><strong>POP3 Session Example</strong></p><figure class="ascii"><pre style="font-size:8.20pt">S: +OK POP3 server ready
+C: USER alice
+S: +OK
+C: PASS secret123
+S: +OK alice's mailbox has 3 messages (18423 octets)
+C: STAT
+S: +OK 3 18423
+C: LIST
+S: +OK 3 messages (18423 octets)
+S: 1 6734
+S: 2 4215
+S: 3 7474
+S: .
+C: RETR 1
+S: +OK 6734 octets
+S: (full message content)
+S: .
+C: DELE 1
+S: +OK message 1 deleted
+C: QUIT
+S: +OK POP3 server signing off (1 message deleted)</pre></figure><hr><p><strong>POP3 Characteristics and Limitations</strong></p><p><strong>Advantages:</strong></p><ul>
+<li>Simple protocol; easy to implement.</li>
+<li>Works well for single-device access — messages are on your local machine, accessible offline.</li>
+<li>Reduces server storage requirements.</li>
+</ul><p><strong>Limitations:</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Limitation</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Single-device model</strong></td>
+<td>Messages downloaded to one device are not accessible from another (unless "leave on server" option is set).</td>
+</tr>
+<tr>
+<td><strong>No server-side folders</strong></td>
+<td>Folder organisation is local only; if you switch devices, your folder structure is lost.</td>
+</tr>
+<tr>
+<td><strong>No synchronisation</strong></td>
+<td>Read/unread status, flags, deletions are not synchronised across devices.</td>
+</tr>
+<tr>
+<td><strong>Download-all model</strong></td>
+<td>POP3 downloads entire messages; cannot selectively download headers only.</td>
+</tr>
+</tbody>
+</table></div><p>Because of these limitations, POP3 has largely been replaced by IMAP for multi-device users, though it remains in use where simplicity and offline access are priorities.</p><hr><p><strong>"Leave Messages on Server" Option</strong></p><p>Most MUAs offer a "leave a copy of messages on the server" option when using POP3. This prevents deletion after download, allowing multiple devices to retrieve the same messages. However, it does not provide true synchronisation — read/unread status and organisation are still not shared.</p><h3 class="numbered" data-hid="H009"><span class="mk">QQH009QQ</span><span class="hn">3.4</span><span class="ht">IMAP (Internet Message Access Protocol)</span></h3><p><strong>What is IMAP?</strong></p><p><strong>IMAP (Internet Message Access Protocol)</strong> is a protocol for accessing and managing email messages stored <strong>on a mail server</strong>. The current version is <strong>IMAP4</strong> (revision 1), defined in RFC 3501. IMAP operates on <strong>TCP port 143</strong>; IMAP over TLS (IMAPS) uses <strong>port 993</strong>.</p><p>The fundamental philosophy of IMAP differs from POP3: messages are <strong>stored and managed on the server</strong>. The client views and manipulates them in place rather than downloading and deleting them. This is the <strong>remote mailbox model</strong>.</p><hr><p><strong>Key Architectural Difference: POP3 vs IMAP</strong></p><figure class="ascii"><pre style="font-size:8.20pt">POP3 Model:
+Server [Inbox] ---(download &amp; delete)---&gt; Client [Local Storage]
+   (server empties)                         (messages live here)
+
+IMAP Model:
+Server [Inbox / Folders / Flags] &lt;---(sync)---&gt; Client [Local Cache]
+   (server is the master copy)                   (cache only)</pre></figure><p>In IMAP, the server is the authoritative store. Multiple clients (phone, laptop, web browser) all access and synchronise with the same server-side state.</p><hr><p><strong>IMAP Capabilities</strong></p><p>IMAP is significantly richer than POP3. Key capabilities:</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Server-side folders</strong></td>
+<td>Create, rename, delete folders (called "mailboxes" in IMAP) on the server</td>
+</tr>
+<tr>
+<td><strong>Message flags</strong></td>
+<td>Per-message flags: <code>\Seen</code> (read), <code>\Answered</code>, <code>\Flagged</code>, <code>\Deleted</code>, <code>\Draft</code>; custom flags also supported</td>
+</tr>
+<tr>
+<td><strong>Partial fetch</strong></td>
+<td>Download only message headers or specific MIME parts — useful on slow connections (avoid downloading large attachments unless needed)</td>
+</tr>
+<tr>
+<td><strong>Server-side search</strong></td>
+<td>Issue a <code>SEARCH</code> command; the server filters and returns matching message IDs</td>
+</tr>
+<tr>
+<td><strong>Multiple concurrent access</strong></td>
+<td>Multiple clients can access the same mailbox simultaneously</td>
+</tr>
+<tr>
+<td><strong>Synchronisation</strong></td>
+<td>New messages, flag changes, and deletions are visible to all connected clients</td>
+</tr>
+<tr>
+<td><strong>Message sequences and UIDs</strong></td>
+<td>Messages addressed by sequence number (relative) or UID (permanent, survives reconnect)</td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>IMAP Connection States</strong></p><figure class="ascii"><pre style="font-size:8.20pt">Not Authenticated --&gt; Authenticated --&gt; Selected --&gt; Logout</pre></figure><div class="tbl"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Description</th>
+<th>Commands Available</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Not Authenticated</strong></td>
+<td>Connection established; login required</td>
+<td><code>LOGIN</code>, <code>AUTHENTICATE</code>, <code>STARTTLS</code>, <code>LOGOUT</code></td>
+</tr>
+<tr>
+<td><strong>Authenticated</strong></td>
+<td>Login successful; no mailbox selected</td>
+<td><code>SELECT</code>, <code>EXAMINE</code>, <code>CREATE</code>, <code>DELETE</code>, <code>RENAME</code>, <code>LIST</code>, <code>SUBSCRIBE</code>, <code>STATUS</code>, <code>LOGOUT</code></td>
+</tr>
+<tr>
+<td><strong>Selected</strong></td>
+<td>A specific mailbox (folder) is open</td>
+<td>All above plus <code>FETCH</code>, <code>STORE</code>, <code>SEARCH</code>, <code>COPY</code>, <code>EXPUNGE</code>, <code>CLOSE</code></td>
+</tr>
+<tr>
+<td><strong>Logout</strong></td>
+<td>Session terminating</td>
+<td><code>LOGOUT</code></td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>Key IMAP Commands</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LOGIN user pass</code></td>
+<td>Authenticate with username and password</td>
+</tr>
+<tr>
+<td><code>SELECT INBOX</code></td>
+<td>Open a mailbox for full read/write access; server reports message count, flags</td>
+</tr>
+<tr>
+<td><code>EXAMINE INBOX</code></td>
+<td>Open a mailbox read-only</td>
+</tr>
+<tr>
+<td><code>LIST "" "*"</code></td>
+<td>List all mailboxes (folders) on the server</td>
+</tr>
+<tr>
+<td><code>CREATE "Work"</code></td>
+<td>Create a new folder named "Work"</td>
+</tr>
+<tr>
+<td><code>RENAME "Work" "Projects"</code></td>
+<td>Rename a folder</td>
+</tr>
+<tr>
+<td><code>DELETE "OldFolder"</code></td>
+<td>Delete a folder</td>
+</tr>
+<tr>
+<td><code>FETCH 1:5 (FLAGS BODY[HEADER])</code></td>
+<td>Fetch flags and headers of messages 1 through 5</td>
+</tr>
+<tr>
+<td><code>FETCH 3 BODY[]</code></td>
+<td>Fetch the complete message 3</td>
+</tr>
+<tr>
+<td><code>FETCH 3 BODY[TEXT]</code></td>
+<td>Fetch only the body (not headers) of message 3</td>
+</tr>
+<tr>
+<td><code>STORE 3 +FLAGS (\Seen)</code></td>
+<td>Mark message 3 as read</td>
+</tr>
+<tr>
+<td><code>STORE 3 +FLAGS (\Deleted)</code></td>
+<td>Mark message 3 for deletion</td>
+</tr>
+<tr>
+<td><code>EXPUNGE</code></td>
+<td>Permanently remove all messages marked <code>\Deleted</code></td>
+</tr>
+<tr>
+<td><code>SEARCH UNSEEN</code></td>
+<td>Return IDs of all unread messages</td>
+</tr>
+<tr>
+<td><code>SEARCH FROM "alice"</code></td>
+<td>Return IDs of messages from alice</td>
+</tr>
+<tr>
+<td><code>COPY 3 "Sent"</code></td>
+<td>Copy message 3 to the "Sent" folder</td>
+</tr>
+<tr>
+<td><code>IDLE</code></td>
+<td>Server notifies client of new messages in real-time (push notification)</td>
+</tr>
+<tr>
+<td><code>LOGOUT</code></td>
+<td>Close the session</td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>IMAP Session Example</strong></p><figure class="ascii"><pre style="font-size:8.20pt">S: * OK IMAP4rev1 server ready
+C: A001 LOGIN alice secret123
+S: A001 OK alice logged in
+C: A002 LIST "" "*"
+S: * LIST (\HasNoChildren) "/" INBOX
+S: * LIST (\HasNoChildren) "/" Sent
+S: * LIST (\HasNoChildren) "/" Trash
+S: A002 OK LIST completed
+C: A003 SELECT INBOX
+S: * 47 EXISTS
+S: * 3 RECENT
+S: * OK [UNSEEN 44]
+S: * FLAGS (\Answered \Flagged \Deleted \Seen \Draft)
+S: A003 OK [READ-WRITE] SELECT completed
+C: A004 FETCH 44:47 (FLAGS BODY[HEADER.FIELDS (FROM SUBJECT DATE)])
+S: * 44 FETCH (FLAGS (\Recent) BODY[HEADER.FIELDS ...] {...})
+  ... headers for messages 44-47 ...
+S: A004 OK FETCH completed
+C: A005 FETCH 44 BODY[]
+S: * 44 FETCH (BODY[] {3512}
+  ... full message content ...
+  )
+S: A005 OK FETCH completed
+C: A006 STORE 44 +FLAGS (\Seen)
+S: * 44 FETCH (FLAGS (\Recent \Seen))
+S: A006 OK STORE completed
+C: A007 LOGOUT
+S: * BYE IMAP4rev1 server logging out
+S: A007 OK LOGOUT completed</pre></figure><hr><p><strong>IMAP vs. POP3 — Comprehensive Comparison</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>POP3</th>
+<th>IMAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Storage location</strong></td>
+<td>Local device (downloaded)</td>
+<td>Server (authoritative copy)</td>
+</tr>
+<tr>
+<td><strong>Multi-device access</strong></td>
+<td>Poor (workarounds needed)</td>
+<td>Excellent (all devices see same state)</td>
+</tr>
+<tr>
+<td><strong>Offline access</strong></td>
+<td>Native (messages local)</td>
+<td>Requires explicit caching</td>
+</tr>
+<tr>
+<td><strong>Server storage use</strong></td>
+<td>Low (messages deleted from server)</td>
+<td>High (all messages remain on server)</td>
+</tr>
+<tr>
+<td><strong>Folder support</strong></td>
+<td>Local folders only</td>
+<td>Server-side folders, shared across devices</td>
+</tr>
+<tr>
+<td><strong>Flag synchronisation</strong></td>
+<td>None</td>
+<td>Full (read/unread, starred, etc.)</td>
+</tr>
+<tr>
+<td><strong>Partial message fetch</strong></td>
+<td>No</td>
+<td>Yes (headers only, specific MIME parts)</td>
+</tr>
+<tr>
+<td><strong>Server-side search</strong></td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Protocol complexity</strong></td>
+<td>Simple</td>
+<td>Complex but feature-rich</td>
+</tr>
+<tr>
+<td><strong>Real-time push</strong></td>
+<td>No</td>
+<td>Yes (via IDLE command)</td>
+</tr>
+<tr>
+<td><strong>Best use case</strong></td>
+<td>Single device, low bandwidth, offline-first</td>
+<td>Multiple devices, always-connected users</td>
+</tr>
+</tbody>
+</table></div><hr><p>&lt;!-- SECTION 4: FILE AND REMOTE ACCESS --&gt;</p></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sec" id="s4"><div class="open-keep"><span class="mk">QQS04QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>IT601 · Module 04 · Application Layer</span><span>Section 04 / 05</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">04</div><h2 class="sec-title">File and Remote Access</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">4.1</span><span>FTP (File Transfer Protocol)</span></li><li><span class="hn">4.2</span><span>NFS (Network File System)</span></li><li><span class="hn">4.3</span><span>Telnet</span></li><li><span class="hn">4.4</span><span>SSH (Secure Shell)</span></li></ol>
+      </div>
+    </header></div><div class="sec-body"><h3 class="numbered" data-hid="H010"><span class="mk">QQH010QQ</span><span class="hn">4.1</span><span class="ht">FTP (File Transfer Protocol)</span></h3><p><strong>What is FTP?</strong></p><p><strong>FTP (File Transfer Protocol)</strong> is an application-layer protocol for transferring files between a client and a server over a TCP/IP network. It is one of the oldest Internet protocols, defined in RFC 959 (1985). FTP supports both uploading (client → server) and downloading (server → client), as well as directory listing, renaming, and deletion of files.</p><p>FTP operates on <strong>TCP</strong> and uses <strong>two separate connections</strong>:</p><ul>
+<li><strong>Control Connection</strong> — TCP port <strong>21</strong> — carries commands and responses throughout the session.</li>
+<li><strong>Data Connection</strong> — TCP port <strong>20</strong> (active mode) or a negotiated port (passive mode) — carries actual file data; opened per transfer and closed after.</li>
+</ul><hr><p><strong>Why Two Connections?</strong></p><p>The separation of control and data is a deliberate design choice:</p><ul>
+<li>The <strong>control channel</strong> stays open for the duration of the session. Commands are sent interactively.</li>
+<li>The <strong>data channel</strong> is opened on demand for each file transfer or directory listing, then immediately closed. This avoids maintaining a persistent large-bandwidth connection when no transfer is occurring.</li>
+</ul><p>This design is called <strong>out-of-band control</strong>: the control information flows on a separate channel from the actual data.</p><hr><p><strong>FTP Modes — Active vs. Passive</strong></p><p><strong>Active Mode:</strong></p><ol>
+<li>Client opens a random port <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> (&gt; 1024) and sends <code>PORT N</code> command to server on the control connection.</li>
+<li>The <strong>server</strong> initiates the data connection from its port 20 to the client's port <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span>.</li>
+</ol><p>Problem: The server connects back to the client. If the client is behind a NAT or firewall, this incoming connection is often blocked.</p><figure class="ascii"><pre style="font-size:8.20pt">Client                          Server
+Random port N (listening) &lt;---  Server port 20 (initiates data conn)
+Port 21 (control) -----------&gt;  Server port 21 (control)</pre></figure><p><strong>Passive Mode (PASV):</strong></p><ol>
+<li>Client sends <code>PASV</code> command on the control connection.</li>
+<li>The <strong>server</strong> opens a random port <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span> and tells the client "connect to me on port <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span>."</li>
+<li>The <strong>client</strong> initiates the data connection to the server's port <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span>.</li>
+</ol><p>This solves the firewall problem because the client always initiates both connections.</p><figure class="ascii"><pre style="font-size:8.20pt">Client                          Server
+(connects to M) --------------&gt;  Server port M (data, listening)
+Port 21 (control) -----------&gt;  Server port 21 (control)</pre></figure><p>Modern FTP clients use passive mode by default.</p><hr><p><strong>FTP Commands</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>USER &lt;username&gt;</code></td>
+<td>Send username</td>
+</tr>
+<tr>
+<td><code>PASS &lt;password&gt;</code></td>
+<td>Send password</td>
+</tr>
+<tr>
+<td><code>PWD</code></td>
+<td>Print working directory</td>
+</tr>
+<tr>
+<td><code>CWD &lt;dir&gt;</code></td>
+<td>Change working directory</td>
+</tr>
+<tr>
+<td><code>CDUP</code></td>
+<td>Change to parent directory</td>
+</tr>
+<tr>
+<td><code>LIST [dir]</code></td>
+<td>List directory contents (sent over data connection)</td>
+</tr>
+<tr>
+<td><code>NLST [dir]</code></td>
+<td>Name list (filenames only, no details)</td>
+</tr>
+<tr>
+<td><code>RETR &lt;file&gt;</code></td>
+<td>Download (retrieve) a file</td>
+</tr>
+<tr>
+<td><code>STOR &lt;file&gt;</code></td>
+<td>Upload (store) a file</td>
+</tr>
+<tr>
+<td><code>APPE &lt;file&gt;</code></td>
+<td>Append to a file</td>
+</tr>
+<tr>
+<td><code>DELE &lt;file&gt;</code></td>
+<td>Delete a file</td>
+</tr>
+<tr>
+<td><code>MKD &lt;dir&gt;</code></td>
+<td>Make a directory</td>
+</tr>
+<tr>
+<td><code>RMD &lt;dir&gt;</code></td>
+<td>Remove a directory</td>
+</tr>
+<tr>
+<td><code>RNFR &lt;old&gt;</code></td>
+<td>Rename from (start of rename operation)</td>
+</tr>
+<tr>
+<td><code>RNTO &lt;new&gt;</code></td>
+<td>Rename to</td>
+</tr>
+<tr>
+<td><code>TYPE A</code></td>
+<td>Set transfer type to ASCII (text mode)</td>
+</tr>
+<tr>
+<td><code>TYPE I</code></td>
+<td>Set transfer type to Image/Binary</td>
+</tr>
+<tr>
+<td><code>PASV</code></td>
+<td>Enter passive mode</td>
+</tr>
+<tr>
+<td><code>PORT h,h,h,h,p,p</code></td>
+<td>Active mode: specify client IP and port</td>
+</tr>
+<tr>
+<td><code>QUIT</code></td>
+<td>Close control connection</td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>FTP Response Codes</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>125</code></td>
+<td>Data connection already open; transfer starting</td>
+</tr>
+<tr>
+<td><code>150</code></td>
+<td>File status OK; about to open data connection</td>
+</tr>
+<tr>
+<td><code>200</code></td>
+<td>Command OK</td>
+</tr>
+<tr>
+<td><code>220</code></td>
+<td>Service ready for new user</td>
+</tr>
+<tr>
+<td><code>226</code></td>
+<td>Closing data connection; file transfer successful</td>
+</tr>
+<tr>
+<td><code>227</code></td>
+<td>Entering passive mode (<code>h,h,h,h,p,p</code>)</td>
+</tr>
+<tr>
+<td><code>230</code></td>
+<td>User logged in</td>
+</tr>
+<tr>
+<td><code>331</code></td>
+<td>Username OK; need password</td>
+</tr>
+<tr>
+<td><code>425</code></td>
+<td>Cannot open data connection</td>
+</tr>
+<tr>
+<td><code>426</code></td>
+<td>Connection closed; transfer aborted</td>
+</tr>
+<tr>
+<td><code>530</code></td>
+<td>Not logged in</td>
+</tr>
+<tr>
+<td><code>550</code></td>
+<td>File not found or access denied</td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>Transfer Modes</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Use</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ASCII Mode</strong> (<code>TYPE A</code>)</td>
+<td>Text files</td>
+<td>Line endings converted between OS conventions (CRLF ↔ LF); safe for text but corrupts binary files</td>
+</tr>
+<tr>
+<td><strong>Binary / Image Mode</strong> (<code>TYPE I</code>)</td>
+<td>All files (binary, executables, images, archives)</td>
+<td>Exact byte-for-byte transfer; no conversion; always use for non-text files</td>
+</tr>
+</tbody>
+</table></div><p>A classic mistake is transferring a binary file in ASCII mode, which corrupts it due to line-ending conversion.</p><hr><p><strong>Anonymous FTP</strong></p><p>Many public file servers support <strong>anonymous FTP</strong>: a user logs in with the username <code>anonymous</code> and any string as a password (by convention, their email address). This provides public read-only access to designated directories (software downloads, public datasets).</p><hr><p><strong>FTP Security Concerns</strong></p><p>FTP transmits <strong>credentials and data in plaintext</strong>. Anyone on the network path can intercept:</p><ul>
+<li>Usernames and passwords</li>
+<li>File contents</li>
+</ul><p><strong>Secure alternatives:</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FTPS (FTP Secure)</strong></td>
+<td>FTP over TLS (RFC 4217). Two modes: Explicit FTPS (STARTTLS on port 21) and Implicit FTPS (port 990).</td>
+</tr>
+<tr>
+<td><strong>SFTP (SSH File Transfer Protocol)</strong></td>
+<td>A completely different protocol that runs over SSH. Not FTP at all — just similarly named. Provides encryption, authentication, and file management. Uses port 22.</td>
+</tr>
+<tr>
+<td><strong>SCP (Secure Copy Protocol)</strong></td>
+<td>Simpler file copy over SSH. Uses port 22.</td>
+</tr>
+</tbody>
+</table></div><p>In modern deployments, SFTP has largely replaced FTP for secure file transfer.</p><hr><p><strong>FTP Session Example</strong></p><figure class="ascii"><pre style="font-size:8.20pt">S: 220 FTP server ready
+C: USER alice
+S: 331 Password required for alice
+C: PASS secret
+S: 230 User alice logged in
+C: PWD
+S: 257 "/home/alice" is the current directory
+C: PASV
+S: 227 Entering Passive Mode (192,168,1,10,20,5)
+  --&gt; Server is listening on 192.168.1.10 port (20*256 + 5) = 5125
+C: RETR report.pdf
+  --&gt; Client opens TCP connection to 192.168.1.10:5125
+S: 150 Opening BINARY mode data connection for report.pdf (40960 bytes)
+  ... file data transferred on data connection ...
+S: 226 Transfer complete
+C: QUIT
+S: 221 Goodbye</pre></figure><h3 class="numbered" data-hid="H011"><span class="mk">QQH011QQ</span><span class="hn">4.2</span><span class="ht">NFS (Network File System)</span></h3><p><strong>What is NFS?</strong></p><p><strong>NFS (Network File System)</strong> is a distributed file system protocol developed by Sun Microsystems in 1984 and defined in RFC 1094 (NFSv2), RFC 1813 (NFSv3), and RFC 7530 (NFSv4). NFS allows a client machine to access files over a network as if they were stored on its own local disk. The network access is transparent to applications — they use the same file system calls (<code>open</code>, <code>read</code>, <code>write</code>, <code>close</code>) regardless of whether the file is local or remote.</p><p>NFS traditionally operates over <strong>UDP port 2049</strong> (for performance) in older versions; <strong>NFSv4 uses TCP port 2049</strong> exclusively, which provides reliability.</p><hr><p><strong>NFS Architecture</strong></p><p>NFS follows a <strong>client-server model</strong>:</p><ul>
+<li>The <strong>NFS server</strong> exports (makes available) one or more directories from its local file system.</li>
+<li>The <strong>NFS client</strong> mounts those exported directories into its own file system hierarchy.</li>
+<li>Once mounted, applications on the client access remote files through the standard POSIX file system interface.</li>
+</ul><figure class="ascii"><pre style="font-size:8.20pt">NFS Server                         NFS Client
+/exported/data  &lt;---[NFS over TCP/UDP]---&gt;  /mnt/remotedata (mount point)
+                                               |
+                                             Application: open("/mnt/remotedata/file.txt")
+                                             (looks and feels like a local file)</pre></figure><hr><p><strong>How NFS Works — Key Mechanisms</strong></p><p><strong>Mounting:</strong></p><p>Before using an NFS share, the client must mount it. The <code>mount</code> command (or <code>/etc/fstab</code> entry) contacts the server's <code>mountd</code> daemon, verifies access, and receives a <strong>file handle</strong> that identifies the exported directory. Subsequent file operations use file handles.</p><figure class="code"><figcaption class="code-lang">bash</figcaption><pre><code># Client mounts server's /exported/data at local /mnt/data
+mount -t nfs 192.168.1.5:/exported/data /mnt/data</code></pre></figure><p><strong>File Handles:</strong></p><p>NFS uses <strong>opaque file handles</strong> to identify files and directories. A file handle is a fixed-size token (32 bytes in NFSv3) that uniquely identifies a file system object on the server. Clients include the file handle in every RPC request.</p><p>File handles are <strong>server-side references</strong> — the client does not interpret them; it simply stores and returns them.</p><p><strong>RPC (Remote Procedure Call):</strong></p><p>NFS is built on <strong>Sun RPC (Remote Procedure Call)</strong>. Instead of directly manipulating the network, NFS procedures (LOOKUP, READ, WRITE, GETATTR, etc.) are called as if they were local function calls. The RPC framework serialises the arguments, sends them over the network, and deserialises the response.</p><hr><p><strong>NFS Operations (NFSv3 core procedures)</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Procedure</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NULL</code></td>
+<td>No operation; used for testing</td>
+</tr>
+<tr>
+<td><code>GETATTR</code></td>
+<td>Get file attributes (size, permissions, timestamps)</td>
+</tr>
+<tr>
+<td><code>SETATTR</code></td>
+<td>Set file attributes</td>
+</tr>
+<tr>
+<td><code>LOOKUP</code></td>
+<td>Look up a filename in a directory; returns file handle</td>
+</tr>
+<tr>
+<td><code>READ</code></td>
+<td>Read data from a file</td>
+</tr>
+<tr>
+<td><code>WRITE</code></td>
+<td>Write data to a file</td>
+</tr>
+<tr>
+<td><code>CREATE</code></td>
+<td>Create a file</td>
+</tr>
+<tr>
+<td><code>MKDIR</code></td>
+<td>Create a directory</td>
+</tr>
+<tr>
+<td><code>REMOVE</code></td>
+<td>Delete a file</td>
+</tr>
+<tr>
+<td><code>RMDIR</code></td>
+<td>Remove a directory</td>
+</tr>
+<tr>
+<td><code>RENAME</code></td>
+<td>Rename a file</td>
+</tr>
+<tr>
+<td><code>READDIR</code></td>
+<td>Read directory entries</td>
+</tr>
+<tr>
+<td><code>FSSTAT</code></td>
+<td>Get file system statistics</td>
+</tr>
+<tr>
+<td><code>COMMIT</code></td>
+<td>Flush unstable writes to stable storage</td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>Stateless vs. Stateful NFS</strong></p><p><strong>NFSv2 and NFSv3 — Stateless:</strong></p><p>The server maintains <strong>no state</strong> about client connections or open files. Every RPC request is self-contained — it includes the file handle and all parameters needed to process it independently. If the server crashes and reboots, clients simply retry their requests; the server can resume without needing to restore any client state.</p><p>Implication: operations like file locking had to be handled by a separate auxiliary protocol (NLM — Network Lock Manager) in NFSv3.</p><p><strong>NFSv4 — Stateful:</strong></p><p>NFSv4 introduced statefulness. The server tracks open files, byte-range locks, and delegations. This enables:</p><ul>
+<li><strong>Delegations</strong>: The server delegates read or write authority for a file to a specific client. That client can satisfy requests locally without contacting the server, dramatically reducing network round-trips for popular files.</li>
+<li><strong>Integrated locking</strong>: No separate lock manager needed.</li>
+<li><strong>Better semantics</strong>: Closer to POSIX file system behaviour.</li>
+<li><strong>Compound operations</strong>: Multiple operations bundled into a single RPC call.</li>
+</ul><hr><p><strong>NFS Caching</strong></p><p>NFS clients aggressively cache file data and attributes locally to reduce network traffic. However, caching introduces consistency challenges:</p><ul>
+<li><strong>Attribute cache</strong>: The client caches file attributes (size, modification time) for a short period (typically 3–60 seconds). This means attribute reads don't hit the server every time.</li>
+<li><strong>Data cache</strong>: Read data is cached in the client's page cache.</li>
+<li><strong>Write-back caching</strong>: Writes may be buffered locally and flushed to the server asynchronously. If the client crashes before flushing, data is lost.</li>
+<li><strong>Cache coherence problem</strong>: If two clients write to the same file, each might read stale cached data. NFSv4's delegation mechanism mitigates this by ensuring only one client has write authority at a time.</li>
+</ul><hr><p><strong>NFS Exports and Security</strong></p><p>The server controls access via an <strong>exports file</strong> (<code>/etc/exports</code> on Linux):</p><figure class="ascii"><pre style="font-size:8.20pt">/exported/data   192.168.1.0/24(rw,sync,no_subtree_check)
+/public          *(ro,sync)</pre></figure><p>Options:</p><ul>
+<li><code>rw</code> / <code>ro</code> — read-write or read-only access.</li>
+<li><code>sync</code> — writes are committed to stable storage before the server replies (safe but slower).</li>
+<li><code>async</code> — writes acknowledged before committed (faster but risk data loss on crash).</li>
+<li><code>no_root_squash</code> — allow the client's root user to act as root on the server (dangerous; rarely used).</li>
+<li><code>root_squash</code> (default) — map client root to an unprivileged user (<code>nobody</code>).</li>
+</ul><p><strong>Security considerations:</strong></p><ul>
+<li>NFSv2/v3 traditionally used only IP-based access control and UNIX UID/GID-based authorisation — both are easily spoofed.</li>
+<li><strong>NFSv4 with Kerberos (RPCSEC_GSS)</strong> provides strong mutual authentication and encryption, addressing most security concerns.</li>
+</ul><hr><p><strong>NFS Versions Summary</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Year</th>
+<th>Transport</th>
+<th>State</th>
+<th>Notable Features</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NFSv2</td>
+<td>1989</td>
+<td>UDP (default)</td>
+<td>Stateless</td>
+<td>Basic file operations; 2GB file size limit</td>
+</tr>
+<tr>
+<td>NFSv3</td>
+<td>1995</td>
+<td>UDP or TCP</td>
+<td>Stateless</td>
+<td>Large files; asynchronous writes; better error reporting</td>
+</tr>
+<tr>
+<td>NFSv4</td>
+<td>2000</td>
+<td>TCP only</td>
+<td>Stateful</td>
+<td>Integrated locking; delegations; Kerberos security; compound RPCs</td>
+</tr>
+<tr>
+<td>NFSv4.1</td>
+<td>2010</td>
+<td>TCP</td>
+<td>Stateful</td>
+<td>pNFS (parallel NFS for distributed storage); sessions</td>
+</tr>
+<tr>
+<td>NFSv4.2</td>
+<td>2016</td>
+<td>TCP</td>
+<td>Stateful</td>
+<td>Server-side copy; sparse file support; app I/O advise</td>
+</tr>
+</tbody>
+</table></div><h3 class="numbered" data-hid="H012"><span class="mk">QQH012QQ</span><span class="hn">4.3</span><span class="ht">Telnet</span></h3><p><strong>What is Telnet?</strong></p><p><strong>Telnet</strong> (short for <strong>Teletype Network</strong>) is one of the oldest Internet application protocols, defined in RFC 854 (1983). It provides a <strong>bidirectional interactive text-based communication channel</strong> — most commonly used to remotely log in to and execute commands on a remote host, as if sitting at a local terminal. Telnet operates over <strong>TCP port 23</strong>.</p><p>Telnet creates a virtual terminal (called a <strong>Network Virtual Terminal, NVT</strong>) between client and server, abstracting differences in terminal types and operating systems.</p><hr><p><strong>Network Virtual Terminal (NVT)</strong></p><p>The NVT is a concept that defines a canonical, lowest-common-denominator terminal with:</p><ul>
+<li>A keyboard that produces 7-bit ASCII characters.</li>
+<li>A printer (display) that receives 7-bit ASCII.</li>
+<li>A half-duplex line discipline.</li>
+</ul><p>Both client and server translate between their local terminal formats and the NVT format, ensuring interoperability across different systems.</p><p><strong>NVT character set:</strong></p><ul>
+<li>Printable characters: 7-bit ASCII (32–126).</li>
+<li>Control characters: CR (carriage return, 0x0D), LF (line feed, 0x0A), BEL (bell, 0x07), BS (backspace, 0x08), HT (horizontal tab, 0x09), FF (form feed, 0x0C), VT (vertical tab, 0x0B).</li>
+<li>A line is terminated by the NVT end-of-line sequence: <code>CR LF</code> (0x0D 0x0A).</li>
+</ul><hr><p><strong>Telnet Option Negotiation</strong></p><p>Both sides can negotiate optional features via a set of commands embedded in the data stream. The <strong>Interpret As Command (IAC)</strong> byte (0xFF) signals that the following bytes are a Telnet control sequence, not user data.</p><p><strong>Option negotiation commands:</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Byte Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WILL</code></td>
+<td>0xFB</td>
+<td>Sender wants to enable option</td>
+</tr>
+<tr>
+<td><code>WONT</code></td>
+<td>0xFC</td>
+<td>Sender refuses to enable option</td>
+</tr>
+<tr>
+<td><code>DO</code></td>
+<td>0xFD</td>
+<td>Sender requests remote side enable option</td>
+</tr>
+<tr>
+<td><code>DONT</code></td>
+<td>0xFE</td>
+<td>Sender requests remote side disable option</td>
+</tr>
+</tbody>
+</table></div><p><strong>Common Telnet options:</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Option Code</th>
+<th>Name</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Binary Transmission</td>
+<td>Transmit 8-bit data instead of 7-bit</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Echo</td>
+<td>Server echoes characters back to client</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Suppress Go Ahead</td>
+<td>Enable full-duplex mode</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Terminal Type</td>
+<td>Negotiate terminal emulation type</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Window Size (NAWS)</td>
+<td>Client informs server of terminal window dimensions</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Terminal Speed</td>
+<td>Negotiate connection speed</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Linemode</td>
+<td>Line-by-line vs. character-by-character mode</td>
+</tr>
+</tbody>
+</table></div><p><strong>Example negotiation:</strong></p><figure class="ascii"><pre style="font-size:8.20pt">IAC DO ECHO          --&gt; Client asks server to echo characters
+IAC WILL ECHO        --&gt; Server agrees to echo
+IAC DO SUPPRESS-GA   --&gt; Client asks server to suppress Go-Ahead
+IAC WILL SUPPRESS-GA --&gt; Server agrees</pre></figure><hr><p><strong>Telnet Session Flow</strong></p><figure class="ascii"><pre style="font-size:8.20pt">Client                          Server (port 23)
+  |                                 |
+  |------- TCP SYN ---------------&gt;|
+  |&lt;------ TCP SYN-ACK ------------|
+  |------- TCP ACK ---------------&gt;|
+  |&lt;------ "login: " --------------|  (server sends login prompt)
+  |------- "alice\r\n" -----------&gt;|
+  |&lt;------ "Password: " -----------|
+  |------- "secret\r\n" ----------&gt;|
+  |&lt;------ "$ " -------------------|  (shell prompt)
+  |------- "ls -la\r\n" ----------&gt;|
+  |&lt;------ (directory listing) ----|
+  |------- "exit\r\n" ------------&gt;|
+  |&lt;------ "Connection closed" ----|</pre></figure><hr><p><strong>Telnet Security — The Fatal Flaw</strong></p><p>Telnet transmits <strong>everything in plaintext</strong> — including usernames, passwords, and all command output. Any attacker with the ability to intercept network traffic (a man-in-the-middle or anyone on the same network segment) can read the entire session, including credentials.</p><p>Additional security issues:</p><ul>
+<li>No server authentication — a client cannot verify it is talking to the intended server (susceptible to impersonation).</li>
+<li>No data integrity protection — data can be modified in transit.</li>
+</ul><p><strong>Consequence:</strong> Telnet is considered <strong>insecure and obsolete</strong> for any production use. It has been almost entirely replaced by <strong>SSH</strong> (Section 4.4). The only remaining legitimate uses of Telnet are:</p><ul>
+<li>Testing connectivity to text-based services (e.g., <code>telnet smtp.example.com 25</code> to manually test an SMTP server).</li>
+<li>Accessing very old or embedded systems that do not support SSH.</li>
+<li>Network troubleshooting in controlled, isolated environments.</li>
+</ul><h3 class="numbered" data-hid="H013"><span class="mk">QQH013QQ</span><span class="hn">4.4</span><span class="ht">SSH (Secure Shell)</span></h3><p><strong>What is SSH?</strong></p><p><strong>SSH (Secure Shell)</strong> is a cryptographic network protocol that provides a secure channel for remote login, command execution, file transfer, and port forwarding over an insecure network. It was designed by Tatu Ylönen in 1995 as a direct, secure replacement for Telnet, rlogin, and rsh. The current version is <strong>SSH-2</strong>, defined in RFC 4251–4256. SSH operates on <strong>TCP port 22</strong>.</p><p>SSH provides three core security guarantees:</p><ol>
+<li><strong>Confidentiality</strong> — all traffic is encrypted; eavesdroppers cannot read the session.</li>
+<li><strong>Integrity</strong> — cryptographic MACs detect any modification of data in transit.</li>
+<li><strong>Authentication</strong> — both the server and the client are authenticated.</li>
+</ol><hr><p><strong>SSH Architecture — Protocol Layers</strong></p><p>SSH is structured into three sub-protocols layered on top of TCP:</p><figure class="ascii"><pre style="font-size:8.20pt">+-------------------------------+
+|  SSH Connection Protocol      |  Multiple logical channels (shell, SFTP, port forwards)
++-------------------------------+
+|  SSH Authentication Protocol  |  Verifies client identity
++-------------------------------+
+|  SSH Transport Layer Protocol |  Encryption, integrity, server authentication
++-------------------------------+
+|          TCP                  |
++-------------------------------+</pre></figure><p><strong>1. SSH Transport Layer Protocol (RFC 4253)</strong></p><p>Establishes the encrypted, integrity-protected tunnel. Handles:</p><ul>
+<li><strong>Server authentication</strong>: The server proves its identity using its host key (RSA, DSA, ECDSA, or Ed25519). The client verifies this against known hosts.</li>
+<li><strong>Key exchange</strong>: Using algorithms such as Diffie-Hellman or ECDH to establish a shared session key without transmitting it.</li>
+<li><strong>Encryption</strong>: Negotiated cipher (e.g., AES-128-CTR, AES-256-GCM, ChaCha20-Poly1305).</li>
+<li><strong>Integrity</strong>: MAC algorithms (e.g., HMAC-SHA2-256).</li>
+<li><strong>Compression</strong>: Optional (e.g., zlib).</li>
+</ul><p><strong>2. SSH User Authentication Protocol (RFC 4252)</strong></p><p>After the encrypted tunnel is established, the client authenticates to the server. Methods:</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>How it Works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Password</strong></td>
+<td>Client sends password over the encrypted tunnel</td>
+</tr>
+<tr>
+<td><strong>Public Key</strong></td>
+<td>Client proves possession of a private key; server checks corresponding public key is in <code>~/.ssh/authorized_keys</code></td>
+</tr>
+<tr>
+<td><strong>Host-based</strong></td>
+<td>Trust is based on the client host's identity (rarely used)</td>
+</tr>
+<tr>
+<td><strong>Keyboard-interactive</strong></td>
+<td>Server sends prompts (e.g., for OTP/2FA)</td>
+</tr>
+<tr>
+<td><strong>GSSAPI/Kerberos</strong></td>
+<td>Enterprise single sign-on integration</td>
+</tr>
+</tbody>
+</table></div><p><strong>3. SSH Connection Protocol (RFC 4254)</strong></p><p>Multiplexes multiple logical <strong>channels</strong> over the single encrypted connection. Each channel is an independent bidirectional byte stream. Channel types include:</p><ul>
+<li><strong>Session channel</strong>: A remote shell, a command, or a subsystem (e.g., SFTP).</li>
+<li><strong>Direct TCP/IP channel</strong>: Port forwarding.</li>
+<li><strong>X11 channel</strong>: Forwarding graphical application display.</li>
+</ul><hr><p><strong>SSH Host Keys and Known Hosts</strong></p><p>When a client connects to an SSH server for the first time:</p><ol>
+<li>The server sends its <strong>host public key</strong>.</li>
+<li>The client checks its <code>~/.ssh/known_hosts</code> file for this server's key.</li>
+<li>If not found, the client warns the user and (typically) asks for confirmation to add it.</li>
+<li>Once accepted, the key is stored. On future connections, the client verifies the server's key matches what is stored — if it differs, a warning is issued (possible man-in-the-middle attack).</li>
+</ol><p><strong>Example <code>known_hosts</code> entry:</strong></p><figure class="ascii"><pre style="font-size:8.20pt">192.168.1.5 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYA...</pre></figure><hr><p><strong>Public Key Authentication — Detailed Flow</strong></p><p>This is the most secure and commonly used authentication method in practice:</p><ol>
+<li>The client generates an <strong>asymmetric key pair</strong>: a private key (stored locally, protected by passphrase) and a public key.</li>
+<li>The public key is appended to the server's <code>~/.ssh/authorized_keys</code> file for the target user account.</li>
+<li>During authentication:
+<ul>
+<li>The client tells the server which public key it wants to use.</li>
+<li>The server checks if that public key is in <code>authorized_keys</code>.</li>
+<li>The server sends a <strong>challenge</strong> (random data).</li>
+<li>The client signs the challenge with its private key and sends the signature.</li>
+<li>The server verifies the signature using the public key. Success proves the client holds the private key.</li>
+</ul>
+</li>
+<li>No password is transmitted or required.</li>
+</ol><figure class="ascii"><pre style="font-size:8.20pt">Client                          Server
+  |                                 |
+  |-- "I have key: PUBKEY_X" -----&gt;|
+  |&lt;-- "Prove it: sign NONCE" ------|
+  |-- signature(NONCE, PRIVKEY_X)-&gt;|
+  |&lt;-- "Authentication successful" -|</pre></figure><hr><p><strong>SSH Key Algorithms</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Key Size</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RSA</strong></td>
+<td>2048, 4096 bits</td>
+<td>Widely supported; older; key sizes must be large</td>
+</tr>
+<tr>
+<td><strong>DSA</strong></td>
+<td>1024 bits</td>
+<td>Deprecated; fixed 1024-bit key is too small</td>
+</tr>
+<tr>
+<td><strong>ECDSA</strong></td>
+<td>256, 384, 521 bits (curve dependent)</td>
+<td>Faster and smaller than RSA; use nistp256 or above</td>
+</tr>
+<tr>
+<td><strong>Ed25519</strong></td>
+<td>256 bits (fixed)</td>
+<td>Recommended; based on Edwards-curve; fast and secure</td>
+</tr>
+</tbody>
+</table></div><p>Ed25519 is the recommended choice for new keys as of current best practices.</p><hr><p><strong>SSH Tunnelling and Port Forwarding</strong></p><p>SSH can forward arbitrary TCP connections through the encrypted tunnel — a feature called <strong>port forwarding</strong> or <strong>SSH tunnelling</strong>.</p><p><strong>Local Port Forwarding:</strong></p><p>Traffic sent to a local port is forwarded through the SSH tunnel to a remote destination.</p><figure class="code"><figcaption class="code-lang">bash</figcaption><pre><code>ssh -L 8080:internal-server:80 user@jumphost</code></pre></figure><p>Any connection to <code>localhost:8080</code> on the client is tunnelled to <code>internal-server:80</code> via <code>jumphost</code>. Useful for accessing internal services behind a firewall.</p><p><strong>Remote Port Forwarding:</strong></p><p>A port on the remote server is forwarded back to the client.</p><figure class="code"><figcaption class="code-lang">bash</figcaption><pre><code>ssh -R 9090:localhost:3000 user@publicserver</code></pre></figure><p>Traffic to <code>publicserver:9090</code> is forwarded to the client's <code>localhost:3000</code>. Useful for exposing a local development server publicly.</p><p><strong>Dynamic Port Forwarding (SOCKS proxy):</strong></p><figure class="code"><figcaption class="code-lang">bash</figcaption><pre><code>ssh -D 1080 user@server</code></pre></figure><p>Creates a local SOCKS proxy. Applications can route any TCP traffic through the SSH tunnel — effectively a VPN.</p><hr><p><strong>SFTP and SCP</strong></p><p><strong>SCP (Secure Copy Protocol):</strong> A simple file copy protocol using SSH for transport.</p><figure class="code"><figcaption class="code-lang">bash</figcaption><pre><code>scp localfile.txt user@server:/remote/path/
+scp user@server:/remote/file.txt ./local/</code></pre></figure><p><strong>SFTP (SSH File Transfer Protocol):</strong> A full-featured file management protocol over SSH. Supports directory listing, file upload/download, rename, delete, permission changes. Runs as an SSH subsystem.</p><figure class="code"><figcaption class="code-lang">bash</figcaption><pre><code>sftp user@server
+sftp&gt; ls
+sftp&gt; get remotefile.txt
+sftp&gt; put localfile.txt
+sftp&gt; exit</code></pre></figure><p>Note: SFTP and FTP are entirely different protocols despite the similar name. SFTP runs exclusively over SSH.</p><hr><p><strong>SSH vs. Telnet — Comparison</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Telnet</th>
+<th>SSH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Encryption</strong></td>
+<td>None (plaintext)</td>
+<td>Full encryption (AES, ChaCha20, etc.)</td>
+</tr>
+<tr>
+<td><strong>Authentication</strong></td>
+<td>Password in plaintext</td>
+<td>Password (encrypted) or public key</td>
+</tr>
+<tr>
+<td><strong>Server Verification</strong></td>
+<td>None</td>
+<td>Host key verification</td>
+</tr>
+<tr>
+<td><strong>Integrity</strong></td>
+<td>None</td>
+<td>HMAC</td>
+</tr>
+<tr>
+<td><strong>Port Forwarding</strong></td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>File Transfer</strong></td>
+<td>No (separate FTP needed)</td>
+<td>Yes (SCP, SFTP)</td>
+</tr>
+<tr>
+<td><strong>Port</strong></td>
+<td>23</td>
+<td>22</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>Obsolete; insecure</td>
+<td>Current standard</td>
+</tr>
+</tbody>
+</table></div><hr><p>&lt;!-- SECTION 5: NETWORK MANAGEMENT --&gt;</p></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sec" id="s5"><div class="open-keep"><span class="mk">QQS05QQ</span><header class="sec-open">
+      <div class="chrome-min"><span>IT601 · Module 04 · Application Layer</span><span>Section 05 / 05</span></div>
+      <div class="open-grid">
+        <div class="open-l"><div class="sec-num">05</div><h2 class="sec-title">Network Management and Utilities</h2></div>
+        <ol class="open-r card-fill"><li><span class="hn">5.1</span><span>SNMP (Simple Network Management Protocol)</span></li><li><span class="hn">5.2</span><span>DHCP (Dynamic Host Configuration Protocol)</span></li><li><span class="hn">5.3</span><span>NTP (Network Time Protocol)</span></li></ol>
+      </div>
+    </header></div><div class="sec-body"><h3 class="numbered" data-hid="H014"><span class="mk">QQH014QQ</span><span class="hn">5.1</span><span class="ht">SNMP (Simple Network Management Protocol)</span></h3><p><strong>What is SNMP?</strong></p><p><strong>SNMP (Simple Network Management Protocol)</strong> is an application-layer protocol for managing and monitoring network devices (routers, switches, servers, printers, firewalls, UPS units, etc.) from a central management station. It is defined in RFC 1157 (SNMPv1), RFC 1902–1908 (SNMPv2c), and RFC 3411–3418 (SNMPv3). SNMP operates over <strong>UDP</strong> — queries use <strong>port 161</strong> and traps use <strong>port 162</strong>.</p><p>The word "Simple" in the name reflects the protocol's design philosophy: management information is stored in a well-defined database, and the protocol itself only needs a few basic operations to read and write it.</p><hr><p><strong>SNMP Architecture</strong></p><p>An SNMP management system consists of three components:</p><p><strong>1. Managed Devices</strong></p><p>Network nodes being monitored: routers, switches, servers, etc. Each runs an <strong>SNMP agent</strong> — a software process that implements the SNMP protocol and maintains a local database of management information.</p><p><strong>2. SNMP Agents</strong></p><p>A software process running on each managed device. The agent:</p><ul>
+<li>Collects local management data (interface statistics, CPU load, error counts, etc.).</li>
+<li>Stores this data in its <strong>Management Information Base (MIB)</strong>.</li>
+<li>Responds to SNMP queries from the manager.</li>
+<li>Sends unsolicited <strong>traps</strong> to the manager when significant events occur.</li>
+</ul><p><strong>3. Network Management Station (NMS) / Manager</strong></p><p>The central machine running management software (e.g., Nagios, Zabbix, SolarWinds, PRTG). It:</p><ul>
+<li><strong>Polls</strong> agents periodically by sending GET requests.</li>
+<li><strong>Sets</strong> configuration parameters on agents using SET requests.</li>
+<li><strong>Receives traps</strong> (alerts) from agents.</li>
+<li>Presents data in dashboards, graphs, and alerts.</li>
+</ul><figure class="ascii"><pre style="font-size:8.20pt">Network Management Station (Manager)
+          |
+          |--- UDP port 161 (polling) ---&gt;   [Router Agent]   -- MIB
+          |&lt;-- UDP port 162 (traps) -----    [Switch Agent]   -- MIB
+          |                                  [Server Agent]   -- MIB</pre></figure><hr><p><strong>Management Information Base (MIB)</strong></p><p>The <strong>MIB</strong> is the database of management information maintained by each agent. It is organised as a tree structure (similar to DNS's domain name space), called the <strong>Object Identifier (OID) tree</strong> or <strong>SMI (Structure of Management Information) tree</strong>.</p><p>Each piece of management information (called a <strong>managed object</strong> or <strong>MIB variable</strong>) is identified by a unique <strong>OID</strong> — a sequence of integers separated by dots.</p><p><strong>OID Tree (partial):</strong></p><figure class="ascii"><pre style="font-size:8.20pt">.1 (iso)
+  .3 (org)
+    .6 (dod)
+      .1 (internet)
+        .2 (mgmt)
+          .1 (mib-2)
+            .1 (system)
+              .1 (sysDescr)      -- Description of the device
+              .3 (sysUpTime)     -- Time since last reboot
+              .5 (sysName)       -- Hostname
+            .2 (interfaces)
+              .1 (ifTable)
+                .1 (ifEntry)
+                  .1 (ifIndex)   -- Interface index
+                  .2 (ifDescr)   -- Interface description
+                  .8 (ifOperStatus) -- Operational status (up/down)
+                  .10 (ifInOctets)  -- Bytes received
+                  .16 (ifOutOctets) -- Bytes transmitted</pre></figure><p>The OID for <code>sysDescr</code> is: <code>1.3.6.1.2.1.1.1.0</code></p><p>MIBs can be <strong>standard</strong> (defined by IETF for common devices, e.g., MIB-II) or <strong>vendor-specific / enterprise</strong> (defined by manufacturers for device-specific parameters, under <code>1.3.6.1.4.1.&lt;enterprise-number&gt;</code>).</p><hr><p><strong>SNMP Operations / PDU Types</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Direction</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GetRequest</strong></td>
+<td>Manager → Agent</td>
+<td>Retrieve the value of one or more specific OIDs</td>
+</tr>
+<tr>
+<td><strong>GetNextRequest</strong></td>
+<td>Manager → Agent</td>
+<td>Retrieve the next OID in the MIB tree (used to walk/traverse the MIB)</td>
+</tr>
+<tr>
+<td><strong>GetBulkRequest</strong></td>
+<td>Manager → Agent</td>
+<td>Retrieve large blocks of data efficiently (SNMPv2+)</td>
+</tr>
+<tr>
+<td><strong>SetRequest</strong></td>
+<td>Manager → Agent</td>
+<td>Set the value of one or more OIDs on the managed device</td>
+</tr>
+<tr>
+<td><strong>GetResponse</strong></td>
+<td>Agent → Manager</td>
+<td>Response to Get/Set requests; contains values or error codes</td>
+</tr>
+<tr>
+<td><strong>Trap</strong></td>
+<td>Agent → Manager</td>
+<td>Unsolicited notification of a significant event (link down, temperature threshold, reboot)</td>
+</tr>
+<tr>
+<td><strong>InformRequest</strong></td>
+<td>Agent → Manager</td>
+<td>Acknowledged trap (SNMPv2+); agent expects a confirmation response</td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>SNMP Message Structure (PDU)</strong></p><p>All SNMP messages share a common structure:</p><figure class="ascii"><pre style="font-size:8.20pt">+------------------+------------------+------------------+
+|    Version       |   Community      |      PDU         |
++------------------+------------------+------------------+</pre></figure><ul>
+<li><strong>Version</strong>: SNMPv1 (0), SNMPv2c (1), SNMPv3 (3).</li>
+<li><strong>Community</strong>: A plain-text string acting as a password for SNMPv1/v2c. <code>public</code> is the conventional read-only community; <code>private</code> is read-write. This is a major security weakness.</li>
+<li><strong>PDU</strong>: The actual Protocol Data Unit containing the operation and variable bindings.</li>
+</ul><p><strong>Variable Binding (VarBind):</strong> A pair of <code>{OID, value}</code> representing a single managed object and its value. SNMP messages can contain multiple VarBinds.</p><hr><p><strong>SNMP Versions</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>SNMPv1</th>
+<th>SNMPv2c</th>
+<th>SNMPv3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Security</strong></td>
+<td>Community string (plaintext)</td>
+<td>Community string (plaintext)</td>
+<td>Authentication + Encryption</td>
+</tr>
+<tr>
+<td><strong>Authentication</strong></td>
+<td>None</td>
+<td>None</td>
+<td>HMAC-MD5 or HMAC-SHA</td>
+</tr>
+<tr>
+<td><strong>Encryption</strong></td>
+<td>None</td>
+<td>None</td>
+<td>DES, AES</td>
+</tr>
+<tr>
+<td><strong>GetBulk</strong></td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>64-bit counters</strong></td>
+<td>No</td>
+<td>Yes (Counter64)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>InformRequest</strong></td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Usage</strong></td>
+<td>Legacy</td>
+<td>Widely deployed</td>
+<td>Recommended</td>
+</tr>
+</tbody>
+</table></div><p><strong>SNMPv3 Security Model:</strong></p><p>SNMPv3 introduced a <strong>User-based Security Model (USM)</strong> with three security levels:</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Authentication</th>
+<th>Encryption</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>noAuthNoPriv</code></td>
+<td>No</td>
+<td>No</td>
+<td>No security (like v1/v2c)</td>
+</tr>
+<tr>
+<td><code>authNoPriv</code></td>
+<td>Yes (HMAC)</td>
+<td>No</td>
+<td>Authenticated but not encrypted</td>
+</tr>
+<tr>
+<td><code>authPriv</code></td>
+<td>Yes (HMAC)</td>
+<td>Yes (AES/DES)</td>
+<td>Fully secure</td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>SNMP Trap vs. Polling</strong></p><p><strong>Polling</strong> (periodic GET): The manager requests data from each agent at regular intervals. Simple but generates traffic proportional to the number of devices × polling frequency. Issues between polls go undetected until the next poll.</p><p><strong>Trap (event-driven)</strong>: The agent proactively sends a message when something notable happens. Near-real-time event notification with minimal network overhead. However, if the trap is lost (UDP is unreliable), the manager may miss the event — addressed by InformRequest (acknowledged traps) in SNMPv2/v3.</p><p>In practice, a hybrid approach is used: polling for metrics, traps for critical events.</p><hr><p><strong>Common SNMP Use Cases</strong></p><ul>
+<li>Monitoring interface traffic (bytes in/out, errors, discards) on routers and switches.</li>
+<li>Tracking CPU, memory, and disk utilisation on servers.</li>
+<li>Detecting device reboots (via <code>sysUpTime</code> resetting to zero).</li>
+<li>Monitoring UPS battery levels and power status.</li>
+<li>Receiving link-down/link-up traps from network equipment.</li>
+<li>Automating configuration changes via SNMP Set operations.</li>
+</ul><h3 class="numbered" data-hid="H015"><span class="mk">QQH015QQ</span><span class="hn">5.2</span><span class="ht">DHCP (Dynamic Host Configuration Protocol)</span></h3><p><strong>What is DHCP?</strong></p><p><strong>DHCP (Dynamic Host Configuration Protocol)</strong> is an application-layer protocol that automatically assigns IP addresses and other network configuration parameters to devices on a network. Without DHCP, every device would require manual IP configuration — an unscalable task in any network of significant size. DHCP is defined in RFC 2131 and operates over <strong>UDP</strong>: the server listens on <strong>port 67</strong>, and the client sends from <strong>port 68</strong>.</p><p>DHCP is the successor to <strong>BOOTP</strong> (Bootstrap Protocol, RFC 951), which it extends. DHCP added the concept of <strong>leases</strong> (temporary address assignments) and a richer set of configuration options.</p><hr><p><strong>Information Provided by DHCP</strong></p><p>A DHCP server can configure a client with:</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IP Address</strong></td>
+<td>The address assigned to this client</td>
+</tr>
+<tr>
+<td><strong>Subnet Mask</strong></td>
+<td>Defines the network portion of the address</td>
+</tr>
+<tr>
+<td><strong>Default Gateway</strong></td>
+<td>Router to use for non-local traffic</td>
+</tr>
+<tr>
+<td><strong>DNS Server(s)</strong></td>
+<td>Resolvers to use for hostname lookups</td>
+</tr>
+<tr>
+<td><strong>Lease Duration</strong></td>
+<td>How long the address assignment is valid</td>
+</tr>
+<tr>
+<td><strong>Domain Name</strong></td>
+<td>Local domain suffix for hostname resolution</td>
+</tr>
+<tr>
+<td><strong>NTP Server</strong></td>
+<td>Time server address</td>
+</tr>
+<tr>
+<td><strong>WINS Server</strong></td>
+<td>Windows Internet Name Service (in Windows environments)</td>
+</tr>
+<tr>
+<td><strong>TFTP Server / Boot File</strong></td>
+<td>For network boot (PXE boot)</td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>DHCP Lease Concept</strong></p><p>A DHCP address assignment is called a <strong>lease</strong> — it is a temporary allocation with an expiration time. This is the fundamental difference from BOOTP (which gave permanent assignments). Leases allow the DHCP server to:</p><ul>
+<li><strong>Reclaim</strong> addresses from devices that have left the network (powered off, disconnected) without explicit release.</li>
+<li><strong>Efficiently manage</strong> a pool of IP addresses across a population larger than the pool size (not all devices are online simultaneously).</li>
+</ul><p><strong>Lease lifecycle:</strong></p><ul>
+<li>At 50% of the lease duration: the client attempts to <strong>renew</strong> the lease with the original DHCP server (unicast DHCPREQUEST).</li>
+<li>At 87.5% of the lease duration: if renewal failed, the client attempts to <strong>rebind</strong> with any DHCP server (broadcast DHCPREQUEST).</li>
+<li>At 100% (expiry): if rebind also failed, the client must stop using the IP address and restart the DORA process.</li>
+</ul><hr><p><strong>DHCP Process — The DORA Handshake</strong></p><p>The process of obtaining an IP address consists of four messages, commonly remembered as <strong>DORA</strong>:</p><figure class="ascii"><pre style="font-size:8.20pt">Client                                        DHCP Server
+(0.0.0.0:68)                                  (255.255.255.255:67)
+     |                                               |
+     |----DHCPDISCOVER (broadcast)------------------&gt;|
+     |   "I need an IP address!"                     |
+     |   Client MAC: AA:BB:CC:DD:EE:FF               |
+     |                                               |
+     |&lt;---DHCPOFFER (broadcast or unicast)-----------|
+     |   "I offer you 192.168.1.100"                 |
+     |   Lease: 24 hours, GW: 192.168.1.1            |
+     |   DNS: 8.8.8.8                                |
+     |                                               |
+     |----DHCPREQUEST (broadcast)-----------------&gt; |
+     |   "I accept the offer of 192.168.1.100"       |
+     |   (broadcast so other servers know)           |
+     |                                               |
+     |&lt;---DHCPACK (broadcast or unicast)-------------|
+     |   "Confirmed. Use 192.168.1.100"              |
+     |   Lease start time confirmed                  |
+     |                                               |
+     [Client configures interface with 192.168.1.100]</pre></figure><p><strong>Step-by-step:</strong></p><ol>
+<li><strong>DHCPDISCOVER</strong>: The client has no IP address. It sends a broadcast (source IP <code>0.0.0.0</code>, destination <code>255.255.255.255</code>) containing its MAC address, asking for an address. Multiple DHCP servers on the network may receive this.</li>
+<li><strong>DHCPOFFER</strong>: Each DHCP server that receives the Discover and has available addresses responds with an Offer. The offer contains a proposed IP, subnet mask, gateway, DNS, and lease duration. The server reserves (tentatively holds) the offered IP.</li>
+<li><strong>DHCPREQUEST</strong>: The client selects one offer (typically the first received) and broadcasts a Request indicating which server's offer it accepts. Broadcasting this is important — all servers see it, so those whose offers were not selected know to release their tentative reservations. The Request also includes the server identifier of the chosen server.</li>
+<li><strong>DHCPACK</strong>: The chosen server sends an Acknowledgement confirming the lease. The client configures its network interface with the provided parameters.</li>
+</ol><p><strong>Additional messages:</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DHCPNAK</code></td>
+<td>Server rejects a client's request (e.g., address no longer available or client moved subnet)</td>
+</tr>
+<tr>
+<td><code>DHCPDECLINE</code></td>
+<td>Client informs server the offered IP is already in use (detected via ARP probe)</td>
+</tr>
+<tr>
+<td><code>DHCPRELEASE</code></td>
+<td>Client voluntarily releases its IP address (e.g., on shutdown)</td>
+</tr>
+<tr>
+<td><code>DHCPINFORM</code></td>
+<td>Client already has an IP but requests additional configuration parameters</td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>DHCP Packet Format</strong></p><p>DHCP uses a fixed-format message (inherited from BOOTP) with a variable-length options field:</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>op</code></td>
+<td>1 byte</td>
+<td>Operation: 1 = BOOTREQUEST (client), 2 = BOOTREPLY (server)</td>
+</tr>
+<tr>
+<td><code>htype</code></td>
+<td>1 byte</td>
+<td>Hardware address type (1 = Ethernet)</td>
+</tr>
+<tr>
+<td><code>hlen</code></td>
+<td>1 byte</td>
+<td>Hardware address length (6 for MAC)</td>
+</tr>
+<tr>
+<td><code>hops</code></td>
+<td>1 byte</td>
+<td>Number of relay agents hopped through</td>
+</tr>
+<tr>
+<td><code>xid</code></td>
+<td>4 bytes</td>
+<td>Transaction ID (random; used to match replies to requests)</td>
+</tr>
+<tr>
+<td><code>secs</code></td>
+<td>2 bytes</td>
+<td>Seconds elapsed since client started process</td>
+</tr>
+<tr>
+<td><code>flags</code></td>
+<td>2 bytes</td>
+<td>Broadcast flag (bit 15); other bits reserved</td>
+</tr>
+<tr>
+<td><code>ciaddr</code></td>
+<td>4 bytes</td>
+<td>Client IP address (0.0.0.0 if unknown)</td>
+</tr>
+<tr>
+<td><code>yiaddr</code></td>
+<td>4 bytes</td>
+<td>"Your" (client's) IP address offered/assigned</td>
+</tr>
+<tr>
+<td><code>siaddr</code></td>
+<td>4 bytes</td>
+<td>Next server IP address (for TFTP/boot)</td>
+</tr>
+<tr>
+<td><code>giaddr</code></td>
+<td>4 bytes</td>
+<td>Relay agent IP address</td>
+</tr>
+<tr>
+<td><code>chaddr</code></td>
+<td>16 bytes</td>
+<td>Client hardware (MAC) address</td>
+</tr>
+<tr>
+<td><code>sname</code></td>
+<td>64 bytes</td>
+<td>Optional server hostname</td>
+</tr>
+<tr>
+<td><code>file</code></td>
+<td>128 bytes</td>
+<td>Boot file name</td>
+</tr>
+<tr>
+<td><code>options</code></td>
+<td>Variable</td>
+<td>DHCP options (type-length-value encoding)</td>
+</tr>
+</tbody>
+</table></div><p><strong>Key DHCP Options:</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Option Code</th>
+<th>Name</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Subnet Mask</td>
+<td>Client's subnet mask</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Router</td>
+<td>Default gateway(s)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Domain Name Server</td>
+<td>DNS server(s)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Domain Name</td>
+<td>Local domain suffix</td>
+</tr>
+<tr>
+<td>42</td>
+<td>NTP Servers</td>
+<td>Network Time Protocol server(s)</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Requested IP Address</td>
+<td>Client's preferred IP</td>
+</tr>
+<tr>
+<td>51</td>
+<td>IP Address Lease Time</td>
+<td>Lease duration in seconds</td>
+</tr>
+<tr>
+<td>52</td>
+<td>Option Overload</td>
+<td>Indicates options overflow into <code>sname</code> or <code>file</code> fields</td>
+</tr>
+<tr>
+<td>53</td>
+<td>DHCP Message Type</td>
+<td>Identifies the message type (Discover, Offer, Request, etc.)</td>
+</tr>
+<tr>
+<td>54</td>
+<td>Server Identifier</td>
+<td>IP of the server sending this message</td>
+</tr>
+<tr>
+<td>55</td>
+<td>Parameter Request List</td>
+<td>Client requests specific options</td>
+</tr>
+<tr>
+<td>58</td>
+<td>Renewal (T1) Time</td>
+<td>Time to attempt renewal (50% of lease)</td>
+</tr>
+<tr>
+<td>59</td>
+<td>Rebinding (T2) Time</td>
+<td>Time to attempt rebind (87.5% of lease)</td>
+</tr>
+<tr>
+<td>61</td>
+<td>Client Identifier</td>
+<td>Unique client ID (often MAC-based)</td>
+</tr>
+<tr>
+<td>255</td>
+<td>End</td>
+<td>Marks end of options</td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>DHCP Relay Agent</strong></p><p>A DHCP server does not need to be on the same subnet as clients. A <strong>DHCP relay agent</strong> (also called a BOOTP relay or IP helper) runs on the router connecting the client subnet to the rest of the network. It:</p><ol>
+<li>Receives the client's broadcast DHCPDISCOVER.</li>
+<li>Sets the <code>giaddr</code> (Gateway IP Address) field to its own interface IP.</li>
+<li>Forwards the message as a <strong>unicast</strong> to the configured DHCP server on another subnet.</li>
+<li>The server uses <code>giaddr</code> to determine which subnet the client is on, and selects an address from the appropriate pool.</li>
+<li>The relay forwards the server's reply back to the client.</li>
+</ol><p>This allows a single DHCP server to serve multiple subnets.</p><figure class="ascii"><pre style="font-size:8.20pt">[Client subnet 10.0.1.x]          [Router with relay]          [DHCP Server 10.0.0.1]
+Client --&gt; broadcast --&gt; Relay --&gt; unicast to 10.0.0.1
+                         Relay &lt;-- unicast reply  &lt;-- Server
+Client &lt;-- relay forwards</pre></figure><hr><p><strong>Static vs. Dynamic vs. Reserved Assignments</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dynamic</strong></td>
+<td>Server selects an IP from a pool for each client</td>
+<td>End-user devices (laptops, phones)</td>
+</tr>
+<tr>
+<td><strong>Static (Manual)</strong></td>
+<td>Administrator manually configures the IP directly on the device</td>
+<td>Not using DHCP at all</td>
+</tr>
+<tr>
+<td><strong>Reserved (Static DHCP)</strong></td>
+<td>DHCP server always assigns the same IP to a specific MAC address</td>
+<td>Servers, printers, network devices that need stable IPs but still use DHCP for convenience</td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>DHCP Security Considerations</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Description</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rogue DHCP Server</strong></td>
+<td>Attacker sets up an unauthorised DHCP server to assign wrong gateway/DNS (man-in-the-middle)</td>
+<td>DHCP Snooping (switch feature that only allows DHCP replies on trusted ports)</td>
+</tr>
+<tr>
+<td><strong>DHCP Starvation</strong></td>
+<td>Attacker floods server with requests using spoofed MACs, exhausting the IP pool, causing DoS</td>
+<td>Port security (limit MACs per port); DHCP Snooping rate limiting</td>
+</tr>
+<tr>
+<td><strong>IP Spoofing</strong></td>
+<td>Client lies about its IP</td>
+<td>ARP inspection combined with DHCP Snooping</td>
+</tr>
+</tbody>
+</table></div><h3 class="numbered" data-hid="H016"><span class="mk">QQH016QQ</span><span class="hn">5.3</span><span class="ht">NTP (Network Time Protocol)</span></h3><p><strong>What is NTP?</strong></p><p><strong>NTP (Network Time Protocol)</strong> is an application-layer protocol for synchronising the clocks of computers over a packet-switched network. It is defined in RFC 5905 (NTPv4). NTP is one of the oldest Internet protocols still in active use, developed by David L. Mills in 1985. It operates over <strong>UDP port 123</strong>.</p><p>Accurate time synchronisation is critical for:</p><ul>
+<li>Logging and audit trails (correlating events across multiple systems requires consistent timestamps).</li>
+<li>Security protocols (TLS certificate validity windows; Kerberos authentication tickets expire if clocks diverge by more than 5 minutes).</li>
+<li>Distributed databases and file systems (ordering of transactions, conflict resolution).</li>
+<li>Financial transactions (regulatory compliance requires accurate timestamps).</li>
+<li>Network troubleshooting (correlating events across devices).</li>
+</ul><hr><p><strong>Time Sources and the Stratum Hierarchy</strong></p><p>NTP uses a hierarchical, layered structure where <strong>stratum</strong> refers to the distance from the ultimate reference clock.</p><p><strong>Stratum 0 — Reference Clocks:</strong></p><p>These are high-precision timekeeping devices, not directly on the network. They include:</p><ul>
+<li><strong>GPS receivers</strong> — synchronised to atomic clocks aboard GPS satellites.</li>
+<li><strong>Atomic clocks</strong> (cesium/rubidium oscillators).</li>
+<li><strong>Radio time signals</strong> (e.g., WWVB in the USA, DCF77 in Germany).</li>
+<li><strong>CDMA/PSTN timing signals</strong>.</li>
+</ul><p>Stratum 0 devices are connected to Stratum 1 servers via dedicated serial connections, GPS antennas, or PPS (Pulse-Per-Second) signals.</p><p><strong>Stratum 1 — Primary Servers:</strong></p><p>Directly connected to a Stratum 0 source. These are the highest-accuracy NTP servers accessible on the network. Examples: <code>time.nist.gov</code>, <code>time1.google.com</code>. There are only a few hundred of these worldwide.</p><p><strong>Stratum 2 — Secondary Servers:</strong></p><p>Synchronised from Stratum 1 servers. These form the bulk of the public NTP infrastructure. Organisations often run their own Stratum 2 server.</p><p><strong>Stratum 3, 4, ... N:</strong></p><p>Each level synchronises from the level above. Accuracy degrades slightly at each hop. NTP supports up to <strong>Stratum 15</strong>; Stratum 16 means "unsynchronised" (clock not trusted).</p><figure class="ascii"><pre style="font-size:8.20pt">[Atomic Clock / GPS] -- Stratum 0 (not networked)
+        |
+[Primary NTP Server] -- Stratum 1
+        |
+[Secondary Server]   -- Stratum 2
+        |
+[Corporate NTP]      -- Stratum 3
+        |
+[Workstations/PCs]   -- Stratum 4</pre></figure><hr><p><strong>How NTP Synchronises Clocks</strong></p><p>NTP does not simply set the client clock to the server's time. It carefully <strong>measures and accounts for network delay</strong> and gradually <strong>slews</strong> (adjusts) the clock rather than jumping it (which would break time-sensitive applications).</p><p><strong>Clock offset and round-trip delay measurement:</strong></p><p>NTP uses four timestamps to calculate the clock offset:</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Timestamp</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td>
+<td>Client send time (client's clock)</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td>
+<td>Server receive time (server's clock)</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td>
+<td>Server send time (server's clock)</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td>
+<td>Client receive time (client's clock)</td>
+</tr>
+</tbody>
+</table></div><div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Round-trip&nbsp;delay</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></div><div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">Clock&nbsp;offset</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><ul>
+<li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span> is the total time the packet spent in transit (both directions).</li>
+<li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span> is the estimated difference between the client's clock and the server's clock. If <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>, the client is behind; if <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>, the client is ahead.</li>
+</ul><p>NTP assumes the network delay is symmetric (equal in both directions). Asymmetric delays introduce a fundamental error that NTP cannot fully eliminate.</p><p><strong>Clock adjustment:</strong></p><ul>
+<li>If the offset is small (less than 128 ms by default), NTP <strong>slews</strong> the clock: it runs the clock slightly faster or slower to gradually converge to the correct time without a jump. The slew rate is limited to 500 ppm (parts per million) — at maximum slew, it takes about 2,000 seconds to correct a 1-second offset.</li>
+<li>If the offset is large (more than 1,000 seconds by default), NTP <strong>steps</strong> the clock — a one-time instant correction. This is done only during startup or when the clock has drifted severely.</li>
+</ul><hr><p><strong>NTP Packet Format (Key Fields)</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LI (Leap Indicator)</td>
+<td>2 bits</td>
+<td>Warns of impending leap second (0=no warning, 1=+1s, 2=-1s, 3=unsynchronised)</td>
+</tr>
+<tr>
+<td>VN (Version Number)</td>
+<td>3 bits</td>
+<td>NTP version (4 for NTPv4)</td>
+</tr>
+<tr>
+<td>Mode</td>
+<td>3 bits</td>
+<td>1=Symmetric active, 2=Symmetric passive, 3=Client, 4=Server, 5=Broadcast, 6=Control, 7=Private</td>
+</tr>
+<tr>
+<td>Stratum</td>
+<td>8 bits</td>
+<td>Server's stratum level</td>
+</tr>
+<tr>
+<td>Poll</td>
+<td>8 bits</td>
+<td>Maximum polling interval (log2 seconds; e.g., 6 = 64 seconds)</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>8 bits</td>
+<td>Precision of the server's clock (log2 seconds; e.g., -20 ≈ 1 microsecond)</td>
+</tr>
+<tr>
+<td>Root Delay</td>
+<td>32 bits</td>
+<td>Total round-trip delay to the Stratum 1 reference clock</td>
+</tr>
+<tr>
+<td>Root Dispersion</td>
+<td>32 bits</td>
+<td>Maximum error relative to Stratum 1 source</td>
+</tr>
+<tr>
+<td>Reference ID</td>
+<td>32 bits</td>
+<td>For Stratum 1: 4-character ASCII identifier (e.g., "GPS ", "PPS "); for others: IP address of reference source</td>
+</tr>
+<tr>
+<td>Reference Timestamp</td>
+<td>64 bits</td>
+<td>Time when the local clock was last updated</td>
+</tr>
+<tr>
+<td>Originate Timestamp (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>)</td>
+<td>64 bits</td>
+<td>Time the request departed the client</td>
+</tr>
+<tr>
+<td>Receive Timestamp (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>)</td>
+<td>64 bits</td>
+<td>Time the request arrived at the server</td>
+</tr>
+<tr>
+<td>Transmit Timestamp (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>)</td>
+<td>64 bits</td>
+<td>Time the response departed the server</td>
+</tr>
+</tbody>
+</table></div><p>The 64-bit NTP timestamps are fixed-point numbers: the top 32 bits are seconds since 1 January 1900, and the bottom 32 bits are the fractional part. This gives a resolution of approximately <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">32</span></span></span></span></span></span></span></span></span></span></span></span> seconds (~233 picoseconds) and covers dates until the year 2036, after which the counter rolls over (an NTP-specific epoch rollover issue, addressed in NTPv4).</p><hr><p><strong>NTP Operating Modes</strong></p><div class="tbl"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Client/Server (unicast)</strong></td>
+<td>Client sends requests to a specific server; server responds. Most common.</td>
+</tr>
+<tr>
+<td><strong>Symmetric active/passive</strong></td>
+<td>Peers negotiate and synchronise with each other bidirectionally. Used between Stratum 1/2 servers for redundancy.</td>
+</tr>
+<tr>
+<td><strong>Broadcast</strong></td>
+<td>Server periodically broadcasts time to all clients on the local subnet. Efficient for large LANs; less accurate.</td>
+</tr>
+<tr>
+<td><strong>Multicast</strong></td>
+<td>Similar to broadcast but multicast-addressed; used in large enterprise networks.</td>
+</tr>
+</tbody>
+</table></div><hr><p><strong>SNTP — Simplified NTP</strong></p><p><strong>SNTP (Simple Network Time Protocol)</strong>, defined in RFC 4330, is a simplified implementation of NTP intended for devices that do not need the full accuracy of NTP (microcontrollers, embedded devices, simple workstations). SNTP uses the same packet format as NTP but does not implement the full clock filter and selection algorithms. An SNTP client simply takes the offset from a single server and adjusts its clock, without accounting for jitter or selecting the best source from multiple servers.</p><hr><p><strong>PTP — An Alternative (IEEE 1588)</strong></p><p><strong>PTP (Precision Time Protocol)</strong>, defined in IEEE 1588, is an alternative time synchronisation protocol designed for local area networks requiring <strong>sub-microsecond accuracy</strong> — far beyond NTP's typical accuracy of 1–100 milliseconds (sub-millisecond on a LAN). PTP is used in financial trading, telecom, industrial automation, and audio/video broadcasting. It requires hardware timestamping support in network switches. NTP and PTP serve different accuracy tiers and coexist in practice.</p><hr><p><strong>NTP Security — NTPsec and NTS</strong></p><p>Standard NTP has no authentication for client-server communication, making it vulnerable to:</p><ul>
+<li><strong>NTP amplification attacks</strong>: A small forged NTP request generates a large response, used in DDoS amplification.</li>
+<li><strong>Time injection attacks</strong>: A malicious server sends false time to desynchronise or confuse a client (affecting security protocols, log correlation, etc.).</li>
+</ul><p><strong>NTPsec</strong> is a hardened implementation of NTP that removes legacy code and vulnerabilities.</p><p><strong>NTS (Network Time Security)</strong>, defined in RFC 8915, adds TLS-based authentication and encryption to NTP, providing cryptographic assurance of time server authenticity. NTS is the recommended approach for secure time synchronisation in NTPv4.</p><hr><p><em>End of Module 4 Notes</em></p></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</main>
+</div>
+<script>(function () {
+  // Static ASCII breathing field (print version of the Swiss template's IKB cover field)
+  var RAMP = ' .·:-=+*#%@';
+  function draw(c) {
+    var r = c.getBoundingClientRect(), dpr = 3;
+    c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+    var g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, r.width, r.height);
+    var cw = 9, ch = 13;
+    g.font = '500 10px "JetBrains Mono", monospace'; g.textBaseline = 'top';
+    var cols = Math.ceil(r.width / cw), rows = Math.ceil(r.height / ch);
+    for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+      var u = x / cols, v = y / rows;
+      var n = Math.sin(u * 7.1 + Math.cos(v * 3.3) * 1.7) * Math.cos(v * 5.2 - u * 2.4) +
+              0.55 * Math.sin((u + v) * 11.0 + 1.3);
+      // denser toward lower right, fading toward the title area (upper left)
+      var w = Math.min(1, Math.max(0, (u * 0.9 + v * 0.45) - 0.62) * 1.9);
+      // keep the stats row (bottom ~22%) and the header band clear
+      if (v > 0.70) w *= Math.max(0, 1 - (v - 0.70) / 0.06);
+      if (v < 0.10) w *= Math.max(0, v / 0.10);
+      var d = (n * 0.5 + 0.5) * w;
+      if (d < 0.08) continue;
+      var k = Math.min(RAMP.length - 1, Math.floor(d * RAMP.length));
+      g.fillStyle = 'rgba(255,255,255,' + (0.18 + d * 0.5).toFixed(3) + ')';
+      g.fillText(RAMP[k], x * cw, y * ch);
+    }
+  }
+  function all() { document.querySelectorAll('canvas.ascii-bg').forEach(draw); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(all); else window.addEventListener('load', all);
+  window.addEventListener('beforeprint', all);
+})();
+</script>
+
+<!-- vs-foot -->
+<footer class="vs-foot"><div class="in"><div class="c1"><a class="wm" href="../../"><img src="../../assets/img/wordmark-ikb.svg" alt="Vaultscapes"></a><p>An organised collection of academic resources: semester notes, PYQs and interactive labs, built by students for students.</p></div><div class="c2"><span class="lbl">Explore</span><a href="https://mantavyam.gitbook.io/vaultscapes">Vault ↗</a><a href="https://vaultscapes.in/">Website ↗</a><a href="https://github.com/mantavyam/vaultscapesDB">GitHub ↗</a></div><div class="c3"><span class="lbl">Get the app</span><a class="gp" href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" width="162" height="48"></a><a class="vs-btn" href="https://mantavyam.gitbook.io/vaultscapes">Open the Vault</a></div></div><div class="base"><span>Vaultscapes</span><span>B.Tech CSE + IT</span></div></footer>
+<!-- /vs-foot -->
+</body></html>
