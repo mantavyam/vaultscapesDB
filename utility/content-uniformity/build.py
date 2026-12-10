@@ -781,6 +781,18 @@ def attach_web(m, sem, code):
     m['b']['notes'].sort(key=lambda x: natkey(x['label']))
 
 
+
+def plain_summaries(md):
+    """Accordion headers are never bold; a bold ALL-CAPS header becomes Title Case."""
+    def fix(m):
+        bold = re.search(r'</?(?:strong|b)>|\*\*', m.group(1))
+        t = re.sub(r'</?(?:strong|b)>|\*\*', '', m.group(1)).strip()
+        if bold and t.isupper():                    # shouted bold header (SEC001); keeps "EXPT-2: SELECT"
+            t = ' '.join(w.capitalize() for w in t.split())
+        return f'<summary>{t}</summary>'
+    return re.sub(r'<summary>(.*?)</summary>', fix, md)
+
+
 def render_verbatim(sem, cfg, csvrows, tags):
     """Guide-style page kept as written (user's call): new frontmatter + H1, its Drive files
     as a standard table at the end of `resources_heading`, standard footer."""
@@ -835,19 +847,19 @@ def main(sem, dry=False):
     for c in [c for c in cfgs['pages'] if c.get('verbatim')]:
         vm, md = render_verbatim(sem, c, csvrows, tags)
         if not dry:
-            (ROOT / vm['path']).write_text(md, encoding='utf-8')
+            (ROOT / vm['path']).write_text(plain_summaries(md), encoding='utf-8')
         print(f"{vm['path']:34} verbatim  +{len(vm['files'])} Drive files")
     models = [build_model(sem, c, csvrows, tags, owner) for c in cfgs['pages'] if not c.get('verbatim')]
     for m in models:
         md = render_subject(m)
         if not dry:
-            (ROOT / m['path']).write_text(md, encoding='utf-8')
+            (ROOT / m['path']).write_text(plain_summaries(md), encoding='utf-8')
         n = sum(len(v['items']) for v in m['modules'].values()) + sum(len(v) for v in m['b'].values())
         print(f"{m['path']:34} {n:4} links  modules={len(m['modules'])}")
     if cfgs.get('readme'):
         path, md, left = build_readme(sem, cfgs['readme'], models, csvrows, owner)
         if not dry:
-            (ROOT / path).write_text(md, encoding='utf-8')
+            (ROOT / path).write_text(plain_summaries(md), encoding='utf-8')
         print(f'{path:34} README', 'leftovers:', left)
     if not dry:
         write_summary(sem)
