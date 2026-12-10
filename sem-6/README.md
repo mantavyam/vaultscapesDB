@@ -74,7 +74,7 @@ description: Year-3-Semester-6 (Y3S6)
 | Y3S6-IT601-CN-M5-Notes-Network-Security-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m5-network-security.html) | [🔗](https://drive.google.com/file/d/1B97uZGapy_V-scos_6xYVILG9EE_9evI/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1B97uZGapy_V-scos_6xYVILG9EE_9evI) |
 | Y3S6-IT601-CN-Notes-All-Modules-Doc-BTECH-CSE+IT-2023-27 | — | [🔗](https://docs.google.com/document/d/19RIOE_4P6bDmhuPdTV9wcCuNRgTsK4xSGCRrpb7O6uw/edit?usp=drivesdk) | — |
 
-> \*Credit: Kanishka, shared: CSE602-QA-Notes-Class-Notes
+> \*Credit: Kanishka (BTECH CSE \[2023-2027]), shared: CSE602-QA-Notes-Class-Notes
 
 ## Assignments
 
@@ -178,12 +178,6 @@ description: Year-3-Semester-6 (Y3S6)
 | Y3S6-IT601-CN-EndSem-PYQ-JUN25-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/1mFlI9TLy0-8OguIR2DtkpWcMQUFLvrdI/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1mFlI9TLy0-8OguIR2DtkpWcMQUFLvrdI) |
 | Y3S6-IT601-CN-EndSem-PYQ-JUN26-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/11_YRlI_NBkw_V87UVPU5yYljKbuZID8o/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=11_YRlI_NBkw_V87UVPU5yYljKbuZID8o) |
 | Y3S6-SEC001-ARA-EndSem-PYQ-JUN26-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1ev1k1JAj2ob1k3VuCCbOqy-KClKKjKEa/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ev1k1JAj2ob1k3VuCCbOqy-KClKKjKEa) |
-
-### Other Branches
-
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-CSE703-PST2-EndSem-PYQ-JUN23-BTECH-CSE+IT-2020-24 | [🔗](https://drive.google.com/file/d/1SmKX7ZddGcfff3dCFEI-rSEVJtVxqfxT/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1SmKX7ZddGcfff3dCFEI-rSEVJtVxqfxT) |
 
 ***
 

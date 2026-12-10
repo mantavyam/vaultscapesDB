@@ -520,8 +520,9 @@ def build_readme(sem, cfg, models, csvrows, owner=None):
     for it in extract(text):
         if it['kind'] != 'drive' or ('drive:' + it['id']) in seen or ('drive:' + it['id']) in drop:
             continue
-        if (csvrows.get(it['id']) or {}).get('Action') in NOT_LINKED:
-            continue
+        row = csvrows.get(it['id']) or {}
+        if row.get('Action') in NOT_LINKED or row.get('Proposed Folder Path', '').startswith('../'):
+            continue                                   # never linked, or belongs to another semester
         if unowned(it['id']):
             side(it['id'], it)
             continue

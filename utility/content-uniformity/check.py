@@ -66,9 +66,10 @@ def main(sem):
     bad = 0
     csvp = DS / f'{SEMCODE[sem]}-BTECH-CSE+IT-DATASTORE.csv'
     rows = list(csv.DictReader(open(csvp, encoding='utf-8'))) if csvp.exists() else []
-    # rows the CSV marks private / HTML source / duplicate are removed from pages on purpose
+    # rows the CSV marks private / HTML source / duplicate, or moves to another semester, leave pages on purpose
     unlinked = {'drive:' + (drive_id(r['Downloadable Link']) or drive_id(r['Original Link']))
-                for r in rows if r.get('Action') in ('private', 'source', 'duplicate')}
+                for r in rows if r.get('Action') in ('private', 'source', 'duplicate')
+                or r.get('Proposed Folder Path', '').startswith('../')}
     for p in pages:
         old = keyset(extract(head(p)))
         lost = old - new[p] - drops.get(p, set()) - unlinked
