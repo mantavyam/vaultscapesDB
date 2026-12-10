@@ -88,6 +88,7 @@ GitBook may rewrite markdown tables as HTML when someone edits a page in its edi
 | `build.py sem-N [--dry]` | Rebuilds the semester's pages from git HEAD, so it is idempotent, then rewrites SUMMARY.md titles |
 | `check.py sem-N` | Proof of no loss: every Drive id, video, web link and asset on the HEAD page is on the new page, on another page of the semester, or in `drop`. It also confirms every CSV row is linked, and checks tag balance and table columns |
 | `colab_rename.py` | Paste into Colab. Renames and moves Drive files by ID from the CSV. Dry run by default; writes a log and an undo CSV |
+| `local_rename.py YxSy …` | Applies the same plan to the local Drive mirror (`DATASTORE/BTECH-VAULTSCAPES/drive/BTECH-IT-2023-27`). Dry run by default, `--apply` moves, `--undo <log>` reverts. The log pairs each Drive link with the renamed local file, for re-uploading instead of renaming on Drive. Drive shortcuts are not in the mirror and are listed as `not local` |
 | `profile.py`, `fmt.py` | Survey scripts: CSV coverage per page, and format variants per page |
 
 Per-page overrides in `pages/sem-N.json`:
@@ -128,7 +129,7 @@ The private mapping data, `DATASTORE/BTECH-VAULTSCAPES/names/*.tsv` and the CSVs
    - Paper dates sort by time (`APR17` < `MAY21` < `JUN25`), not alphabetically.
    - A file that belongs to another semester gets Proposed Folder `../YxSy/<folder>`: it is renamed with that semester's prefix, left off this semester's pages, and the other semester's build picks it up from this CSV.
    - Old lab pages labelled `LAB 12: …` or `EXPT12: …` map to `EXPT-12`, so links inside each lab (e.g. CSE723's web programs) stay with their experiment.
-3. **Run** `python3 propose.py YxSy`.
+3. **Run** `python3 propose.py YxSy`. Every row needs a Proposed Folder: an empty one means the semester root, so a mapping script must write the current folder for files that stay put. `local_rename.py YxSy` (dry run) shows every move at a glance.
 4. **Add codes and trees.** Put any new course codes in `tags.tsv`, and write `syllabus/sem-N/*.md` from the syllabus PDFs (`pdftotext -layout`; scanned PDFs: `pdftoppm -r 200 -gray -png` then `tesseract`). Start from the old page's hand-written trees (`tree_audit.py --dump`), then add what the official syllabus has and they lack.
    - The official PDF often names only parent topics. Where the old page has a hand-written, more detailed tree, that tree is the base: keep every subtopic, fix formatting and clear errors, and add official topics it misses. Ask when unsure.
    - Goal: a junior reads a module's accordion and knows exactly what to study and how the concepts nest.
