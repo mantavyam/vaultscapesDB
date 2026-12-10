@@ -5,6 +5,8 @@ metaLinks:
     - https://app.gitbook.com/s/LN0puSSAgKgcy1Upnznn/
 ---
 
+# Overview
+
 {% hint style="info" icon="arrow-up-from-bracket" %}
 ### "Become the Senior you needed, when you were a Junior"
 
@@ -16,10 +18,10 @@ metaLinks:
 <p align="center"><a href="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes" class="button primary">Share via App</a><a href="https://mantavyam.notion.site/18152f7cde8880d699a5f2e65f87374e?pvs=105" class="button secondary">Share via Form</a></p>
 {% endhint %}
 
-# Overview
+## Syllabus
 
-{% hint style="success" %}
-Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** App if you want to Contribute together.
+{% hint style="info" %}
+The official syllabus for this semester is not in the archive yet. Ask your faculty for the latest copy and share it through the [Vaultscapes app](https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes).
 {% endhint %}
 
 ## Exam Schedule
@@ -34,47 +36,84 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
 
 | Notes | Web | PDF | Download |
 | --- | :---: | :---: | :---: |
-| CSE702-M1-Problem-Solving-and-Scope-of-AI | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse702/m1-problem-solving-and-scope-of-ai.html) | [🔗](https://drive.google.com/file/d/1YYDtMzEcsW5y-_qqauuVeNGldhNJD5Nw/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1YYDtMzEcsW5y-_qqauuVeNGldhNJD5Nw) |
-| CSE702-M2-Knowledge-Representation | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse702/m2-knowledge-representation.html) | [🔗](https://drive.google.com/file/d/1JpmG6QUisXbU0UmGoleyBOEwIk7bsuoJ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1JpmG6QUisXbU0UmGoleyBOEwIk7bsuoJ) |
-| CSE702-M3-Understanding-Natural-Languages | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse702/m3-understanding-natural-languages.html) | [🔗](https://drive.google.com/file/d/1tzq_utTKjmYo4RKoPsb-FGHh3BoRYcxt/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1tzq_utTKjmYo4RKoPsb-FGHh3BoRYcxt) |
-| CSE702-M4-Expert-Systems-and-Machine-Learning | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse702/m4-expert-systems-and-machine-learning.html) | [🔗](https://drive.google.com/file/d/1wWuso96jUeMELV5T3lEHMXaP1Xz54uuZ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1wWuso96jUeMELV5T3lEHMXaP1Xz54uuZ) |
-| CSE702-M5-Introduction-to-Robotics | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse702/m5-introduction-to-robotics.html) | [🔗](https://drive.google.com/file/d/1CKLVGsNXkwDjvkpgtvSWYU3OEeS7nHUg/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1CKLVGsNXkwDjvkpgtvSWYU3OEeS7nHUg) |
-| CSE704-M1-Introduction-to-Big-Data | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m1-introduction-to-big-data.html) | [🔗](https://drive.google.com/file/d/1V4SuWVyMAaLxS3Xv6zCFE-6QkejpYGfL/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1V4SuWVyMAaLxS3Xv6zCFE-6QkejpYGfL) |
-| CSE704-M2-Clustering-and-Classification | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m2-clustering-and-classification.html) | [🔗](https://drive.google.com/file/d/1HsSamkNFQsAa9EHibUKq90fJdPqtA7zc/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1HsSamkNFQsAa9EHibUKq90fJdPqtA7zc) |
-| CSE704-M3-Association-and-Recommendation-System | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m3-association-and-recommendation-system.html) | [🔗](https://drive.google.com/file/d/1M6200zDbZ3OwCrkSLVprc84yR2MZZlwp/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1M6200zDbZ3OwCrkSLVprc84yR2MZZlwp) |
-| CSE704-M4-NoSQL-Data-Management-and-Visualization | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m4-nosql-data-management-and-visualization.html) | [🔗](https://drive.google.com/file/d/1SMUqY9sITxwd0JgjXP0JxX6YSfK5pGxG/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1SMUqY9sITxwd0JgjXP0JxX6YSfK5pGxG) |
-| IT702-M1-Introduction | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/it702/m1-introduction.html) | [🔗](https://drive.google.com/file/d/1hNgmMZx0k3HCINi7uJpyMqcq8k7JZ2T7/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1hNgmMZx0k3HCINi7uJpyMqcq8k7JZ2T7) |
-| IT702-M2-Cloud-Architecture | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/it702/m2-cloud-architecture.html) | [🔗](https://drive.google.com/file/d/1l2LJXPUwuoeoMPZgyrpNMSsZdIxvRCnJ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1l2LJXPUwuoeoMPZgyrpNMSsZdIxvRCnJ) |
-| IT702-M3-Virtualization | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/it702/m3-virtualization.html) | [🔗](https://drive.google.com/file/d/1Y57M7iUgNqdUycl1hSvwKd_GIEc0xjkp/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Y57M7iUgNqdUycl1hSvwKd_GIEc0xjkp) |
-| IT702-M4-Cloud-Security | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/it702/m4-cloud-security.html) | [🔗](https://drive.google.com/file/d/17lepZ2Tekke9tpc11NpsLAKxSQMIfq8A/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=17lepZ2Tekke9tpc11NpsLAKxSQMIfq8A) |
-| IT702-M5-Market-Based-Management-of-Clouds | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/it702/m5-market-based-management-of-clouds.html) | [🔗](https://drive.google.com/file/d/1voowoTLGsLUElWdj2ML_-wo5Qp63OmgW/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1voowoTLGsLUElWdj2ML_-wo5Qp63OmgW) |
+| Y4S7-CSE702-AI-M1-Notes-Problem-Solving+Scope-of-AI-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse702/m1-problem-solving-and-scope-of-ai.html) | [🔗](https://drive.google.com/file/d/1YYDtMzEcsW5y-_qqauuVeNGldhNJD5Nw/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1YYDtMzEcsW5y-_qqauuVeNGldhNJD5Nw) |
+| Y4S7-CSE702-AI-M2-Notes-Knowledge-Representation-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse702/m2-knowledge-representation.html) | [🔗](https://drive.google.com/file/d/1JpmG6QUisXbU0UmGoleyBOEwIk7bsuoJ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1JpmG6QUisXbU0UmGoleyBOEwIk7bsuoJ) |
+| Y4S7-CSE702-AI-M3-Notes-Understanding-Natural-Languages-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse702/m3-understanding-natural-languages.html) | [🔗](https://drive.google.com/file/d/1tzq_utTKjmYo4RKoPsb-FGHh3BoRYcxt/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1tzq_utTKjmYo4RKoPsb-FGHh3BoRYcxt) |
+| Y4S7-CSE702-AI-M4-Notes-Expert-Systems+Machine-Learning-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse702/m4-expert-systems-and-machine-learning.html) | [🔗](https://drive.google.com/file/d/1wWuso96jUeMELV5T3lEHMXaP1Xz54uuZ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1wWuso96jUeMELV5T3lEHMXaP1Xz54uuZ) |
+| Y4S7-CSE702-AI-M5-Notes-Introduction-to-Robotics-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse702/m5-introduction-to-robotics.html) | [🔗](https://drive.google.com/file/d/1CKLVGsNXkwDjvkpgtvSWYU3OEeS7nHUg/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1CKLVGsNXkwDjvkpgtvSWYU3OEeS7nHUg) |
+| Y4S7-CSE704-DA-M1-Notes-Introduction-to-Big-Data-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m1-introduction-to-big-data.html) | [🔗](https://drive.google.com/file/d/1V4SuWVyMAaLxS3Xv6zCFE-6QkejpYGfL/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1V4SuWVyMAaLxS3Xv6zCFE-6QkejpYGfL) |
+| Y4S7-CSE704-DA-M2-Notes-Clustering+Classification-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m2-clustering-and-classification.html) | [🔗](https://drive.google.com/file/d/1HsSamkNFQsAa9EHibUKq90fJdPqtA7zc/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1HsSamkNFQsAa9EHibUKq90fJdPqtA7zc) |
+| Y4S7-CSE704-DA-M3-Notes-Association+Recommendation-System-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m3-association-and-recommendation-system.html) | [🔗](https://drive.google.com/file/d/1M6200zDbZ3OwCrkSLVprc84yR2MZZlwp/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1M6200zDbZ3OwCrkSLVprc84yR2MZZlwp) |
+| Y4S7-CSE704-DA-M4-Notes-NoSQL-Data-Management+Visualization-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m4-nosql-data-management-and-visualization.html) | [🔗](https://drive.google.com/file/d/1SMUqY9sITxwd0JgjXP0JxX6YSfK5pGxG/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1SMUqY9sITxwd0JgjXP0JxX6YSfK5pGxG) |
+| Y4S7-IT702-CCV-M1-Notes-Introduction-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/it702/m1-introduction.html) | [🔗](https://drive.google.com/file/d/1hNgmMZx0k3HCINi7uJpyMqcq8k7JZ2T7/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1hNgmMZx0k3HCINi7uJpyMqcq8k7JZ2T7) |
+| Y4S7-IT702-CCV-M2-Notes-Cloud-Architecture-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/it702/m2-cloud-architecture.html) | [🔗](https://drive.google.com/file/d/1l2LJXPUwuoeoMPZgyrpNMSsZdIxvRCnJ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1l2LJXPUwuoeoMPZgyrpNMSsZdIxvRCnJ) |
+| Y4S7-IT702-CCV-M3-Notes-Virtualization-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/it702/m3-virtualization.html) | [🔗](https://drive.google.com/file/d/1Y57M7iUgNqdUycl1hSvwKd_GIEc0xjkp/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Y57M7iUgNqdUycl1hSvwKd_GIEc0xjkp) |
+| Y4S7-IT702-CCV-M4-Notes-Cloud-Security-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/it702/m4-cloud-security.html) | [🔗](https://drive.google.com/file/d/17lepZ2Tekke9tpc11NpsLAKxSQMIfq8A/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=17lepZ2Tekke9tpc11NpsLAKxSQMIfq8A) |
+| Y4S7-IT702-CCV-M5-Notes-Market-Based-Management-of-Clouds-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/it702/m5-market-based-management-of-clouds.html) | [🔗](https://drive.google.com/file/d/1voowoTLGsLUElWdj2ML_-wo5Qp63OmgW/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1voowoTLGsLUElWdj2ML_-wo5Qp63OmgW) |
 
-## Mid-Sem-PYQ
+## Assignments
 
-\[⤓] [CSE702-AI-PYQ-MIDTERM-BTECH-CSE+IT-OCT26](https://drive.google.com/uc?export=download\&id=14z3xnIzRJWWRyed-c0yXJPJRagG1s_jv)
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y4S7-CSE704-DA-Assignment-1+Quiz-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://docs.google.com/document/d/1HHRbfIpinFaEyjYlXrIK645pfu7KoUDz4UvbYNDJvec/edit?usp=drivesdk) | — |
+| Y4S7-CSE704-DA-Assignment-2-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1-C3Xa8cmy_CpeOVfcUFZAQ20Xk_45iwR/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1-C3Xa8cmy_CpeOVfcUFZAQ20Xk_45iwR) |
+| Y4S7-IT702-CCV-Assignment-SET-A+B-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://docs.google.com/document/d/1WpFk1G1NiXzJUCMRIhyXWaYUX3v2a0v4_gAYiDuSHSA/edit?usp=drivesdk) | — |
 
-\[⤓] [IT702-CCV-PYQ-MIDTERM-BTECH-IT-OCT26](https://drive.google.com/uc?export=download\&id=18okT1g_c_khJ8wUbDsI0XZVqy8VYWjCe)
+## Previous Year Questions
 
-## End-Sem-PYQ
+### Mid-Sem PYQ
 
-\[⤓] [CSE702-Endsem-PYQ-JAN23](https://drive.google.com/uc?export=download\&id=1TrObaMilcVsdnLvhDim1xr94md5ZM4Pu)
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y4S7-CSE702-AI-MidSem-PYQ-OCT26-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/14z3xnIzRJWWRyed-c0yXJPJRagG1s_jv/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=14z3xnIzRJWWRyed-c0yXJPJRagG1s_jv) |
+| Y4S7-IT702-CCV-MidSem-PYQ-OCT26-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/18okT1g_c_khJ8wUbDsI0XZVqy8VYWjCe/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=18okT1g_c_khJ8wUbDsI0XZVqy8VYWjCe) |
 
-\[⤓] [CSE702-Endsem-PYQ-DEC23](https://drive.google.com/uc?export=download\&id=1VffMFr0YZAuCw87gbS7zeoyYXYgSMiXq)
+### End-Sem PYQ
 
-\[⤓] [CSE702-Endsem-PYQ-DEC24](https://drive.google.com/uc?export=download\&id=1qtIpwrtxwRBZsWj89Ago8uZach44po8b)
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y4S7-CSE702-AI-EndSem-PYQ-JAN23-BTECH-CSE+IT-2019-23 | [🔗](https://drive.google.com/file/d/1TrObaMilcVsdnLvhDim1xr94md5ZM4Pu/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1TrObaMilcVsdnLvhDim1xr94md5ZM4Pu) |
+| Y4S7-CSE702-AI-EndSem-PYQ-DEC23-BTECH-CSE+IT-2020-24 | [🔗](https://drive.google.com/file/d/1VffMFr0YZAuCw87gbS7zeoyYXYgSMiXq/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1VffMFr0YZAuCw87gbS7zeoyYXYgSMiXq) |
+| Y4S7-CSE702-AI-EndSem-PYQ-DEC24-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/1qtIpwrtxwRBZsWj89Ago8uZach44po8b/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1qtIpwrtxwRBZsWj89Ago8uZach44po8b) |
+| Y4S7-CSE702-AI-EndSem-PYQ-DEC26-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1gHKlYqZgEm7AslY-6y6JfDrFQl9dVQMD/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1gHKlYqZgEm7AslY-6y6JfDrFQl9dVQMD) |
+| Y4S7-CSE704-DA-EndSem-PYQ-JAN23-BTECH-CSE+IT-2019-23 | [🔗](https://drive.google.com/file/d/1gJgh1slJqL8clfJXW-6SssJ8k5EDcJ_A/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1gJgh1slJqL8clfJXW-6SssJ8k5EDcJ_A) |
+| Y4S7-CSE704-DA-EndSem-PYQ-DEC23-BTECH-CSE+IT-2020-24 | [🔗](https://drive.google.com/file/d/1k0vgopEUi-xirNWWGc3D1r0B23CqAsWd/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1k0vgopEUi-xirNWWGc3D1r0B23CqAsWd) |
+| Y4S7-CSE704-DA-EndSem-PYQ-DEC24-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/1sIy-4PpEA4y5PKjhNSTAtBCLoLEt3Lvx/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1sIy-4PpEA4y5PKjhNSTAtBCLoLEt3Lvx) |
+| Y4S7-IT702-CCV-EndSem-PYQ-DEC23-BTECH-CSE+IT-2020-24 | [🔗](https://drive.google.com/file/d/1POvEfj904WqmIBQuYdQgOU45Yuzq21Vm/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1POvEfj904WqmIBQuYdQgOU45Yuzq21Vm) |
+| Y4S7-IT702-CCV-EndSem-PYQ-DEC24-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/1bdsMTV9WUqANoprWKl9o11sVchVRjZ4p/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1bdsMTV9WUqANoprWKl9o11sVchVRjZ4p) |
+| Y4S7-IT702-CCV-EndSem-PYQ-DEC26-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1fmu1oAQORedwKxU9ixMiuW7hIRyAQK3Y/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1fmu1oAQORedwKxU9ixMiuW7hIRyAQK3Y) |
 
-\[⤓] [CSE704-Endsem-PYQ-JAN23](https://drive.google.com/uc?export=download\&id=1gJgh1slJqL8clfJXW-6SssJ8k5EDcJ_A)
+### Older Syllabus Papers
 
-\[⤓] [CSE704-Endsem-PYQ-DEC23](https://drive.google.com/uc?export=download\&id=1k0vgopEUi-xirNWWGc3D1r0B23CqAsWd)
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y4S7-CSE701-CC-EndSem-PYQ-JAN23-BTECH-CSE+IT-2019-23 | [🔗](https://drive.google.com/file/d/17OjcROjiz51-lFTAL8y4nM9vhOr3vyfh/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=17OjcROjiz51-lFTAL8y4nM9vhOr3vyfh) |
+| Y4S7-CSE701-CC-EndSem-PYQ-DEC23-BTECH-CSE+IT-2020-24 | [🔗](https://drive.google.com/file/d/15UctguiYdYfVYco3JuQPOYBv6pf1G1hs/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=15UctguiYdYfVYco3JuQPOYBv6pf1G1hs) |
+| Y4S7-CSE701-CC-EndSem-PYQ-DEC24-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/1QHAzac2oAoC7U1UEdz5DCSNDzW-4PchY/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1QHAzac2oAoC7U1UEdz5DCSNDzW-4PchY) |
+| Y4S7-CSE703-PST2-EndSem-PYQ-JAN23-BTECH-CSE+IT-2019-23 | [🔗](https://drive.google.com/file/d/1e5CskPU59BpBVLw_BZKXWqVpXHrhjPa4/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1e5CskPU59BpBVLw_BZKXWqVpXHrhjPa4) |
+| Y4S7-CSE703-PST2-EndSem-PYQ-JUN23-BTECH-CSE+IT-2020-24 | [🔗](https://drive.google.com/file/d/1SmKX7ZddGcfff3dCFEI-rSEVJtVxqfxT/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1SmKX7ZddGcfff3dCFEI-rSEVJtVxqfxT) |
+| Y4S7-CSE703-PST2-EndSem-PYQ-DEC23-BTECH-CSE+IT-2020-24 | [🔗](https://drive.google.com/file/d/1zDwFcj-7DwNMKl7xY80pEyDRKZKV8uqW/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1zDwFcj-7DwNMKl7xY80pEyDRKZKV8uqW) |
+| Y4S7-CSE703-PST2-EndSem-PYQ-DEC24-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/1Jc83nAbvngbfdn_bHt7dUZ0zgHBSqS0L/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Jc83nAbvngbfdn_bHt7dUZ0zgHBSqS0L) |
+| Y4S7-CSE707-MC-EndSem-PYQ-JAN23-BTECH-CSE+IT-2019-23 | [🔗](https://drive.google.com/file/d/1I4_mrw3S02_LNIzm1sP7yn02HF2dSJ90/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1I4_mrw3S02_LNIzm1sP7yn02HF2dSJ90) |
+| Y4S7-CSE707-MC-EndSem-PYQ-DEC23-BTECH-CSE+IT-2020-24 | [🔗](https://drive.google.com/file/d/1jj0FNftmM0OSwZm5g4d_onT34I1d94nu/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1jj0FNftmM0OSwZm5g4d_onT34I1d94nu) |
+| Y4S7-CSE707-MC-EndSem-PYQ-DEC24-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/1CdALOZnZ0m3OW7A2d8Es012fSp4o-Vsb/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1CdALOZnZ0m3OW7A2d8Es012fSp4o-Vsb) |
+| Y4S7-IT701-ISR-EndSem-PYQ-DEC23-BTECH-CSE+IT-2020-24 | [🔗](https://drive.google.com/file/d/1R3HM3v2hDNR55rpJMjUqAhDNCpCLDJ4Y/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1R3HM3v2hDNR55rpJMjUqAhDNCpCLDJ4Y) |
+| Y4S7-IT701-ISR-EndSem-PYQ-DEC24-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/1hJpfnPGvHnC1osLxgzqHO48lcqEwRBYb/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1hJpfnPGvHnC1osLxgzqHO48lcqEwRBYb) |
 
-\[⤓] [CSE704-Endsem-PYQ-DEC24](https://drive.google.com/uc?export=download\&id=1sIy-4PpEA4y5PKjhNSTAtBCLoLEt3Lvx)
+***
 
-\[⤓] [IT702-Endsem-PYQ-DEC23](https://drive.google.com/uc?export=download\&id=1POvEfj904WqmIBQuYdQgOU45Yuzq21Vm)
-
-\[⤓] [IT702-Endsem-PYQ-DEC24](https://drive.google.com/uc?export=download\&id=1bdsMTV9WUqANoprWKl9o11sVchVRjZ4p)
+{% embed url="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes&pcampaignid=web_share" %}
+Get the Vaultscapes App: daily top tech news and AI breakthroughs, trending repos and research, offline access to notes, and collaboration
+{% endembed %}
 
 {% embed url="https://discord.com/invite/AQ7PNzdCnC" %}
+Join the Discord: peer chat, pitch ideas and startups, team up for hackathons, discussions and more
+{% endembed %}
 
-{% embed url="https://mantavyam.notion.site/18152f7cde8880d699a5f2e65f87374e?pvs=105" %}
+{% embed url="https://mantavyam.notion.site/18152f7cde8880d699a5f2e65f87374e" %}
+Get Credited for sharing your Knowledge Source with your Peers
+{% endembed %}
 
-{% embed url="https://mantavyam.notion.site/17e52f7cde8880e0987fd06d33ef6019?pvs=105" %}
+{% embed url="https://mantavyam.notion.site/17e52f7cde8880e0987fd06d33ef6019" %}
+Submit Feedback or Report Broken Links/Incorrect Content
+{% endembed %}

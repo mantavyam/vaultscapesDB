@@ -1,0 +1,76 @@
+{
+ "base": "004ec0e",
+ "readme": {
+  "path": "README.md",
+  "older": [
+   "CSE701",
+   "CSE703",
+   "CSE707",
+   "IT701"
+  ]
+ },
+ "pages": [
+  {
+   "path": "cse702.md",
+   "code": "CSE702",
+   "credits": {
+    "drive:1cCbcZwVhgTZhkfaG5k1Ev7P2cKeQIyni": "Credit: Devesh Mishra and Hardik Pathak (BTECH CSE \\[2023-2027])",
+    "drive:1icyizcHohvMf3-5ywHLrEovB4xguUSYq": "Credit: Devesh Mishra and Hardik Pathak (BTECH CSE \\[2023-2027])",
+    "drive:1d0VurIyO1euShr-O1q8UrfC6bXUx8h3-": "Credit: Devesh Mishra and Hardik Pathak (BTECH CSE \\[2023-2027])",
+    "drive:1H-OJ1yh_xEj8Hx8NrYScr2bcPAeiFoWE": "Credit: Devesh Mishra and Hardik Pathak (BTECH CSE \\[2023-2027])",
+    "drive:1g4gOAXH1ltVboRoYyEeAKAuVzjmx17ae": "Credit: Devesh Mishra and Hardik Pathak (BTECH CSE \\[2023-2027])"
+   }
+  },
+  {
+   "path": "cse704/README.md",
+   "code": "CSE704",
+   "credits": {
+    "drive:1hWou9MtIfQN7EyUbCUrqZPHDlXNiBFHm": "Credit: Devesh Mishra and Hardik Pathak (BTECH CSE \\[2023-2027])",
+    "drive:1T4y2NXs_l1SgHxq2v4vBr683RdT7WoLb": "Credit: Devesh Mishra and Hardik Pathak (BTECH CSE \\[2023-2027])",
+    "drive:1VFUsazzgBVrAIZplmX8ibvEE_onp3B6Z": "Credit: Devesh Mishra and Hardik Pathak (BTECH CSE \\[2023-2027])",
+    "drive:1xunVvWDcx0Xowz4F74B0Jkqtf41N4peB": "Credit: Devesh Mishra and Hardik Pathak (BTECH CSE \\[2023-2027])"
+   }
+  },
+  {
+   "path": "cse704/cse724.md",
+   "code": "CSE724",
+   "kind": "lab"
+  },
+  {
+   "path": "cse706/README.md",
+   "code": "CSE706",
+   "credits": {
+    "drive:114Kv4cNH3ILWaP0CLm-OXvmp6Rv4RJLI": "Credit: Devesh Mishra and Hardik Pathak (BTECH CSE \\[2023-2027])",
+    "drive:18dRrfMbhArjgewpule1fp_psPJ_CiJW2": "Credit: Devesh Mishra and Hardik Pathak (BTECH CSE \\[2023-2027])",
+    "drive:1uPYros-tItA1epWwUT-o9iE2cxXfcp54": "Credit: Devesh Mishra and Hardik Pathak (BTECH CSE \\[2023-2027])",
+    "drive:1Qj9TWFhqtC7-1vw7NXWg3Mep0PnxKVr6": "Credit: Devesh Mishra and Hardik Pathak (BTECH CSE \\[2023-2027])"
+   }
+  },
+  {
+   "path": "cse706/cse726.md",
+   "code": "CSE726",
+   "kind": "lab"
+  },
+  {
+   "path": "cse723.md",
+   "code": "CSE723",
+   "kind": "lab"
+  },
+  {
+   "path": "it702/README.md",
+   "code": "IT702"
+  },
+  {
+   "path": "it702/it722.md",
+   "code": "IT722",
+   "kind": "lab"
+  },
+  {
+   "path": "npt750.md",
+   "code": "NPT750",
+   "verbatim": true,
+   "special": "guide page kept verbatim, like NTP330/NPT550",
+   "resources_heading": "## About"
+  }
+ ]
+}

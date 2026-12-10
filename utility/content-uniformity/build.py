@@ -90,6 +90,7 @@ def load_tags():
 
 
 def load_csv(sem):
+    """Drive rows of this semester, plus rows other semesters' CSVs move into it (`../YxSy/...`)."""
     p = DS / f'{SEMCODE[sem]}-BTECH-CSE+IT-DATASTORE.csv'
     rows = {}
     if p.exists():
@@ -97,6 +98,14 @@ def load_csv(sem):
             i = drive_id(r['Downloadable Link']) or drive_id(r['Original Link'])
             if i and r.get('Proposed Name'):
                 rows[i] = r
+    here = f'../{SEMCODE[sem]}/'
+    for q in sorted(DS.glob('Y?S?-BTECH-CSE+IT-DATASTORE.csv')):
+        if q == p:
+            continue
+        for r in csv.DictReader(open(q, encoding='utf-8')):
+            i = drive_id(r['Downloadable Link']) or drive_id(r['Original Link'])
+            if i and r.get('Proposed Name') and r.get('Proposed Folder Path', '').startswith(here):
+                rows[i] = dict(r, **{'Proposed Folder Path': r['Proposed Folder Path'][len(here):]})
     return rows
 
 
@@ -192,7 +201,7 @@ def page_bucket(it, cfg):
         m = re.match(r'^(?:M|Module\s*)(I{1,3}|IV|V|VI)\b', it['module'])   # Roman: "MIII: Pushdown Automata"
         if m:
             return ('module', f'M{ROMAN[m.group(1)]}')
-        m = re.match(r'^EXPT\s*-?\s*(\d+)', it['module'], re.I)
+        m = re.match(r'^(?:EXPT|LAB)\s*-?\s*(\d+)\b', it['module'], re.I)   # "EXPT1", "LAB 12: ..."
         if m:
             return ('module', f'EXPT-{m.group(1)}')
         return ('general', None)
@@ -545,7 +554,7 @@ def build_readme(sem, cfg, models, csvrows, owner=None):
     for a, b in cfg.get('replace', []):          # fix known-broken links in the cards table
         cards = cards.replace(a, b)
     o = [fm.group(0) if fm else '', '# Overview', '', BANNER, '',
-         '## Syllabus', '', syl or NO_SYLLABUS, '']
+         '## Syllabus', '', syl or NO_SYLLABUS.replace('this course', 'this semester'), '']
     if semwide:
         o += [table(semwide), '']
     if sched:
@@ -557,6 +566,11 @@ def build_readme(sem, cfg, models, csvrows, owner=None):
     for k, t in (('midsem', 'Mid-Sem PYQ'), ('endsem', 'End-Sem PYQ'), ('back', 'Back Papers')):
         if agg[k]:
             o += [f'### {t}', '', table(agg[k])]
+    older_codes = set(cfg.get('older', []))     # this branch's old-curriculum courses with no page
+    older = [x for x in other if x['label'].split('-')[1] in older_codes]
+    other = [x for x in other if x not in older]
+    if older:
+        o += ['### Older Syllabus Papers', '', table(older)]
     if other:
         # papers of other branches: no subject page, listed here only
         o += ['### Other Branches', '', table(other)]

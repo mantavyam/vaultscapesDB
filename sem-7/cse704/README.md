@@ -1,18 +1,17 @@
 ---
-metaLinks:
-  alternates:
-    - https://app.gitbook.com/s/LN0puSSAgKgcy1Upnznn/cse602
+description: Data Analytics
 ---
 
 # CSE704 / Data Analytics
 
-{% hint style="success" %}
-Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** App if you want to Contribute together.
-{% endhint %}
-
 ## Syllabus
 
 {% file src="../.gitbook/assets/CSE704-Syllabus-BTECH-CSE+IT.docx.pdf" %}
+
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y4S7-CSE704-DA-Syllabus-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://docs.google.com/document/d/1WSDSHGe8BzqeVv3CY8uJRRZ9v6lw6Jdfg1sHbZoTI_Q/edit?usp=drivesdk) | — |
+| Y4S7-CSE704-DA-Syllabus-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1L_caWBcwYoF30WrW9B50cjWiqt8mfjJL/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1L_caWBcwYoF30WrW9B50cjWiqt8mfjJL) |
 
 ## Resources
 
@@ -20,9 +19,9 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
 
 <summary>M1: Introduction to Big Data</summary>
 
-* Evolution of Big data
-* Best Practices for Big data Analytics
-* Big data characteristics
+* Evolution of Big Data
+* Best Practices for Big Data Analytics
+* Big Data Characteristics
   * Validating
 * The Promotion of the Value of Big Data
   * Perception and Quantification of Value
@@ -32,11 +31,13 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
   * Understanding Big Data Storage
     * HDFS
   * MapReduce and YARN
-    * Map Reduce Programming Model
+    * MapReduce Programming Model
 
----
+***
 
-[⤓](https://drive.google.com/uc?export=download&id=1hWou9MtIfQN7EyUbCUrqZPHDlXNiBFHm) - [CSE704-DA-M1-Big-Data-Intro](https://drive.google.com/file/d/1hWou9MtIfQN7EyUbCUrqZPHDlXNiBFHm/view?usp=drivesdk)
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y4S7-CSE704-DA-M1-Introduction-to-Big-Data-BTECH-CSE+IT-2023-27 \* | [🔗](https://drive.google.com/file/d/1hWou9MtIfQN7EyUbCUrqZPHDlXNiBFHm/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1hWou9MtIfQN7EyUbCUrqZPHDlXNiBFHm) |
 
 </details>
 
@@ -44,7 +45,7 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
 
 <summary>M2: Clustering and Classification</summary>
 
-* Analytical Theory and Methods:
+* Analytical Theory and Methods
   * Overview of Clustering
     * K-means
       * Overview of the Method
@@ -52,16 +53,18 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
       * Determining the Number of Clusters
       * Diagnostics
       * Reasons to Choose and Cautions
-  * Classification:
+  * Classification
     * Decision Trees
       * Overview of a Decision Tree
       * The General Algorithm
       * Decision Tree Algorithms
       * Evaluating a Decision Tree
 
----
+***
 
-[⤓](https://drive.google.com/uc?export=download&id=1T4y2NXs_l1SgHxq2v4vBr683RdT7WoLb) - [CSE704-DA-M2-Cluster+Classify](https://drive.google.com/file/d/1T4y2NXs_l1SgHxq2v4vBr683RdT7WoLb/view?usp=drivesdk)
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y4S7-CSE704-DA-M2-Clustering+Classification-BTECH-CSE+IT-2023-27 \* | [🔗](https://drive.google.com/file/d/1T4y2NXs_l1SgHxq2v4vBr683RdT7WoLb/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1T4y2NXs_l1SgHxq2v4vBr683RdT7WoLb) |
 
 </details>
 
@@ -69,27 +72,29 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
 
 <summary>M3: Association and Recommendation System</summary>
 
-* Analytical Theory and Methods:
+* Analytical Theory and Methods
   * Association Rules
     * Overview
     * Apriori Algorithm
       * Evaluation of Candidate Rules
     * Applications of Association Rules
-      * Finding Association& finding similarity
+      * Finding Associations and Similarity
   * Introduction to Streams Concepts
     * Stream Data Model and Architecture
     * Stream Computing
       * Sampling Data in a Stream
       * Filtering Streams
       * Counting Distinct Elements in a Stream
-      * Estimating moments
+      * Estimating Moments
     * Case Studies – Real Time Sentiment Analysis
-  * Using Graph Analytics for Big Data:
+  * Using Graph Analytics for Big Data
     * Graph Analytics
 
----
+***
 
-[⤓](https://drive.google.com/uc?export=download&id=1VFUsazzgBVrAIZplmX8ibvEE_onp3B6Z) - [CSE704-DA-M3-Associate+Recommend](https://drive.google.com/file/d/1VFUsazzgBVrAIZplmX8ibvEE_onp3B6Z/view?usp=drivesdk)
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y4S7-CSE704-DA-M3-Association+Recommendation-BTECH-CSE+IT-2023-27 \* | [🔗](https://drive.google.com/file/d/1VFUsazzgBVrAIZplmX8ibvEE_onp3B6Z/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1VFUsazzgBVrAIZplmX8ibvEE_onp3B6Z) |
 
 </details>
 
@@ -97,7 +102,7 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
 
 <summary>M4: NoSQL Data Management for Big Data and Visualization</summary>
 
-* NoSQL Databases:
+* NoSQL Databases
   * Schema-less Models
     * Increasing Flexibility for Data Manipulation
   * Key Value Stores
@@ -107,47 +112,62 @@ Data for 7th Sem is Actively Being Updated. Share Resources via **Vaultscapes** 
   * Graph Databases
   * Sharding
 * Hive
-* Hbase
-* Analyzing big data with twitter
-* Big data for E-Commerce
-* Big data for blogs
-* Review of Basic Data Analytic Methods using R.
+* HBase
+* Analyzing Big Data with Twitter
+* Big Data for E-Commerce
+* Big Data for Blogs
+* Review of Basic Data Analytic Methods Using R.
 
----
+***
 
-[⤓](https://drive.google.com/uc?export=download&id=1xunVvWDcx0Xowz4F74B0Jkqtf41N4peB) - [CSE704-DA-M4-NoSQL+Data-Visualisation](https://drive.google.com/file/d/1xunVvWDcx0Xowz4F74B0Jkqtf41N4peB/view?usp=drivesdk)
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y4S7-CSE704-DA-M4-NoSQL+Data-Visualisation-BTECH-CSE+IT-2023-27 \* | [🔗](https://drive.google.com/file/d/1xunVvWDcx0Xowz4F74B0Jkqtf41N4peB/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1xunVvWDcx0Xowz4F74B0Jkqtf41N4peB) |
 
 </details>
 
-> Collaborators: Devesh Mishra & Hardik Pathak (BTECH CSE 2023-27)
+> \*Credit: Devesh Mishra and Hardik Pathak (BTECH CSE \[2023-2027]), shared: CSE704-DA-M1-Introduction-to-Big-Data, CSE704-DA-M2-Clustering+Classification, CSE704-DA-M3-Association+Recommendation, CSE704-DA-M4-NoSQL+Data-Visualisation
 
 ## Notes
 
 | Notes | Web | PDF | Download |
 | --- | :---: | :---: | :---: |
-| CSE704-M1-Introduction-to-Big-Data | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m1-introduction-to-big-data.html) | [🔗](https://drive.google.com/file/d/1V4SuWVyMAaLxS3Xv6zCFE-6QkejpYGfL/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1V4SuWVyMAaLxS3Xv6zCFE-6QkejpYGfL) |
-| CSE704-M2-Clustering-and-Classification | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m2-clustering-and-classification.html) | [🔗](https://drive.google.com/file/d/1HsSamkNFQsAa9EHibUKq90fJdPqtA7zc/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1HsSamkNFQsAa9EHibUKq90fJdPqtA7zc) |
-| CSE704-M3-Association-and-Recommendation-System | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m3-association-and-recommendation-system.html) | [🔗](https://drive.google.com/file/d/1M6200zDbZ3OwCrkSLVprc84yR2MZZlwp/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1M6200zDbZ3OwCrkSLVprc84yR2MZZlwp) |
-| CSE704-M4-NoSQL-Data-Management-and-Visualization | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m4-nosql-data-management-and-visualization.html) | [🔗](https://drive.google.com/file/d/1SMUqY9sITxwd0JgjXP0JxX6YSfK5pGxG/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1SMUqY9sITxwd0JgjXP0JxX6YSfK5pGxG) |
+| Y4S7-CSE704-DA-M1-Notes-Introduction-to-Big-Data-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m1-introduction-to-big-data.html) | [🔗](https://drive.google.com/file/d/1V4SuWVyMAaLxS3Xv6zCFE-6QkejpYGfL/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1V4SuWVyMAaLxS3Xv6zCFE-6QkejpYGfL) |
+| Y4S7-CSE704-DA-M2-Notes-Clustering+Classification-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m2-clustering-and-classification.html) | [🔗](https://drive.google.com/file/d/1HsSamkNFQsAa9EHibUKq90fJdPqtA7zc/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1HsSamkNFQsAa9EHibUKq90fJdPqtA7zc) |
+| Y4S7-CSE704-DA-M3-Notes-Association+Recommendation-System-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m3-association-and-recommendation-system.html) | [🔗](https://drive.google.com/file/d/1M6200zDbZ3OwCrkSLVprc84yR2MZZlwp/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1M6200zDbZ3OwCrkSLVprc84yR2MZZlwp) |
+| Y4S7-CSE704-DA-M4-Notes-NoSQL-Data-Management+Visualization-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m4-nosql-data-management-and-visualization.html) | [🔗](https://drive.google.com/file/d/1SMUqY9sITxwd0JgjXP0JxX6YSfK5pGxG/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1SMUqY9sITxwd0JgjXP0JxX6YSfK5pGxG) |
 
 ## Question Directory
 
-### Assignment Questions
+### Assignments
 
-[⤓] [CSE704-DA-Assignment+Quiz-1](https://docs.google.com/document/d/1HHRbfIpinFaEyjYlXrIK645pfu7KoUDz4UvbYNDJvec/edit?usp=drivesdk)
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y4S7-CSE704-DA-Assignment-1+Quiz-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://docs.google.com/document/d/1HHRbfIpinFaEyjYlXrIK645pfu7KoUDz4UvbYNDJvec/edit?usp=drivesdk) | — |
+| Y4S7-CSE704-DA-Assignment-2-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1-C3Xa8cmy_CpeOVfcUFZAQ20Xk_45iwR/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1-C3Xa8cmy_CpeOVfcUFZAQ20Xk_45iwR) |
 
-[⤓] [CSE704-DA-Assignment-2](https://drive.google.com/file/d/1-C3Xa8cmy_CpeOVfcUFZAQ20Xk_45iwR/view?usp=drivesdk)
+### End-Sem PYQ
 
-### Previous Year Questions
-
-\[⤓] [CSE704-Endsem-PYQ-JAN23](https://drive.google.com/uc?export=download\&id=1gJgh1slJqL8clfJXW-6SssJ8k5EDcJ_A)
-
-\[⤓] [CSE704-Endsem-PYQ-DEC23](https://drive.google.com/uc?export=download\&id=1k0vgopEUi-xirNWWGc3D1r0B23CqAsWd)
-
-\[⤓] [CSE704-Endsem-PYQ-DEC24](https://drive.google.com/uc?export=download\&id=1sIy-4PpEA4y5PKjhNSTAtBCLoLEt3Lvx)
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y4S7-CSE704-DA-EndSem-PYQ-JAN23-BTECH-CSE+IT-2019-23 | [🔗](https://drive.google.com/file/d/1gJgh1slJqL8clfJXW-6SssJ8k5EDcJ_A/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1gJgh1slJqL8clfJXW-6SssJ8k5EDcJ_A) |
+| Y4S7-CSE704-DA-EndSem-PYQ-DEC23-BTECH-CSE+IT-2020-24 | [🔗](https://drive.google.com/file/d/1k0vgopEUi-xirNWWGc3D1r0B23CqAsWd/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1k0vgopEUi-xirNWWGc3D1r0B23CqAsWd) |
+| Y4S7-CSE704-DA-EndSem-PYQ-DEC24-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/1sIy-4PpEA4y5PKjhNSTAtBCLoLEt3Lvx/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1sIy-4PpEA4y5PKjhNSTAtBCLoLEt3Lvx) |
 
 ***
 
+{% embed url="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes&pcampaignid=web_share" %}
+Get the Vaultscapes App: daily top tech news and AI breakthroughs, trending repos and research, offline access to notes, and collaboration
+{% endembed %}
+
+{% embed url="https://discord.com/invite/AQ7PNzdCnC" %}
+Join the Discord: peer chat, pitch ideas and startups, team up for hackathons, discussions and more
+{% endembed %}
+
 {% embed url="https://mantavyam.notion.site/18152f7cde8880d699a5f2e65f87374e" %}
+Get Credited for sharing your Knowledge Source with your Peers
+{% endembed %}
 
 {% embed url="https://mantavyam.notion.site/17e52f7cde8880e0987fd06d33ef6019" %}
+Submit Feedback or Report Broken Links/Incorrect Content
+{% endembed %}

@@ -88,7 +88,7 @@ CSA501	RL	Reinforcement Learning	AI & ML
 CSD501	TSMA	Text and Social Media Analytics	Data Science
 CSI501	CSPI	Cyber Security and Privacy in IoT	IoT
 CSE605	SE	Software Engineering	Software Engineering
-IT722	CCV	Cloud Computing and Virtualization Lab	Cloud Lab
+IT722	CCVL	Cloud Computing and Virtualization Lab	Cloud Computing Lab
 BME501	MM	Manufacturing Machines	Manufacturing Machines
 BME502	MESD	Machine Element and System Design	MESD
 BME504	METR	Metrology	Metrology
@@ -111,3 +111,14 @@ CSC601	WASPT	Web Application Security and Penetration Testing Design	Cyber Secur
 CSD601	DV	Data Visualization	Data Science
 CSI601	IOTAD	IoT Applications Design	IoT
 CSE703	PST2	Problem Solving Techniques – II	PST-II
+CSE702	AI	Artificial Intelligence	Artificial Intelligence
+CSE704	DA	Data Analytics	Data Analytics
+CSE724	DAL	Data Analytics Lab	Data Analytics Lab
+CSE706	AOCS	Application of Cyber Security	Cyber Security
+CSE726	AOCSL	Applications of Cyber Security Lab	Cyber Security Lab
+CSE723	APSTL	Advanced Problem Solving Techniques Lab	Advanced PST Lab
+IT702	CCV	Cloud Computing and Virtualization	Cloud Computing
+NPT750	IPT2	Industrial Practical Training – II	IPT-2
+CSE701	CC	Cloud Computing	Cloud Computing
+CSE707	MC	Mobile Computing	Mobile Computing
+IT701	ISR	Information Storage and Retrieval	Information Storage and Retrieval

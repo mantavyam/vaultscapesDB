@@ -149,6 +149,9 @@ description: Software Engineering
 | Content | View | Download |
 | --- | :---: | :---: |
 | Y3S6-CSE605-SE-M5-Complete-Lectures-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1sAGuQE67o11Q3x1c3TEF1nDqPilQhLcG/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1sAGuQE67o11Q3x1c3TEF1nDqPilQhLcG) |
+| Y3S6-CSE605-SE-M5-L1-UML-Intro-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1eDRlFJNMd0SpJ4OUd-bA5YOistTqUrsw/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1eDRlFJNMd0SpJ4OUd-bA5YOistTqUrsw) |
+| Y3S6-CSE605-SE-M5-L2-UML-Types-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1hehLkQ4dzPyBI2oFq0DEBKq8vmqxuvKB/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1hehLkQ4dzPyBI2oFq0DEBKq8vmqxuvKB) |
+| Y3S6-CSE605-SE-M5-L3-UML-Drawing-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1zan1fXibo-EZzEpjVWxtP0-Ky8HIPvo5/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1zan1fXibo-EZzEpjVWxtP0-Ky8HIPvo5) |
 
 </details>
 

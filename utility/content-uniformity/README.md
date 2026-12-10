@@ -108,6 +108,7 @@ Per-page overrides in `pages/sem-N.json`:
 | `credits` | {link key: credit text}: credits a specific file |
 | `new` | The page did not exist before (e.g. sem-5 FLU544): build it from the CSV and the tree alone. Add its line to SUMMARY.md and a card via `readme.replace` |
 | `readme.drop` / `readme.replace` | Remove a link from the semester README, or fix a broken link in its subject cards |
+| `readme.older` | Course codes of this branch's old curriculum that have no page (e.g. Sem 7 CSE701, CSE707): their papers go under `### Older Syllabus Papers` on the semester README instead of `### Other Branches` |
 | `add` | Adds items. With `drop` on the same key it moves an item, e.g. into a module (`"bucket": "module", "module": "EXPT-12"`) |
 
 The private mapping data, `DATASTORE/BTECH-VAULTSCAPES/names/*.tsv` and the CSVs, stays out of git. From Sem 5 on it holds student names and enrollment numbers.
@@ -117,7 +118,7 @@ The private mapping data, `DATASTORE/BTECH-VAULTSCAPES/names/*.tsv` and the CSVs
 1. **Survey.** Run `python3 profile.py` and read the semester's pages and Drive folder.
 2. **Map every CSV row.** Write `DATASTORE/BTECH-VAULTSCAPES/names/YxSy.tsv` with one row per CSV row.
    - Open scans whose names are unclear or dated, and use the date in the paper's header.
-   - Mark personal files (reports, certificates, plagiarism checks, files showing an enrollment number) with Action `private`. They are still renamed, but never linked.
+   - Mark personal files (SIP/IPT and project reports, certificates, plagiarism checks) with Action `private`. They are still renamed, but never linked. A question paper that shows an enrollment number is not a personal file: link it.
    - Action `source` marks the HTML source of a PDF or web notes page that is already linked; Action `duplicate` marks a byte-identical copy or a Drive shortcut to a file in another folder. Both are renamed but never linked, and check.py does not count them as lost.
    - Two files with the same name in one folder: give each its own TSV row, in CSV order; `propose.py` matches them in that order.
    - Content prefixes decide placement (`M2-…` → module 2, `EXPT-3-…`/`Lab-3-…` → experiment 3, `Assignment-…`, `Question-Bank…`, `Syllabus-…`). A lab handout numbered by lab session, not by experiment, must not start with `Lab-N-` (use `Lab-Notes-N-…` or `Lab-Handout-N-…`). An assignment for one module is `Assignment-M2`, not `M2-Assignment`.
@@ -125,6 +126,8 @@ The private mapping data, `DATASTORE/BTECH-VAULTSCAPES/names/*.tsv` and the CSVs
    - Roman module labels on old pages (`MIII: …`) are read as M3.
    - `COLLAB` folders hold contributor files: ask the user who to credit, then set page `credits`.
    - Paper dates sort by time (`APR17` < `MAY21` < `JUN25`), not alphabetically.
+   - A file that belongs to another semester gets Proposed Folder `../YxSy/<folder>`: it is renamed with that semester's prefix, left off this semester's pages, and the other semester's build picks it up from this CSV.
+   - Old lab pages labelled `LAB 12: …` or `EXPT12: …` map to `EXPT-12`, so links inside each lab (e.g. CSE723's web programs) stay with their experiment.
 3. **Run** `python3 propose.py YxSy`.
 4. **Add codes and trees.** Put any new course codes in `tags.tsv`, and write `syllabus/sem-N/*.md` from the syllabus PDFs (`pdftotext -layout`; scanned PDFs: `pdftoppm -r 200 -gray -png` then `tesseract`). Start from the old page's hand-written trees (`tree_audit.py --dump`), then add what the official syllabus has and they lack.
    - The official PDF often names only parent topics. Where the old page has a hand-written, more detailed tree, that tree is the base: keep every subtopic, fix formatting and clear errors, and add official topics it misses. Ask when unsure.
