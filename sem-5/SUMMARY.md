@@ -11,13 +11,14 @@
 * [CSE505 / IWT](cse505/README.md)
   * [CSE525 / IWT Lab](cse505/cse525.md)
 * [IT501 / Blockchain](it501.md)
-* [BCU541 / Communication](bcu541.md)
-* [BSU543 / Behaviour](bsu543.md)
+* [BCU541 / Communication Skills](bcu541.md)
+* [BSU543 / Behavioural Science](bsu543.md)
+* [FLU544 / French](flu544.md)
 * [NPT550 / IPT-1](npt550.md)
 
-## SPECIALISATION
+## Specialisation
 
 * [CSC501 / Cyber Security](specialisation/csc501.md)
 * [CSA501 / AI & ML](specialisation/csa501.md)
 * [CSD501 / Data Science](specialisation/csd501.md)
-* [CSI501 / IOT](specialisation/csi501.md)
+* [CSI501 / IoT](specialisation/csi501.md)

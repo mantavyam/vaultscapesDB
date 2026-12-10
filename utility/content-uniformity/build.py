@@ -67,6 +67,7 @@ QD_ORDER = [('qb', 'Question Bank'), ('assignments', 'Assignments'), ('midsem', 
 
 # ---------------------------------------------------------------- inputs
 
+ROMAN = {'I': 1, 'II': 2, 'III': 3, 'IV': 4, 'V': 5, 'VI': 6}
 BASE = 'HEAD'   # set from pages/<sem>.json "base": the commit before the rebuild
 
 
@@ -166,6 +167,9 @@ def page_bucket(it, cfg):
         m = re.match(r'^(?:M|Module\s*)(\d+)\b', it['module'])
         if m:
             return ('module', f'M{m.group(1)}')
+        m = re.match(r'^(?:M|Module\s*)(I{1,3}|IV|V|VI)\b', it['module'])   # Roman: "MIII: Pushdown Automata"
+        if m:
+            return ('module', f'M{ROMAN[m.group(1)]}')
         m = re.match(r'^EXPT\s*-?\s*(\d+)', it['module'], re.I)
         if m:
             return ('module', f'EXPT-{m.group(1)}')
@@ -373,8 +377,8 @@ def render_subject(m):
     o += ['## Syllabus', '']
     if m['syllabus_asset']:
         o += [assets(m['syllabus_asset'])]
-    else:
-        o += [NO_SYLLABUS, '']
+    elif not any(x['label'].split('-')[3:4] == ['Syllabus'] for x in m['b']['syllabus']):
+        o += [NO_SYLLABUS, '']     # only when no official syllabus file is linked either
     if m['b']['syllabus']:
         o += [table(m['b']['syllabus'])]
     o += raw_md(m, 'syllabus')
@@ -540,7 +544,8 @@ def credit_lines(text):
 
 def build_model(sem, cfg, csvrows, tags, owner):
     path = f'{sem}/{cfg["path"]}'
-    text = git_head(path)
+    # "new": a page that did not exist before this rebuild (e.g. FLU544 in sem 5)
+    text = f'# {cfg["code"]}\n' if cfg.get('new') else git_head(path)
     special = [n for n, pat in SPECIAL if re.search(pat, text)]
     if special and not cfg.get('special'):
         raise SystemExit(f'{path}: special content ({", ".join(special)}). Ask the user how to keep it, '
@@ -691,7 +696,8 @@ def render_verbatim(sem, cfg, csvrows, tags):
     body = body.replace(cfg['resources_heading'], '## Resources', 1)
     have = {i.get('id') for i in extract(text)}
     files = [make_item({'kind': 'drive', 'id': i, 'url': r['Original Link'], 'label': ''}, r)
-             for i, r in csvrows.items() if r['Proposed Name'].split('-')[1] == code and i not in have]
+             for i, r in csvrows.items() if r['Proposed Name'].split('-')[1] == code and i not in have
+             and r.get('Action') != 'private']
     files.sort(key=lambda x: natkey(x['label']))
     o = ['---', f'description: {official}', '---', '', body, '']
     if files:

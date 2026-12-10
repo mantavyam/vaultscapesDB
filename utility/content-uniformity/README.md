@@ -106,6 +106,7 @@ Per-page overrides in `pages/sem-N.json`:
 | `labels` | Sets the link text for a given id or URL |
 | `drop` | Link keys to remove on purpose, such as dead links to the private GitBook editor (`app.gitbook.com/...`) |
 | `credits` | {link key: credit text}: credits a specific file |
+| `new` | The page did not exist before (e.g. sem-5 FLU544): build it from the CSV and the tree alone. Add its line to SUMMARY.md and a card via `readme.replace` |
 | `readme.drop` / `readme.replace` | Remove a link from the semester README, or fix a broken link in its subject cards |
 | `add` | Adds items. With `drop` on the same key it moves an item, e.g. into a module (`"bucket": "module", "module": "EXPT-12"`) |
 
@@ -119,6 +120,8 @@ The private mapping data, `DATASTORE/BTECH-VAULTSCAPES/names/*.tsv` and the CSVs
    - Mark personal files (reports, certificates, plagiarism checks, files showing an enrollment number) with Action `private`. They are still renamed, but never linked.
    - Two files with the same name in one folder: give each its own TSV row, in CSV order; `propose.py` matches them in that order.
    - Content prefixes decide placement (`M2-…` → module 2, `EXPT-3-…`/`Lab-3-…` → experiment 3, `Assignment-…`, `Question-Bank…`, `Syllabus-…`). A lab handout numbered by lab session, not by experiment, must not start with `Lab-N-` (use `Lab-Notes-N-…` or `Lab-Handout-N-…`). An assignment for one module is `Assignment-M2`, not `M2-Assignment`.
+   - Roman module labels on old pages (`MIII: …`) are read as M3.
+   - `COLLAB` folders hold contributor files: ask the user who to credit, then set page `credits`.
    - Paper dates sort by time (`APR17` < `MAY21` < `JUN25`), not alphabetically.
 3. **Run** `python3 propose.py YxSy`.
 4. **Add codes and trees.** Put any new course codes in `tags.tsv`, and write `syllabus/sem-N/*.md` from the syllabus PDFs (`pdftotext -layout`).

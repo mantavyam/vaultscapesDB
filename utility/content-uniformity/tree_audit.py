@@ -42,6 +42,10 @@ def bullets(body):
 def old_trees(text):
     t = {}
     for m in re.finditer(r'<summary>(.*?)</summary>(.*?)</details>', text, re.S):
+        r = re.match(r'\s*(?:<[^>]+>)*\s*M(I{1,3}|IV|V|VI):', m.group(1))
+        if r:   # Roman module labels ("MIII: ...")
+            t['M' + str({'I': 1, 'II': 2, 'III': 3, 'IV': 4, 'V': 5, 'VI': 6}[r.group(1)])] = bullets(m.group(2))
+            continue
         k = re.match(r'\s*(?:<[^>]+>)*\s*((?:M|EXPT)[\s-]*\d+)', m.group(1))
         if k:
             t[re.sub(r'(EXPT)(\d)', r'\1-\2', re.sub(r'[\s-]+', '-', k.group(1)).replace('M-', 'M'))] = bullets(m.group(2))
