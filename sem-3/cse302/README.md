@@ -127,7 +127,7 @@ description: Python Programming
 | --- | :---: | :---: |
 | Y2S3-CSE302-PY-Notes-All-Modules-Keynotes-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD) |
 
-> \*Credit: Parikshit Singh Bais (BTECH CSE - A \[2024-2028])
+> \*Credit: Parikshit Singh Bais (BTECH CSE - A \[2024-2028]), shared: CSE302-PY-Notes-All-Modules-Keynotes
 
 ## Question Directory
 

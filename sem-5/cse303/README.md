@@ -406,7 +406,7 @@ description: Design and Analysis of Algorithms
 | Y3S5-CSE303-DAA-MidSem-PYQ-OCT25-SETB-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Atf52gtlMCVjdqwgcwx0PYXzjCGBkdpM/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Atf52gtlMCVjdqwgcwx0PYXzjCGBkdpM) |
 | Y3S5-CSE303-DAA-MidSem-PYQ-OCT26-SETA-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/196b01bAuL7vlfLMCC1_2ZtWAG_fM9DgF/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=196b01bAuL7vlfLMCC1_2ZtWAG_fM9DgF) |
 
-> \*Credit: Parikshit Singh Bais (BTECH CSE - A \[2024-2028])
+> \*Credit: Adarsh Singh (BTECH CSE \[2024-2028]), shared: CSE303-DAA-MidSem-PYQ-OCT26-SETA
 
 ### End-Sem PYQ
 

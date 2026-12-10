@@ -181,7 +181,14 @@
   },
   {
    "path": "specialisation/csd101.md",
-   "code": "CSD101"
+   "code": "CSD101",
+   "credits": {
+    "drive:1ldCoqVIqsJnVun3Mhyni9F9SXjG_VPHm": "Credit: Mayank Sahu (BTECH CSE \\[2024-2028])",
+    "drive:1OWkdloecvlgnI0mQClxpOwvZfiByrWWZ": "Credit: Mayank Sahu (BTECH CSE \\[2024-2028])",
+    "drive:1I7bDiFj77vY-EqIP7qlVLIHHCsAzV8Q-": "Credit: Mayank Sahu (BTECH CSE \\[2024-2028])",
+    "drive:1KWubqRlM0P-O0qLs4ZKyQ1o-3wOb929d": "Credit: Mayank Sahu (BTECH CSE \\[2024-2028])",
+    "drive:1go_rFMLYZtB8vkbHWFDz_ZKnwQM5Pmyw": "Credit: Mayank Sahu (BTECH CSE \\[2024-2028])"
+   }
   },
   {
    "path": "specialisation/csi101.md",

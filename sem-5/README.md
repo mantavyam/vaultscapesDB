@@ -71,7 +71,7 @@ description: Year-3-Semester-5 (Y3S5)
 | Y3S5-IT501-IBT-Notes-EndSem-M1-M5-BTECH-CSE+IT-2023-27 | [🔗](https://docs.google.com/document/d/1LWaRWhclwcW5M0H9VrziG1Iks4IVMq5Cmh32FeqPWa0/edit?usp=drive_link) | — |
 | Y3S5-IT501-IBT-Notes-MidSem-M1+M2-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1aGuP6ogH6KZrjnYHHc85rZCscZT7xRXg/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1aGuP6ogH6KZrjnYHHc85rZCscZT7xRXg) |
 
-> \*Credit: Parikshit Singh Bais (BTECH CSE - A \[2024-2028])
+> \*Credit: Parikshit Singh Bais (BTECH CSE - A \[2024-2028]), shared: CSE503-IAAD-M1-Notes-Android-Intro, CSE503-IAAD-M2-Notes-UI-Design+Layouts
 
 ## Assignments
 
@@ -112,7 +112,7 @@ description: Year-3-Semester-5 (Y3S5)
 | Y3S5-IT501-IBT-MidSem-PYQ-OCT25-SETA-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/10uwi5CK_vqKMR2fnEuqy-P8xHVKZkCQ8/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10uwi5CK_vqKMR2fnEuqy-P8xHVKZkCQ8) |
 | Y3S5-IT501-IBT-MidSem-PYQ-OCT25-SETB-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1KjSHtw8eh_0GUJZpYnNXivWiBL_rmcwh/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1KjSHtw8eh_0GUJZpYnNXivWiBL_rmcwh) |
 
-> \*Credit: Parikshit Singh Bais (BTECH CSE - A \[2024-2028])
+> \*Credit: Adarsh Singh (BTECH CSE \[2024-2028]), shared: CSC501-CLCF-MidSem-PYQ-OCT26-SETA, CSE303-DAA-MidSem-PYQ-OCT26-SETA, CSE501-TOC-MidSem-PYQ-OCT26-SETA, CSE503-IAAD-MidSem-PYQ-OCT26-SETA, CSE505-IWT-MidSem-PYQ-OCT26-SETA, CSE505-IWT-MidSem-PYQ-OCT26-SETB
 
 ### End-Sem PYQ
 

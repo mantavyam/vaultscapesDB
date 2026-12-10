@@ -270,13 +270,18 @@ def marks(items):
 
     def lab(x):
         return x['label'] + (f' {star[x["credit"]]}' if x.get('credit') else '')
-    notes = [f'> {star[c]}{re.sub(r"^(?:\\\\?\\*)+\\s*", "", c)}' for c in order]
+    def short(lbl):    # Y3S5-CSE303-DAA-MidSem-PYQ-OCT26-SETA-BTECH-CSE+IT-2024-28 -> CSE303-DAA-MidSem-PYQ-OCT26-SETA
+        return re.sub(r'-BTECH-.*$', '', re.sub(r'^Y\dS\d-', '', lbl))
+    # each credit names exactly the files that person shared, so it never reads as covering the whole list
+    notes = [f'> {star[c]}{re.sub(r"^(?:\\\\?\\*)+\\s*", "", c).rstrip(". ")}, shared: '
+             + ', '.join(esc(short(x['label'])) for x in items if x.get('credit') == c) for c in order]
     return lab, [y for n in notes for y in (n, '')]   # one blockquote per credit
 
 
-def table(items):
-    """Files with View + Download -> table; anything with a single link -> text links."""
-    lab, foot = marks(items)
+def table(items, lab=None):
+    """Files with View + Download -> table; anything with a single link -> text links.
+    With `lab` (from a marks() over a wider list) items get its stars and no footnote here."""
+    lab, foot = (lab, []) if lab else marks(items)
     items = [dict(x, label=lab(x)) for x in items]
     out = [assets(items)] if any(x['type'] == 'asset' for x in items) else []
     files = [x for x in items if x['type'] == 'file']
@@ -390,6 +395,8 @@ def render_subject(m):
     if m['b']['general']:
         o += [table(m['b']['general'])]
     o += raw_md(m, 'resources')
+    # module files: one credit footnote after all modules, not one per dropdown
+    mod_lab, mod_foot = marks([x for v in m['modules'].values() for x in v['items']])
     for k, v in m['modules'].items():
         o += ['<details>', '', f'<summary>{k}: {v["title"]}</summary>', '']
         if v['tree']:
@@ -399,8 +406,9 @@ def render_subject(m):
         if v['items']:
             if v['tree']:
                 o += ['***', '']
-            o += [table(v['items'])]
+            o += [table(v['items'], mod_lab)]
         o += ['</details>', '']
+    o += mod_foot
     o += raw_md(m, 'resources_end')
     if m['credits'].get('resources'):
         o += [credits_md(m['credits']['resources'])]

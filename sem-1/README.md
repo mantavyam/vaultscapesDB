@@ -129,7 +129,7 @@ description: Year-1-Semester-1 (Y1S1)
 | Y1S1-CSE104-PPS-Back-PYQ-NOV24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/15PZSkr3wYiaienEZzz3NFYv4FBjldsue/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=15PZSkr3wYiaienEZzz3NFYv4FBjldsue) |
 | Y1S1-MAT101-AM1-Back-PYQ-NOV25-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/17TONT7YVWWg1ZUzZK-k6hi5C8MOlUsYa/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=17TONT7YVWWg1ZUzZK-k6hi5C8MOlUsYa) |
 
-> \*Credit: Harshvardhan Singh (BTECH IT \[2023-2027])
+> \*Credit: Harshvardhan Singh (BTECH IT \[2023-2027]), shared: MAT101-AM1-Back-PYQ-NOV25
 
 ***
 

@@ -56,7 +56,7 @@ description: Year-2-Semester-3 (Y2S3)
 | Y2S3-FLU344-FR3-Notes-Speech-Acts-Keynotes-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1P2hDZhgMx99tzNLPkeI-Xijr6cKHJiY0/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1P2hDZhgMx99tzNLPkeI-Xijr6cKHJiY0) |
 | Y2S3-MAT301-AM3-Notes-All-Modules-Keynotes-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1PQgVPhqg99-MbiC4gJZlJ0GOTihaRBZm/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1PQgVPhqg99-MbiC4gJZlJ0GOTihaRBZm) |
 
-> \*Credit: Parikshit Singh Bais (BTECH CSE - A \[2024-2028])
+> \*Credit: Parikshit Singh Bais (BTECH CSE - A \[2024-2028]), shared: BCU341-COMM3-Notes-Quick-Revision-Handbook, CSA301-MLT-M4+M5-Notes-Keynotes, CSC301-CSO-Notes-All-Modules-Keynotes, CSE302-PY-Notes-All-Modules-Keynotes
 
 ## Assignments
 

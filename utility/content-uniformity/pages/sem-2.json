@@ -143,7 +143,10 @@
   },
   {
    "path": "specialisation/csd201.md",
-   "code": "CSD201"
+   "code": "CSD201",
+   "credits": {
+    "drive:1q9FRRhz9szbPyMoCLsHaK7dh3253fA8Y": "Credit: Ramakant Sharma (BTECH CSE \\[2024-2028])"
+   }
   },
   {
    "path": "specialisation/csi201.md",

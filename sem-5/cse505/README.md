@@ -157,7 +157,7 @@ Nothing here yet. Share your notes, slides or question papers through the [Vault
 | Y3S5-CSE505-IWT-MidSem-PYQ-OCT26-SETA-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/16esIu760XKPbuGvIBn09J7-oF8KnhpUH/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=16esIu760XKPbuGvIBn09J7-oF8KnhpUH) |
 | Y3S5-CSE505-IWT-MidSem-PYQ-OCT26-SETB-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/1j-CIe86igl49avGKEZ8H2xb43vwDH1Ot/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1j-CIe86igl49avGKEZ8H2xb43vwDH1Ot) |
 
-> \*Credit: Parikshit Singh Bais (BTECH CSE - A \[2024-2028])
+> \*Credit: Adarsh Singh (BTECH CSE \[2024-2028]), shared: CSE505-IWT-MidSem-PYQ-OCT26-SETA, CSE505-IWT-MidSem-PYQ-OCT26-SETB
 
 ### End-Sem PYQ
 

@@ -151,7 +151,7 @@ description: Introduction to Android Application Development
 | Y3S5-CSE503-IAAD-Notes-MidSem-M1+M2-QB-Solutions-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1H0cIzh4ymaUQmMpXNmFNot2yUK4Of2NJ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1H0cIzh4ymaUQmMpXNmFNot2yUK4Of2NJ) |
 | Y3S5-CSE503-IAAD-Notes-MidSem-M1+M2-QB-Solutions-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://docs.google.com/document/d/1zCaQgSt030vT2nw5wEgtBQJ-rRrZn1MxuUib6Tf0yO0/edit?usp=drive_link) | — |
 
-> \*Credit: Parikshit Singh Bais (BTECH CSE - A \[2024-2028])
+> \*Credit: Parikshit Singh Bais (BTECH CSE - A \[2024-2028]), shared: CSE503-IAAD-M1-Notes-Android-Intro, CSE503-IAAD-M2-Notes-UI-Design+Layouts
 
 ## Question Directory
 
@@ -170,7 +170,7 @@ description: Introduction to Android Application Development
 | Y3S5-CSE503-IAAD-MidSem-PYQ-OCT25-SETB-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1hQ0E8w858Pd4ZiNUjpOs4sYZoY6uWYF5/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1hQ0E8w858Pd4ZiNUjpOs4sYZoY6uWYF5) |
 | Y3S5-CSE503-IAAD-MidSem-PYQ-OCT26-SETA-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/12U-VraFDoJ4HE6nu7-vAdnE6qZALUaix/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=12U-VraFDoJ4HE6nu7-vAdnE6qZALUaix) |
 
-> \*Credit: Parikshit Singh Bais (BTECH CSE - A \[2024-2028])
+> \*Credit: Adarsh Singh (BTECH CSE \[2024-2028]), shared: CSE503-IAAD-MidSem-PYQ-OCT26-SETA
 
 ### End-Sem PYQ
 
