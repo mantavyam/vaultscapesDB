@@ -4,6 +4,10 @@ description: Problem Solving Techniques
 
 # CSE604 / Problem Solving
 
+{% hint style="success" icon="map" %}
+**Start with the PYQ topic map:** the [CSE604 PYQ Topic Mapping](https://docs.google.com/document/d/1JjV90054dpK19NTiZ-QI9E1PXdQ27FuU1VSSeCeV4XI/edit?usp=drive_link) document places every previous year question under its syllabus topic, so you can see which topics are asked most.
+{% endhint %}
+
 ## Syllabus
 
 {% file src="../.gitbook/assets/CSE604-Syllabus-BTECH-CSE+IT.pdf" %}

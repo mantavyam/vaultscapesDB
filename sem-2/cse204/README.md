@@ -4,6 +4,10 @@ description: Object Oriented Programming Using C++
 
 # CSE204 / C++
 
+{% hint style="info" %}
+**Learn complete C++, not just the syllabus.** CSE204 covers only parts of object-oriented programming in C++. Work through the whole language at an intermediate level: the IISc Bangalore C++ tutorial under [External Sources](#external-sources) runs from start to finish.
+{% endhint %}
+
 ## Syllabus
 
 {% file src="../.gitbook/assets/CSE204-Syllabus-BTECH-IT.pdf" %}

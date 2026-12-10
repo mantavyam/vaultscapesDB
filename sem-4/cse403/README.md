@@ -4,6 +4,10 @@ description: Java Programming
 
 # CSE403 / Java
 
+{% hint style="success" %}
+**Best way through this course:** watch the YouTube lectures under [External Sources](#external-sources), then revise with the notes that go with them in the same section.
+{% endhint %}
+
 ## Syllabus
 
 {% file src="../.gitbook/assets/Y2S4-CSE403-BTECH-CSE-IT-SYLLABUS.pdf" %}

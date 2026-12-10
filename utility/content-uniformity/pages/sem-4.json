@@ -28,7 +28,8 @@
     "https://www.scaler.com/topics/java/": "Java Tutorial (Scaler Topics)",
     "https://www.geeksforgeeks.org/java/java/": "Java Tutorial (GeeksforGeeks)",
     "https://youtu.be/NNLoi8QqzaY?si=CcHDKR4NiXwrC6VD": "Complete Java in One Video, Hindi (Anuj Kumar Sharma)"
-   }
+   },
+   "hint": "{% hint style=\"success\" %}\n**Best way through this course:** watch the YouTube lectures under [External Sources](#external-sources), then revise with the notes that go with them in the same section.\n{% endhint %}"
   },
   {
    "path": "cse403/cse423.md",
@@ -69,7 +70,8 @@
   },
   {
    "path": "bcu441.md",
-   "code": "BCU441"
+   "code": "BCU441",
+   "hint": "{% hint style=\"danger\" %}\n**Removed from the 2023-27 curriculum.** B.Tech CSE/IT 2023-27 no longer has BCU441, so this page is kept for earlier batches. If your batch still studies it, ask your faculty for the current notes.\n{% endhint %}"
   },
   {
    "path": "bsu443.md",

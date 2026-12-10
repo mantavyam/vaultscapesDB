@@ -108,7 +108,7 @@
     },
     {
      "bucket": "external",
-     "text": "{% hint style=\"success\" %}\nThe PDF attached above contains links to YouTube videos for topic-wise preparation of French for the End Semester: clicking the video player icon under a topic opens its video. Open the PDF itself for the links to work; the Drive copy above is a preview.\n{% endhint %}"
+     "text": "{% hint style=\"success\" %}\n**French by video, topic by topic:** download the PDF above and open it. Each topic has a ▶ icon that opens its YouTube lesson for the end-semester exam. The links work only inside the downloaded PDF; the Drive copy is a preview.\n{% endhint %}"
     }
    ],
    "special": "end-sem Jan23/Nov23 tabs kept, standard tables inside (user, 2026-12-09)"
@@ -145,7 +145,8 @@
      "heading": "Tools at a Glance",
      "text": "<figure><img src=\".gitbook/assets/workshop-tools-1-vaultscapes.jpg\" alt=\"Workshop-Tools-Image-1\"><figcaption><p>Workshop-Tools-Image-1</p></figcaption></figure>\n\n<figure><img src=\".gitbook/assets/workshop-tools-2-vaultscapes.jpg\" alt=\"Workshop-Tools-Image-2\"><figcaption><p>Workshop-Tools-Image-2</p></figcaption></figure>"
     }
-   ]
+   ],
+   "hint": "{% hint style=\"success\" %}\n**Keep the workbook open:** the experiments below follow *Workshop Practice* by Swarn Singh. Download the book PDF (first link under Experiments) before your lab.\n{% endhint %}"
   },
   {
    "path": "specialisation/csc101.md",

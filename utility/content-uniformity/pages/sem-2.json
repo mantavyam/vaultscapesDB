@@ -28,7 +28,8 @@
    },
    "drop": [
     "web:https://app.gitbook.com/s/7uMP7Ghb8mcjzaqhpGZJ/mat301-mathematics"
-   ]
+   ],
+   "hint": "{% hint style=\"info\" %}\n**Learn complete C++, not just the syllabus.** CSE204 covers only parts of object-oriented programming in C++. Work through the whole language at an intermediate level: the IISc Bangalore C++ tutorial under [External Sources](#external-sources) runs from start to finish.\n{% endhint %}"
   },
   {
    "path": "cse204/cse224.md",
