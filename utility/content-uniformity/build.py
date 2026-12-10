@@ -23,6 +23,8 @@ from collections import OrderedDict
 from pathlib import Path
 
 HERE = Path(__file__).parent
+# CSV Actions whose files are renamed but never linked: personal files, HTML sources of linked PDFs, exact duplicates
+NOT_LINKED = ('private', 'source', 'duplicate')
 ROOT = HERE.parents[1]
 DS = ROOT / 'DATASTORE' / 'BTECH-VAULTSCAPES'
 sys.path.insert(0, str(HERE))
@@ -104,12 +106,14 @@ def load_tree(sem, code):
     mods = OrderedDict()
     if not p.exists():
         return mods
-    cur = None
+    cur, part = None, None
     for line in p.read_text(encoding='utf-8').splitlines():
         m = re.match(r'^## (M\d+|EXPT-\d+): (.+)$', line)
-        if m:
-            cur = m.group(1)
-            mods[cur] = {'title': m.group(2), 'tree': []}
+        if line.startswith('# '):                 # lab in parts, each numbered from EXPT-1
+            part, cur = line[2:].strip(), None
+        elif m:
+            cur = f'{part}/{m.group(1)}' if part else m.group(1)
+            mods[cur] = {'title': m.group(2), 'tree': [], 'label': m.group(1), 'part': part}
         elif cur and line.strip():
             mods[cur]['tree'].append(line)
     for v in mods.values():                       # bilingual tree: "Français :: English"
@@ -151,7 +155,7 @@ def csv_bucket(content):
         return ('assignments', None)
     if c.startswith('Expected'):
         return ('expected', None)
-    if c.startswith(('Question-Bank', 'C-Programs')):
+    if c.startswith(('Question-Bank', 'C-Programs', 'Practice-Questions')):
         return ('qb', None)
     if c.startswith('Syllabus'):
         return ('syllabus', None)
@@ -415,8 +419,12 @@ def render_subject(m):
     o += raw_md(m, 'resources')
     # module files: one credit footnote after all modules, not one per dropdown
     mod_lab, mod_foot = marks([x for v in m['modules'].values() for x in v['items']])
+    part = None
     for k, v in m['modules'].items():
-        o += ['<details>', '', f'<summary>{k}: {v["title"]}</summary>', '']
+        if v.get('part') and v['part'] != part:
+            part = v['part']
+            o += [f'### {part}', '']
+        o += ['<details>', '', f'<summary>{v.get("label", k)}: {v["title"]}</summary>', '']
         if v['tree']:
             o += v['tree'] + ['']
         if m['module_text'].get(k):
@@ -433,7 +441,7 @@ def render_subject(m):
 
     if m['kind'] != 'lab' or m['b']['notes']:
         o += ['## Notes', '']
-        o += [notes_table(m['b']['notes'])] if m['b']['notes'] else [CONTRIBUTE, '']
+        o += [notes_table(m['b']['notes'])] if m['b']['notes'] else ([] if raw_md(m, 'notes') else [CONTRIBUTE, ''])
         if m['credits'].get('notes'):
             o += [credits_md(m['credits']['notes'])]
         o += raw_md(m, 'notes')
@@ -500,7 +508,7 @@ def build_readme(sem, cfg, models, csvrows, owner=None):
 
     def unowned(i):
         row = csvrows.get(i)
-        return (row and row.get('Action') != 'private' and not row['Proposed Folder Path'].startswith('../')
+        return (row and row.get('Action') not in NOT_LINKED and not row['Proposed Folder Path'].startswith('../')
                 and row['Proposed Name'].split('-')[1] not in owner)
 
     def side(i, it=None):
@@ -511,6 +519,8 @@ def build_readme(sem, cfg, models, csvrows, owner=None):
     drop = set(cfg.get('drop', []))
     for it in extract(text):
         if it['kind'] != 'drive' or ('drive:' + it['id']) in seen or ('drive:' + it['id']) in drop:
+            continue
+        if (csvrows.get(it['id']) or {}).get('Action') in NOT_LINKED:
             continue
         if unowned(it['id']):
             side(it['id'], it)
@@ -604,7 +614,8 @@ def build_model(sem, cfg, csvrows, tags, owner):
             if key and body:
                 m['module_text'][key] = (m['module_text'].get(key, '') + '\n\n' + body).strip()
     tree = load_tree(sem, code)
-    m['modules'] = OrderedDict((k, {'title': v['title'], 'tree': v['tree'], 'items': []}) for k, v in tree.items())
+    m['modules'] = OrderedDict((k, {'title': v['title'], 'tree': v['tree'], 'items': [],
+                                    'label': v['label'], 'part': v['part']}) for k, v in tree.items())
     seen = set()
 
     def place(item, bucket, mod):
@@ -648,6 +659,8 @@ def build_model(sem, cfg, csvrows, tags, owner):
         m['old_keys'].add(item['key'])
         row = csvrows.get(it['id']) if it['id'] else None
         if row:
+            if row.get('Action') in NOT_LINKED:
+                continue  # personal file, HTML source or duplicate: never linked
             rc = row['Proposed Name'].split('-')[1]
             if owner.get(rc, path) != path:
                 continue  # belongs on another page; that page lists it
@@ -670,7 +683,7 @@ def build_model(sem, cfg, csvrows, tags, owner):
         rc = row['Proposed Name'].split('-')[1]
         if owner.get(rc) != path or ('drive:' + i) in seen:
             continue
-        if row.get('Action') == 'private':
+        if row.get('Action') in NOT_LINKED:
             continue
         content = row['Proposed Name'].split('-', 3)[3].rsplit('-BTECH-', 1)[0]
         b, mod = csv_bucket(content)
@@ -704,7 +717,9 @@ def build_model(sem, cfg, csvrows, tags, owner):
     for k in ('general', 'notes', 'assignments', 'midsem', 'endsem', 'back', 'expected'):
         f = sorted([x for x in m['b'][k] if x['type'] == 'file'], key=lambda x: natkey(x['label']))
         m['b'][k] = f + [x for x in m['b'][k] if x['type'] != 'file']
-    m['modules'] = OrderedDict(sorted(m['modules'].items(), key=lambda kv: natkey(kv[0])))
+    parts = list(dict.fromkeys(v.get('part') for v in m['modules'].values()))   # lab parts keep file order
+    m['modules'] = OrderedDict(sorted(m['modules'].items(),
+                                      key=lambda kv: (parts.index(kv[1].get('part')), natkey(kv[1].get('label') or kv[0]))))
     attach_web(m, sem, cfg['code'])
     return m
 
@@ -743,8 +758,10 @@ def attach_web(m, sem, code):
         if item:
             item['web'] = url
         else:
-            words = re.sub(r'[^A-Za-z0-9+]+', '-', title.replace('&', '+')).strip('-')
-            m['b']['notes'].append({'key': 'webnote:' + url, 'type': 'file', 'label': f'{code}-M{no}-Notes-{words}',
+            words = re.sub(r'[^A-Za-z0-9+]+', '-', re.sub(r'\s*[&+]\s*', '+', title)).strip('-')
+            tag = load_tags().get(code, (code,))[0]
+            label = f'{SEMCODE[sem]}-{code}-{tag}-M{no}-Notes-{words}'      # same shape as Drive names, no batch
+            m['b']['notes'].append({'key': 'webnote:' + url, 'type': 'file', 'label': label,
                                     'view': None, 'dl': None, 'web': url})
     m['b']['notes'].sort(key=lambda x: natkey(x['label']))
 
@@ -764,7 +781,7 @@ def render_verbatim(sem, cfg, csvrows, tags):
     have = {i.get('id') for i in extract(text)}
     files = [make_item({'kind': 'drive', 'id': i, 'url': r['Original Link'], 'label': ''}, r)
              for i, r in csvrows.items() if r['Proposed Name'].split('-')[1] == code and i not in have
-             and r.get('Action') != 'private']
+             and r.get('Action') not in NOT_LINKED]
     files.sort(key=lambda x: natkey(x['label']))
     o = ['---', f'description: {official}', '---', '', body, '']
     if files:

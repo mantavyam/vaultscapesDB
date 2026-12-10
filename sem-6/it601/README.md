@@ -1,18 +1,23 @@
+---
+description: Computer Networks
+---
+
 # IT601 / Computer Networks
-
-{% hint style="info" %}
-Please be advised that Course IT601, offered within the B.Tech IT program, and Course CSE601, offered within the B.Tech CSE program, are substantively equivalent.&#x20;
-
-* Both courses share identical syllabi, representing a direct parallel overlap.&#x20;
-* The same faculty members instruct both courses.&#x20;
-  * Therefore, resources for CSE 601 and IT 601, including previous year's questions, notes, and assignment questions, can be utilized interchangeably.
-{% endhint %}
 
 ## Syllabus
 
 {% file src="../.gitbook/assets/IT601-Syllabus-BTECH-IT.pdf" %}
 
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y3S6-IT601-CN-Syllabus-Mapping-CSE601-IT601-Overlap-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1b0-RL5ZEsik10r4DR4ywyOtBNv6eA4fj/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1b0-RL5ZEsik10r4DR4ywyOtBNv6eA4fj) |
+| Y3S6-IT601-CN-Syllabus-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1pQN3vPXfHQmoKq8iE96INL1tPy0nZV2g/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1pQN3vPXfHQmoKq8iE96INL1tPy0nZV2g) |
+
 ## Resources
+
+{% hint style="info" %}
+Lecture slides, practice questions, assignments and PYQs for the same topics are on the [CSE601 / DCCN](../cse601/README.md) page.
+{% endhint %}
 
 <details>
 
@@ -45,17 +50,6 @@ Please be advised that Course IT601, offered within the B.Tech IT program, and C
     * Pulse Amplitude Modulation (PAM)
     * Pulse Code Modulation (PCM)
       * Sampling
-
-***
-
-\[⤓] [IT601-CN-M1-OSI+TCP-IP-Notes](https://drive.google.com/file/d/1E7iLRPdl0go_3cGYRvWNZ_6EX2TTiJJF/view?usp=drivesdk)
-
-| Content Preview                                                                                                                   |
-| --------------------------------------------------------------------------------------------------------------------------------- |
-| [IT601/CSE601-DCCN-M1-L1](https://drive.google.com/file/d/1Ypy-C0x3iaAnG50YqvNodUXyOHpwmVDo/view?usp=drivesdk)                    |
-| [IT601/CSE601-DCCN-M1-L2](https://drive.google.com/file/d/1F4IGLEszhKN5TxUtr6woxVb7zGOeSjj9/view?usp=drivesdk)                    |
-| [IT601/CSE601-DCCN-M1-L3](https://drive.google.com/file/d/1kMZPVhyVTCZX7BoW88TlNgvKiTgEOUT_/view?usp=drivesdk)                    |
-| [IT601/CSE601-DCCN-Networking-Terminologies](https://drive.google.com/file/d/1u3CtdHrJWh3HvWU1Oc6MDpmLjjWOr4w_/view?usp=drivesdk) |
 
 </details>
 
@@ -92,19 +86,11 @@ Please be advised that Course IT601, offered within the B.Tech IT program, and C
 * Internetworking Devices
   * Introduction to Bridges
 
-***
-
-\[⤓] [IT601-CN-M2-Signals+Errors-Notes](https://drive.google.com/file/d/1h2b-XqeRsek_ZwHoKiQmvykj-aNZOeKt/view?usp=drivesdk)
-
-| Content Preview                                                                                                        |
-| ---------------------------------------------------------------------------------------------------------------------- |
-| [IT601/CSE601-DCCN-M3-L-Complete](https://drive.google.com/file/d/1ClOYP8QlHyeUylwqep3hOPjmiQcs7sHL/view?usp=drivesdk) |
-
 </details>
 
 <details>
 
-<summary>M3: Network Layer &#x26; Transport Layer</summary>
+<summary>M3: Network Layer and Transport Layer</summary>
 
 * Network Layer (Internet)
   * IP Protocol
@@ -129,13 +115,6 @@ Please be advised that Course IT601, offered within the B.Tech IT program, and C
   * Congestion Management
     * General Principles of Congestion
     * Congestion Prevention Policies
-
-***
-
-| Content Preview                                                                                                        |
-| ---------------------------------------------------------------------------------------------------------------------- |
-| [IT601/CSE601-DCCN-M4-L-Complete](https://drive.google.com/file/d/1ZG9Mt46DITQSwaOFQ05c0NHKdOVm2ruo/view?usp=drivesdk) |
-| [IT601/CSE601-DCCN-M5-L-Complete](https://drive.google.com/file/d/1bKOnf9UeF5uGPHsafINLRoZyf8ya7JmY/view?usp=drivesdk) |
 
 </details>
 
@@ -165,12 +144,6 @@ Please be advised that Course IT601, offered within the B.Tech IT program, and C
   * DHCP (Dynamic Host Configuration Protocol)
   * NTP (Network Time Protocol)
 
-***
-
-| Content Preview                                                                                                        |
-| ---------------------------------------------------------------------------------------------------------------------- |
-| [IT601/CSE601-DCCN-M6-L-Complete](https://drive.google.com/file/d/1zpm7JWf5lGiMoQSpFiLYnIpbj8MdOkRV/view?usp=drivesdk) |
-
 </details>
 
 <details>
@@ -188,74 +161,62 @@ Please be advised that Course IT601, offered within the B.Tech IT program, and C
   * SSL (Secure Sockets Layer)
   * Internet Security Protocols
 
-***
-
-| Content Preview                                                                                             |
-| ----------------------------------------------------------------------------------------------------------- |
-| [IT601/CSE601-DCCN-M2](https://drive.google.com/file/d/1KvonEboPTwN0vMrvfMz1F_1Ssr_r8Ges/view?usp=drivesdk) |
-
 </details>
 
 ## Notes
 
 | Notes | Web | PDF | Download |
 | --- | :---: | :---: | :---: |
-| IT601-CN\_Module1\_Notes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m1-introduction-to-data-communications.html) | [🔗](https://drive.google.com/file/d/1hNOigRPuY2g-l-xbCnp_kdohouQk3RwP/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1hNOigRPuY2g-l-xbCnp_kdohouQk3RwP) |
-| IT601-CN\_Module2\_Notes | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m2-data-link-layer.html) | [🔗](https://drive.google.com/file/d/18a6GY5yShctMhxHqKet0AvLSokjVLc6C/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=18a6GY5yShctMhxHqKet0AvLSokjVLc6C) |
-| IT601 — Module I\_Intro to data comm | — | [🔗](https://drive.google.com/file/d/1FWkfThKm9VE4HjknYpx7MtiYBBjCLOer/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1FWkfThKm9VE4HjknYpx7MtiYBBjCLOer) |
-| IT601 — Module II\_ Data Link Layer | — | [🔗](https://drive.google.com/file/d/1h0uZaiXdBxuObbD71lZbSEUZw2dGikFJ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1h0uZaiXdBxuObbD71lZbSEUZw2dGikFJ) |
-
-\[⤓] [IT601 - NOTES](https://docs.google.com/document/d/19RIOE_4P6bDmhuPdTV9wcCuNRgTsK4xSGCRrpb7O6uw/edit?usp=drivesdk)
-
-{% embed url="https://docs.google.com/document/d/19RIOE_4P6bDmhuPdTV9wcCuNRgTsK4xSGCRrpb7O6uw/edit?usp=drivesdk" %}
-
-\[⤓] [IT601-CN-M1-Digital-Signals+numericals](https://docs.google.com/document/d/112ITKxHgeVsbot1lpsPyGkSSGe57st04/edit?usp=drivesdk\&ouid=114560226846413789967\&rtpof=true\&sd=true)
-
-{% embed url="https://docs.google.com/document/d/112ITKxHgeVsbot1lpsPyGkSSGe57st04/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true" %}
+| Y3S6-IT601-CN-M1-Notes-Digital-Signals+Numericals-Doc-BTECH-CSE+IT-2023-27 | — | [🔗](https://docs.google.com/document/d/112ITKxHgeVsbot1lpsPyGkSSGe57st04/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true) | — |
+| Y3S6-IT601-CN-M1-Notes-Introduction-to-Data-Communications-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m1-introduction-to-data-communications.html) | [🔗](https://drive.google.com/file/d/1FWkfThKm9VE4HjknYpx7MtiYBBjCLOer/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1FWkfThKm9VE4HjknYpx7MtiYBBjCLOer) |
+| Y3S6-IT601-CN-M1-Notes-OSI+TCP-IP-BTECH-CSE+IT-2023-27 | — | [🔗](https://drive.google.com/file/d/1E7iLRPdl0go_3cGYRvWNZ_6EX2TTiJJF/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1E7iLRPdl0go_3cGYRvWNZ_6EX2TTiJJF) |
+| Y3S6-IT601-CN-M2-Notes-Data-Link-Layer-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m2-data-link-layer.html) | [🔗](https://drive.google.com/file/d/1h0uZaiXdBxuObbD71lZbSEUZw2dGikFJ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1h0uZaiXdBxuObbD71lZbSEUZw2dGikFJ) |
+| Y3S6-IT601-CN-M2-Notes-Signals+Errors-BTECH-CSE+IT-2023-27 | — | [🔗](https://drive.google.com/file/d/1h2b-XqeRsek_ZwHoKiQmvykj-aNZOeKt/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1h2b-XqeRsek_ZwHoKiQmvykj-aNZOeKt) |
+| Y3S6-IT601-CN-M3-Notes-Network+Transport-Layer-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m3-network-and-transport-layer.html) | [🔗](https://drive.google.com/file/d/1nX4hMjrJGslQ5nbF7He3ejzil6RZ4LsP/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1nX4hMjrJGslQ5nbF7He3ejzil6RZ4LsP) |
+| Y3S6-IT601-CN-M4-Notes-Application-Layer-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m4-application-layer.html) | [🔗](https://drive.google.com/file/d/1ARK8FJ6Vkd7rjax29EM3vhOmJiTS43sJ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ARK8FJ6Vkd7rjax29EM3vhOmJiTS43sJ) |
+| Y3S6-IT601-CN-M5-Notes-Network-Security-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m5-network-security.html) | [🔗](https://drive.google.com/file/d/1B97uZGapy_V-scos_6xYVILG9EE_9evI/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1B97uZGapy_V-scos_6xYVILG9EE_9evI) |
+| Y3S6-IT601-CN-Notes-All-Modules-Doc-BTECH-CSE+IT-2023-27 | — | [🔗](https://docs.google.com/document/d/19RIOE_4P6bDmhuPdTV9wcCuNRgTsK4xSGCRrpb7O6uw/edit?usp=drivesdk) | — |
 
 ## Question Directory
 
-| Content Preview                                                                                                                |
-| ------------------------------------------------------------------------------------------------------------------------------ |
-| [Y3S6-CSE601+IT601-DCCN+CN-Practise-Qs-1](https://drive.google.com/file/d/1T6-rGAIsSMPZLBIVPXwl4gaCvYpTqVfP/view?usp=drivesdk) |
-| [Y3S6-CSE601+IT601-DCCN+CN-Practise-Qs-2](https://drive.google.com/file/d/10gya_6Nj_aX0L9LXsPhSIFh4HnGc4UkT/view?usp=drivesdk) |
+### Question Bank
 
-### Assignment Questions
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y3S6-IT601-CN-Practice-Questions-1-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1clbnXA6Lm59eaZO2Eov3Lx5xq-D6HJRl/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1clbnXA6Lm59eaZO2Eov3Lx5xq-D6HJRl) |
+| Y3S6-IT601-CN-Practice-Questions-1-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1ncsrHpVjf4V18ko8Lu1RjFSl3DX4GhZD/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ncsrHpVjf4V18ko8Lu1RjFSl3DX4GhZD) |
+| Y3S6-IT601-CN-Practice-Questions-2-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1zl8_4haNZNGtJJDjj3sV9_9YUc54XP-9/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1zl8_4haNZNGtJJDjj3sV9_9YUc54XP-9) |
+| Y3S6-IT601-CN-Practice-Questions-2-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1o3RzbfiuRYlYd_xvSazJ6_tGaebDBSmr/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1o3RzbfiuRYlYd_xvSazJ6_tGaebDBSmr) |
 
-| Content Preview                                                                                                      |
-| -------------------------------------------------------------------------------------------------------------------- |
-| [Y3S6-CSE601-DCCN-Assignment-1](https://drive.google.com/file/d/17e9ejgnmAp0jt9jZgiwzRxndIthFrJpO/view?usp=drivesdk) |
-| [Y3S6-CSE601-DCCN-Assignment-2](https://drive.google.com/file/d/1o6_Ueo_2V1udWglTiJRIHhxt3ctuzwRy/view?usp=drivesdk) |
+### Mid-Sem PYQ
 
-### Previous Year Questions
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y3S6-IT601-CN-MidSem-PYQ-APR26-SETA-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1w29KPLgmvF8oPK8R7A4XqFWyNVPd8yVx/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1w29KPLgmvF8oPK8R7A4XqFWyNVPd8yVx) |
+| Y3S6-IT601-CN-MidSem-PYQ-APR26-SETB-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Uz-QntVwjhqlet2_5KDLNikzGaFhSKaa/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Uz-QntVwjhqlet2_5KDLNikzGaFhSKaa) |
 
-### MidTerm
+### End-Sem PYQ
 
-| Content Preview                                                                                                        |
-| ---------------------------------------------------------------------------------------------------------------------- |
-| [IT601-CN-Midsem-Set-A-PYQ-APR26](https://drive.google.com/file/d/1w29KPLgmvF8oPK8R7A4XqFWyNVPd8yVx/view?usp=drivesdk) |
-| [IT601-CN-Midsem-Set-B-PYQ-APR26](https://drive.google.com/file/d/1Uz-QntVwjhqlet2_5KDLNikzGaFhSKaa/view?usp=drivesdk) |
-
-### EndSem
-
-| Content Preview                                                                                                                   |
-| --------------------------------------------------------------------------------------------------------------------------------- |
-| [Y3S6-IT601-CN-EndSem-PYQ-Jun24-vaultscapes](https://drive.google.com/file/d/1XQIh1waLMOoqQa-qjLHeMMeMVbgWTXlC/view?usp=drivesdk) |
-| [Y3S6-IT601-CN-EndSem-PYQ-Jun25-vaultscapes](https://drive.google.com/file/d/1mFlI9TLy0-8OguIR2DtkpWcMQUFLvrdI/view?usp=drivesdk) |
-
-| Content Preview                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------------------------------------ |
-| [Y3S6-CSE601-DCCN-EndSem-PYQ-Jun22-vaultscapes](https://drive.google.com/file/d/1r8VXyKlLNpIJICqIZTTjikYv_wbRgkxd/view?usp=drivesdk) |
-| [Y3S6-CSE601-DCCN-EndSem-PYQ-Jun23-vaultscapes](https://drive.google.com/file/d/1G3oT7GlK4_2bi8HmC6q4rC_7GOvDAtvQ/view?usp=drivesdk) |
-| [Y3S6-CSE601-DCCN-EndSem-PYQ-Jun24-vaultscapes](https://drive.google.com/file/d/18w9cj6NZ6in3ho9B1zOPwY5TIIy1tF_v/view?usp=drivesdk) |
-| [Y3S6-CSE601-DCCN-EndSem-PYQ-Jun25-vaultscapes](https://drive.google.com/file/d/1LydE_DEyjRj2QTjReAZkZUTgJJTBq06_/view?usp=drivesdk) |
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y3S6-IT601-CN-EndSem-PYQ-JUN24-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/1XQIh1waLMOoqQa-qjLHeMMeMVbgWTXlC/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1XQIh1waLMOoqQa-qjLHeMMeMVbgWTXlC) |
+| Y3S6-IT601-CN-EndSem-PYQ-JUN25-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/1mFlI9TLy0-8OguIR2DtkpWcMQUFLvrdI/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1mFlI9TLy0-8OguIR2DtkpWcMQUFLvrdI) |
+| Y3S6-IT601-CN-EndSem-PYQ-JUN26-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/11_YRlI_NBkw_V87UVPU5yYljKbuZID8o/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=11_YRlI_NBkw_V87UVPU5yYljKbuZID8o) |
 
 ***
 
 {% embed url="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes&pcampaignid=web_share" %}
+Get the Vaultscapes App: daily top tech news and AI breakthroughs, trending repos and research, offline access to notes, and collaboration
+{% endembed %}
 
 {% embed url="https://discord.com/invite/AQ7PNzdCnC" %}
+Join the Discord: peer chat, pitch ideas and startups, team up for hackathons, discussions and more
+{% endembed %}
 
 {% embed url="https://mantavyam.notion.site/18152f7cde8880d699a5f2e65f87374e" %}
+Get Credited for sharing your Knowledge Source with your Peers
+{% endembed %}
 
 {% embed url="https://mantavyam.notion.site/17e52f7cde8880e0987fd06d33ef6019" %}
+Submit Feedback or Report Broken Links/Incorrect Content
+{% endembed %}

@@ -83,7 +83,7 @@ GitBook may rewrite markdown tables as HTML when someone edits a page in its edi
 | `links.py` | Extracts every link on a page (markdown, HTML `<a>`, `{% embed %}`, `{% file %}`, `<img>`), with its heading or module context |
 | `propose.py YxSy` | Merges `DATASTORE/BTECH-VAULTSCAPES/names/YxSy.tsv` (folder, name → proposed folder, code, content, batch, action, reason, [programme]) into the semester's Drive CSV as new columns. Keeps `*.orig.csv` |
 | `tags.tsv` | Course code → file-name tag → official name (page `description`) → shorthand (H1 and SUMMARY) |
-| `syllabus/sem-N/<code>.md` | Topic trees: `## M1: Title` or `## EXPT-1: Title`, then a nested list. Written from the official syllabus PDF |
+| `syllabus/sem-N/<code>.md` | Topic trees: `## M1: Title` or `## EXPT-1: Title`, then a nested list. Written from the official syllabus PDF. A lab in parts (CSE624) starts each part with `# Part title`; experiments restart at EXPT-1 per part and render under `### Part title` |
 | `pages/sem-N.json` | Page list and per-page overrides. See the table below |
 | `build.py sem-N [--dry]` | Rebuilds the semester's pages from git HEAD, so it is idempotent, then rewrites SUMMARY.md titles |
 | `check.py sem-N` | Proof of no loss: every Drive id, video, web link and asset on the HEAD page is on the new page, on another page of the semester, or in `drop`. It also confirms every CSV row is linked, and checks tag balance and table columns |
@@ -118,6 +118,7 @@ The private mapping data, `DATASTORE/BTECH-VAULTSCAPES/names/*.tsv` and the CSVs
 2. **Map every CSV row.** Write `DATASTORE/BTECH-VAULTSCAPES/names/YxSy.tsv` with one row per CSV row.
    - Open scans whose names are unclear or dated, and use the date in the paper's header.
    - Mark personal files (reports, certificates, plagiarism checks, files showing an enrollment number) with Action `private`. They are still renamed, but never linked.
+   - Action `source` marks the HTML source of a PDF or web notes page that is already linked; Action `duplicate` marks a byte-identical copy or a Drive shortcut to a file in another folder. Both are renamed but never linked, and check.py does not count them as lost.
    - Two files with the same name in one folder: give each its own TSV row, in CSV order; `propose.py` matches them in that order.
    - Content prefixes decide placement (`M2-…` → module 2, `EXPT-3-…`/`Lab-3-…` → experiment 3, `Assignment-…`, `Question-Bank…`, `Syllabus-…`). A lab handout numbered by lab session, not by experiment, must not start with `Lab-N-` (use `Lab-Notes-N-…` or `Lab-Handout-N-…`). An assignment for one module is `Assignment-M2`, not `M2-Assignment`.
    - French (FLU) trees are bilingual: write each line as `Français :: English` (module titles too). The builder renders a Français | English table inside each module dropdown, nesting as • / ◦ / ▪ with indents (no separate full-syllabus table); tree_audit checks the French side. Sem 8 FLU644 still needs this.
@@ -125,7 +126,7 @@ The private mapping data, `DATASTORE/BTECH-VAULTSCAPES/names/*.tsv` and the CSVs
    - `COLLAB` folders hold contributor files: ask the user who to credit, then set page `credits`.
    - Paper dates sort by time (`APR17` < `MAY21` < `JUN25`), not alphabetically.
 3. **Run** `python3 propose.py YxSy`.
-4. **Add codes and trees.** Put any new course codes in `tags.tsv`, and write `syllabus/sem-N/*.md` from the syllabus PDFs (`pdftotext -layout`).
+4. **Add codes and trees.** Put any new course codes in `tags.tsv`, and write `syllabus/sem-N/*.md` from the syllabus PDFs (`pdftotext -layout`; scanned PDFs: `pdftoppm -r 200 -gray -png` then `tesseract`). Start from the old page's hand-written trees (`tree_audit.py --dump`), then add what the official syllabus has and they lack.
    - The official PDF often names only parent topics. Where the old page has a hand-written, more detailed tree, that tree is the base: keep every subtopic, fix formatting and clear errors, and add official topics it misses. Ask when unsure.
    - Goal: a junior reads a module's accordion and knows exactly what to study and how the concepts nest.
    - Run `python3 tree_audit.py sem-N` (after step 5): it flags every module whose old tree had more topics or deeper nesting. Resolve each flag.

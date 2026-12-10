@@ -1,22 +1,21 @@
 ---
-description: Data Communication & Computer Networks
+description: Data Communication and Computer Networks
 ---
 
 # CSE601 / DCCN
-
-{% hint style="info" %}
-Please be advised that Course IT601, offered within the B.Tech IT program, and Course CSE601, offered within the B.Tech CSE program, are substantively equivalent.&#x20;
-
-* Both courses share identical syllabi, representing a direct parallel overlap.&#x20;
-* The same faculty members instruct both courses.&#x20;
-  * Therefore, resources for CSE 601 and IT 601, including previous year's questions, notes, and assignment questions, can be utilized interchangeably.
-{% endhint %}
 
 ## Syllabus
 
 {% file src="../.gitbook/assets/CSE601-DCCN-Syllabus.pdf" %}
 
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y3S6-CSE601-DCCN-Syllabus-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1s6xy73DwLWZsVQHRecHL4uQGRjC-W_Wd/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1s6xy73DwLWZsVQHRecHL4uQGRjC-W_Wd) |
+| Y3S6-CSE601-DCCN-Syllabus-Mapping-CSE601-IT601-Overlap-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/18-0yhkrYxc1Z6fod29Pp9YW_08dR6Yhs/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=18-0yhkrYxc1Z6fod29Pp9YW_08dR6Yhs) |
+
 ## Resources
+
+* [Y3S6-CSE601-DCCN-PYQ-Analysis-CSE601+IT601-Doc-BTECH-CSE+IT-2023-27](https://docs.google.com/document/d/1wUSAm0kx86qjOKeL_VkV27dcuwgz0C3s7e5MIqLvV6k/edit?usp=drivesdk)
 
 <details>
 
@@ -49,7 +48,12 @@ Please be advised that Course IT601, offered within the B.Tech IT program, and C
 
 ***
 
-<table><thead><tr><th width="80">[⤓]</th><th>Content Preview</th></tr></thead><tbody><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1Ypy-C0x3iaAnG50YqvNodUXyOHpwmVDo" class="button primary" data-icon="arrow-down-to-bracket"></a></td><td><a href="https://drive.google.com/file/d/1Ypy-C0x3iaAnG50YqvNodUXyOHpwmVDo/view?usp=drivesdk">CSE601-DCCN-M1-L1</a></td></tr><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1F4IGLEszhKN5TxUtr6woxVb7zGOeSjj9" class="button primary" data-icon="arrow-down-to-bracket"></a></td><td><a href="https://drive.google.com/file/d/1F4IGLEszhKN5TxUtr6woxVb7zGOeSjj9/view?usp=drivesdk">CSE601-DCCN-M1-L2</a></td></tr><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1kMZPVhyVTCZX7BoW88TlNgvKiTgEOUT_" class="button primary" data-icon="arrow-down-to-bracket"></a></td><td><a href="https://drive.google.com/file/d/1kMZPVhyVTCZX7BoW88TlNgvKiTgEOUT_/view?usp=drivesdk">CSE601-DCCN-M1-L3</a></td></tr><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1u3CtdHrJWh3HvWU1Oc6MDpmLjjWOr4w_" class="button primary" data-icon="arrow-down-to-bracket"></a></td><td><a href="https://drive.google.com/file/d/1u3CtdHrJWh3HvWU1Oc6MDpmLjjWOr4w_/view?usp=drivesdk">CSE601-DCCN-Networking-Terminologies</a></td></tr></tbody></table>
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y3S6-CSE601-DCCN-M1-L1-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Ypy-C0x3iaAnG50YqvNodUXyOHpwmVDo/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Ypy-C0x3iaAnG50YqvNodUXyOHpwmVDo) |
+| Y3S6-CSE601-DCCN-M1-L2-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1F4IGLEszhKN5TxUtr6woxVb7zGOeSjj9/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1F4IGLEszhKN5TxUtr6woxVb7zGOeSjj9) |
+| Y3S6-CSE601-DCCN-M1-L3-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1kMZPVhyVTCZX7BoW88TlNgvKiTgEOUT_/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1kMZPVhyVTCZX7BoW88TlNgvKiTgEOUT_) |
+| Y3S6-CSE601-DCCN-Networking-Terminologies-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1u3CtdHrJWh3HvWU1Oc6MDpmLjjWOr4w_/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1u3CtdHrJWh3HvWU1Oc6MDpmLjjWOr4w_) |
 
 </details>
 
@@ -79,7 +83,9 @@ Please be advised that Course IT601, offered within the B.Tech IT program, and C
 
 ***
 
-<table><thead><tr><th width="80">[⤓]</th><th>Content Preview</th></tr></thead><tbody><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1KvonEboPTwN0vMrvfMz1F_1Ssr_r8Ges" class="button primary" data-icon="arrow-down-to-bracket"></a></td><td><a href="https://drive.google.com/file/d/1KvonEboPTwN0vMrvfMz1F_1Ssr_r8Ges/view?usp=drivesdk">CSE601-DCCN-M2-L-Complete</a></td></tr></tbody></table>
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y3S6-CSE601-DCCN-M2-Complete-Lectures-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1KvonEboPTwN0vMrvfMz1F_1Ssr_r8Ges/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1KvonEboPTwN0vMrvfMz1F_1Ssr_r8Ges) |
 
 </details>
 
@@ -107,7 +113,9 @@ Please be advised that Course IT601, offered within the B.Tech IT program, and C
 
 ***
 
-<table><thead><tr><th width="80">[⤓]</th><th>Content Preview</th></tr></thead><tbody><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1ClOYP8QlHyeUylwqep3hOPjmiQcs7sHL" class="button primary" data-icon="arrow-down-to-bracket"></a></td><td><a href="https://drive.google.com/file/d/1ClOYP8QlHyeUylwqep3hOPjmiQcs7sHL/view?usp=drivesdk">CSE601-DCCN-M3-L-Complete</a></td></tr></tbody></table>
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y3S6-CSE601-DCCN-M3-Complete-Lectures-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1ClOYP8QlHyeUylwqep3hOPjmiQcs7sHL/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ClOYP8QlHyeUylwqep3hOPjmiQcs7sHL) |
 
 </details>
 
@@ -137,7 +145,9 @@ Please be advised that Course IT601, offered within the B.Tech IT program, and C
 
 ***
 
-<table><thead><tr><th width="80">[⤓]</th><th>Content Preview</th></tr></thead><tbody><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1ZG9Mt46DITQSwaOFQ05c0NHKdOVm2ruo" class="button primary" data-icon="arrow-down-to-bracket"></a></td><td><a href="https://drive.google.com/file/d/1ZG9Mt46DITQSwaOFQ05c0NHKdOVm2ruo/view?usp=drivesdk">CSE601-DCCN-M4-L-Complete</a></td></tr></tbody></table>
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y3S6-CSE601-DCCN-M4-Complete-Lectures-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1ZG9Mt46DITQSwaOFQ05c0NHKdOVm2ruo/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ZG9Mt46DITQSwaOFQ05c0NHKdOVm2ruo) |
 
 </details>
 
@@ -158,7 +168,9 @@ Please be advised that Course IT601, offered within the B.Tech IT program, and C
 
 ***
 
-<table><thead><tr><th width="80">[⤓]</th><th>Content Preview</th></tr></thead><tbody><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1bKOnf9UeF5uGPHsafINLRoZyf8ya7JmY" class="button primary" data-icon="arrow-down-to-bracket"></a></td><td><a href="https://drive.google.com/file/d/1bKOnf9UeF5uGPHsafINLRoZyf8ya7JmY/view?usp=drivesdk">CSE601-DCCN-M5-L-Complete</a></td></tr></tbody></table>
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y3S6-CSE601-DCCN-M5-Complete-Lectures-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1bKOnf9UeF5uGPHsafINLRoZyf8ya7JmY/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1bKOnf9UeF5uGPHsafINLRoZyf8ya7JmY) |
 
 </details>
 
@@ -177,38 +189,70 @@ Please be advised that Course IT601, offered within the B.Tech IT program, and C
   * User Authentication
   * Security Protocols in the Internet
   * Firewalls
+* Advanced Topics
+  * ISDN Services and ATM
+  * DSL Technology
+  * Wireless LAN: IEEE 802.11
+  * Bluetooth
+  * VLANs
+  * Cellular Telephony and Satellite Networks
 
 ***
 
-<table><thead><tr><th width="80">[⤓]</th><th>Content Preview</th></tr></thead><tbody><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1zpm7JWf5lGiMoQSpFiLYnIpbj8MdOkRV" class="button primary" data-icon="arrow-down-to-bracket"></a></td><td><a href="https://drive.google.com/file/d/1zpm7JWf5lGiMoQSpFiLYnIpbj8MdOkRV/view?usp=drivesdk">CSE601-DCCN-M6-L-Complete</a></td></tr></tbody></table>
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y3S6-CSE601-DCCN-M6-Complete-Lectures-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1zpm7JWf5lGiMoQSpFiLYnIpbj8MdOkRV/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1zpm7JWf5lGiMoQSpFiLYnIpbj8MdOkRV) |
 
 </details>
 
+## Notes
+
+{% hint style="info" %}
+Module notes for these topics (data communications, data link layer, network and transport layers, application layer, network security) are on the [IT601 / Computer Networks](../it601/README.md#notes) page.
+{% endhint %}
+
 ## Question Directory
 
-<table><thead><tr><th width="80">[⤓]</th><th>Content Preview</th></tr></thead><tbody><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1T6-rGAIsSMPZLBIVPXwl4gaCvYpTqVfP" class="button primary" data-icon="arrow-down-to-bracket"></a></td><td><a href="https://drive.google.com/file/d/1T6-rGAIsSMPZLBIVPXwl4gaCvYpTqVfP/view?usp=drivesdk">Y3S6-CSE601+IT601-DCCN+CN-Practise-Qs-1</a></td></tr><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=10gya_6Nj_aX0L9LXsPhSIFh4HnGc4UkT" class="button primary" data-icon="arrow-down-to-bracket"></a></td><td><a href="https://drive.google.com/file/d/10gya_6Nj_aX0L9LXsPhSIFh4HnGc4UkT/view?usp=drivesdk">Y3S6-CSE601+IT601-DCCN+CN-Practise-Qs-2</a></td></tr></tbody></table>
+### Question Bank
 
-### Assignment Questions
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y3S6-CSE601-DCCN-Practice-Questions-1-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1T6-rGAIsSMPZLBIVPXwl4gaCvYpTqVfP/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1T6-rGAIsSMPZLBIVPXwl4gaCvYpTqVfP) |
+| Y3S6-CSE601-DCCN-Practice-Questions-2-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/10gya_6Nj_aX0L9LXsPhSIFh4HnGc4UkT/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10gya_6Nj_aX0L9LXsPhSIFh4HnGc4UkT) |
+| Y3S6-CSE601-DCCN-Practice-Questions-1-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://docs.google.com/document/d/1WaaU58VkIHRzRwKou9bSsKKLNeh_KM3bu7by1VBWkpk/edit?usp=drivesdk) | — |
+| Y3S6-CSE601-DCCN-Practice-Questions-2-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://docs.google.com/document/d/1mxT5wPBjkNIrK5pKW7bW2KZX2-70o0KsnGpWxnKJ_UU/edit?usp=drivesdk) | — |
 
-<table><thead><tr><th width="80">[⤓]</th><th>Content Preview</th></tr></thead><tbody><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=17e9ejgnmAp0jt9jZgiwzRxndIthFrJpO" class="button primary" data-icon="arrow-down-to-bracket"></a></td><td><a href="https://drive.google.com/file/d/17e9ejgnmAp0jt9jZgiwzRxndIthFrJpO/view?usp=drivesdk">Y3S6-CSE601-DCCN-Assignment-1</a></td></tr><tr><td><a href="https://drive.google.com/uc?export=download&#x26;id=1o6_Ueo_2V1udWglTiJRIHhxt3ctuzwRy" class="button primary" data-icon="arrow-down-to-bracket"></a></td><td><a href="https://drive.google.com/file/d/1o6_Ueo_2V1udWglTiJRIHhxt3ctuzwRy/view?usp=drivesdk">Y3S6-CSE601-DCCN-Assignment-2</a></td></tr></tbody></table>
+### Assignments
 
-### Previous Year Questions
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y3S6-CSE601-DCCN-Assignment-1-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/17e9ejgnmAp0jt9jZgiwzRxndIthFrJpO/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=17e9ejgnmAp0jt9jZgiwzRxndIthFrJpO) |
+| Y3S6-CSE601-DCCN-Assignment-2-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1o6_Ueo_2V1udWglTiJRIHhxt3ctuzwRy/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1o6_Ueo_2V1udWglTiJRIHhxt3ctuzwRy) |
 
-### EndSem
+### End-Sem PYQ
 
-| Content Preview                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------------------------------------ |
-| [Y3S6-CSE601-DCCN-EndSem-PYQ-Jun22-vaultscapes](https://drive.google.com/file/d/1r8VXyKlLNpIJICqIZTTjikYv_wbRgkxd/view?usp=drivesdk) |
-| [Y3S6-CSE601-DCCN-EndSem-PYQ-Jun23-vaultscapes](https://drive.google.com/file/d/1G3oT7GlK4_2bi8HmC6q4rC_7GOvDAtvQ/view?usp=drivesdk) |
-| [Y3S6-CSE601-DCCN-EndSem-PYQ-Jun24-vaultscapes](https://drive.google.com/file/d/18w9cj6NZ6in3ho9B1zOPwY5TIIy1tF_v/view?usp=drivesdk) |
-| [Y3S6-CSE601-DCCN-EndSem-PYQ-Jun25-vaultscapes](https://drive.google.com/file/d/1LydE_DEyjRj2QTjReAZkZUTgJJTBq06_/view?usp=drivesdk) |
+| Content | View | Download |
+| --- | :---: | :---: |
+| Y3S6-CSE601-DCCN-EndSem-PYQ-JUN22-BTECH-CSE+IT-2019-23 | [🔗](https://drive.google.com/file/d/1r8VXyKlLNpIJICqIZTTjikYv_wbRgkxd/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1r8VXyKlLNpIJICqIZTTjikYv_wbRgkxd) |
+| Y3S6-CSE601-DCCN-EndSem-PYQ-JUN23-BTECH-CSE+IT-2020-24 | [🔗](https://drive.google.com/file/d/1G3oT7GlK4_2bi8HmC6q4rC_7GOvDAtvQ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1G3oT7GlK4_2bi8HmC6q4rC_7GOvDAtvQ) |
+| Y3S6-CSE601-DCCN-EndSem-PYQ-JUN24-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/18w9cj6NZ6in3ho9B1zOPwY5TIIy1tF_v/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=18w9cj6NZ6in3ho9B1zOPwY5TIIy1tF_v) |
+| Y3S6-CSE601-DCCN-EndSem-PYQ-JUN25-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/1LydE_DEyjRj2QTjReAZkZUTgJJTBq06_/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1LydE_DEyjRj2QTjReAZkZUTgJJTBq06_) |
+| Y3S6-CSE601-DCCN-EndSem-PYQ-JUN26-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1V5vT-vZDQ9o4YcYkjqL_7EbbtbNFT6Ic/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1V5vT-vZDQ9o4YcYkjqL_7EbbtbNFT6Ic) |
 
 ***
 
 {% embed url="https://play.google.com/store/apps/details?id=com.mantavyam.vaultscapes&pcampaignid=web_share" %}
+Get the Vaultscapes App: daily top tech news and AI breakthroughs, trending repos and research, offline access to notes, and collaboration
+{% endembed %}
 
 {% embed url="https://discord.com/invite/AQ7PNzdCnC" %}
+Join the Discord: peer chat, pitch ideas and startups, team up for hackathons, discussions and more
+{% endembed %}
 
 {% embed url="https://mantavyam.notion.site/18152f7cde8880d699a5f2e65f87374e" %}
+Get Credited for sharing your Knowledge Source with your Peers
+{% endembed %}
 
 {% embed url="https://mantavyam.notion.site/17e52f7cde8880e0987fd06d33ef6019" %}
+Submit Feedback or Report Broken Links/Incorrect Content
+{% endembed %}

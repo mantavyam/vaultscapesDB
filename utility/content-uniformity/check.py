@@ -5,7 +5,7 @@
 1. Link preservation: every Drive id / YouTube / web / asset link on a page at
    git HEAD must be on the working-tree page, or on another page of the same
    semester (reported as moved), or listed in that page's "drop" override.
-2. Drive coverage: every CSV row (not marked private) is linked somewhere.
+2. Drive coverage: every CSV row (not marked private, source or duplicate) is linked somewhere.
 3. GitBook syntax: balanced <details>/<summary>, {% embed/file/hint %} blocks,
    and table rows with a consistent column count.
 Exit code 1 on any failure.
@@ -64,9 +64,14 @@ def main(sem):
     new = {p: keyset(extract((ROOT / p).read_text(encoding='utf-8'))) for p in pages}
     union = set().union(*new.values())
     bad = 0
+    csvp = DS / f'{SEMCODE[sem]}-BTECH-CSE+IT-DATASTORE.csv'
+    rows = list(csv.DictReader(open(csvp, encoding='utf-8'))) if csvp.exists() else []
+    # rows the CSV marks private / HTML source / duplicate are removed from pages on purpose
+    unlinked = {'drive:' + (drive_id(r['Downloadable Link']) or drive_id(r['Original Link']))
+                for r in rows if r.get('Action') in ('private', 'source', 'duplicate')}
     for p in pages:
         old = keyset(extract(head(p)))
-        lost = old - new[p] - drops.get(p, set())
+        lost = old - new[p] - drops.get(p, set()) - unlinked
         moved = {k for k in lost if k in union}
         gone = lost - moved
         err = syntax((ROOT / p).read_text(encoding='utf-8'))
@@ -77,11 +82,10 @@ def main(sem):
         for e in err:
             print('       SYNTAX', e)
         bad += bool(gone or err)
-    csvp = DS / f'{SEMCODE[sem]}-BTECH-CSE+IT-DATASTORE.csv'
     if csvp.exists():
         miss = []
-        for r in csv.DictReader(open(csvp, encoding='utf-8')):
-            if r.get('Action') == 'private' or r.get('Proposed Folder Path', '').startswith('../'):
+        for r in rows:
+            if r.get('Action') in ('private', 'source', 'duplicate') or r.get('Proposed Folder Path', '').startswith('../'):
                 continue
             i = drive_id(r['Downloadable Link']) or drive_id(r['Original Link'])
             if 'drive:' + i not in union:
