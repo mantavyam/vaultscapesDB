@@ -31,7 +31,7 @@ def drive(i):
 # file stem -> metadata. lv maps source heading tag(.class) to S (section) / 3 / 4 / 5
 FILES = {
     "CSE602-QA-M1_Quantitative_Aptitude_Notes": dict(code="CSE602", no=1, subj="Quantitative Aptitude", title="Arithmetic Fundamentals",
-        pdf="1WwaqMcIOJKy8dgKff5qET-HQs4r87fm9", lv={"h2.module-title": "S", "h3": 3, "part-header": 4, "h4": 5}),
+        pdf="1JWPrmqFT5eGM6RHlyswr4GIxWy0Gnh9G", lv={"h2.module-title": "S", "h3": 3, "part-header": 4, "h4": 5}),
     "CSE603-M1-IOT-NOTES-vaultscapes": dict(code="CSE603", no=1, subj="Internet of Things", title="Introduction to the Internet of Things",
         pdf="1ok7u-9RqbreGHykn6tGuENwwxjibMFPZ", lv={"h2": "S", "h3": 3, "h4": 4, "h5": 5}),
     "CSE603-M2-IOT-NOTES-vaultscapes": dict(code="CSE603", no=2, subj="Internet of Things", title="Architectural Overview and Technology Fundamentals",
@@ -41,19 +41,19 @@ FILES = {
     "CSE603-M4-IOT-NOTES-vaultscapes": dict(code="CSE603", no=4, subj="Internet of Things", title="Arduino Programming and Sensor Interfacing",
         pdf="1osAfxez-YVCkwZlDtW6OYgCAXcHOxaTU", lv={"part-header": "S", "h2": 3, "h3": 4, "h4": 5, "h5": 5}),
     "CSE604-PST_Module1_Notes": dict(code="CSE604", no=1, subj="Problem Solving Techniques", title="Programming in C, Part 1",
-        pdf="1lPxMVWnlaNITPpzK6uBruuz74a5K7pdV", lang="C", lv={"h1": "S", "h2": 3, "h3": 4, "h4": 5}),
+        pdf="14ixF3JmS2WwTlQw-DP-NjZmM3Q5nEmyT", lang="C", lv={"h1": "S", "h2": 3, "h3": 4, "h4": 5}),
     "CSE604-PST_Module2_Notes": dict(code="CSE604", no=2, subj="Problem Solving Techniques", title="Programming in C, Part 2",
-        pdf="1_jVfePm-6dPROshwwQykyH1-AurZB1zh", lang="C", lv={"h1": "S", "h2": 3, "h3": 4, "h4": 5}),
+        pdf="1jrDMBVk2Z3klqQCjjig_92QYxXo5l62d", lang="C", lv={"h1": "S", "h2": 3, "h3": 4, "h4": 5}),
     "CSE604-PST_Module3_Notes": dict(code="CSE604", no=3, subj="Problem Solving Techniques", title="Object-Oriented Programming in C++",
-        pdf="1nWFGZRBxz7-8RF6QYhrSzs4AMjSUaOBh", lang="C++", lv={"h1": "S", "h2": 3, "h3": 4, "h4": 5}),
+        pdf="1bN2JVWt1vBR-4UDGbnGaukuEFLXvg5a_", lang="C++", lv={"h1": "S", "h2": 3, "h3": 4, "h4": 5}),
     "CSE605-SE_Module1_Notes": dict(code="CSE605", no=1, subj="Software Engineering", title="Introduction to Software Engineering",
-        pdf="1-Lf_zBgesebXux8-yIx4luNdLuYM1N1J", lv={"h2.section-title": "S", "h3": 3, "h4": 4, "h5": 5}),
+        pdf="1UO2wpGe7CLkSmcVndcvauNhKKbqBNSjI", lv={"h2.section-title": "S", "h3": 3, "h4": 4, "h5": 5}),
     "CSE605-SE_Module2_Notes": dict(code="CSE605", no=2, subj="Software Engineering", title="Software Metrics and Project Planning",
-        pdf="1S1ToCtbOeT2wlvRRZAMEGc46I7bjGT4H", lv={"h1.sec-title": "S", "h2": 3, "h3": 4, "h4": 5}),
+        pdf="1S_Emn1_l4hCjwLGAQs1smS1Zr_z2AYHT", lv={"h1.sec-title": "S", "h2": 3, "h3": 4, "h4": 5}),
     "IT601-CN_Module1_Notes": dict(code="IT601", no=1, subj="Computer Networks", title="Introduction to Data Communications",
-        pdf="1hNOigRPuY2g-l-xbCnp_kdohouQk3RwP", lv={"h2.section-title": "S", "h3": 3, "h4": 4, "h5": 5}),
+        pdf="1FWkfThKm9VE4HjknYpx7MtiYBBjCLOer", lv={"h2.section-title": "S", "h3": 3, "h4": 4, "h5": 5}),
     "IT601-CN_Module2_Notes": dict(code="IT601", no=2, subj="Computer Networks", title="Data Link Layer",
-        pdf="18a6GY5yShctMhxHqKet0AvLSokjVLc6C", lv={"h2.section-title": "S", "h3": 3, "h4": 4, "h5": 5}),
+        pdf="1h0uZaiXdBxuObbD71lZbSEUZw2dGikFJ", lv={"h2.section-title": "S", "h3": 3, "h4": 4, "h5": 5}),
 }
 
 # wrappers whose content is skipped entirely
