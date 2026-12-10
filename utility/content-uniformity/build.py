@@ -112,7 +112,28 @@ def load_tree(sem, code):
             mods[cur] = {'title': m.group(2), 'tree': []}
         elif cur and line.strip():
             mods[cur]['tree'].append(line)
+    for v in mods.values():                       # bilingual tree: "Français :: English"
+        if ' :: ' in v['title']:
+            fr, en = v['title'].split(' :: ', 1)
+            v['title'] = f'{fr} ({en})'
+        if any(' :: ' in l for l in v['tree']):
+            v['tree'] = bilingual(v['tree'])
     return mods
+
+
+def bilingual(lines):
+    """French topic tree with English translations -> two-column table, nesting kept with ↳."""
+    out = ['| Français | English |', '| --- | --- |']
+    for l in lines:
+        depth = (len(l) - len(l.lstrip())) // 2
+        fr, _, en = re.sub(r'^\s*[*-]\s+', '', l).partition(' :: ')
+        fr, en = (x.strip().replace('|', '\\|') for x in (fr, en or fr))
+        if depth == 0:
+            out.append(f'| **{fr}** | **{en}** |')
+        else:
+            pad = '&nbsp;' * 4 * (depth - 1) + '↳ '
+            out.append(f'| {pad}{fr} | {pad}{en} |')
+    return out
 
 
 # ---------------------------------------------------------------- classify

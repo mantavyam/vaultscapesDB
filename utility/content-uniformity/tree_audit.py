@@ -61,7 +61,7 @@ def new_trees(path):
         if h:
             cur = h.group(1); t[cur] = []
         elif cur:
-            t[cur] += bullets(l)
+            t[cur] += bullets(re.sub(r' :: .*$', '', l))   # bilingual trees: audit the French side
     return t
 
 

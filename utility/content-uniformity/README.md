@@ -120,6 +120,7 @@ The private mapping data, `DATASTORE/BTECH-VAULTSCAPES/names/*.tsv` and the CSVs
    - Mark personal files (reports, certificates, plagiarism checks, files showing an enrollment number) with Action `private`. They are still renamed, but never linked.
    - Two files with the same name in one folder: give each its own TSV row, in CSV order; `propose.py` matches them in that order.
    - Content prefixes decide placement (`M2-…` → module 2, `EXPT-3-…`/`Lab-3-…` → experiment 3, `Assignment-…`, `Question-Bank…`, `Syllabus-…`). A lab handout numbered by lab session, not by experiment, must not start with `Lab-N-` (use `Lab-Notes-N-…` or `Lab-Handout-N-…`). An assignment for one module is `Assignment-M2`, not `M2-Assignment`.
+   - French (FLU) trees are bilingual: write each line as `Français :: English` (module titles too). The builder renders a Français | English table with ↳ for nesting; tree_audit checks the French side. Sem 8 FLU644 still needs this.
    - Roman module labels on old pages (`MIII: …`) are read as M3.
    - `COLLAB` folders hold contributor files: ask the user who to credit, then set page `credits`.
    - Paper dates sort by time (`APR17` < `MAY21` < `JUN25`), not alphabetically.
