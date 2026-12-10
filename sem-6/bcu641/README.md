@@ -8,9 +8,7 @@ description: Communication Skills – VI
 
 {% file src="../.gitbook/assets/BCU641-Syllabus-BTECH-CSE+IT.pdf" %}
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-BCU641-COMM6-Syllabus-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1ZMyK-TdlX_x2WpIr8dXUZQiSM3dh36_-/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ZMyK-TdlX_x2WpIr8dXUZQiSM3dh36_-) |
+1. [Syllabus](https://drive.google.com/file/d/1ZMyK-TdlX_x2WpIr8dXUZQiSM3dh36_-/view?usp=drivesdk)
 
 ## Resources
 
@@ -27,9 +25,7 @@ description: Communication Skills – VI
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-BCU641-COMM6-M1-Social-Communication-Essentials-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1UmI9LtVedHDON43oPGALqTbqbhB266OV/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1UmI9LtVedHDON43oPGALqTbqbhB266OV) |
+1. [Social Communication Essentials](https://drive.google.com/file/d/1UmI9LtVedHDON43oPGALqTbqbhB266OV/view?usp=drivesdk)
 
 </details>
 
@@ -52,9 +48,7 @@ description: Communication Skills – VI
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-BCU641-COMM6-M2-Workplace-Interpersonal-Skills-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1ZYp9O3gnF5TU2qBtTNS-jUZxEiEvnrmX/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ZYp9O3gnF5TU2qBtTNS-jUZxEiEvnrmX) |
+1. [Workplace Interpersonal Skills](https://drive.google.com/file/d/1ZYp9O3gnF5TU2qBtTNS-jUZxEiEvnrmX/view?usp=drivesdk)
 
 </details>
 
@@ -86,39 +80,35 @@ description: Communication Skills – VI
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-BCU641-COMM6-M4-Prose-1-Secret-of-Socrates-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Yn44ztyjM9XKHxqLkO4XzNzIcDxUJFDz/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Yn44ztyjM9XKHxqLkO4XzNzIcDxUJFDz) |
-| Y3S6-BCU641-COMM6-M4-Prose-2-My-Financial-Career-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1XkvGOqzhflwRLZQn2-4rCge9xc4NQE2w/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1XkvGOqzhflwRLZQn2-4rCge9xc4NQE2w) |
-| Y3S6-BCU641-COMM6-M4-Prose-3-The-Luncheon-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1FQbg4_GCtwBKQIIYY7SUruD9ZkAY4VEK/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1FQbg4_GCtwBKQIIYY7SUruD9ZkAY4VEK) |
-| Y3S6-BCU641-COMM6-M4-Prose-4-The-National-Flag-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1oJ5Y_prOQQLjDa5RYcXwLi76cyyIRa6D/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1oJ5Y_prOQQLjDa5RYcXwLi76cyyIRa6D) |
+1. [Prose 1 Secret Of Socrates](https://drive.google.com/file/d/1Yn44ztyjM9XKHxqLkO4XzNzIcDxUJFDz/view?usp=drivesdk)
+2. [Prose 2 My Financial Career](https://drive.google.com/file/d/1XkvGOqzhflwRLZQn2-4rCge9xc4NQE2w/view?usp=drivesdk)
+3. [Prose 3 The Luncheon](https://drive.google.com/file/d/1FQbg4_GCtwBKQIIYY7SUruD9ZkAY4VEK/view?usp=drivesdk)
+4. [Prose 4 The National Flag](https://drive.google.com/file/d/1oJ5Y_prOQQLjDa5RYcXwLi76cyyIRa6D/view?usp=drivesdk)
 
 </details>
 
 ## Notes
 
-| Notes | Web | PDF | Download |
-| --- | :---: | :---: | :---: |
-| Y3S6-BCU641-COMM6-M1-Notes-Social-Communication-Essentials-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/bcu641/m1-social-communication-essentials.html) | [🔗](https://drive.google.com/file/d/1QBkNG-EPj3Y-CW9v_OiARB5H9rguyY2V/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1QBkNG-EPj3Y-CW9v_OiARB5H9rguyY2V) |
-| Y3S6-BCU641-COMM6-M2-Notes-Workplace-Interpersonal-Skills-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/bcu641/m2-workplace-interpersonal-skills.html) | [🔗](https://drive.google.com/file/d/1XtTw5yvFyUzH16RyUiwn_mKY2xTOCNDo/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1XtTw5yvFyUzH16RyUiwn_mKY2xTOCNDo) |
-| Y3S6-BCU641-COMM6-M3-Notes-Verbal-Ability-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/bcu641/m3-verbal-ability.html) | [🔗](https://drive.google.com/file/d/1V37iPiA3YUd9oEAQtira8nhnbz5vn3ik/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1V37iPiA3YUd9oEAQtira8nhnbz5vn3ik) |
-| Y3S6-BCU641-COMM6-M4-Notes-Prose-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/bcu641/m4-prose.html) | [🔗](https://drive.google.com/file/d/1-aFxUr3RVNscg1-bOGNXIfohS2qxpir9/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1-aFxUr3RVNscg1-bOGNXIfohS2qxpir9) |
-| Y3S6-BCU641-COMM6-Notes-All-Modules-Syllabus-Outline-Doc-BTECH-CSE+IT-2023-27 | — | [🔗](https://docs.google.com/document/d/1fIKGd61IBpwOnlgBHIoj9YusLqFAYLRuXf-4tIv2g_g/edit?usp=drivesdk) | — |
+1. [M1 · Notes · Social Communication Essentials](https://drive.google.com/file/d/1QBkNG-EPj3Y-CW9v_OiARB5H9rguyY2V/view?usp=drivesdk)
+   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/bcu641/m1-social-communication-essentials.html)
+2. [M2 · Notes · Workplace Interpersonal Skills](https://drive.google.com/file/d/1XtTw5yvFyUzH16RyUiwn_mKY2xTOCNDo/view?usp=drivesdk)
+   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/bcu641/m2-workplace-interpersonal-skills.html)
+3. [M3 · Notes · Verbal Ability](https://drive.google.com/file/d/1V37iPiA3YUd9oEAQtira8nhnbz5vn3ik/view?usp=drivesdk)
+   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/bcu641/m3-verbal-ability.html)
+4. [M4 · Notes · Prose](https://drive.google.com/file/d/1-aFxUr3RVNscg1-bOGNXIfohS2qxpir9/view?usp=drivesdk)
+   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/bcu641/m4-prose.html)
+5. [Notes · All Modules Syllabus Outline](https://docs.google.com/document/d/1fIKGd61IBpwOnlgBHIoj9YusLqFAYLRuXf-4tIv2g_g/edit?usp=drivesdk)
 
 ## Question Directory
 
 ### Assignments
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-BCU641-COMM6-Assignment-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1aLYsTQSWtqNyKPoR3bHV7vgpJXXZ87LC/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1aLYsTQSWtqNyKPoR3bHV7vgpJXXZ87LC) |
-| Y3S6-BCU641-COMM6-Assignment-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://docs.google.com/document/d/1l9OStzQS1BcteLI31HWJgKP_vEvgFBIEBjyWwTimHoA/edit?usp=drivesdk) | — |
+1. [Assignment](https://drive.google.com/file/d/1aLYsTQSWtqNyKPoR3bHV7vgpJXXZ87LC/view?usp=drivesdk)
+2. [Assignment · Doc](https://docs.google.com/document/d/1l9OStzQS1BcteLI31HWJgKP_vEvgFBIEBjyWwTimHoA/edit?usp=drivesdk)
 
 ### End-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-BCU641-COMM6-EndSem-PYQ-JUN26-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1YEM0k7CtkOzy1CTCnulecz9wSHANIjwr/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1YEM0k7CtkOzy1CTCnulecz9wSHANIjwr) |
+1. [End-Sem · JUN26 · 2023-27](https://drive.google.com/file/d/1YEM0k7CtkOzy1CTCnulecz9wSHANIjwr/view?usp=drivesdk)
 
 ***
 

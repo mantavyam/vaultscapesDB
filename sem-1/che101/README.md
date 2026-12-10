@@ -23,9 +23,7 @@ description: Applied Chemistry
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y1S1-CHE101-AC-M1-Chemical-Bonding-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1ud_fk76Vv7ck9WOW08Y7WRZmkIDp_3Qr/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ud_fk76Vv7ck9WOW08Y7WRZmkIDp_3Qr) |
+1. [Chemical Bonding](https://drive.google.com/file/d/1ud_fk76Vv7ck9WOW08Y7WRZmkIDp_3Qr/view?usp=drivesdk)
 
 </details>
 
@@ -48,9 +46,7 @@ description: Applied Chemistry
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y1S1-CHE101-AC-M2-Thermodynamics+Equilibrium-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1uD4mcDSetOypae4S0ozeNuBiJoYPx3jc/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1uD4mcDSetOypae4S0ozeNuBiJoYPx3jc) |
+1. [Thermodynamics & Equilibrium](https://drive.google.com/file/d/1uD4mcDSetOypae4S0ozeNuBiJoYPx3jc/view?usp=drivesdk)
 
 </details>
 
@@ -67,9 +63,7 @@ description: Applied Chemistry
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y1S1-CHE101-AC-M3-Stereochemistry-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1MrAXfjue5q-DGCmSa1hGL9ImSPe9FfHZ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1MrAXfjue5q-DGCmSa1hGL9ImSPe9FfHZ) |
+1. [Stereochemistry](https://drive.google.com/file/d/1MrAXfjue5q-DGCmSa1hGL9ImSPe9FfHZ/view?usp=drivesdk)
 
 </details>
 
@@ -88,9 +82,7 @@ description: Applied Chemistry
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y1S1-CHE101-AC-M4-Polymers-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1AXPKNxQo7Z2OB8pHF7AtFm9BgqVI1zy5/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1AXPKNxQo7Z2OB8pHF7AtFm9BgqVI1zy5) |
+1. [Polymers](https://drive.google.com/file/d/1AXPKNxQo7Z2OB8pHF7AtFm9BgqVI1zy5/view?usp=drivesdk)
 
 </details>
 
@@ -112,9 +104,7 @@ description: Applied Chemistry
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y1S1-CHE101-AC-M5-Water-Treatment-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1U41L0iqglp1yqoM3gF5Mpz7JB3_aQTs6/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1U41L0iqglp1yqoM3gF5Mpz7JB3_aQTs6) |
+1. [Water Treatment](https://drive.google.com/file/d/1U41L0iqglp1yqoM3gF5Mpz7JB3_aQTs6/view?usp=drivesdk)
 
 </details>
 
@@ -130,61 +120,47 @@ description: Applied Chemistry
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y1S1-CHE101-AC-M6-L1-IR-Spectroscopy-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1_Has133txS3KhYqOAL2IwdmpArvXLV_3/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1_Has133txS3KhYqOAL2IwdmpArvXLV_3) |
-| Y1S1-CHE101-AC-M6-L2-UV-Spectroscopy-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1aMaHZ9Y1ON4Qz7pmmYvlMHoxBvw_fIFc/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1aMaHZ9Y1ON4Qz7pmmYvlMHoxBvw_fIFc) |
-| Y1S1-CHE101-AC-M6-L3-NMR-Spectroscopy-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1M29KLG8ARXNSYt-QHLUCNlUd8l7hp-IX/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1M29KLG8ARXNSYt-QHLUCNlUd8l7hp-IX) |
-
-* [Spectroscopy Techniques: IR/UV/NMR](https://youtu.be/YaHAgI6Vao0?si=gOYsto-8MmnQEeZe)
+1. [L1 · IR Spectroscopy](https://drive.google.com/file/d/1_Has133txS3KhYqOAL2IwdmpArvXLV_3/view?usp=drivesdk)
+2. [L2 · UV Spectroscopy](https://drive.google.com/file/d/1aMaHZ9Y1ON4Qz7pmmYvlMHoxBvw_fIFc/view?usp=drivesdk)
+3. [L3 · NMR Spectroscopy](https://drive.google.com/file/d/1M29KLG8ARXNSYt-QHLUCNlUd8l7hp-IX/view?usp=drivesdk)
+4. [Spectroscopy Techniques: IR/UV/NMR](https://youtu.be/YaHAgI6Vao0?si=gOYsto-8MmnQEeZe)
 
 </details>
 
 ## Notes
 
-| Notes | PDF | Download |
-| --- | :---: | :---: |
-| Y1S1-CHE101-AC-M1-Notes-Chemical-Bonding-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1St9sjwgBc4Nw1GBQa66TGNfm2MKpSwQB/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1St9sjwgBc4Nw1GBQa66TGNfm2MKpSwQB) |
-| Y1S1-CHE101-AC-M2-Notes-Thermodynamics-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Z2AR3ZHrvifDW655luXnzATIT7KBVjH2/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Z2AR3ZHrvifDW655luXnzATIT7KBVjH2) |
-| Y1S1-CHE101-AC-M3-Notes-Stereochemistry-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Ujk3SqhW49sY6aZKnMqjFqNRucDK5OY0/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Ujk3SqhW49sY6aZKnMqjFqNRucDK5OY0) |
-| Y1S1-CHE101-AC-M4-Notes-Polymers-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1uJOl6M_2ScP3ICvCVHdxrJP7Rw5QhEu7/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1uJOl6M_2ScP3ICvCVHdxrJP7Rw5QhEu7) |
-| Y1S1-CHE101-AC-M5+M6-Notes-Water+Spectroscopy-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1IgcRMEAJexFUQjnTwY-g23JQVyp_gX9s/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1IgcRMEAJexFUQjnTwY-g23JQVyp_gX9s) |
-| Y1S1-CHE101-AC-M6-Notes-Spectroscopy-One-Page-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1szrfLK7t2WCAsbjbmREi2lHNdSy7R1wE/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1szrfLK7t2WCAsbjbmREi2lHNdSy7R1wE) |
-| Y1S1-CHE101-AC-Notes-Important-Concepts-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1kSFLZZQVW9XlzTM3PaO53VQ4TLXlvSr3/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1kSFLZZQVW9XlzTM3PaO53VQ4TLXlvSr3) |
-| Y1S1-CHE101-AC-Notes-MidSem-Short-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1QluvSru5bJqXwGTPmhHUSq6eD0ISRPWg/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1QluvSru5bJqXwGTPmhHUSq6eD0ISRPWg) |
+1. [M1 · Notes · Chemical Bonding](https://drive.google.com/file/d/1St9sjwgBc4Nw1GBQa66TGNfm2MKpSwQB/view?usp=drivesdk)
+2. [M2 · Notes · Thermodynamics](https://drive.google.com/file/d/1Z2AR3ZHrvifDW655luXnzATIT7KBVjH2/view?usp=drivesdk)
+3. [M3 · Notes · Stereochemistry](https://drive.google.com/file/d/1Ujk3SqhW49sY6aZKnMqjFqNRucDK5OY0/view?usp=drivesdk)
+4. [M4 · Notes · Polymers](https://drive.google.com/file/d/1uJOl6M_2ScP3ICvCVHdxrJP7Rw5QhEu7/view?usp=drivesdk)
+5. [M5 & M6 · Notes · Water & Spectroscopy](https://drive.google.com/file/d/1IgcRMEAJexFUQjnTwY-g23JQVyp_gX9s/view?usp=drivesdk)
+6. [M6 · Notes · Spectroscopy One Page](https://drive.google.com/file/d/1szrfLK7t2WCAsbjbmREi2lHNdSy7R1wE/view?usp=drivesdk)
+7. [Notes · Important Concepts](https://drive.google.com/file/d/1kSFLZZQVW9XlzTM3PaO53VQ4TLXlvSr3/view?usp=drivesdk)
+8. [Notes · Mid-Sem Short](https://drive.google.com/file/d/1QluvSru5bJqXwGTPmhHUSq6eD0ISRPWg/view?usp=drivesdk)
 
 ## Question Directory
 
 ### Assignments
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y1S1-CHE101-AC-Assignment-Back-NOV24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1FP5DLmogl1GtV78NnXZpoOh1shqKwWmW/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1FP5DLmogl1GtV78NnXZpoOh1shqKwWmW) |
-| Y1S1-CHE101-AC-Assignment-EndSem-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1y-xKGEWA8gYxcKD9fNIeKuohxTYEvj9h/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1y-xKGEWA8gYxcKD9fNIeKuohxTYEvj9h) |
-| Y1S1-CHE101-AC-Assignment-Response-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1OayNj5pGep1708RaPGaGTdSNwLMC22xV/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1OayNj5pGep1708RaPGaGTdSNwLMC22xV) |
+1. [Assignment · Back · NOV24](https://drive.google.com/file/d/1FP5DLmogl1GtV78NnXZpoOh1shqKwWmW/view?usp=drivesdk)
+2. [Assignment · End-Sem](https://drive.google.com/file/d/1y-xKGEWA8gYxcKD9fNIeKuohxTYEvj9h/view?usp=drivesdk)
+3. [Assignment Response](https://drive.google.com/file/d/1OayNj5pGep1708RaPGaGTdSNwLMC22xV/view?usp=drivesdk)
 
 ### Mid-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y1S1-CHE101-AC-MidSem-PYQ-OCT23-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1K6IJw-AKF7U2BxNUBqoVT9AFZ1wgci-Q/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1K6IJw-AKF7U2BxNUBqoVT9AFZ1wgci-Q) |
-| Y1S1-CHE101-AC-MidSem-PYQ-APR25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1-4Z1Apu4ukBTYGU6thB1XVUEm0Btlj7f/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1-4Z1Apu4ukBTYGU6thB1XVUEm0Btlj7f) |
+1. [Mid-Sem · OCT23 · 2023-27](https://drive.google.com/file/d/1K6IJw-AKF7U2BxNUBqoVT9AFZ1wgci-Q/view?usp=drivesdk)
+2. [Mid-Sem · APR25 · 2024-28](https://drive.google.com/file/d/1-4Z1Apu4ukBTYGU6thB1XVUEm0Btlj7f/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y1S1-CHE101-AC-EndSem-PYQ-JAN23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/1EEjQ9WBKbXe_XA5IEFZuqGFoEIrBtP-4/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1EEjQ9WBKbXe_XA5IEFZuqGFoEIrBtP-4) |
-| Y1S1-CHE101-AC-EndSem-PYQ-JAN24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1KygNQF40xNW8Kaathp37X3Y0VXowXfdN/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1KygNQF40xNW8Kaathp37X3Y0VXowXfdN) |
-| Y1S1-CHE101-AC-EndSem-PYQ-JUN25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1xcaY9s7hUJKVF4RtDNkIYQvM0lwwOrpg/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1xcaY9s7hUJKVF4RtDNkIYQvM0lwwOrpg) |
-
-* [CHE101-ENDSEM-PYQ-JAN2023](https://file.notion.so/f/f/a55e0ddd-0663-44e4-aa54-2e6bc5b00199/97005b04-bad4-447d-92eb-0aca5f2128c1/Chem_PYQ.jpg?downloadName=Chem+PYQ.jpg&expirationTimestamp=1736956800000&id=ccf5f656-2145-4e47-b911-ef3446d8d868&signature=TUA3vo-vXqZaItfZDz5LtMmbDVK48UqN3E4m689zFfI&spaceId=a55e0ddd-0663-44e4-aa54-2e6bc5b00199&table=block)
+1. [End-Sem · JAN23 · 2022-26](https://drive.google.com/file/d/1EEjQ9WBKbXe_XA5IEFZuqGFoEIrBtP-4/view?usp=drivesdk)
+2. [End-Sem · JAN24 · 2023-27](https://drive.google.com/file/d/1KygNQF40xNW8Kaathp37X3Y0VXowXfdN/view?usp=drivesdk)
+3. [End-Sem · JUN25 · 2024-28](https://drive.google.com/file/d/1xcaY9s7hUJKVF4RtDNkIYQvM0lwwOrpg/view?usp=drivesdk)
+4. [End-Sem · JAN23](https://file.notion.so/f/f/a55e0ddd-0663-44e4-aa54-2e6bc5b00199/97005b04-bad4-447d-92eb-0aca5f2128c1/Chem_PYQ.jpg?downloadName=Chem+PYQ.jpg&expirationTimestamp=1736956800000&id=ccf5f656-2145-4e47-b911-ef3446d8d868&signature=TUA3vo-vXqZaItfZDz5LtMmbDVK48UqN3E4m689zFfI&spaceId=a55e0ddd-0663-44e4-aa54-2e6bc5b00199&table=block)
 
 ### Back Papers
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y1S1-CHE101-AC-Back-PYQ-NOV24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/13_mslOhgFzRmCMahSb1E5voMK7KsWtbA/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=13_mslOhgFzRmCMahSb1E5voMK7KsWtbA) |
+1. [Back Paper · NOV24 · 2023-27](https://drive.google.com/file/d/13_mslOhgFzRmCMahSb1E5voMK7KsWtbA/view?usp=drivesdk)
 
 ## External Sources
 

@@ -8,9 +8,7 @@ description: Application of Cyber Security
 
 {% file src="../.gitbook/assets/CSE706-Syllabus-BTECH-CSE.pdf" %}
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y4S7-CSE706-AOCS-Syllabus-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1NLqzxo6ZdfDn8uXBENycyMA_poXDmPBc/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1NLqzxo6ZdfDn8uXBENycyMA_poXDmPBc) |
+1. [Syllabus](https://drive.google.com/file/d/1NLqzxo6ZdfDn8uXBENycyMA_poXDmPBc/view?usp=drivesdk)
 
 ## Resources
 
@@ -30,9 +28,7 @@ description: Application of Cyber Security
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y4S7-CSE706-AOCS-M1-Digital-Security-Primitives-BTECH-CSE+IT-2023-27 \* | [🔗](https://drive.google.com/file/d/114Kv4cNH3ILWaP0CLm-OXvmp6Rv4RJLI/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=114Kv4cNH3ILWaP0CLm-OXvmp6Rv4RJLI) |
+1. [Digital Security Primitives \*](https://drive.google.com/file/d/114Kv4cNH3ILWaP0CLm-OXvmp6Rv4RJLI/view?usp=drivesdk)
 
 </details>
 
@@ -55,9 +51,7 @@ description: Application of Cyber Security
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y4S7-CSE706-AOCS-M2-Detecting+Preventing-Attacks-BTECH-CSE+IT-2023-27 \* | [🔗](https://drive.google.com/file/d/18dRrfMbhArjgewpule1fp_psPJ_CiJW2/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=18dRrfMbhArjgewpule1fp_psPJ_CiJW2) |
+1. [Detecting & Preventing Attacks \*](https://drive.google.com/file/d/18dRrfMbhArjgewpule1fp_psPJ_CiJW2/view?usp=drivesdk)
 
 </details>
 
@@ -78,9 +72,7 @@ description: Application of Cyber Security
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y4S7-CSE706-AOCS-M3-Communication-Characteristics+Deployment-Mechanisms-BTECH-CSE+IT-2023-27 \* | [🔗](https://drive.google.com/file/d/1uPYros-tItA1epWwUT-o9iE2cxXfcp54/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1uPYros-tItA1epWwUT-o9iE2cxXfcp54) |
+1. [Communication Characteristics & Deployment Mechanisms \*](https://drive.google.com/file/d/1uPYros-tItA1epWwUT-o9iE2cxXfcp54/view?usp=drivesdk)
 
 </details>
 
@@ -114,13 +106,11 @@ description: Application of Cyber Security
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y4S7-CSE706-AOCS-M4-Cyber-Security-Issues-BTECH-CSE+IT-2023-27 \* | [🔗](https://drive.google.com/file/d/1Qj9TWFhqtC7-1vw7NXWg3Mep0PnxKVr6/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Qj9TWFhqtC7-1vw7NXWg3Mep0PnxKVr6) |
+1. [Cyber Security Issues \*](https://drive.google.com/file/d/1Qj9TWFhqtC7-1vw7NXWg3Mep0PnxKVr6/view?usp=drivesdk)
 
 </details>
 
-> \*Credit: Devesh Mishra and Hardik Pathak (BTECH CSE \[2023-2027]), shared: CSE706-AOCS-M1-Digital-Security-Primitives, CSE706-AOCS-M2-Detecting+Preventing-Attacks, CSE706-AOCS-M3-Communication-Characteristics+Deployment-Mechanisms, CSE706-AOCS-M4-Cyber-Security-Issues
+> \*Credit: Devesh Mishra and Hardik Pathak (BTECH CSE \[2023-2027]), shared: Digital Security Primitives, Detecting & Preventing Attacks, Communication Characteristics & Deployment Mechanisms, Cyber Security Issues
 
 ## Notes
 

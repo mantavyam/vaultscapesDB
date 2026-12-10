@@ -27,17 +27,17 @@ Start here. Each pipeline has its own detailed doc.
   - Inter 200/300 for display text, JetBrains Mono uppercase for meta
   - 1 px hairlines; right angles; no gradients, shadows or emoji
 
-## GitBook Notes tables
+## GitBook Notes lists
 
-Every semester README and subject page has a `## Notes` table:
+Every semester README and subject page has a `## Notes` list (no tables, so long names read on one line on a phone):
 
 ```
-| Notes | Web | PDF | Download |
-| --- | :---: | :---: | :---: |
-| <name> | [🌐](<site page>) | [🔗](<drive view>) | [\[⤓\]](<drive uc download>) |
+1. [M1 · Notes · Introduction To Data Communications](<drive view>)
+   1. [Read On The Web](<site page>)
+2. [Notes · All Modules](<google doc>)
 ```
 
-The Web column appears only when at least one row has a web version; other rows then show `—`. The same rule applies to every column: a table never has a column that is empty in every row.
+A note with only a web version links straight to its site page. Labels come from `content-uniformity/labels.py`; see `content-uniformity/README.md`.
 
 ## Legacy notes converter (`legacy-notes/`)
 
@@ -75,7 +75,7 @@ For another semester's hand-made HTML, add `FILES` entries. Check the heading ma
 
 ## GitBook notes pages → web notes (`notes-pdf/from-gitbook.py`)
 
-Some semesters kept module notes as GitBook child pages (Sem 6: CSE605 M2–M5, IT601 M3–M5, BCU641 M1–M4). The user wants them on the site instead, listed in the subject page's Notes table, and gone from GitBook.
+Some semesters kept module notes as GitBook child pages (Sem 6: CSE605 M2–M5, IT601 M3–M5, BCU641 M1–M4). The user wants them on the site instead, listed in the subject page's Notes list, and gone from GitBook.
 
 1. Copy each page to `DATASTORE/<SEMDIR>/GITBOOK-NOTES/original/<CODE>-m<n>.md` (the archive), then convert:
    `python3 utility/notes-pdf/from-gitbook.py <page.md> <CODE> "<Subject>" DATASTORE/<SEMDIR>/GITBOOK-NOTES/md/<CODE>`

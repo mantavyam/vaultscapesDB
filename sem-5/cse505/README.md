@@ -8,10 +8,8 @@ description: Introduction to Web Technologies
 
 {% file src="../.gitbook/assets/Y3S5-CSE505-SYLLABUS-BTECH-CSE-IT.pdf" %}
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE505-IWT-Syllabus-Old-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Qt-guXD_bOGOxbu6Tf_44dOlWgCAfG9l/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Qt-guXD_bOGOxbu6Tf_44dOlWgCAfG9l) |
-| Y3S5-CSE505-IWT-Syllabus-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1J7DYr_6ariUaswrUgBR14fh61xEO_XTq/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1J7DYr_6ariUaswrUgBR14fh61xEO_XTq) |
+1. [Syllabus · Old](https://drive.google.com/file/d/1Qt-guXD_bOGOxbu6Tf_44dOlWgCAfG9l/view?usp=drivesdk)
+2. [Syllabus](https://drive.google.com/file/d/1J7DYr_6ariUaswrUgBR14fh61xEO_XTq/view?usp=drivesdk)
 
 ## Resources
 
@@ -39,24 +37,23 @@ description: Introduction to Web Technologies
 
 ***
 
-* [Y3S5-CSE505-IWT-M1-L1-Introduction-To-HTML-Part-1-BTECH-CSE+IT-2023-27](https://docs.google.com/presentation/d/1z-1sZZwc-j6gBMVTJ2T7Q1ZBs0tXfFho/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
-* [Y3S5-CSE505-IWT-M1-L1-Introduction-To-HTML-Part-2-BTECH-CSE+IT-2023-27](https://docs.google.com/presentation/d/1QZXEp5oUMrSp6gFAzGHA6UeN-PYPgMXW/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
-* [Y3S5-CSE505-IWT-M1-L2-Basic-Tags-BTECH-CSE+IT-2023-27](https://docs.google.com/presentation/d/14UgGYxNtc0ieM-HVkWbC9yaFUXUpYgPv/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
-* [Y3S5-CSE505-IWT-M1-L3-Elements-BTECH-CSE+IT-2023-27](https://docs.google.com/presentation/d/1RPuplFnBH5hW-H0-MQ2NV-_VzU7a9l9M/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
-* [Y3S5-CSE505-IWT-M1-L4-Attributes-BTECH-CSE+IT-2023-27](https://docs.google.com/presentation/d/12VyLYmQhzIwFi-HBHwaiLvQ-4J6ym3mg/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
-* [Y3S5-CSE505-IWT-M1-L5-Formatting-BTECH-CSE+IT-2023-27](https://docs.google.com/presentation/d/1PcN5os-fL0T_YJM6eQRqmJ5Vndl_kHea/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
-* [Y3S5-CSE505-IWT-M1-L6-Phrase-Tags-BTECH-CSE+IT-2023-27](https://docs.google.com/presentation/d/12WTb4Ie86wjSqbVHKUcjQZz3--f3amP9/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
-* [Y3S5-CSE505-IWT-M1-L7+8-Images-BTECH-CSE+IT-2023-27](https://docs.google.com/presentation/d/1UmHKC85Wnbli99G_m-kdjt3wYbe1GHVq/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
-* [Y3S5-CSE505-IWT-M1-L9-Fonts-BTECH-CSE+IT-2023-27](https://docs.google.com/presentation/d/1Cua_JiUtgXeKYIi_x4fzgVCst5pHfTFF/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
-* [Y3S5-CSE505-IWT-M1-L10-Image-Links-BTECH-CSE+IT-2023-27](https://docs.google.com/presentation/d/1i-PX2OHvXUGTH-UZZPC4dgW4VvAzjupU/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
-* [Y3S5-CSE505-IWT-M1-L11-Lists-BTECH-CSE+IT-2023-27](https://docs.google.com/presentation/d/1b4UIVaddXdWRwB-ujHkpQeC0OVDme4Xq/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
-* [Y3S5-CSE505-IWT-M1-L12-Text-Links-BTECH-CSE+IT-2023-27](https://docs.google.com/presentation/d/1F6A1F5qpXF1f1_I9bYOOCNPrQTyNMCSp/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
-* [Y3S5-CSE505-IWT-M1-L13-HTML-Tables-BTECH-CSE+IT-2023-27](https://docs.google.com/presentation/d/1ZfekP-l1DtB5e5VzH-gAMoWJf4akzdiK/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
-* [Y3S5-CSE505-IWT-M1-L14-Backgrounds-BTECH-CSE+IT-2023-27](https://docs.google.com/presentation/d/1BEQY_RVit97ZFN-IUzYlrHGT3mMcEQDD/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
-* [Y3S5-CSE505-IWT-M1-L15-HTML-Form-BTECH-CSE+IT-2023-27](https://docs.google.com/presentation/d/18CkWQDH3FzUio1DD3kJ7Q38xQuY0bUqu/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
-* [Y3S5-CSE505-IWT-M1-L16-Colors-BTECH-CSE+IT-2023-27](https://docs.google.com/presentation/d/1giDwt5fpA07PPM9J65W_up8UYM5OOX2g/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
-
-* [Complete HTML](https://www.scaler.com/topics/html/)
+1. [L1 · Introduction To Part 1](https://docs.google.com/presentation/d/1z-1sZZwc-j6gBMVTJ2T7Q1ZBs0tXfFho/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
+2. [L1 · Introduction To Part 2](https://docs.google.com/presentation/d/1QZXEp5oUMrSp6gFAzGHA6UeN-PYPgMXW/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
+3. [L2 · Basic Tags](https://docs.google.com/presentation/d/14UgGYxNtc0ieM-HVkWbC9yaFUXUpYgPv/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
+4. [L3 · Elements](https://docs.google.com/presentation/d/1RPuplFnBH5hW-H0-MQ2NV-_VzU7a9l9M/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
+5. [L4 · Attributes](https://docs.google.com/presentation/d/12VyLYmQhzIwFi-HBHwaiLvQ-4J6ym3mg/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
+6. [L5 · Formatting](https://docs.google.com/presentation/d/1PcN5os-fL0T_YJM6eQRqmJ5Vndl_kHea/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
+7. [L6 · Phrase Tags](https://docs.google.com/presentation/d/12WTb4Ie86wjSqbVHKUcjQZz3--f3amP9/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
+8. [L7–L8 · Images](https://docs.google.com/presentation/d/1UmHKC85Wnbli99G_m-kdjt3wYbe1GHVq/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
+9. [L9 · Fonts](https://docs.google.com/presentation/d/1Cua_JiUtgXeKYIi_x4fzgVCst5pHfTFF/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
+10. [L10 · Image Links](https://docs.google.com/presentation/d/1i-PX2OHvXUGTH-UZZPC4dgW4VvAzjupU/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
+11. [L11 · Lists](https://docs.google.com/presentation/d/1b4UIVaddXdWRwB-ujHkpQeC0OVDme4Xq/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
+12. [L12 · Text Links](https://docs.google.com/presentation/d/1F6A1F5qpXF1f1_I9bYOOCNPrQTyNMCSp/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
+13. [L13 · Tables](https://docs.google.com/presentation/d/1ZfekP-l1DtB5e5VzH-gAMoWJf4akzdiK/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
+14. [L14 · Backgrounds](https://docs.google.com/presentation/d/1BEQY_RVit97ZFN-IUzYlrHGT3mMcEQDD/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
+15. [L15 · Form](https://docs.google.com/presentation/d/18CkWQDH3FzUio1DD3kJ7Q38xQuY0bUqu/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
+16. [L16 · Colors](https://docs.google.com/presentation/d/1giDwt5fpA07PPM9J65W_up8UYM5OOX2g/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
+17. [Complete HTML](https://www.scaler.com/topics/html/)
 
 </details>
 
@@ -84,9 +81,8 @@ description: Introduction to Web Technologies
 
 ***
 
-* [Y3S5-CSE505-IWT-M2-CSS-Style-Sheet-BTECH-CSE+IT-2023-27](https://docs.google.com/presentation/d/1zsRgWgzPLKwy6TtpWm61RYE6IpJo_RH3/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
-
-* [Complete CSS](https://www.scaler.com/topics/css/)
+1. [CSS Style Sheet](https://docs.google.com/presentation/d/1zsRgWgzPLKwy6TtpWm61RYE6IpJo_RH3/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
+2. [Complete CSS](https://www.scaler.com/topics/css/)
 
 </details>
 
@@ -114,7 +110,7 @@ description: Introduction to Web Technologies
 
 ***
 
-* [Complete JavaScript](https://www.scaler.com/topics/javascript/)
+1. [Complete JavaScript](https://www.scaler.com/topics/javascript/)
 
 </details>
 
@@ -138,7 +134,7 @@ description: Introduction to Web Technologies
 
 ***
 
-* [Complete PHP](https://www.scaler.com/topics/php-tutorial/)
+1. [Complete PHP](https://www.scaler.com/topics/php-tutorial/)
 
 </details>
 
@@ -152,22 +148,18 @@ Nothing here yet. Share your notes, slides or question papers through the [Vault
 
 ### Mid-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE505-IWT-MidSem-PYQ-OCT26-SETA-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/16esIu760XKPbuGvIBn09J7-oF8KnhpUH/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=16esIu760XKPbuGvIBn09J7-oF8KnhpUH) |
-| Y3S5-CSE505-IWT-MidSem-PYQ-OCT26-SETB-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/1j-CIe86igl49avGKEZ8H2xb43vwDH1Ot/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1j-CIe86igl49avGKEZ8H2xb43vwDH1Ot) |
+1. [Mid-Sem · OCT26 · Set A · 2024-28 \*](https://drive.google.com/file/d/16esIu760XKPbuGvIBn09J7-oF8KnhpUH/view?usp=drivesdk)
+2. [Mid-Sem · OCT26 · Set B · 2024-28 \*](https://drive.google.com/file/d/1j-CIe86igl49avGKEZ8H2xb43vwDH1Ot/view?usp=drivesdk)
 
-> \*Credit: Adarsh Singh (BTECH CSE \[2024-2028]), shared: CSE505-IWT-MidSem-PYQ-OCT26-SETA, CSE505-IWT-MidSem-PYQ-OCT26-SETB
+> \*Credit: Adarsh Singh (BTECH CSE \[2024-2028]), shared: Mid-Sem · OCT26 · Set A · 2024-28, Mid-Sem · OCT26 · Set B · 2024-28
 
 ### End-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE505-IWT-EndSem-PYQ-NOV19-BTECH-CSE+IT-2018-22 | [🔗](https://drive.google.com/file/d/1JNRJ3E9Y3P-PRc1-z2h_anc3Wkuqu9xM/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1JNRJ3E9Y3P-PRc1-z2h_anc3Wkuqu9xM) |
-| Y3S5-CSE505-IWT-EndSem-PYQ-JAN23-BTECH-CSE+IT-2020-24 | [🔗](https://drive.google.com/file/d/1AYtK44EBwn6NCLMJuAyWdTt-xGZvp-zN/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1AYtK44EBwn6NCLMJuAyWdTt-xGZvp-zN) |
-| Y3S5-CSE505-IWT-EndSem-PYQ-DEC23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/1QYMKvK84e1upOXR4wEFGutAy5S2tQHUL/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1QYMKvK84e1upOXR4wEFGutAy5S2tQHUL) |
-| Y3S5-CSE505-IWT-EndSem-PYQ-DEC24-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/1CRiUMVvuB3dXmLCt-L2t2u6X-NbB94a-/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1CRiUMVvuB3dXmLCt-L2t2u6X-NbB94a-) |
-| Y3S5-CSE505-IWT-EndSem-PYQ-DEC25-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1VyyJ7ut0hWYWULBIdzl9NujejV2Oc6Lo/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1VyyJ7ut0hWYWULBIdzl9NujejV2Oc6Lo) |
+1. [End-Sem · NOV19 · 2018-22](https://drive.google.com/file/d/1JNRJ3E9Y3P-PRc1-z2h_anc3Wkuqu9xM/view?usp=drivesdk)
+2. [End-Sem · JAN23 · 2020-24](https://drive.google.com/file/d/1AYtK44EBwn6NCLMJuAyWdTt-xGZvp-zN/view?usp=drivesdk)
+3. [End-Sem · DEC23 · 2021-25](https://drive.google.com/file/d/1QYMKvK84e1upOXR4wEFGutAy5S2tQHUL/view?usp=drivesdk)
+4. [End-Sem · DEC24 · 2022-26](https://drive.google.com/file/d/1CRiUMVvuB3dXmLCt-L2t2u6X-NbB94a-/view?usp=drivesdk)
+5. [End-Sem · DEC25 · 2023-27](https://drive.google.com/file/d/1VyyJ7ut0hWYWULBIdzl9NujejV2Oc6Lo/view?usp=drivesdk)
 
 ***
 

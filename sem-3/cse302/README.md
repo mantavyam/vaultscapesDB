@@ -123,47 +123,35 @@ description: Python Programming
 
 ## Notes
 
-| Notes | PDF | Download |
-| --- | :---: | :---: |
-| Y2S3-CSE302-PY-Notes-All-Modules-Keynotes-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD) |
+1. [Notes · All Modules Keynotes \*](https://drive.google.com/file/d/1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD/view?usp=drivesdk)
 
-> \*Credit: Parikshit Singh Bais (BTECH CSE - A \[2024-2028]), shared: CSE302-PY-Notes-All-Modules-Keynotes
+> \*Credit: Parikshit Singh Bais (BTECH CSE - A \[2024-2028]), shared: Notes · All Modules Keynotes
 
 ## Question Directory
 
 ### Question Bank
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y2S3-CSE302-PY-Question-Bank-Solutions-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1PDzU7pZT_C8T5I27IghB-UauQL12Y2eH/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1PDzU7pZT_C8T5I27IghB-UauQL12Y2eH) |
+1. [Question Bank · Solutions](https://drive.google.com/file/d/1PDzU7pZT_C8T5I27IghB-UauQL12Y2eH/view?usp=drivesdk)
 
 ### Mid-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y2S3-CSE302-PY-MidSem-PYQ-OCT24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1m7rIM4BgpGWurGmLld__dIflmAyotI9D/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1m7rIM4BgpGWurGmLld__dIflmAyotI9D) |
+1. [Mid-Sem · OCT24 · 2023-27](https://drive.google.com/file/d/1m7rIM4BgpGWurGmLld__dIflmAyotI9D/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y2S3-CSE302-PY-EndSem-PYQ-JAN23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/10X-CFbwIWcGTAkzO7EYKAA6DFsbqzlTI/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10X-CFbwIWcGTAkzO7EYKAA6DFsbqzlTI) |
-| Y2S3-CSE302-PY-EndSem-PYQ-DEC23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/10hmWLb_LkYGuWsy7t1sXiHpBItQJYB6s/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10hmWLb_LkYGuWsy7t1sXiHpBItQJYB6s) |
-| Y2S3-CSE302-PY-EndSem-PYQ-DEC24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1vRfy2i4nDD1ip9j33nVGRNssUzQYkWJd/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1vRfy2i4nDD1ip9j33nVGRNssUzQYkWJd) |
-| Y2S3-CSE302-PY-EndSem-PYQ-DEC25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/17O5q0Kvjga3xWqwwKh8mMNZ-Jt77iRO8/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=17O5q0Kvjga3xWqwwKh8mMNZ-Jt77iRO8) |
+1. [End-Sem · JAN23 · 2021-25](https://drive.google.com/file/d/10X-CFbwIWcGTAkzO7EYKAA6DFsbqzlTI/view?usp=drivesdk)
+2. [End-Sem · DEC23 · 2022-26](https://drive.google.com/file/d/10hmWLb_LkYGuWsy7t1sXiHpBItQJYB6s/view?usp=drivesdk)
+3. [End-Sem · DEC24 · 2023-27](https://drive.google.com/file/d/1vRfy2i4nDD1ip9j33nVGRNssUzQYkWJd/view?usp=drivesdk)
+4. [End-Sem · DEC25 · 2024-28](https://drive.google.com/file/d/17O5q0Kvjga3xWqwwKh8mMNZ-Jt77iRO8/view?usp=drivesdk)
 
 ### Back Papers
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y2S3-CSE302-PY-Back-PYQ-NOV24-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/10_FCAxyg2_wgd4JEaG0h_oKZRGThv4D7/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10_FCAxyg2_wgd4JEaG0h_oKZRGThv4D7) |
-| Y2S3-CSE302-PY-Back-PYQ-NOV25-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/15mVQiIWDO_e1V3wi7R4wPN0WqMSYkizr/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=15mVQiIWDO_e1V3wi7R4wPN0WqMSYkizr) |
+1. [Back Paper · NOV24 · 2022-26](https://drive.google.com/file/d/10_FCAxyg2_wgd4JEaG0h_oKZRGThv4D7/view?usp=drivesdk)
+2. [Back Paper · NOV25 · 2023-27](https://drive.google.com/file/d/15mVQiIWDO_e1V3wi7R4wPN0WqMSYkizr/view?usp=drivesdk)
 
 ### Expected Questions
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y2S3-CSE302-PY-Expected-Qs-Extract-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1PA3cyzRTU8Sd1Wa7qL1c-vq5__58DwLY/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1PA3cyzRTU8Sd1Wa7qL1c-vq5__58DwLY) |
+1. [Expected Qs · Extract](https://drive.google.com/file/d/1PA3cyzRTU8Sd1Wa7qL1c-vq5__58DwLY/view?usp=drivesdk)
 
 ## External Sources
 

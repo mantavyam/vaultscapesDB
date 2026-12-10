@@ -15,14 +15,12 @@ description: Data Communication and Computer Networks
 
 {% file src="../.gitbook/assets/CSE601-DCCN-Syllabus.pdf" %}
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-CSE601-DCCN-Syllabus-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1s6xy73DwLWZsVQHRecHL4uQGRjC-W_Wd/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1s6xy73DwLWZsVQHRecHL4uQGRjC-W_Wd) |
-| Y3S6-CSE601-DCCN-Syllabus-Mapping-CSE601-IT601-Overlap-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/18-0yhkrYxc1Z6fod29Pp9YW_08dR6Yhs/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=18-0yhkrYxc1Z6fod29Pp9YW_08dR6Yhs) |
+1. [Syllabus](https://drive.google.com/file/d/1s6xy73DwLWZsVQHRecHL4uQGRjC-W_Wd/view?usp=drivesdk)
+2. [Syllabus · Mapping CSE601 IT601 Overlap](https://drive.google.com/file/d/18-0yhkrYxc1Z6fod29Pp9YW_08dR6Yhs/view?usp=drivesdk)
 
 ## Resources
 
-* [Y3S6-CSE601-DCCN-PYQ-Analysis-CSE601+IT601-Doc-BTECH-CSE+IT-2023-27](https://docs.google.com/document/d/1wUSAm0kx86qjOKeL_VkV27dcuwgz0C3s7e5MIqLvV6k/edit?usp=drivesdk)
+1. [PYQ Analysis CSE601 & IT601](https://docs.google.com/document/d/1wUSAm0kx86qjOKeL_VkV27dcuwgz0C3s7e5MIqLvV6k/edit?usp=drivesdk)
 
 <details>
 
@@ -55,12 +53,10 @@ description: Data Communication and Computer Networks
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-CSE601-DCCN-M1-L1-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Ypy-C0x3iaAnG50YqvNodUXyOHpwmVDo/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Ypy-C0x3iaAnG50YqvNodUXyOHpwmVDo) |
-| Y3S6-CSE601-DCCN-M1-L2-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1F4IGLEszhKN5TxUtr6woxVb7zGOeSjj9/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1F4IGLEszhKN5TxUtr6woxVb7zGOeSjj9) |
-| Y3S6-CSE601-DCCN-M1-L3-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1kMZPVhyVTCZX7BoW88TlNgvKiTgEOUT_/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1kMZPVhyVTCZX7BoW88TlNgvKiTgEOUT_) |
-| Y3S6-CSE601-DCCN-Networking-Terminologies-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1u3CtdHrJWh3HvWU1Oc6MDpmLjjWOr4w_/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1u3CtdHrJWh3HvWU1Oc6MDpmLjjWOr4w_) |
+1. [L1](https://drive.google.com/file/d/1Ypy-C0x3iaAnG50YqvNodUXyOHpwmVDo/view?usp=drivesdk)
+2. [L2](https://drive.google.com/file/d/1F4IGLEszhKN5TxUtr6woxVb7zGOeSjj9/view?usp=drivesdk)
+3. [L3](https://drive.google.com/file/d/1kMZPVhyVTCZX7BoW88TlNgvKiTgEOUT_/view?usp=drivesdk)
+4. [Networking Terminologies](https://drive.google.com/file/d/1u3CtdHrJWh3HvWU1Oc6MDpmLjjWOr4w_/view?usp=drivesdk)
 
 </details>
 
@@ -90,9 +86,7 @@ description: Data Communication and Computer Networks
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-CSE601-DCCN-M2-Complete-Lectures-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1KvonEboPTwN0vMrvfMz1F_1Ssr_r8Ges/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1KvonEboPTwN0vMrvfMz1F_1Ssr_r8Ges) |
+1. [Complete Lectures](https://drive.google.com/file/d/1KvonEboPTwN0vMrvfMz1F_1Ssr_r8Ges/view?usp=drivesdk)
 
 </details>
 
@@ -120,9 +114,7 @@ description: Data Communication and Computer Networks
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-CSE601-DCCN-M3-Complete-Lectures-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1ClOYP8QlHyeUylwqep3hOPjmiQcs7sHL/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ClOYP8QlHyeUylwqep3hOPjmiQcs7sHL) |
+1. [Complete Lectures](https://drive.google.com/file/d/1ClOYP8QlHyeUylwqep3hOPjmiQcs7sHL/view?usp=drivesdk)
 
 </details>
 
@@ -152,9 +144,7 @@ description: Data Communication and Computer Networks
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-CSE601-DCCN-M4-Complete-Lectures-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1ZG9Mt46DITQSwaOFQ05c0NHKdOVm2ruo/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ZG9Mt46DITQSwaOFQ05c0NHKdOVm2ruo) |
+1. [Complete Lectures](https://drive.google.com/file/d/1ZG9Mt46DITQSwaOFQ05c0NHKdOVm2ruo/view?usp=drivesdk)
 
 </details>
 
@@ -175,9 +165,7 @@ description: Data Communication and Computer Networks
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-CSE601-DCCN-M5-Complete-Lectures-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1bKOnf9UeF5uGPHsafINLRoZyf8ya7JmY/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1bKOnf9UeF5uGPHsafINLRoZyf8ya7JmY) |
+1. [Complete Lectures](https://drive.google.com/file/d/1bKOnf9UeF5uGPHsafINLRoZyf8ya7JmY/view?usp=drivesdk)
 
 </details>
 
@@ -206,9 +194,7 @@ description: Data Communication and Computer Networks
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-CSE601-DCCN-M6-Complete-Lectures-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1zpm7JWf5lGiMoQSpFiLYnIpbj8MdOkRV/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1zpm7JWf5lGiMoQSpFiLYnIpbj8MdOkRV) |
+1. [Complete Lectures](https://drive.google.com/file/d/1zpm7JWf5lGiMoQSpFiLYnIpbj8MdOkRV/view?usp=drivesdk)
 
 </details>
 
@@ -220,29 +206,23 @@ Module notes (web and PDF) for this course are on the [IT601 / Computer Networks
 
 ### Question Bank
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-CSE601-DCCN-Practice-Questions-1-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1T6-rGAIsSMPZLBIVPXwl4gaCvYpTqVfP/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1T6-rGAIsSMPZLBIVPXwl4gaCvYpTqVfP) |
-| Y3S6-CSE601-DCCN-Practice-Questions-2-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/10gya_6Nj_aX0L9LXsPhSIFh4HnGc4UkT/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10gya_6Nj_aX0L9LXsPhSIFh4HnGc4UkT) |
-| Y3S6-CSE601-DCCN-Practice-Questions-1-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://docs.google.com/document/d/1WaaU58VkIHRzRwKou9bSsKKLNeh_KM3bu7by1VBWkpk/edit?usp=drivesdk) | — |
-| Y3S6-CSE601-DCCN-Practice-Questions-2-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://docs.google.com/document/d/1mxT5wPBjkNIrK5pKW7bW2KZX2-70o0KsnGpWxnKJ_UU/edit?usp=drivesdk) | — |
+1. [Practice Questions 1](https://drive.google.com/file/d/1T6-rGAIsSMPZLBIVPXwl4gaCvYpTqVfP/view?usp=drivesdk)
+2. [Practice Questions 2](https://drive.google.com/file/d/10gya_6Nj_aX0L9LXsPhSIFh4HnGc4UkT/view?usp=drivesdk)
+3. [Practice Questions 1 · Doc](https://docs.google.com/document/d/1WaaU58VkIHRzRwKou9bSsKKLNeh_KM3bu7by1VBWkpk/edit?usp=drivesdk)
+4. [Practice Questions 2 · Doc](https://docs.google.com/document/d/1mxT5wPBjkNIrK5pKW7bW2KZX2-70o0KsnGpWxnKJ_UU/edit?usp=drivesdk)
 
 ### Assignments
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-CSE601-DCCN-Assignment-1-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/17e9ejgnmAp0jt9jZgiwzRxndIthFrJpO/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=17e9ejgnmAp0jt9jZgiwzRxndIthFrJpO) |
-| Y3S6-CSE601-DCCN-Assignment-2-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1o6_Ueo_2V1udWglTiJRIHhxt3ctuzwRy/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1o6_Ueo_2V1udWglTiJRIHhxt3ctuzwRy) |
+1. [Assignment 1](https://drive.google.com/file/d/17e9ejgnmAp0jt9jZgiwzRxndIthFrJpO/view?usp=drivesdk)
+2. [Assignment 2](https://drive.google.com/file/d/1o6_Ueo_2V1udWglTiJRIHhxt3ctuzwRy/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-CSE601-DCCN-EndSem-PYQ-JUN22-BTECH-CSE+IT-2019-23 | [🔗](https://drive.google.com/file/d/1r8VXyKlLNpIJICqIZTTjikYv_wbRgkxd/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1r8VXyKlLNpIJICqIZTTjikYv_wbRgkxd) |
-| Y3S6-CSE601-DCCN-EndSem-PYQ-JUN23-BTECH-CSE+IT-2020-24 | [🔗](https://drive.google.com/file/d/1G3oT7GlK4_2bi8HmC6q4rC_7GOvDAtvQ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1G3oT7GlK4_2bi8HmC6q4rC_7GOvDAtvQ) |
-| Y3S6-CSE601-DCCN-EndSem-PYQ-JUN24-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/18w9cj6NZ6in3ho9B1zOPwY5TIIy1tF_v/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=18w9cj6NZ6in3ho9B1zOPwY5TIIy1tF_v) |
-| Y3S6-CSE601-DCCN-EndSem-PYQ-JUN25-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/1LydE_DEyjRj2QTjReAZkZUTgJJTBq06_/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1LydE_DEyjRj2QTjReAZkZUTgJJTBq06_) |
-| Y3S6-CSE601-DCCN-EndSem-PYQ-JUN26-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1V5vT-vZDQ9o4YcYkjqL_7EbbtbNFT6Ic/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1V5vT-vZDQ9o4YcYkjqL_7EbbtbNFT6Ic) |
+1. [End-Sem · JUN22 · 2019-23](https://drive.google.com/file/d/1r8VXyKlLNpIJICqIZTTjikYv_wbRgkxd/view?usp=drivesdk)
+2. [End-Sem · JUN23 · 2020-24](https://drive.google.com/file/d/1G3oT7GlK4_2bi8HmC6q4rC_7GOvDAtvQ/view?usp=drivesdk)
+3. [End-Sem · JUN24 · 2021-25](https://drive.google.com/file/d/18w9cj6NZ6in3ho9B1zOPwY5TIIy1tF_v/view?usp=drivesdk)
+4. [End-Sem · JUN25 · 2022-26](https://drive.google.com/file/d/1LydE_DEyjRj2QTjReAZkZUTgJJTBq06_/view?usp=drivesdk)
+5. [End-Sem · JUN26 · 2023-27](https://drive.google.com/file/d/1V5vT-vZDQ9o4YcYkjqL_7EbbtbNFT6Ic/view?usp=drivesdk)
 
 ***
 

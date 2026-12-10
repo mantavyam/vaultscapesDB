@@ -7,7 +7,7 @@ The Vaultscapes academic archive:
 - tooling in `utility/`
 - private working data in `DATASTORE/` (gitignored)
 
-Before any task on notes, PDFs, the website or GitBook Notes tables, read `utility/README.md`. For the Swiss IKB PDF pipeline, also read `utility/notes-pdf/HANDOVER.md`.
+Before any task on notes, PDFs, the website or GitBook Notes lists, read `utility/README.md`. For the Swiss IKB PDF pipeline, also read `utility/notes-pdf/HANDOVER.md`.
 
 Rules:
 

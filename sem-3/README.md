@@ -21,9 +21,7 @@ description: Year-2-Semester-3 (Y2S3)
 
 {% file src=".gitbook/assets/BTECH SEM 3 SYLLABUS TOPICS ORGANISED - COMPILATION.pdf" %}
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y2S3-ALL-SUBJECTS-Syllabus-Topics-Compilation-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1OknKHl3_BIkCV9Lo7i2Dye5hoXM7gK2b/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1OknKHl3_BIkCV9Lo7i2Dye5hoXM7gK2b) |
+1. [Syllabus · Topics Compilation](https://drive.google.com/file/d/1OknKHl3_BIkCV9Lo7i2Dye5hoXM7gK2b/view?usp=drivesdk)
 
 ## Exam Schedule
 
@@ -35,28 +33,26 @@ description: Year-2-Semester-3 (Y2S3)
 
 ## Notes
 
-| Notes | PDF | Download |
-| --- | :---: | :---: |
-| Y2S3-BCU341-COMM3-Notes-Quick-Revision-Handbook-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/1lqwYzChdyymHQbZg92oWom084tQcGxMV/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1lqwYzChdyymHQbZg92oWom084tQcGxMV) |
-| Y2S3-BCU341-COMM3-Notes-Topics-from-Q-Bank-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Op3jQ7_5KSFfR5osBR771uzS3sPCFdPg/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Op3jQ7_5KSFfR5osBR771uzS3sPCFdPg) |
-| Y2S3-CSA301-MLT-M4+M5-Notes-Keynotes-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/1MyAtGoEuDFit7PFQEnusF0qMgAe0cioJ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1MyAtGoEuDFit7PFQEnusF0qMgAe0cioJ) |
-| Y2S3-CSC301-CSO-Notes-All-Modules-Keynotes-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/10wzyWbqColKgCKv3utrsY9ukGNe_QzIa/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10wzyWbqColKgCKv3utrsY9ukGNe_QzIa) |
-| Y2S3-CSC301-CSO-Notes-EndSem-Topics-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1P6xN7hAY5rPplq_U2jG4hCPCK3dEWa2V/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1P6xN7hAY5rPplq_U2jG4hCPCK3dEWa2V) |
-| Y2S3-CSE202-DSC-Notes-DSC++-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/15R9gUbSVVmeDVG-W1mGAUHlwOlN5OLG_/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=15R9gUbSVVmeDVG-W1mGAUHlwOlN5OLG_) |
-| Y2S3-CSE202-DSC-Notes-Quick-Prepare-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1PZYZvV0W4VVLzjKVunTj8-8EYaC_FYio/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1PZYZvV0W4VVLzjKVunTj8-8EYaC_FYio) |
-| Y2S3-CSE202-DSC-Notes-Topics-Extract-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1P8cxwqvcMtU0sge5G7wiTgZxAoXXAZMs/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1P8cxwqvcMtU0sge5G7wiTgZxAoXXAZMs) |
-| Y2S3-CSE302-PY-Expected-Qs-Extract-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1PA3cyzRTU8Sd1Wa7qL1c-vq5__58DwLY/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1PA3cyzRTU8Sd1Wa7qL1c-vq5__58DwLY) |
-| Y2S3-CSE302-PY-Notes-All-Modules-Keynotes-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD) |
-| Y2S3-CSE302-PY-Question-Bank-Solutions-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1PDzU7pZT_C8T5I27IghB-UauQL12Y2eH/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1PDzU7pZT_C8T5I27IghB-UauQL12Y2eH) |
-| Y2S3-CSE304-DBMS-Notes-Topics-Extract-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1PJqtgV_XchcPUUmRwe7mYeGgiyt25Nft/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1PJqtgV_XchcPUUmRwe7mYeGgiyt25Nft) |
-| Y2S3-ECE306-DELD-Notes-All-Logic-Gates-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1PK6VAYMD_AIAOHpF4hg8Epz0WQqFEI4V/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1PK6VAYMD_AIAOHpF4hg8Epz0WQqFEI4V) |
-| Y2S3-ECE306-DELD-Notes-All-Modules-Topicwise-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1PDQ7A5Hi39XjhWOBbi3tY7Iz_aIumvQ0/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1PDQ7A5Hi39XjhWOBbi3tY7Iz_aIumvQ0) |
-| Y2S3-ECE306-DELD-Notes-Viva-Short-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1POyQFSRP-zXKZvn28MQ3xWBhYSH0omnJ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1POyQFSRP-zXKZvn28MQ3xWBhYSH0omnJ) |
-| Y2S3-FLU344-FR3-Notes-Grammar-Keynotes-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1P6OCj1zW6LRPKqHPgi0ZilEK02L61urh/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1P6OCj1zW6LRPKqHPgi0ZilEK02L61urh) |
-| Y2S3-FLU344-FR3-Notes-Speech-Acts-Keynotes-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1P2hDZhgMx99tzNLPkeI-Xijr6cKHJiY0/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1P2hDZhgMx99tzNLPkeI-Xijr6cKHJiY0) |
-| Y2S3-MAT301-AM3-Notes-All-Modules-Keynotes-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1PQgVPhqg99-MbiC4gJZlJ0GOTihaRBZm/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1PQgVPhqg99-MbiC4gJZlJ0GOTihaRBZm) |
+1. [BCU341 · Notes · Quick Revision Handbook \*](https://drive.google.com/file/d/1lqwYzChdyymHQbZg92oWom084tQcGxMV/view?usp=drivesdk)
+2. [BCU341 · Notes · Topics From Q Bank](https://drive.google.com/file/d/1Op3jQ7_5KSFfR5osBR771uzS3sPCFdPg/view?usp=drivesdk)
+3. [CSA301 · M4 & M5 · Notes · Keynotes \*](https://drive.google.com/file/d/1MyAtGoEuDFit7PFQEnusF0qMgAe0cioJ/view?usp=drivesdk)
+4. [CSC301 · Notes · All Modules Keynotes \*](https://drive.google.com/file/d/10wzyWbqColKgCKv3utrsY9ukGNe_QzIa/view?usp=drivesdk)
+5. [CSC301 · Notes · End-Sem Topics](https://drive.google.com/file/d/1P6xN7hAY5rPplq_U2jG4hCPCK3dEWa2V/view?usp=drivesdk)
+6. [CSE202 · Notes · DSC++](https://drive.google.com/file/d/15R9gUbSVVmeDVG-W1mGAUHlwOlN5OLG_/view?usp=drivesdk)
+7. [CSE202 · Notes · Quick Prepare](https://drive.google.com/file/d/1PZYZvV0W4VVLzjKVunTj8-8EYaC_FYio/view?usp=drivesdk)
+8. [CSE202 · Notes · Topics Extract](https://drive.google.com/file/d/1P8cxwqvcMtU0sge5G7wiTgZxAoXXAZMs/view?usp=drivesdk)
+9. [CSE302 · Expected Qs · Extract](https://drive.google.com/file/d/1PA3cyzRTU8Sd1Wa7qL1c-vq5__58DwLY/view?usp=drivesdk)
+10. [CSE302 · Notes · All Modules Keynotes \*](https://drive.google.com/file/d/1knoyA7YYUm1ycdw8nHxijIQUxsxOIKaD/view?usp=drivesdk)
+11. [CSE302 · Question Bank · Solutions](https://drive.google.com/file/d/1PDzU7pZT_C8T5I27IghB-UauQL12Y2eH/view?usp=drivesdk)
+12. [CSE304 · Notes · Topics Extract](https://drive.google.com/file/d/1PJqtgV_XchcPUUmRwe7mYeGgiyt25Nft/view?usp=drivesdk)
+13. [ECE306 · Notes · All Logic Gates](https://drive.google.com/file/d/1PK6VAYMD_AIAOHpF4hg8Epz0WQqFEI4V/view?usp=drivesdk)
+14. [ECE306 · Notes · All Modules Topicwise](https://drive.google.com/file/d/1PDQ7A5Hi39XjhWOBbi3tY7Iz_aIumvQ0/view?usp=drivesdk)
+15. [ECE306 · Notes · Viva Short](https://drive.google.com/file/d/1POyQFSRP-zXKZvn28MQ3xWBhYSH0omnJ/view?usp=drivesdk)
+16. [FLU344 · Notes · Grammar Keynotes](https://drive.google.com/file/d/1P6OCj1zW6LRPKqHPgi0ZilEK02L61urh/view?usp=drivesdk)
+17. [FLU344 · Notes · Speech Acts Keynotes](https://drive.google.com/file/d/1P2hDZhgMx99tzNLPkeI-Xijr6cKHJiY0/view?usp=drivesdk)
+18. [MAT301 · Notes · All Modules Keynotes](https://drive.google.com/file/d/1PQgVPhqg99-MbiC4gJZlJ0GOTihaRBZm/view?usp=drivesdk)
 
-> \*Credit: Parikshit Singh Bais (BTECH CSE - A \[2024-2028]), shared: BCU341-COMM3-Notes-Quick-Revision-Handbook, CSA301-MLT-M4+M5-Notes-Keynotes, CSC301-CSO-Notes-All-Modules-Keynotes, CSE302-PY-Notes-All-Modules-Keynotes
+> \*Credit: Parikshit Singh Bais (BTECH CSE - A \[2024-2028]), shared: BCU341 · Notes · Quick Revision Handbook, CSA301 · M4 & M5 · Notes · Keynotes, CSC301 · Notes · All Modules Keynotes, CSE302 · Notes · All Modules Keynotes
 
 ## Assignments
 
@@ -68,78 +64,70 @@ Nothing here yet. Share your notes, slides or question papers through the [Vault
 
 ### Mid-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y2S3-CSA301-MLT-MidSem-PYQ-OCT24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1F8Fk5WDA6h7XEwLiKcrJty1P0-uGtjZs/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1F8Fk5WDA6h7XEwLiKcrJty1P0-uGtjZs) |
-| Y2S3-CSC301-CSO-MidSem-PYQ-OCT24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1w7XVya7zJfldrI6q9rAX7nK-T1prVoEj/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1w7XVya7zJfldrI6q9rAX7nK-T1prVoEj) |
-| Y2S3-CSD301-BDST-MidSem-PYQ-OCT24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1K4MYvp4_0MAFVH4xUQWe3EOwFof-Pm3P/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1K4MYvp4_0MAFVH4xUQWe3EOwFof-Pm3P) |
-| Y2S3-CSE202-DSC-MidSem-PYQ-OCT24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1yCw4WKp7vEINB3FBw8f1mZCoLcUz4Ahd/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1yCw4WKp7vEINB3FBw8f1mZCoLcUz4Ahd) |
-| Y2S3-CSE302-PY-MidSem-PYQ-OCT24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1m7rIM4BgpGWurGmLld__dIflmAyotI9D/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1m7rIM4BgpGWurGmLld__dIflmAyotI9D) |
-| Y2S3-CSE304-DBMS-MidSem-PYQ-OCT24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1HF3IF_yj4V7zaVjgDvEQ9N9E77KII4kA/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1HF3IF_yj4V7zaVjgDvEQ9N9E77KII4kA) |
-| Y2S3-CSI301-WSN-MidSem-PYQ-OCT24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1pGZkBokeMaUfzN6yknwJkdMYyaXdGAc_/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1pGZkBokeMaUfzN6yknwJkdMYyaXdGAc_) |
-| Y2S3-ECE306-DELD-MidSem-PYQ-OCT24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1v4yxOhZ5TWvpmcsR9Cq12YJ0CdbAhCpV/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1v4yxOhZ5TWvpmcsR9Cq12YJ0CdbAhCpV) |
-| Y2S3-FLU344-FR3-MidSem-PYQ-OCT24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/13kX9z59Q2yIFwMIBJfdZ0Jvhy34bmJW8/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=13kX9z59Q2yIFwMIBJfdZ0Jvhy34bmJW8) |
-| Y2S3-MAT301-AM3-MidSem-PYQ-OCT24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1iUF2mcI3iq2oRP_Tjr1_-3e8lLb63U1H/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1iUF2mcI3iq2oRP_Tjr1_-3e8lLb63U1H) |
+1. [CSA301 · Mid-Sem · OCT24 · 2023-27](https://drive.google.com/file/d/1F8Fk5WDA6h7XEwLiKcrJty1P0-uGtjZs/view?usp=drivesdk)
+2. [CSC301 · Mid-Sem · OCT24 · 2023-27](https://drive.google.com/file/d/1w7XVya7zJfldrI6q9rAX7nK-T1prVoEj/view?usp=drivesdk)
+3. [CSD301 · Mid-Sem · OCT24 · 2023-27](https://drive.google.com/file/d/1K4MYvp4_0MAFVH4xUQWe3EOwFof-Pm3P/view?usp=drivesdk)
+4. [CSE202 · Mid-Sem · OCT24 · 2023-27](https://drive.google.com/file/d/1yCw4WKp7vEINB3FBw8f1mZCoLcUz4Ahd/view?usp=drivesdk)
+5. [CSE302 · Mid-Sem · OCT24 · 2023-27](https://drive.google.com/file/d/1m7rIM4BgpGWurGmLld__dIflmAyotI9D/view?usp=drivesdk)
+6. [CSE304 · Mid-Sem · OCT24 · 2023-27](https://drive.google.com/file/d/1HF3IF_yj4V7zaVjgDvEQ9N9E77KII4kA/view?usp=drivesdk)
+7. [CSI301 · Mid-Sem · OCT24 · 2023-27](https://drive.google.com/file/d/1pGZkBokeMaUfzN6yknwJkdMYyaXdGAc_/view?usp=drivesdk)
+8. [ECE306 · Mid-Sem · OCT24 · 2023-27](https://drive.google.com/file/d/1v4yxOhZ5TWvpmcsR9Cq12YJ0CdbAhCpV/view?usp=drivesdk)
+9. [FLU344 · Mid-Sem · OCT24 · 2023-27](https://drive.google.com/file/d/13kX9z59Q2yIFwMIBJfdZ0Jvhy34bmJW8/view?usp=drivesdk)
+10. [MAT301 · Mid-Sem · OCT24 · 2023-27](https://drive.google.com/file/d/1iUF2mcI3iq2oRP_Tjr1_-3e8lLb63U1H/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y2S3-BCU341-COMM3-EndSem-PYQ-JAN25-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/109ZeIgErYVIsBSfzP_pO-SewJxBSNu73/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=109ZeIgErYVIsBSfzP_pO-SewJxBSNu73) |
-| Y2S3-BCU341-COMM3-EndSem-PYQ-JAN26-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1mlytvc5dFB__HWIehoss0zowOz0zuVHn/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1mlytvc5dFB__HWIehoss0zowOz0zuVHn) |
-| Y2S3-BCU341-COMM3-EndSem-PYQ-JAN26-Scan-2-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1CFoqJd63Gn2dPLAJ4lhsZ21y51Wgf449/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1CFoqJd63Gn2dPLAJ4lhsZ21y51Wgf449) |
-| Y2S3-BSU343-BS3-EndSem-PYQ-JAN23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/11LsgURp2h4h76FqkadXTtvcXXDbZ31Ar/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=11LsgURp2h4h76FqkadXTtvcXXDbZ31Ar) |
-| Y2S3-BSU343-BS3-EndSem-PYQ-JAN25-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1fBP0929NGOe-BGGUUDoMRxSarcXQyUt2/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1fBP0929NGOe-BGGUUDoMRxSarcXQyUt2) |
-| Y2S3-BSU343-BS3-EndSem-PYQ-JAN26-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1jmnPKLch7YVpuKBamjGroI10isuo73zs/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1jmnPKLch7YVpuKBamjGroI10isuo73zs) |
-| Y2S3-CSA301-MLT-EndSem-PYQ-DEC23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/112a9Z_Z1eZan__WLesSl7TPskGlKtg5d/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=112a9Z_Z1eZan__WLesSl7TPskGlKtg5d) |
-| Y2S3-CSC301-CSO-EndSem-PYQ-DEC23-P1-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/10Q914hrGeRW5uMyos_TSWjH7LcNU8GWJ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10Q914hrGeRW5uMyos_TSWjH7LcNU8GWJ) |
-| Y2S3-CSC301-CSO-EndSem-PYQ-DEC23-P2-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/10eBz91DgTlTpOQeeGyZVWAS7uryGe3JF/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10eBz91DgTlTpOQeeGyZVWAS7uryGe3JF) |
-| Y2S3-CSC301-CSO-EndSem-PYQ-DEC24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1nuj5uyt3m4nS3NubD8h4aOhe0Qz_7hef/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1nuj5uyt3m4nS3NubD8h4aOhe0Qz_7hef) |
-| Y2S3-CSC301-CSO-EndSem-PYQ-DEC25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1CqbPtvIp6WlT0icoMjGlee0mDF2eJ-3p/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1CqbPtvIp6WlT0icoMjGlee0mDF2eJ-3p) |
-| Y2S3-CSD301-BDST-EndSem-PYQ-JAN23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/10_EnzAVR6GNRGF7UT7HMsCUp3ExYmPlI/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10_EnzAVR6GNRGF7UT7HMsCUp3ExYmPlI) |
-| Y2S3-CSD301-BDST-EndSem-PYQ-DEC23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/114seA2LIME6U4X0ALlyd0K_kfGZYXOvo/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=114seA2LIME6U4X0ALlyd0K_kfGZYXOvo) |
-| Y2S3-CSD301-BDST-EndSem-PYQ-DEC24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1ARGgOZwUVHJu2mOQvpgQE-Ny85cbqfvn/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ARGgOZwUVHJu2mOQvpgQE-Ny85cbqfvn) |
-| Y2S3-CSE202-DSC-EndSem-PYQ-DEC23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/11F_vq0E4vtETvjUcUWTsg34kVB6u5yvU/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=11F_vq0E4vtETvjUcUWTsg34kVB6u5yvU) |
-| Y2S3-CSE202-DSC-EndSem-PYQ-DEC24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/19EMCKZGRllJPYu0PlSK3APPhC26SyIta/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=19EMCKZGRllJPYu0PlSK3APPhC26SyIta) |
-| Y2S3-CSE202-DSC-EndSem-PYQ-DEC25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1yoJoPSNhripEhKTQQbGr-5k4EvcsdfJE/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1yoJoPSNhripEhKTQQbGr-5k4EvcsdfJE) |
-| Y2S3-CSE302-PY-EndSem-PYQ-JAN23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/10X-CFbwIWcGTAkzO7EYKAA6DFsbqzlTI/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10X-CFbwIWcGTAkzO7EYKAA6DFsbqzlTI) |
-| Y2S3-CSE302-PY-EndSem-PYQ-DEC23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/10hmWLb_LkYGuWsy7t1sXiHpBItQJYB6s/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10hmWLb_LkYGuWsy7t1sXiHpBItQJYB6s) |
-| Y2S3-CSE302-PY-EndSem-PYQ-DEC24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1vRfy2i4nDD1ip9j33nVGRNssUzQYkWJd/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1vRfy2i4nDD1ip9j33nVGRNssUzQYkWJd) |
-| Y2S3-CSE302-PY-EndSem-PYQ-DEC25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/17O5q0Kvjga3xWqwwKh8mMNZ-Jt77iRO8/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=17O5q0Kvjga3xWqwwKh8mMNZ-Jt77iRO8) |
-| Y2S3-CSE304-DBMS-EndSem-PYQ-DEC23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/10eVRAxshOVndIh51LzoOwLyzvEhuCyjR/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10eVRAxshOVndIh51LzoOwLyzvEhuCyjR) |
-| Y2S3-CSE304-DBMS-EndSem-PYQ-DEC24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1ceUaYM0lUefMrIbdrPLCq_2Eto2JO5tn/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ceUaYM0lUefMrIbdrPLCq_2Eto2JO5tn) |
-| Y2S3-CSE304-DBMS-EndSem-PYQ-DEC25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1gmvxXxOj00_MrTeRQMm7kNWQpno32xx9/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1gmvxXxOj00_MrTeRQMm7kNWQpno32xx9) |
-| Y2S3-CSI301-WSN-EndSem-PYQ-DEC24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/16v1Oe5ihbftmuk6diZ5SdUm380vrY2xW/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=16v1Oe5ihbftmuk6diZ5SdUm380vrY2xW) |
-| Y2S3-ECE306-DELD-EndSem-PYQ-JAN23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/10R71lf3tzZCbdkiz5WqpeHLRXo3-I9k5/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10R71lf3tzZCbdkiz5WqpeHLRXo3-I9k5) |
-| Y2S3-ECE306-DELD-EndSem-PYQ-DEC23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/11F5eswWDgpxf2p3CWkHauklI0K0SL3RH/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=11F5eswWDgpxf2p3CWkHauklI0K0SL3RH) |
-| Y2S3-ECE306-DELD-EndSem-PYQ-DEC24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1MBWa8KzZBg4qHloOhdh27b1XWqfpt0K3/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1MBWa8KzZBg4qHloOhdh27b1XWqfpt0K3) |
-| Y2S3-FLU344-FR3-EndSem-PYQ-JAN25-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1BlJK1jmDYwU_nSUeQYewsvDvKvAIrpwG/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1BlJK1jmDYwU_nSUeQYewsvDvKvAIrpwG) |
-| Y2S3-FLU344-FR3-EndSem-PYQ-DEC25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1_ODR7F5XHsDMHINZueceDuFotxY9Aaj2/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1_ODR7F5XHsDMHINZueceDuFotxY9Aaj2) |
-| Y2S3-FLU344-FR3-EndSem-PYQ-DEC25-Scan-2-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1zzqPwsSa37CeDGvCChhxUwoauZHBuKW-/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1zzqPwsSa37CeDGvCChhxUwoauZHBuKW-) |
-| Y2S3-MAT301-AM3-EndSem-PYQ-JAN23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/10zncbEb3q0tarLOjPpsFRbA6-QmQwIER/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10zncbEb3q0tarLOjPpsFRbA6-QmQwIER) |
-| Y2S3-MAT301-AM3-EndSem-PYQ-DEC23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/10kcKM6ACC8rdQX8giqghOTnDA3X2DlXP/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10kcKM6ACC8rdQX8giqghOTnDA3X2DlXP) |
-| Y2S3-MAT301-AM3-EndSem-PYQ-JAN25-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1XA29kZ1JYONj-uwwyqEOWatIHi-qJ756/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1XA29kZ1JYONj-uwwyqEOWatIHi-qJ756) |
-| Y2S3-MAT301-AM3-EndSem-PYQ-JAN26-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1xZMnASR5oRcGBGiLl_2a__oilyI601TG/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1xZMnASR5oRcGBGiLl_2a__oilyI601TG) |
+1. [BCU341 · End-Sem · JAN25 · 2023-27](https://drive.google.com/file/d/109ZeIgErYVIsBSfzP_pO-SewJxBSNu73/view?usp=drivesdk)
+2. [BCU341 · End-Sem · JAN26 · 2024-28](https://drive.google.com/file/d/1mlytvc5dFB__HWIehoss0zowOz0zuVHn/view?usp=drivesdk)
+3. [BCU341 · End-Sem · JAN26 · Scan 2 · 2024-28](https://drive.google.com/file/d/1CFoqJd63Gn2dPLAJ4lhsZ21y51Wgf449/view?usp=drivesdk)
+4. [BSU343 · End-Sem · JAN23 · 2021-25](https://drive.google.com/file/d/11LsgURp2h4h76FqkadXTtvcXXDbZ31Ar/view?usp=drivesdk)
+5. [BSU343 · End-Sem · JAN25 · 2023-27](https://drive.google.com/file/d/1fBP0929NGOe-BGGUUDoMRxSarcXQyUt2/view?usp=drivesdk)
+6. [BSU343 · End-Sem · JAN26 · 2024-28](https://drive.google.com/file/d/1jmnPKLch7YVpuKBamjGroI10isuo73zs/view?usp=drivesdk)
+7. [CSA301 · End-Sem · DEC23 · 2022-26](https://drive.google.com/file/d/112a9Z_Z1eZan__WLesSl7TPskGlKtg5d/view?usp=drivesdk)
+8. [CSC301 · End-Sem · DEC23 · P1 · 2022-26](https://drive.google.com/file/d/10Q914hrGeRW5uMyos_TSWjH7LcNU8GWJ/view?usp=drivesdk)
+9. [CSC301 · End-Sem · DEC23 · P2 · 2022-26](https://drive.google.com/file/d/10eBz91DgTlTpOQeeGyZVWAS7uryGe3JF/view?usp=drivesdk)
+10. [CSC301 · End-Sem · DEC24 · 2023-27](https://drive.google.com/file/d/1nuj5uyt3m4nS3NubD8h4aOhe0Qz_7hef/view?usp=drivesdk)
+11. [CSC301 · End-Sem · DEC25 · 2024-28](https://drive.google.com/file/d/1CqbPtvIp6WlT0icoMjGlee0mDF2eJ-3p/view?usp=drivesdk)
+12. [CSD301 · End-Sem · JAN23 · 2021-25](https://drive.google.com/file/d/10_EnzAVR6GNRGF7UT7HMsCUp3ExYmPlI/view?usp=drivesdk)
+13. [CSD301 · End-Sem · DEC23 · 2022-26](https://drive.google.com/file/d/114seA2LIME6U4X0ALlyd0K_kfGZYXOvo/view?usp=drivesdk)
+14. [CSD301 · End-Sem · DEC24 · 2023-27](https://drive.google.com/file/d/1ARGgOZwUVHJu2mOQvpgQE-Ny85cbqfvn/view?usp=drivesdk)
+15. [CSE202 · End-Sem · DEC23 · 2022-26](https://drive.google.com/file/d/11F_vq0E4vtETvjUcUWTsg34kVB6u5yvU/view?usp=drivesdk)
+16. [CSE202 · End-Sem · DEC24 · 2023-27](https://drive.google.com/file/d/19EMCKZGRllJPYu0PlSK3APPhC26SyIta/view?usp=drivesdk)
+17. [CSE202 · End-Sem · DEC25 · 2024-28](https://drive.google.com/file/d/1yoJoPSNhripEhKTQQbGr-5k4EvcsdfJE/view?usp=drivesdk)
+18. [CSE302 · End-Sem · JAN23 · 2021-25](https://drive.google.com/file/d/10X-CFbwIWcGTAkzO7EYKAA6DFsbqzlTI/view?usp=drivesdk)
+19. [CSE302 · End-Sem · DEC23 · 2022-26](https://drive.google.com/file/d/10hmWLb_LkYGuWsy7t1sXiHpBItQJYB6s/view?usp=drivesdk)
+20. [CSE302 · End-Sem · DEC24 · 2023-27](https://drive.google.com/file/d/1vRfy2i4nDD1ip9j33nVGRNssUzQYkWJd/view?usp=drivesdk)
+21. [CSE302 · End-Sem · DEC25 · 2024-28](https://drive.google.com/file/d/17O5q0Kvjga3xWqwwKh8mMNZ-Jt77iRO8/view?usp=drivesdk)
+22. [CSE304 · End-Sem · DEC23 · 2022-26](https://drive.google.com/file/d/10eVRAxshOVndIh51LzoOwLyzvEhuCyjR/view?usp=drivesdk)
+23. [CSE304 · End-Sem · DEC24 · 2023-27](https://drive.google.com/file/d/1ceUaYM0lUefMrIbdrPLCq_2Eto2JO5tn/view?usp=drivesdk)
+24. [CSE304 · End-Sem · DEC25 · 2024-28](https://drive.google.com/file/d/1gmvxXxOj00_MrTeRQMm7kNWQpno32xx9/view?usp=drivesdk)
+25. [CSI301 · End-Sem · DEC24 · 2023-27](https://drive.google.com/file/d/16v1Oe5ihbftmuk6diZ5SdUm380vrY2xW/view?usp=drivesdk)
+26. [ECE306 · End-Sem · JAN23 · 2021-25](https://drive.google.com/file/d/10R71lf3tzZCbdkiz5WqpeHLRXo3-I9k5/view?usp=drivesdk)
+27. [ECE306 · End-Sem · DEC23 · 2022-26](https://drive.google.com/file/d/11F5eswWDgpxf2p3CWkHauklI0K0SL3RH/view?usp=drivesdk)
+28. [ECE306 · End-Sem · DEC24 · 2023-27](https://drive.google.com/file/d/1MBWa8KzZBg4qHloOhdh27b1XWqfpt0K3/view?usp=drivesdk)
+29. [FLU344 · End-Sem · JAN25 · 2023-27](https://drive.google.com/file/d/1BlJK1jmDYwU_nSUeQYewsvDvKvAIrpwG/view?usp=drivesdk)
+30. [FLU344 · End-Sem · DEC25 · 2024-28](https://drive.google.com/file/d/1_ODR7F5XHsDMHINZueceDuFotxY9Aaj2/view?usp=drivesdk)
+31. [FLU344 · End-Sem · DEC25 · Scan 2 · 2024-28](https://drive.google.com/file/d/1zzqPwsSa37CeDGvCChhxUwoauZHBuKW-/view?usp=drivesdk)
+32. [MAT301 · End-Sem · JAN23 · 2021-25](https://drive.google.com/file/d/10zncbEb3q0tarLOjPpsFRbA6-QmQwIER/view?usp=drivesdk)
+33. [MAT301 · End-Sem · DEC23 · 2022-26](https://drive.google.com/file/d/10kcKM6ACC8rdQX8giqghOTnDA3X2DlXP/view?usp=drivesdk)
+34. [MAT301 · End-Sem · JAN25 · 2023-27](https://drive.google.com/file/d/1XA29kZ1JYONj-uwwyqEOWatIHi-qJ756/view?usp=drivesdk)
+35. [MAT301 · End-Sem · JAN26 · 2024-28](https://drive.google.com/file/d/1xZMnASR5oRcGBGiLl_2a__oilyI601TG/view?usp=drivesdk)
 
 ### Back Papers
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y2S3-CSA301-MLT-Back-PYQ-NOV25-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1z_d7fIOQIf-iWjpH2BeyCgeAveFL6WbR/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1z_d7fIOQIf-iWjpH2BeyCgeAveFL6WbR) |
-| Y2S3-CSE202-DSC-Back-PYQ-NOV24-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/11cHeDhOPvqqGmMKUBR9S94NKQqu9uM91/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=11cHeDhOPvqqGmMKUBR9S94NKQqu9uM91) |
-| Y2S3-CSE302-PY-Back-PYQ-NOV24-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/10_FCAxyg2_wgd4JEaG0h_oKZRGThv4D7/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10_FCAxyg2_wgd4JEaG0h_oKZRGThv4D7) |
-| Y2S3-CSE302-PY-Back-PYQ-NOV25-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/15mVQiIWDO_e1V3wi7R4wPN0WqMSYkizr/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=15mVQiIWDO_e1V3wi7R4wPN0WqMSYkizr) |
-| Y2S3-ECE306-DELD-Back-PYQ-NOV25-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1mLt7iFYPccQFDnP7puq_e-XSwsNLLLCE/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1mLt7iFYPccQFDnP7puq_e-XSwsNLLLCE) |
-| Y2S3-FLU344-FR3-Back-PYQ-DEC25-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1wFB0vkkOU7Ov63eD0Igjouw0CiWabku8/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1wFB0vkkOU7Ov63eD0Igjouw0CiWabku8) |
-| Y2S3-FLU344-FR3-Back-PYQ-NOV26-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1P_ZYL-1ijFaaUrO1V29xRWPwvGng4rjh/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1P_ZYL-1ijFaaUrO1V29xRWPwvGng4rjh) |
-| Y2S3-MAT301-AM3-Back-PYQ-NOV24-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/11_j23IL2tDvyvng8zKtTiD9XEEzHa2DL/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=11_j23IL2tDvyvng8zKtTiD9XEEzHa2DL) |
-| Y2S3-MAT301-AM3-Back-PYQ-NOV25-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1M3HYrncvtXrmQiQJWKPcYfimlO3AgAsL/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1M3HYrncvtXrmQiQJWKPcYfimlO3AgAsL) |
+1. [CSA301 · Back Paper · NOV25 · 2023-27](https://drive.google.com/file/d/1z_d7fIOQIf-iWjpH2BeyCgeAveFL6WbR/view?usp=drivesdk)
+2. [CSE202 · Back Paper · NOV24 · 2022-26](https://drive.google.com/file/d/11cHeDhOPvqqGmMKUBR9S94NKQqu9uM91/view?usp=drivesdk)
+3. [CSE302 · Back Paper · NOV24 · 2022-26](https://drive.google.com/file/d/10_FCAxyg2_wgd4JEaG0h_oKZRGThv4D7/view?usp=drivesdk)
+4. [CSE302 · Back Paper · NOV25 · 2023-27](https://drive.google.com/file/d/15mVQiIWDO_e1V3wi7R4wPN0WqMSYkizr/view?usp=drivesdk)
+5. [ECE306 · Back Paper · NOV25 · 2023-27](https://drive.google.com/file/d/1mLt7iFYPccQFDnP7puq_e-XSwsNLLLCE/view?usp=drivesdk)
+6. [FLU344 · Back Paper · DEC25 · 2023-27](https://drive.google.com/file/d/1wFB0vkkOU7Ov63eD0Igjouw0CiWabku8/view?usp=drivesdk)
+7. [FLU344 · Back Paper · NOV26 · 2024-28](https://drive.google.com/file/d/1P_ZYL-1ijFaaUrO1V29xRWPwvGng4rjh/view?usp=drivesdk)
+8. [MAT301 · Back Paper · NOV24 · 2022-26](https://drive.google.com/file/d/11_j23IL2tDvyvng8zKtTiD9XEEzHa2DL/view?usp=drivesdk)
+9. [MAT301 · Back Paper · NOV25 · 2023-27](https://drive.google.com/file/d/1M3HYrncvtXrmQiQJWKPcYfimlO3AgAsL/view?usp=drivesdk)
 
 ### Other Branches
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y2S3-ECE302-DSD-EndSem-PYQ-DEC23-BTECH-ECE-2022-26 | [🔗](https://drive.google.com/file/d/10idLJSUyfOgMenDrw_Lh38r_BaP856AD/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10idLJSUyfOgMenDrw_Lh38r_BaP856AD) |
+1. [ECE302 · End-Sem · DEC23 · 2022-26](https://drive.google.com/file/d/10idLJSUyfOgMenDrw_Lh38r_BaP856AD/view?usp=drivesdk)
 
 ***
 

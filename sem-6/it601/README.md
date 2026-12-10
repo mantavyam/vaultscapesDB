@@ -15,10 +15,8 @@ description: Computer Networks
 
 {% file src="../.gitbook/assets/IT601-Syllabus-BTECH-IT.pdf" %}
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-IT601-CN-Syllabus-Mapping-CSE601-IT601-Overlap-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1b0-RL5ZEsik10r4DR4ywyOtBNv6eA4fj/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1b0-RL5ZEsik10r4DR4ywyOtBNv6eA4fj) |
-| Y3S6-IT601-CN-Syllabus-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1pQN3vPXfHQmoKq8iE96INL1tPy0nZV2g/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1pQN3vPXfHQmoKq8iE96INL1tPy0nZV2g) |
+1. [Syllabus · Mapping CSE601 IT601 Overlap](https://drive.google.com/file/d/1b0-RL5ZEsik10r4DR4ywyOtBNv6eA4fj/view?usp=drivesdk)
+2. [Syllabus](https://drive.google.com/file/d/1pQN3vPXfHQmoKq8iE96INL1tPy0nZV2g/view?usp=drivesdk)
 
 ## Resources
 
@@ -168,43 +166,40 @@ description: Computer Networks
 
 ## Notes
 
-| Notes | Web | PDF | Download |
-| --- | :---: | :---: | :---: |
-| Y3S6-IT601-CN-M1-Notes-Digital-Signals+Numericals-Doc-BTECH-CSE+IT-2023-27 | — | [🔗](https://docs.google.com/document/d/112ITKxHgeVsbot1lpsPyGkSSGe57st04/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true) | — |
-| Y3S6-IT601-CN-M1-Notes-Introduction-to-Data-Communications-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m1-introduction-to-data-communications.html) | [🔗](https://drive.google.com/file/d/1FWkfThKm9VE4HjknYpx7MtiYBBjCLOer/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1FWkfThKm9VE4HjknYpx7MtiYBBjCLOer) |
-| Y3S6-IT601-CN-M1-Notes-OSI+TCP-IP-BTECH-CSE+IT-2023-27 | — | [🔗](https://drive.google.com/file/d/1E7iLRPdl0go_3cGYRvWNZ_6EX2TTiJJF/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1E7iLRPdl0go_3cGYRvWNZ_6EX2TTiJJF) |
-| Y3S6-IT601-CN-M2-Notes-Data-Link-Layer-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m2-data-link-layer.html) | [🔗](https://drive.google.com/file/d/1h0uZaiXdBxuObbD71lZbSEUZw2dGikFJ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1h0uZaiXdBxuObbD71lZbSEUZw2dGikFJ) |
-| Y3S6-IT601-CN-M2-Notes-Signals+Errors-BTECH-CSE+IT-2023-27 | — | [🔗](https://drive.google.com/file/d/1h2b-XqeRsek_ZwHoKiQmvykj-aNZOeKt/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1h2b-XqeRsek_ZwHoKiQmvykj-aNZOeKt) |
-| Y3S6-IT601-CN-M3-Notes-Network+Transport-Layer-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m3-network-and-transport-layer.html) | [🔗](https://drive.google.com/file/d/1nX4hMjrJGslQ5nbF7He3ejzil6RZ4LsP/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1nX4hMjrJGslQ5nbF7He3ejzil6RZ4LsP) |
-| Y3S6-IT601-CN-M4-Notes-Application-Layer-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m4-application-layer.html) | [🔗](https://drive.google.com/file/d/1ARK8FJ6Vkd7rjax29EM3vhOmJiTS43sJ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ARK8FJ6Vkd7rjax29EM3vhOmJiTS43sJ) |
-| Y3S6-IT601-CN-M5-Notes-Network-Security-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m5-network-security.html) | [🔗](https://drive.google.com/file/d/1B97uZGapy_V-scos_6xYVILG9EE_9evI/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1B97uZGapy_V-scos_6xYVILG9EE_9evI) |
-| Y3S6-IT601-CN-Notes-All-Modules-Doc-BTECH-CSE+IT-2023-27 | — | [🔗](https://docs.google.com/document/d/19RIOE_4P6bDmhuPdTV9wcCuNRgTsK4xSGCRrpb7O6uw/edit?usp=drivesdk) | — |
+1. [M1 · Notes · Digital Signals & Numericals](https://docs.google.com/document/d/112ITKxHgeVsbot1lpsPyGkSSGe57st04/edit?usp=drivesdk&ouid=114560226846413789967&rtpof=true&sd=true)
+2. [M1 · Notes · Introduction To Data Communications](https://drive.google.com/file/d/1FWkfThKm9VE4HjknYpx7MtiYBBjCLOer/view?usp=drivesdk)
+   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m1-introduction-to-data-communications.html)
+3. [M1 · Notes · OSI & TCP/IP](https://drive.google.com/file/d/1E7iLRPdl0go_3cGYRvWNZ_6EX2TTiJJF/view?usp=drivesdk)
+4. [M2 · Notes · Data Link Layer](https://drive.google.com/file/d/1h0uZaiXdBxuObbD71lZbSEUZw2dGikFJ/view?usp=drivesdk)
+   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m2-data-link-layer.html)
+5. [M2 · Notes · Signals & Errors](https://drive.google.com/file/d/1h2b-XqeRsek_ZwHoKiQmvykj-aNZOeKt/view?usp=drivesdk)
+6. [M3 · Notes · Network & Transport Layer](https://drive.google.com/file/d/1nX4hMjrJGslQ5nbF7He3ejzil6RZ4LsP/view?usp=drivesdk)
+   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m3-network-and-transport-layer.html)
+7. [M4 · Notes · Application Layer](https://drive.google.com/file/d/1ARK8FJ6Vkd7rjax29EM3vhOmJiTS43sJ/view?usp=drivesdk)
+   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m4-application-layer.html)
+8. [M5 · Notes · Network Security](https://drive.google.com/file/d/1B97uZGapy_V-scos_6xYVILG9EE_9evI/view?usp=drivesdk)
+   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/it601/m5-network-security.html)
+9. [Notes · All Modules](https://docs.google.com/document/d/19RIOE_4P6bDmhuPdTV9wcCuNRgTsK4xSGCRrpb7O6uw/edit?usp=drivesdk)
 
 ## Question Directory
 
 ### Question Bank
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-IT601-CN-Practice-Questions-1-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1clbnXA6Lm59eaZO2Eov3Lx5xq-D6HJRl/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1clbnXA6Lm59eaZO2Eov3Lx5xq-D6HJRl) |
-| Y3S6-IT601-CN-Practice-Questions-1-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1ncsrHpVjf4V18ko8Lu1RjFSl3DX4GhZD/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ncsrHpVjf4V18ko8Lu1RjFSl3DX4GhZD) |
-| Y3S6-IT601-CN-Practice-Questions-2-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1zl8_4haNZNGtJJDjj3sV9_9YUc54XP-9/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1zl8_4haNZNGtJJDjj3sV9_9YUc54XP-9) |
-| Y3S6-IT601-CN-Practice-Questions-2-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1o3RzbfiuRYlYd_xvSazJ6_tGaebDBSmr/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1o3RzbfiuRYlYd_xvSazJ6_tGaebDBSmr) |
+1. [Practice Questions 1 · Doc](https://drive.google.com/file/d/1clbnXA6Lm59eaZO2Eov3Lx5xq-D6HJRl/view?usp=drivesdk)
+2. [Practice Questions 1](https://drive.google.com/file/d/1ncsrHpVjf4V18ko8Lu1RjFSl3DX4GhZD/view?usp=drivesdk)
+3. [Practice Questions 2 · Doc](https://drive.google.com/file/d/1zl8_4haNZNGtJJDjj3sV9_9YUc54XP-9/view?usp=drivesdk)
+4. [Practice Questions 2](https://drive.google.com/file/d/1o3RzbfiuRYlYd_xvSazJ6_tGaebDBSmr/view?usp=drivesdk)
 
 ### Mid-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-IT601-CN-MidSem-PYQ-APR26-SETA-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1w29KPLgmvF8oPK8R7A4XqFWyNVPd8yVx/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1w29KPLgmvF8oPK8R7A4XqFWyNVPd8yVx) |
-| Y3S6-IT601-CN-MidSem-PYQ-APR26-SETB-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Uz-QntVwjhqlet2_5KDLNikzGaFhSKaa/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Uz-QntVwjhqlet2_5KDLNikzGaFhSKaa) |
+1. [Mid-Sem · APR26 · Set A · 2023-27](https://drive.google.com/file/d/1w29KPLgmvF8oPK8R7A4XqFWyNVPd8yVx/view?usp=drivesdk)
+2. [Mid-Sem · APR26 · Set B · 2023-27](https://drive.google.com/file/d/1Uz-QntVwjhqlet2_5KDLNikzGaFhSKaa/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-IT601-CN-EndSem-PYQ-JUN24-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/1XQIh1waLMOoqQa-qjLHeMMeMVbgWTXlC/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1XQIh1waLMOoqQa-qjLHeMMeMVbgWTXlC) |
-| Y3S6-IT601-CN-EndSem-PYQ-JUN25-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/1mFlI9TLy0-8OguIR2DtkpWcMQUFLvrdI/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1mFlI9TLy0-8OguIR2DtkpWcMQUFLvrdI) |
-| Y3S6-IT601-CN-EndSem-PYQ-JUN26-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/11_YRlI_NBkw_V87UVPU5yYljKbuZID8o/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=11_YRlI_NBkw_V87UVPU5yYljKbuZID8o) |
+1. [End-Sem · JUN24 · 2021-25](https://drive.google.com/file/d/1XQIh1waLMOoqQa-qjLHeMMeMVbgWTXlC/view?usp=drivesdk)
+2. [End-Sem · JUN25 · 2022-26](https://drive.google.com/file/d/1mFlI9TLy0-8OguIR2DtkpWcMQUFLvrdI/view?usp=drivesdk)
+3. [End-Sem · JUN26 · 2023-27](https://drive.google.com/file/d/11_YRlI_NBkw_V87UVPU5yYljKbuZID8o/view?usp=drivesdk)
 
 ***
 

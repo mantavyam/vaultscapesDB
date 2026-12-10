@@ -8,10 +8,8 @@ description: Data Analytics
 
 {% file src="../.gitbook/assets/CSE704-Syllabus-BTECH-CSE+IT.docx.pdf" %}
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y4S7-CSE704-DA-Syllabus-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://docs.google.com/document/d/1WSDSHGe8BzqeVv3CY8uJRRZ9v6lw6Jdfg1sHbZoTI_Q/edit?usp=drivesdk) | — |
-| Y4S7-CSE704-DA-Syllabus-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1L_caWBcwYoF30WrW9B50cjWiqt8mfjJL/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1L_caWBcwYoF30WrW9B50cjWiqt8mfjJL) |
+1. [Syllabus · Doc](https://docs.google.com/document/d/1WSDSHGe8BzqeVv3CY8uJRRZ9v6lw6Jdfg1sHbZoTI_Q/edit?usp=drivesdk)
+2. [Syllabus](https://drive.google.com/file/d/1L_caWBcwYoF30WrW9B50cjWiqt8mfjJL/view?usp=drivesdk)
 
 ## Resources
 
@@ -35,9 +33,7 @@ description: Data Analytics
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y4S7-CSE704-DA-M1-Introduction-to-Big-Data-BTECH-CSE+IT-2023-27 \* | [🔗](https://drive.google.com/file/d/1hWou9MtIfQN7EyUbCUrqZPHDlXNiBFHm/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1hWou9MtIfQN7EyUbCUrqZPHDlXNiBFHm) |
+1. [Introduction To Big Data \*](https://drive.google.com/file/d/1hWou9MtIfQN7EyUbCUrqZPHDlXNiBFHm/view?usp=drivesdk)
 
 </details>
 
@@ -62,9 +58,7 @@ description: Data Analytics
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y4S7-CSE704-DA-M2-Clustering+Classification-BTECH-CSE+IT-2023-27 \* | [🔗](https://drive.google.com/file/d/1T4y2NXs_l1SgHxq2v4vBr683RdT7WoLb/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1T4y2NXs_l1SgHxq2v4vBr683RdT7WoLb) |
+1. [Clustering & Classification \*](https://drive.google.com/file/d/1T4y2NXs_l1SgHxq2v4vBr683RdT7WoLb/view?usp=drivesdk)
 
 </details>
 
@@ -92,9 +86,7 @@ description: Data Analytics
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y4S7-CSE704-DA-M3-Association+Recommendation-BTECH-CSE+IT-2023-27 \* | [🔗](https://drive.google.com/file/d/1VFUsazzgBVrAIZplmX8ibvEE_onp3B6Z/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1VFUsazzgBVrAIZplmX8ibvEE_onp3B6Z) |
+1. [Association & Recommendation \*](https://drive.google.com/file/d/1VFUsazzgBVrAIZplmX8ibvEE_onp3B6Z/view?usp=drivesdk)
 
 </details>
 
@@ -120,39 +112,35 @@ description: Data Analytics
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y4S7-CSE704-DA-M4-NoSQL+Data-Visualisation-BTECH-CSE+IT-2023-27 \* | [🔗](https://drive.google.com/file/d/1xunVvWDcx0Xowz4F74B0Jkqtf41N4peB/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1xunVvWDcx0Xowz4F74B0Jkqtf41N4peB) |
+1. [NoSQL & Data Visualisation \*](https://drive.google.com/file/d/1xunVvWDcx0Xowz4F74B0Jkqtf41N4peB/view?usp=drivesdk)
 
 </details>
 
-> \*Credit: Devesh Mishra and Hardik Pathak (BTECH CSE \[2023-2027]), shared: CSE704-DA-M1-Introduction-to-Big-Data, CSE704-DA-M2-Clustering+Classification, CSE704-DA-M3-Association+Recommendation, CSE704-DA-M4-NoSQL+Data-Visualisation
+> \*Credit: Devesh Mishra and Hardik Pathak (BTECH CSE \[2023-2027]), shared: Introduction To Big Data, Clustering & Classification, Association & Recommendation, NoSQL & Data Visualisation
 
 ## Notes
 
-| Notes | Web | PDF | Download |
-| --- | :---: | :---: | :---: |
-| Y4S7-CSE704-DA-M1-Notes-Introduction-to-Big-Data-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m1-introduction-to-big-data.html) | [🔗](https://drive.google.com/file/d/1V4SuWVyMAaLxS3Xv6zCFE-6QkejpYGfL/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1V4SuWVyMAaLxS3Xv6zCFE-6QkejpYGfL) |
-| Y4S7-CSE704-DA-M2-Notes-Clustering+Classification-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m2-clustering-and-classification.html) | [🔗](https://drive.google.com/file/d/1HsSamkNFQsAa9EHibUKq90fJdPqtA7zc/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1HsSamkNFQsAa9EHibUKq90fJdPqtA7zc) |
-| Y4S7-CSE704-DA-M3-Notes-Association+Recommendation-System-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m3-association-and-recommendation-system.html) | [🔗](https://drive.google.com/file/d/1M6200zDbZ3OwCrkSLVprc84yR2MZZlwp/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1M6200zDbZ3OwCrkSLVprc84yR2MZZlwp) |
-| Y4S7-CSE704-DA-M4-Notes-NoSQL-Data-Management+Visualization-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m4-nosql-data-management-and-visualization.html) | [🔗](https://drive.google.com/file/d/1SMUqY9sITxwd0JgjXP0JxX6YSfK5pGxG/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1SMUqY9sITxwd0JgjXP0JxX6YSfK5pGxG) |
+1. [M1 · Notes · Introduction To Big Data](https://drive.google.com/file/d/1V4SuWVyMAaLxS3Xv6zCFE-6QkejpYGfL/view?usp=drivesdk)
+   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m1-introduction-to-big-data.html)
+2. [M2 · Notes · Clustering & Classification](https://drive.google.com/file/d/1HsSamkNFQsAa9EHibUKq90fJdPqtA7zc/view?usp=drivesdk)
+   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m2-clustering-and-classification.html)
+3. [M3 · Notes · Association & Recommendation System](https://drive.google.com/file/d/1M6200zDbZ3OwCrkSLVprc84yR2MZZlwp/view?usp=drivesdk)
+   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m3-association-and-recommendation-system.html)
+4. [M4 · Notes · NoSQL Data Management & Visualization](https://drive.google.com/file/d/1SMUqY9sITxwd0JgjXP0JxX6YSfK5pGxG/view?usp=drivesdk)
+   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m4-nosql-data-management-and-visualization.html)
 
 ## Question Directory
 
 ### Assignments
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y4S7-CSE704-DA-Assignment-1+Quiz-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://docs.google.com/document/d/1HHRbfIpinFaEyjYlXrIK645pfu7KoUDz4UvbYNDJvec/edit?usp=drivesdk) | — |
-| Y4S7-CSE704-DA-Assignment-2-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1-C3Xa8cmy_CpeOVfcUFZAQ20Xk_45iwR/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1-C3Xa8cmy_CpeOVfcUFZAQ20Xk_45iwR) |
+1. [Assignment · 1 & Quiz](https://docs.google.com/document/d/1HHRbfIpinFaEyjYlXrIK645pfu7KoUDz4UvbYNDJvec/edit?usp=drivesdk)
+2. [Assignment 2](https://drive.google.com/file/d/1-C3Xa8cmy_CpeOVfcUFZAQ20Xk_45iwR/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y4S7-CSE704-DA-EndSem-PYQ-JAN23-BTECH-CSE+IT-2019-23 | [🔗](https://drive.google.com/file/d/1gJgh1slJqL8clfJXW-6SssJ8k5EDcJ_A/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1gJgh1slJqL8clfJXW-6SssJ8k5EDcJ_A) |
-| Y4S7-CSE704-DA-EndSem-PYQ-DEC23-BTECH-CSE+IT-2020-24 | [🔗](https://drive.google.com/file/d/1k0vgopEUi-xirNWWGc3D1r0B23CqAsWd/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1k0vgopEUi-xirNWWGc3D1r0B23CqAsWd) |
-| Y4S7-CSE704-DA-EndSem-PYQ-DEC24-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/1sIy-4PpEA4y5PKjhNSTAtBCLoLEt3Lvx/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1sIy-4PpEA4y5PKjhNSTAtBCLoLEt3Lvx) |
+1. [End-Sem · JAN23 · 2019-23](https://drive.google.com/file/d/1gJgh1slJqL8clfJXW-6SssJ8k5EDcJ_A/view?usp=drivesdk)
+2. [End-Sem · DEC23 · 2020-24](https://drive.google.com/file/d/1k0vgopEUi-xirNWWGc3D1r0B23CqAsWd/view?usp=drivesdk)
+3. [End-Sem · DEC24 · 2021-25](https://drive.google.com/file/d/1sIy-4PpEA4y5PKjhNSTAtBCLoLEt3Lvx/view?usp=drivesdk)
 
 ***
 

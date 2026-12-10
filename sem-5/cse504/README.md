@@ -8,11 +8,9 @@ description: Advanced Java Programming
 
 {% file src="../.gitbook/assets/Y3S5-CSE504-SYLLABUS-BTECH-CSE-IT.pdf" %}
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE504-AJP-Syllabus-Old-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1C0diuMquV1zJgEm4bv2TZLS5Te2Tfeo4/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1C0diuMquV1zJgEm4bv2TZLS5Te2Tfeo4) |
-| Y3S5-CSE504-AJP-Syllabus-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1k4zfkoHeoYAcpALANG1hE0UNBvrVYSQU/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1k4zfkoHeoYAcpALANG1hE0UNBvrVYSQU) |
-| Y3S5-CSE504-AJP-Syllabus-Structured-Topics-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1caKshK0zjMCKtVR9uXEbYFuIu037O4VO/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1caKshK0zjMCKtVR9uXEbYFuIu037O4VO) |
+1. [Syllabus · Old](https://drive.google.com/file/d/1C0diuMquV1zJgEm4bv2TZLS5Te2Tfeo4/view?usp=drivesdk)
+2. [Syllabus](https://drive.google.com/file/d/1k4zfkoHeoYAcpALANG1hE0UNBvrVYSQU/view?usp=drivesdk)
+3. [Syllabus · Structured Topics](https://drive.google.com/file/d/1caKshK0zjMCKtVR9uXEbYFuIu037O4VO/view?usp=drivesdk)
 
 ## Resources
 
@@ -34,13 +32,11 @@ description: Advanced Java Programming
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE504-AJP-M1-L1-Introduction-to-J2EE-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Z9WrC4x7YYsglKp_3k_fqQe-9U5cqsov/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Z9WrC4x7YYsglKp_3k_fqQe-9U5cqsov) |
-| Y3S5-CSE504-AJP-M1-L2-JSP-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1DnjRlhMx47S8ygOgEQmkt2oh8C0hlftA/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1DnjRlhMx47S8ygOgEQmkt2oh8C0hlftA) |
-| Y3S5-CSE504-AJP-M1-L3-MVC-Architecture-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1TN3dvo57VTryUlnUnpOT1acmBN2b4WS1/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1TN3dvo57VTryUlnUnpOT1acmBN2b4WS1) |
-| Y3S5-CSE504-AJP-M1-L4-Servlets-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1y3EMnjsS8jBPL9WY653wTtRn0EtMHPC0/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1y3EMnjsS8jBPL9WY653wTtRn0EtMHPC0) |
-| Y3S5-CSE504-AJP-M1-L5-Servlets-API-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/12cGh6pJkVnnPpjH8Txf7pNBHmu2yj_fx/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=12cGh6pJkVnnPpjH8Txf7pNBHmu2yj_fx) |
+1. [L1 · Introduction To J2EE](https://drive.google.com/file/d/1Z9WrC4x7YYsglKp_3k_fqQe-9U5cqsov/view?usp=drivesdk)
+2. [L2 · JSP](https://drive.google.com/file/d/1DnjRlhMx47S8ygOgEQmkt2oh8C0hlftA/view?usp=drivesdk)
+3. [L3 · MVC Architecture](https://drive.google.com/file/d/1TN3dvo57VTryUlnUnpOT1acmBN2b4WS1/view?usp=drivesdk)
+4. [L4 · Servlets](https://drive.google.com/file/d/1y3EMnjsS8jBPL9WY653wTtRn0EtMHPC0/view?usp=drivesdk)
+5. [L5 · Servlets API](https://drive.google.com/file/d/12cGh6pJkVnnPpjH8Txf7pNBHmu2yj_fx/view?usp=drivesdk)
 
 </details>
 
@@ -62,9 +58,7 @@ description: Advanced Java Programming
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE504-AJP-M2-JDBC-Programming-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1xK-6VCRGTucwKgOhxZ9_m_bQ8COQYWIp/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1xK-6VCRGTucwKgOhxZ9_m_bQ8COQYWIp) |
+1. [JDBC Programming](https://drive.google.com/file/d/1xK-6VCRGTucwKgOhxZ9_m_bQ8COQYWIp/view?usp=drivesdk)
 
 </details>
 
@@ -85,13 +79,11 @@ description: Advanced Java Programming
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE504-AJP-M3-AOP-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1CPdnMdJsXa57clWOZlLNNRLErAR3CJpj/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1CPdnMdJsXa57clWOZlLNNRLErAR3CJpj) |
-| Y3S5-CSE504-AJP-M3-Intro-to-Spring-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1JUw64BY8NFLJ_C5bWjdowc89QpnPDmpZ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1JUw64BY8NFLJ_C5bWjdowc89QpnPDmpZ) |
-| Y3S5-CSE504-AJP-M3-Spring-Boot-MVC-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1mSe0K_n-Rd1De3GbEN9f69-OHfmuKIFm/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1mSe0K_n-Rd1De3GbEN9f69-OHfmuKIFm) |
-| Y3S5-CSE504-AJP-M3-Spring-Examples-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1iPvhi-ys-_F8wt2QPK41xuyQ4VftocW7/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1iPvhi-ys-_F8wt2QPK41xuyQ4VftocW7) |
-| Y3S5-CSE504-AJP-M3-Spring-Microservices-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1xLNxQ6d4gLj-dW_7BlchiQf-DXh0ejg7/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1xLNxQ6d4gLj-dW_7BlchiQf-DXh0ejg7) |
+1. [AOP](https://drive.google.com/file/d/1CPdnMdJsXa57clWOZlLNNRLErAR3CJpj/view?usp=drivesdk)
+2. [Intro To Spring](https://drive.google.com/file/d/1JUw64BY8NFLJ_C5bWjdowc89QpnPDmpZ/view?usp=drivesdk)
+3. [Spring Boot MVC](https://drive.google.com/file/d/1mSe0K_n-Rd1De3GbEN9f69-OHfmuKIFm/view?usp=drivesdk)
+4. [Spring Examples](https://drive.google.com/file/d/1iPvhi-ys-_F8wt2QPK41xuyQ4VftocW7/view?usp=drivesdk)
+5. [Spring Microservices](https://drive.google.com/file/d/1xLNxQ6d4gLj-dW_7BlchiQf-DXh0ejg7/view?usp=drivesdk)
 
 </details>
 
@@ -113,11 +105,9 @@ description: Advanced Java Programming
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE504-AJP-M4-Complete-Spring-Boot-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1gLqkM2hkoZ2xn1l1GvotCZ67EDMBvpgS/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1gLqkM2hkoZ2xn1l1GvotCZ67EDMBvpgS) |
-| Y3S5-CSE504-AJP-M4-Spring-Annotations-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1gRGObPW8W1NyTOqzgjZLQcLpJxbymTyr/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1gRGObPW8W1NyTOqzgjZLQcLpJxbymTyr) |
-| Y3S5-CSE504-AJP-M4-Spring-Data-JPA-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1cGNrrjsAXUUNmXOITxOC34k7oah5mw58/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1cGNrrjsAXUUNmXOITxOC34k7oah5mw58) |
+1. [Complete Spring Boot](https://drive.google.com/file/d/1gLqkM2hkoZ2xn1l1GvotCZ67EDMBvpgS/view?usp=drivesdk)
+2. [Spring Annotations](https://drive.google.com/file/d/1gRGObPW8W1NyTOqzgjZLQcLpJxbymTyr/view?usp=drivesdk)
+3. [Spring Data JPA](https://drive.google.com/file/d/1cGNrrjsAXUUNmXOITxOC34k7oah5mw58/view?usp=drivesdk)
 
 </details>
 
@@ -143,58 +133,46 @@ description: Advanced Java Programming
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE504-AJP-M5-Microservices-with-Spring-Docker-Kubernetes-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1F0RqYmoDddM5ORSdIphBSbDIwQ6SSWMh/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1F0RqYmoDddM5ORSdIphBSbDIwQ6SSWMh) |
+1. [Microservices With Spring Docker Kubernetes](https://drive.google.com/file/d/1F0RqYmoDddM5ORSdIphBSbDIwQ6SSWMh/view?usp=drivesdk)
 
 </details>
 
 ## Notes
 
-| Notes | PDF | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE504-AJP-M1-Notes-Basics-of-Web-Development-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1yrT--pyChmjKdzFhJ3GZdZ-s2hx8m97f/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1yrT--pyChmjKdzFhJ3GZdZ-s2hx8m97f) |
-| Y3S5-CSE504-AJP-M2-Notes-JDBC-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1MelLc8hgGSKec5zDX3O8DMuMwKKKYp6Z/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1MelLc8hgGSKec5zDX3O8DMuMwKKKYp6Z) |
-| Y3S5-CSE504-AJP-M3-Notes-Spring-Fundamentals-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1C0_oG2cai9JWkCUVpN5aXX-VB7-ALWuX/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1C0_oG2cai9JWkCUVpN5aXX-VB7-ALWuX) |
-| Y3S5-CSE504-AJP-M4-Notes-Spring-Boot-Basics-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1ShkcNr_K2D1zsVlWj4nh5EkSzwgYozKz/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ShkcNr_K2D1zsVlWj4nh5EkSzwgYozKz) |
-| Y3S5-CSE504-AJP-M5-Notes-Building-Microservices-with-Spring-Boot-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1qz7BdAK7BfFCZk5tCxGP3N_J_OQDBeHB/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1qz7BdAK7BfFCZk5tCxGP3N_J_OQDBeHB) |
-| Y3S5-CSE504-AJP-Notes-Exam-Prep-Book-Syllabus+Keynotes-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1hSuZF72k0ecTgORgStqKmykgsShv2hma/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1hSuZF72k0ecTgORgStqKmykgsShv2hma) |
-| Y3S5-CSE504-AJP-Notes-Keynotes+Syllabus+PYQ+QB-BTECH-CSE+IT-2023-27 | [🔗](https://docs.google.com/document/d/1G6YCfVUwcf8UhL4DK4yOqSEzyt9Oa2bAVtKLZ6hhEOE/edit?usp=drivesdk) | — |
+1. [M1 · Notes · Basics Of Web Development](https://drive.google.com/file/d/1yrT--pyChmjKdzFhJ3GZdZ-s2hx8m97f/view?usp=drivesdk)
+2. [M2 · Notes · JDBC](https://drive.google.com/file/d/1MelLc8hgGSKec5zDX3O8DMuMwKKKYp6Z/view?usp=drivesdk)
+3. [M3 · Notes · Spring Fundamentals](https://drive.google.com/file/d/1C0_oG2cai9JWkCUVpN5aXX-VB7-ALWuX/view?usp=drivesdk)
+4. [M4 · Notes · Spring Boot Basics](https://drive.google.com/file/d/1ShkcNr_K2D1zsVlWj4nh5EkSzwgYozKz/view?usp=drivesdk)
+5. [M5 · Notes · Building Microservices With Spring Boot](https://drive.google.com/file/d/1qz7BdAK7BfFCZk5tCxGP3N_J_OQDBeHB/view?usp=drivesdk)
+6. [Notes · Exam Prep Book Syllabus & Keynotes](https://drive.google.com/file/d/1hSuZF72k0ecTgORgStqKmykgsShv2hma/view?usp=drivesdk)
+7. [Notes · Keynotes, Syllabus, PYQ & QB](https://docs.google.com/document/d/1G6YCfVUwcf8UhL4DK4yOqSEzyt9Oa2bAVtKLZ6hhEOE/edit?usp=drivesdk)
 
 ## Question Directory
 
 ### Question Bank
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE504-AJP-Question-Bank-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1ypuT9yj7CMFYAIG0-Mwzix_uXrlGd_UX/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ypuT9yj7CMFYAIG0-Mwzix_uXrlGd_UX) |
+1. [Question Bank](https://drive.google.com/file/d/1ypuT9yj7CMFYAIG0-Mwzix_uXrlGd_UX/view?usp=drivesdk)
 
 ### Assignments
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE504-AJP-Assignment-1-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/169kdLQjqUF_IMK2326euXw1KC9zeTcxn/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=169kdLQjqUF_IMK2326euXw1KC9zeTcxn) |
-| Y3S5-CSE504-AJP-Assignment-2-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/10IIFaaNUfFJHSPPky672Bve6AxQr7g_9/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10IIFaaNUfFJHSPPky672Bve6AxQr7g_9) |
-| Y3S5-CSE504-AJP-Assignment-3-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1lz1lAZB2nzOkQkneK6c0OagoQqgozUvg/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1lz1lAZB2nzOkQkneK6c0OagoQqgozUvg) |
+1. [Assignment 1](https://drive.google.com/file/d/169kdLQjqUF_IMK2326euXw1KC9zeTcxn/view?usp=drivesdk)
+2. [Assignment 2](https://drive.google.com/file/d/10IIFaaNUfFJHSPPky672Bve6AxQr7g_9/view?usp=drivesdk)
+3. [Assignment 3](https://drive.google.com/file/d/1lz1lAZB2nzOkQkneK6c0OagoQqgozUvg/view?usp=drivesdk)
 
 ### Mid-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE504-AJP-MidSem-PYQ-OCT25-SETA-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1QYGnXc-u-9qWv_OscUZRYwFHXqU6Z8Nj/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1QYGnXc-u-9qWv_OscUZRYwFHXqU6Z8Nj) |
-| Y3S5-CSE504-AJP-MidSem-PYQ-OCT25-SETB-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1fbJIwxb7qTomn2M5x6mDiAzvdbWBX9Eh/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1fbJIwxb7qTomn2M5x6mDiAzvdbWBX9Eh) |
+1. [Mid-Sem · OCT25 · Set A · 2023-27](https://drive.google.com/file/d/1QYGnXc-u-9qWv_OscUZRYwFHXqU6Z8Nj/view?usp=drivesdk)
+2. [Mid-Sem · OCT25 · Set B · 2023-27](https://drive.google.com/file/d/1fbJIwxb7qTomn2M5x6mDiAzvdbWBX9Eh/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE504-AJP-EndSem-PYQ-APR17-BTECH-CSE+IT-2014-18 | [🔗](https://drive.google.com/file/d/1D9EfNgakF5RQjX2RS4B6YQRJMtkjFub1/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1D9EfNgakF5RQjX2RS4B6YQRJMtkjFub1) |
-| Y3S5-CSE504-AJP-EndSem-PYQ-APR18-BTECH-CSE+IT-2015-19 | [🔗](https://drive.google.com/file/d/1JTTCJFevUbhuCV-ri9MIfSLuzF1Ehsmp/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1JTTCJFevUbhuCV-ri9MIfSLuzF1Ehsmp) |
-| Y3S5-CSE504-AJP-EndSem-PYQ-APR19-BTECH-CSE+IT-2016-20 | [🔗](https://drive.google.com/file/d/1BgEXMBMksi8y9eBGsva8nMXx1hRkDKbN/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1BgEXMBMksi8y9eBGsva8nMXx1hRkDKbN) |
-| Y3S5-CSE504-AJP-EndSem-PYQ-JAN23-BTECH-CSE+IT-2020-24 | [🔗](https://drive.google.com/file/d/1XzL6h3SbOizW-Mhb0LbhmpuZDutCFraM/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1XzL6h3SbOizW-Mhb0LbhmpuZDutCFraM) |
-| Y3S5-CSE504-AJP-EndSem-PYQ-DEC23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/1ksR5HfZjR86R_xIMLnyRlKHEzXHpNYUb/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ksR5HfZjR86R_xIMLnyRlKHEzXHpNYUb) |
-| Y3S5-CSE504-AJP-EndSem-PYQ-DEC24-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/1GZyItvBG2hKpM8D3dZt1UpMqd5F4N6CW/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1GZyItvBG2hKpM8D3dZt1UpMqd5F4N6CW) |
-| Y3S5-CSE504-AJP-EndSem-PYQ-DEC25-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1drL73O6E_9AkA9KH64MwUwBe-5HO2-mK/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1drL73O6E_9AkA9KH64MwUwBe-5HO2-mK) |
+1. [End-Sem · APR17 · 2014-18](https://drive.google.com/file/d/1D9EfNgakF5RQjX2RS4B6YQRJMtkjFub1/view?usp=drivesdk)
+2. [End-Sem · APR18 · 2015-19](https://drive.google.com/file/d/1JTTCJFevUbhuCV-ri9MIfSLuzF1Ehsmp/view?usp=drivesdk)
+3. [End-Sem · APR19 · 2016-20](https://drive.google.com/file/d/1BgEXMBMksi8y9eBGsva8nMXx1hRkDKbN/view?usp=drivesdk)
+4. [End-Sem · JAN23 · 2020-24](https://drive.google.com/file/d/1XzL6h3SbOizW-Mhb0LbhmpuZDutCFraM/view?usp=drivesdk)
+5. [End-Sem · DEC23 · 2021-25](https://drive.google.com/file/d/1ksR5HfZjR86R_xIMLnyRlKHEzXHpNYUb/view?usp=drivesdk)
+6. [End-Sem · DEC24 · 2022-26](https://drive.google.com/file/d/1GZyItvBG2hKpM8D3dZt1UpMqd5F4N6CW/view?usp=drivesdk)
+7. [End-Sem · DEC25 · 2023-27](https://drive.google.com/file/d/1drL73O6E_9AkA9KH64MwUwBe-5HO2-mK/view?usp=drivesdk)
 
 ## External Sources
 

@@ -29,6 +29,7 @@ ROOT = HERE.parents[1]
 DS = ROOT / 'DATASTORE' / 'BTECH-VAULTSCAPES'
 sys.path.insert(0, str(HERE))
 from links import extract, drive_id, norm, keyset  # noqa: E402
+from labels import short as short_label, batch as label_batch  # noqa: E402
 
 SEMCODE = {'sem-1': 'Y1S1', 'sem-2': 'Y1S2', 'sem-3': 'Y2S3', 'sem-4': 'Y2S4',
            'sem-5': 'Y3S5', 'sem-6': 'Y3S6', 'sem-7': 'Y4S7', 'sem-8': 'Y4S8'}
@@ -291,72 +292,110 @@ def link_list(title, rows):
     return out + [f'* {r}' for r in rows] + ['']
 
 
-def marks(items):
-    """Credited items get \\*, \\*\\*, … after their label; returns (label_fn, footnote lines)."""
+def display(items, ctx=None):
+    """key -> short label (labels.py). Labels that collide in one list get told apart:
+    Google Doc copy first, then batch."""
+    lab = {x['key']: short_label(x['label'], ctx) for x in items}
+    doc = lambda x: 'docs.google' in (x.get('view') or '') or '-Doc-' in x['label'] or x['label'].endswith('-Doc')
+    for extra in (lambda x: 'Doc' if doc(x) else None, lambda x: label_batch(x['label'])):
+        groups = {}
+        for x in items:
+            groups.setdefault(lab[x['key']], []).append(x)
+        for group in groups.values():
+            tags = [extra(x) for x in group]
+            if len(group) > 1 and len(set(tags)) > 1:          # only a difference tells them apart
+                for x, e in zip(group, tags):
+                    if e and e not in lab[x['key']]:
+                        lab[x['key']] += f' · {e}'
+    return lab
+
+
+def raw_tables(md):
+    """Hand-written View/Download tables in config blocks -> the same numbered link list.
+    Tables inside {% tabs %} are GitBook special content and stay as written."""
+    out, rows, in_tabs = [], [], False
+
+    def label(t):
+        t = re.sub(r'\\([\[\]_|])', r'\1', t).strip()
+        t = re.sub(r'^C\d+-', '', t)
+        t = re.sub(r'\s*(?:-\s*www\.vaultscapes\.in|[-_]\s*Scaler Topics)$', '', t)
+        t = re.sub(r'\s*_\s+', ': ', t).replace('_', '').strip(' -')
+        return ' '.join(w[:1].upper() + w[1:] if w.islower() else w for w in t.split(' '))
+
+    def flush():
+        links = []
+        for r in rows[2:]:
+            cells = [c.strip() for c in r.strip().strip('|').split('|')]
+            url = next((m.group(1) for c in cells[1:] for m in [re.search(r'\]\((https?://[^)]+)\)', c)] if m), None)
+            if url:
+                links.append(f'[{esc(label(cells[0]))}]({url})')
+        out.extend(numbered(links)[:-1] if links and len(links) == len(rows) - 2 else rows)
+        rows.clear()
+    for line in md.split('\n'):
+        if '{% tabs %}' in line:
+            in_tabs = True
+        if '{% endtabs %}' in line:
+            in_tabs = False
+        if line.startswith('|') and not in_tabs:
+            rows.append(line)
+            continue
+        if rows:
+            flush()
+        out.append(line)
+    if rows:
+        flush()
+    return '\n'.join(out)
+
+
+def marks(items, ctx=None):
+    """Credited items get \\*, \\*\\*, … after their label; returns (label_fn, footnote lines).
+    label_fn gives the escaped short label, ready for link text."""
     order = []
     for x in items:
         if x.get('credit') and x['credit'] not in order:
             order.append(x['credit'])
     star = {c: '\\*' * (i + 1) for i, c in enumerate(order)}
+    disp = display(items, ctx)
 
     def lab(x):
-        return x['label'] + (f' {star[x["credit"]]}' if x.get('credit') else '')
-    def short(lbl):    # Y3S5-CSE303-DAA-MidSem-PYQ-OCT26-SETA-BTECH-CSE+IT-2024-28 -> CSE303-DAA-MidSem-PYQ-OCT26-SETA
-        return re.sub(r'-BTECH-.*$', '', re.sub(r'^Y\dS\d-', '', lbl))
+        return esc(disp.get(x['key']) or short_label(x['label'], ctx)) + (f' {star[x["credit"]]}' if x.get('credit') else '')
     # each credit names exactly the files that person shared, so it never reads as covering the whole list
     notes = [f'> {star[c]}{re.sub(r"^(?:\\\\?\\*)+\\s*", "", c).rstrip(". ")}, shared: '
-             + ', '.join(esc(short(x['label'])) for x in items if x.get('credit') == c) for c in order]
+             + ', '.join(esc(disp[x['key']]) for x in items if x.get('credit') == c) for c in order]
     return lab, [y for n in notes for y in (n, '')]   # one blockquote per credit
 
 
-def table(items, lab=None):
-    """Files with View + Download -> table; anything with a single link -> text links.
+def numbered(rows):
+    return [f'{i}. {r}' for i, r in enumerate(rows, 1)] + ['']
+
+
+def table(items, lab=None, ctx=None):
+    """One numbered line per file: the short label links to the file (Drive viewer, which has
+    its own download button), so each line reads on one line on a phone.
     With `lab` (from a marks() over a wider list) items get its stars and no footnote here."""
-    lab, foot = (lab, []) if lab else marks(items)
-    items = [dict(x, label=lab(x)) for x in items]
-    out = [assets(items)] if any(x['type'] == 'asset' for x in items) else []
-    files = [x for x in items if x['type'] == 'file']
-    vids = [x for x in items if x['type'] == 'video']
-    webs = [x for x in items if x['type'] == 'web']
-    if files:
-        if any(x['dl'] for x in files):
-            out += ['| Content | View | Download |', '| --- | :---: | :---: |']
-            for x in files:
-                dl = f'[\\[⤓\\]]({x["dl"]})' if x['dl'] else '—'
-                out.append(f'| {cell(x["label"])} | [🔗]({x["view"]}) | {dl} |')
-            out.append('')
-        else:
-            out += link_list('', [f'[{esc(x["label"])}]({x["view"]})' for x in files])
-    if vids or webs:
-        out += link_list('', [f'[{esc(x["label"])}]({x["url"]})' for x in vids + webs])
+    lab, foot = (lab, []) if lab else marks(items, ctx)
+    out = [assets([x for x in items if x['type'] == 'asset'])] if any(x['type'] == 'asset' for x in items) else []
+    rows = [f'[{lab(x)}]({x["view"]})' for x in items if x['type'] == 'file']
+    rows += [f'[{lab(x)}]({x["url"]})' for x in items if x['type'] in ('video', 'web')]
+    if rows:
+        out += numbered(rows)
     return '\n'.join(out + foot)
 
 
-def notes_table(items):
-    lab, foot = marks(items)
-    items = [dict(x, label=lab(x), credit=None) for x in items]
+def notes_table(items, ctx=None):
+    """Notes list: the PDF on Drive, with its web page (if any) as a nested line."""
+    lab, foot = marks(items, ctx)
     files = [x for x in items if x['type'] == 'file']
     rest = [x for x in items if x['type'] != 'file']
     out = []
+    for n, x in enumerate(files, 1):
+        out.append(f'{n}. [{lab(x)}]({x["view"] or x.get("web")})')
+        if x.get('web') and x['view']:
+            out.append(f'   1. [Read On The Web]({x["web"]})')
     if files:
-        has_web = any(x.get('web') for x in files)
-        has_dl = any(x['dl'] for x in files)
-        if not has_web and not has_dl:
-            out += link_list('', [f'[{esc(x["label"])}]({x["view"]})' for x in files])
-        else:
-            head = ['Notes'] + (['Web'] if has_web else []) + ['PDF'] + (['Download'] if has_dl else [])
-            out += ['| ' + ' | '.join(head) + ' |', '| --- |' + ' :---: |' * (len(head) - 1)]
-            for x in files:
-                row = [cell(x['label'])]
-                if has_web:
-                    row.append(f'[🌐]({x["web"]})' if x.get('web') else '—')
-                row.append(f'[🔗]({x["view"]})' if x['view'] else '—')
-                if has_dl:
-                    row.append(f'[\\[⤓\\]]({x["dl"]})' if x['dl'] else '—')
-                out.append('| ' + ' | '.join(row) + ' |')
-            out.append('')
+        out.append('')
     if rest:
-        out.append(table(rest))
+        out.append(table(rest, lab))
     return '\n'.join(out + foot)
 
 
@@ -398,7 +437,7 @@ def raw_md(m, bucket):
         if r['bucket'] == bucket:
             if r['heading']:
                 out += [f'### {r["heading"]}', '']
-            out += [r['text'], '']
+            out += [raw_tables(r['text']), '']
     return out
 
 
@@ -427,7 +466,7 @@ def render_subject(m):
         o += [table(m['b']['general'])]
     o += raw_md(m, 'resources')
     # module files: one credit footnote after all modules, not one per dropdown
-    mod_lab, mod_foot = marks([x for v in m['modules'].values() for x in v['items']])
+    mod_lab, mod_foot = marks([x for v in m['modules'].values() for x in v['items']], 'module')
     part = None
     for k, v in m['modules'].items():
         if v.get('part') and v['part'] != part:
@@ -556,24 +595,24 @@ def build_readme(sem, cfg, models, csvrows, owner=None):
     o = [fm.group(0) if fm else '', '# Overview', '', BANNER, '',
          '## Syllabus', '', syl or NO_SYLLABUS.replace('this course', 'this semester'), '']
     if semwide:
-        o += [table(semwide), '']
+        o += [table(semwide, ctx='readme'), '']
     if sched:
         o += ['## Exam Schedule', '', sched, '']
     o += ['## Subject Wise Resources', '', cards, '']
-    o += ['## Notes', '', notes_table(agg['notes']) if agg['notes'] else CONTRIBUTE, '']
-    o += ['## Assignments', '', table(agg['assignments']) if agg['assignments'] else CONTRIBUTE, '']
+    o += ['## Notes', '', notes_table(agg['notes'], 'readme') if agg['notes'] else CONTRIBUTE, '']
+    o += ['## Assignments', '', table(agg['assignments'], ctx='readme') if agg['assignments'] else CONTRIBUTE, '']
     o += ['## Previous Year Questions', '']
     for k, t in (('midsem', 'Mid-Sem PYQ'), ('endsem', 'End-Sem PYQ'), ('back', 'Back Papers')):
         if agg[k]:
-            o += [f'### {t}', '', table(agg[k])]
+            o += [f'### {t}', '', table(agg[k], ctx='readme')]
     older_codes = set(cfg.get('older', []))     # this branch's old-curriculum courses with no page
     older = [x for x in other if x['label'].split('-')[1] in older_codes]
     other = [x for x in other if x not in older]
     if older:
-        o += ['### Older Syllabus Papers', '', table(older)]
+        o += ['### Older Syllabus Papers', '', table(older, ctx='readme')]
     if other:
         # papers of other branches: no subject page, listed here only
-        o += ['### Other Branches', '', table(other)]
+        o += ['### Other Branches', '', table(other, ctx='readme')]
     o += [FOOTER]
     md = re.sub(r'\n{3,}', '\n\n', '\n'.join(o)).strip() + '\n'
     return path, md, leftovers

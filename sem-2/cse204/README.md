@@ -31,13 +31,13 @@ description: Object Oriented Programming Using C++
 
 ***
 
-* [Difference between C and C++](https://www.freecodecamp.org/news/c-vs-cpp-whats-the-difference/)
-* [Procedure-Oriented vs. Object-Oriented Approach.](https://www.tutorialspoint.com/differences-between-procedural-and-object-oriented-programming)
-* [Principles of Object-Oriented Programming](https://khalilstemmler.com/articles/object-oriented/programming/4-principles/)
-* [Binding: Static & Dynamic](https://www.scaler.com/topics/static-binding-and-dynamic-binding/)
-* [Message Passing](https://www.scaler.com/topics/oops-concepts-in-cpp/)
-* [Characteristics of Object-Oriented Languages](https://www.interviewbit.com/blog/characteristics-of-object-oriented-programming/)
-* [Object-Oriented Modeling Techniques](https://ashishprajapati29.wordpress.com/wp-content/uploads/2016/07/object-oriented-modeling-in-java.pdf)
+1. [Difference between C and C++](https://www.freecodecamp.org/news/c-vs-cpp-whats-the-difference/)
+2. [Procedure-Oriented vs. Object-Oriented Approach.](https://www.tutorialspoint.com/differences-between-procedural-and-object-oriented-programming)
+3. [Principles of Object-Oriented Programming](https://khalilstemmler.com/articles/object-oriented/programming/4-principles/)
+4. [Binding: Static & Dynamic](https://www.scaler.com/topics/static-binding-and-dynamic-binding/)
+5. [Message Passing](https://www.scaler.com/topics/oops-concepts-in-cpp/)
+6. [Characteristics of Object-Oriented Languages](https://www.interviewbit.com/blog/characteristics-of-object-oriented-programming/)
+7. [Object-Oriented Modeling Techniques](https://ashishprajapati29.wordpress.com/wp-content/uploads/2016/07/object-oriented-modeling-in-java.pdf)
 
 </details>
 
@@ -64,11 +64,11 @@ description: Object Oriented Programming Using C++
 
 ***
 
-* [Objects and Classes](https://www.scaler.com/topics/cpp/class-and-object-in-cpp/)
-* [Operators](https://www.tutorialspoint.com/cplusplus/cpp_operators.htm)
-* [Functions](https://www.tutorialspoint.com/cplusplus/cpp_functions.htm)
-* [Constructors & Destructors](https://www.tutorialspoint.com/cplusplus/cpp_constructor_destructor.htm)
-* [Abstract Data Types](https://www.scholarhat.com/tutorial/datastructures/abstract-data-type)
+1. [Objects and Classes](https://www.scaler.com/topics/cpp/class-and-object-in-cpp/)
+2. [Operators](https://www.tutorialspoint.com/cplusplus/cpp_operators.htm)
+3. [Functions](https://www.tutorialspoint.com/cplusplus/cpp_functions.htm)
+4. [Constructors & Destructors](https://www.tutorialspoint.com/cplusplus/cpp_constructor_destructor.htm)
+5. [Abstract Data Types](https://www.scholarhat.com/tutorial/datastructures/abstract-data-type)
 
 </details>
 
@@ -89,9 +89,9 @@ description: Object Oriented Programming Using C++
 
 ***
 
-* [Method overriding](https://youtu.be/iJ516gI7HLY?si=l1meMCSaIr8Dzvih)
-* [Types of Inheritance](https://msbrijuniversity.ac.in/assets/uploads/newsupdate/InheritanceinC++.pdf)
-* [Abstract Classes](https://www.scaler.com/topics/cpp/abstraction-in-cpp/)
+1. [Types of Inheritance](https://msbrijuniversity.ac.in/assets/uploads/newsupdate/InheritanceinC++.pdf)
+2. [Abstract Classes](https://www.scaler.com/topics/cpp/abstraction-in-cpp/)
+3. [Method overriding](https://youtu.be/iJ516gI7HLY?si=l1meMCSaIr8Dzvih)
 
 </details>
 
@@ -108,12 +108,12 @@ description: Object Oriented Programming Using C++
 
 ***
 
-* [Types of Polymorphism](https://www.scaler.com/topics/cpp/polymorphism-in-cpp/)
-* [Function Overloading](https://www.scaler.com/topics/function-overriding-in-cpp/)
-* [Operator Overloading](https://www.scaler.com/topics/cpp/operator-overloading-in-cpp/)
-* [The 'this' Pointer](https://www.scaler.com/topics/cpp/this-pointer-in-cpp/)
-* [Virtual Functions](https://www.programiz.com/cpp-programming/virtual-functions)
-* [Abstract Class and Pure Virtual Function](https://www.programiz.com/cpp-programming/pure-virtual-funtion)
+1. [Types of Polymorphism](https://www.scaler.com/topics/cpp/polymorphism-in-cpp/)
+2. [Function Overloading](https://www.scaler.com/topics/function-overriding-in-cpp/)
+3. [Operator Overloading](https://www.scaler.com/topics/cpp/operator-overloading-in-cpp/)
+4. [The 'this' Pointer](https://www.scaler.com/topics/cpp/this-pointer-in-cpp/)
+5. [Virtual Functions](https://www.programiz.com/cpp-programming/virtual-functions)
+6. [Abstract Class and Pure Virtual Function](https://www.programiz.com/cpp-programming/pure-virtual-funtion)
 
 </details>
 
@@ -133,48 +133,38 @@ description: Object Oriented Programming Using C++
 
 ***
 
-* [Manipulating Strings](https://www.tutorialspoint.com/cplusplus/cpp_strings.htm)
-* [Files Handling](https://www.scaler.com/topics/cpp/file-handling-in-cpp/)
-* [Exception Handling](https://eecs280staff.github.io/notes/24_Exceptions.html)
-* [Function Templates](https://www.scaler.com/topics/cpp/templates-in-cpp/)
-* [Class Templates](https://www.programiz.com/cpp-programming/class-templates)
-* [Standard Template Library (STL)](https://www.scaler.com/topics/cpp/)
+1. [Manipulating Strings](https://www.tutorialspoint.com/cplusplus/cpp_strings.htm)
+2. [Files Handling](https://www.scaler.com/topics/cpp/file-handling-in-cpp/)
+3. [Exception Handling](https://eecs280staff.github.io/notes/24_Exceptions.html)
+4. [Function Templates](https://www.scaler.com/topics/cpp/templates-in-cpp/)
+5. [Class Templates](https://www.programiz.com/cpp-programming/class-templates)
+6. [Standard Template Library (STL)](https://www.scaler.com/topics/cpp/)
 
 </details>
 
 ## Notes
 
-| Notes | PDF | Download |
-| --- | :---: | :---: |
-| Y1S2-CSE204-OOP-Notes-Topics-Outline-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1lSJBk3hQn_CfXDWLYMi1zx1_FdKLdDOk/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1lSJBk3hQn_CfXDWLYMi1zx1_FdKLdDOk) |
+1. [Notes · Topics Outline](https://drive.google.com/file/d/1lSJBk3hQn_CfXDWLYMi1zx1_FdKLdDOk/view?usp=drivesdk)
 
 ## Question Directory
 
 ### Assignments
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y1S2-CSE204-OOP-Assignment-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1qhVdvzsdIGFGkD6R3ZRG-nRiwjusQ3YD/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1qhVdvzsdIGFGkD6R3ZRG-nRiwjusQ3YD) |
+1. [Assignment](https://drive.google.com/file/d/1qhVdvzsdIGFGkD6R3ZRG-nRiwjusQ3YD/view?usp=drivesdk)
 
 ### Mid-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y1S2-CSE204-OOP-MidSem-PYQ-APR24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1yR-IDKeKIGPvdUSE-beiDSvrd3UyoN9K/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1yR-IDKeKIGPvdUSE-beiDSvrd3UyoN9K) |
+1. [Mid-Sem · APR24 · 2023-27](https://drive.google.com/file/d/1yR-IDKeKIGPvdUSE-beiDSvrd3UyoN9K/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y1S2-CSE204-OOP-EndSem-PYQ-JUN22-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/1fxNqJOR6ggkjk9GcU-uhPLbP36vQ6Vkw/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1fxNqJOR6ggkjk9GcU-uhPLbP36vQ6Vkw) |
-| Y1S2-CSE204-OOP-EndSem-PYQ-JUN23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/11QjKG3frYur0YQVLRPRg5LCRR3GuknCm/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=11QjKG3frYur0YQVLRPRg5LCRR3GuknCm) |
-| Y1S2-CSE204-OOP-EndSem-PYQ-JUN25-BTECH-CSE+IT-2024-28 | [🔗](https://drive.google.com/file/d/1xSbFZIIH2h-a5Xx7QsxozCTG69LtIKNj/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1xSbFZIIH2h-a5Xx7QsxozCTG69LtIKNj) |
+1. [End-Sem · JUN22 · 2021-25](https://drive.google.com/file/d/1fxNqJOR6ggkjk9GcU-uhPLbP36vQ6Vkw/view?usp=drivesdk)
+2. [End-Sem · JUN23 · 2022-26](https://drive.google.com/file/d/11QjKG3frYur0YQVLRPRg5LCRR3GuknCm/view?usp=drivesdk)
+3. [End-Sem · JUN25 · 2024-28](https://drive.google.com/file/d/1xSbFZIIH2h-a5Xx7QsxozCTG69LtIKNj/view?usp=drivesdk)
 
 ### Expected Questions
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y1S2-CSE204-OOP-Expected-Qs-Paper-Pattern-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1FllNsipR8L31hKYJw-wCAr9GsfOjA7V5/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1FllNsipR8L31hKYJw-wCAr9GsfOjA7V5) |
+1. [Expected Qs · Paper Pattern](https://drive.google.com/file/d/1FllNsipR8L31hKYJw-wCAr9GsfOjA7V5/view?usp=drivesdk)
 
 ## External Sources
 

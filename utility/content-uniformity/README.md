@@ -39,11 +39,11 @@ No `X` prefixes, and the year tag matches the folder it sits in.
     description: <official course name, from the syllabus PDF>
     ---
     # CODE / Shorthand                 (the name students use; same text in SUMMARY.md)
-    ## Syllabus                        official PDF, plus syllabus extras table
+    ## Syllabus                        official PDF, plus syllabus extras list
     ## Resources                       (labs: ## Experiments)
-       general table, then one <details> per module:
-       <summary>M1: Title</summary> → nested topic tree → *** → files / videos / readings tables
-    ## Notes                           | Notes | Web | PDF | Download |
+       general list, then one <details> per module:
+       <summary>M1: Title</summary> → nested topic tree → *** → numbered link lists
+    ## Notes                           numbered list; web page nested under its PDF
     ## Question Directory              ### Question Bank, Assignments, Mid-Sem PYQ, End-Sem PYQ, Back Papers, Expected Questions
     ## External Sources                third-party links, kept as they were
     ***  then footer                   app, Discord, credit form, feedback form: each an embed with a one-line caption saying why to click
@@ -57,20 +57,25 @@ The semester README holds:
 - **The guard:** `build.py` stops on tabs, steppers, columns and code blocks unless the page config has a `"special"` note recording the user's decision.
 - **Known cases:**
   - `sem-2/bme223.md`: questions in a tab switcher; keep it exactly as is.
-  - FLU144: the original and translated PYQ tabs are kept, with the standard tables inside.
+  - FLU144: the original and translated PYQ tabs are kept, with their tables inside (special content, left as written).
   - CSE104: the Important Codes were moved to the CSE124 Question Directory.
   - CSE224: each experiment's C++ solution stays inside that experiment (`module_bodies`).
   - NTP330: the step-by-step Term Paper guide (with its stepper) is kept as written (`verbatim`); only the frontmatter, H1, Resources table and footer are standard.
-  - CSE202: the DSA Articles library keeps its categories, as View + Download tables (`raw`, bucket `resources_end`).
+  - CSE202: the DSA Articles library keeps its categories, as numbered link lists (`raw`, bucket `resources_end`).
 
 **Other branches:** Mechanical and other branches' PYQs get no subject or branch page. They are listed only on the semester README, after the CSE/IT papers, under `### Other Branches`: any Drive file whose code has no page in the semester config lands there. Their names carry the branch, via the optional 9th TSV column (e.g. `BTECH-ECE`; default `BTECH-CSE+IT`). Semester-wide files use code `ALL` (`YxSy-ALL-SUBJECTS-…`) and go under the README Syllabus.
 
-Link presentation:
-- **Files with View + Download:** `| Content | View | Download |` (Notes: `| Notes | [Web] | PDF | [Download] |`). A column appears only when at least one row has data for it.
-- **Anything with a single link** (videos, readings, view-only files): a plain bulleted text hyperlink. No "Readings" / "Videos" headings, no glyphs.
+Link presentation (no tables: on a phone a table squeezes long names into a column):
+- **Every file is one numbered line**, its short label linking to the Drive viewer (which has its own download button; GitBook adds its own link arrow, so no glyphs). Videos and readings use the same list. Accordion `<summary>` headers are never bold.
+- **Notes:** the PDF line, with its site page nested under it: `   1. [Read On The Web](…)`. Web-only notes link straight to the site page.
+- **Short labels** (`labels.py`): the Drive name minus what the page already says (semester, course, tag, branch), in the same order, segments joined by ` · `:
+  `Y3S6-CSE604-PST-M1-L6-Array-of-Pointers-vs-Pointer-to-Array-BTECH-CSE+IT-2023-27` → `M1 · L6 · Array Of Pointers Vs Pointer To Array`;
+  `…-EndSem-PYQ-JUN24-Solutions-BTECH-CSE+IT-2021-25` → `End-Sem · JUN24 · Solutions · 2021-25` (batch only on exam papers).
+  Inside a module dropdown the module is left out (`L6 · …`); on the semester README the course code leads (`CSE604 · M1 · …`). Every word starts with a capital; acronyms and code words keep their casing; `+` reads `&`; `L9-11` reads `L9–L11`. Labels that collide in one list get `· Doc` (the Google Doc copy) or their batch.
+- **Hand-written tables in `raw` blocks** (the DSA Articles library) are turned into the same list; tables inside `{% tabs %}` stay as written.
 - **External Sources section:** every link is a GitBook embed, captioned with its label (`{% embed url="…" %}` label `{% endembed %}`).
 
-**Credits:** a `> *Credit: …` line on the old page belongs to the one link right above it, not the whole section. That file gets `\*` after its label (`\*\*` for a second contributor in the same table) and the credit is shown under that table. Credits the old page gave in other forms (e.g. a table header "Contributed by …") go in the page config `credits` ({link key: credit text}), and the semester README picks them up.
+**Credits:** a `> *Credit: …` line on the old page belongs to the one link right above it, not the whole section. That file gets `\*` after its label (`\*\*` for a second contributor in the same list) and the credit is shown under that list. Credits the old page gave in other forms (e.g. a table header "Contributed by …") go in the page config `credits` ({link key: credit text}), and the semester README picks them up.
 
 GitBook may rewrite markdown tables as HTML when someone edits a page in its editor. `links.py` reads both forms.
 

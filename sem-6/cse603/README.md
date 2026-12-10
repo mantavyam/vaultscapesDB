@@ -8,14 +8,12 @@ description: Internet of Things (IoT)
 
 {% file src="../.gitbook/assets/CSE603-Sylllabus-BTECH-CSE+IT.pdf" %}
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-CSE603-IOT-Syllabus-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1eMPNeT_18rEz_rVcaEvFDbfOMnNQQhgT/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1eMPNeT_18rEz_rVcaEvFDbfOMnNQQhgT) |
-| Y3S6-CSE603-IOT-Syllabus-Detailed-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1hyKROzU4jvVi1YEYL5qDCqf5pjoohhTe/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1hyKROzU4jvVi1YEYL5qDCqf5pjoohhTe) |
+1. [Syllabus](https://drive.google.com/file/d/1eMPNeT_18rEz_rVcaEvFDbfOMnNQQhgT/view?usp=drivesdk)
+2. [Syllabus · Detailed](https://drive.google.com/file/d/1hyKROzU4jvVi1YEYL5qDCqf5pjoohhTe/view?usp=drivesdk)
 
 ## Resources
 
-* [wokwi.com: wokwi.com](https://wokwi.com/)
+1. [wokwi.com: wokwi.com](https://wokwi.com/)
 
 <details>
 
@@ -33,12 +31,10 @@ description: Internet of Things (IoT)
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-CSE603-IOT-M1-L1-Introduction-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1u4S7hk0s6N4j6W16YPJJ37l6C7VuzG4y/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1u4S7hk0s6N4j6W16YPJJ37l6C7VuzG4y) |
-| Y3S6-CSE603-IOT-M1-L2+L3-Basics-of-Sensors+Actuators-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1wx4WiNQ2FIKvDBaadkkvjE0kJ9OvlSpn/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1wx4WiNQ2FIKvDBaadkkvjE0kJ9OvlSpn) |
-| Y3S6-CSE603-IOT-M1-L4-Cloud-Computing-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Pw2fKJAoc-MSXrRrBoeiJDdlGfIP5n4d/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Pw2fKJAoc-MSXrRrBoeiJDdlGfIP5n4d) |
-| Y3S6-CSE603-IOT-M1-L5-Wearable-Devices-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1M-1L3Oo7-hykFJdvt9xyq_H4kc0ff88H/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1M-1L3Oo7-hykFJdvt9xyq_H4kc0ff88H) |
+1. [L1 · Introduction](https://drive.google.com/file/d/1u4S7hk0s6N4j6W16YPJJ37l6C7VuzG4y/view?usp=drivesdk)
+2. [L2–L3 · Basics Of Sensors & Actuators](https://drive.google.com/file/d/1wx4WiNQ2FIKvDBaadkkvjE0kJ9OvlSpn/view?usp=drivesdk)
+3. [L4 · Cloud Computing](https://drive.google.com/file/d/1Pw2fKJAoc-MSXrRrBoeiJDdlGfIP5n4d/view?usp=drivesdk)
+4. [L5 · Wearable Devices](https://drive.google.com/file/d/1M-1L3Oo7-hykFJdvt9xyq_H4kc0ff88H/view?usp=drivesdk)
 
 </details>
 
@@ -64,14 +60,12 @@ description: Internet of Things (IoT)
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-CSE603-IOT-M2-L1-IoT-Architecture-Outline-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1JfHRFvou4jq14V67K_s2ZH0QTJtWsqN1/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1JfHRFvou4jq14V67K_s2ZH0QTJtWsqN1) |
-| Y3S6-CSE603-IOT-M2-L2-IoT-Architecture-Standards-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1kQ4EebywMHKr6VK7tE3g2wAfzF1ZF2FP/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1kQ4EebywMHKr6VK7tE3g2wAfzF1ZF2FP) |
-| Y3S6-CSE603-IOT-M2-L3-IoT-Architecture-Devices-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1x6EzGyn356iZM4fDEg20HNoIcwVeTz4E/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1x6EzGyn356iZM4fDEg20HNoIcwVeTz4E) |
-| Y3S6-CSE603-IOT-M2-L4-IoT-Architecture-Gateway+LAN-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1pivwCnNuJ4-LvRQwSJFUhx5OvdjFZv4C/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1pivwCnNuJ4-LvRQwSJFUhx5OvdjFZv4C) |
-| Y3S6-CSE603-IOT-M2-L5-Data-Management-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1tOqqAUA-RPmW8GEljp6vQLg6uhLWFxYM/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1tOqqAUA-RPmW8GEljp6vQLg6uhLWFxYM) |
-| Y3S6-CSE603-IOT-M2-L6-XaaS-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/10Q-Yj3_4Pb3sfDgf2GmOJbGKc5DSxS28/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10Q-Yj3_4Pb3sfDgf2GmOJbGKc5DSxS28) |
+1. [L1 · IoT Architecture Outline](https://drive.google.com/file/d/1JfHRFvou4jq14V67K_s2ZH0QTJtWsqN1/view?usp=drivesdk)
+2. [L2 · IoT Architecture Standards](https://drive.google.com/file/d/1kQ4EebywMHKr6VK7tE3g2wAfzF1ZF2FP/view?usp=drivesdk)
+3. [L3 · IoT Architecture Devices](https://drive.google.com/file/d/1x6EzGyn356iZM4fDEg20HNoIcwVeTz4E/view?usp=drivesdk)
+4. [L4 · IoT Architecture Gateway & LAN](https://drive.google.com/file/d/1pivwCnNuJ4-LvRQwSJFUhx5OvdjFZv4C/view?usp=drivesdk)
+5. [L5 · Data Management](https://drive.google.com/file/d/1tOqqAUA-RPmW8GEljp6vQLg6uhLWFxYM/view?usp=drivesdk)
+6. [L6 · XaaS](https://drive.google.com/file/d/10Q-Yj3_4Pb3sfDgf2GmOJbGKc5DSxS28/view?usp=drivesdk)
 
 </details>
 
@@ -96,13 +90,11 @@ description: Internet of Things (IoT)
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-CSE603-IOT-M3-L1-Arduino-Board-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/18RdP9VCQcTEsBRjVaQkfLB7FPOR92VLw/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=18RdP9VCQcTEsBRjVaQkfLB7FPOR92VLw) |
-| Y3S6-CSE603-IOT-M3-L2-L4-Arduino-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://docs.google.com/document/d/1HX-hiN54ayjmsrUMkoi9LbXP2EPF7Ab9tKibg17vft0/edit?usp=drivesdk) | — |
-| Y3S6-CSE603-IOT-M3-L2-Microcontroller-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Is1H_r2jjJTPdam5jYkhyb8aKYHrQZHV/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Is1H_r2jjJTPdam5jYkhyb8aKYHrQZHV) |
-| Y3S6-CSE603-IOT-M3-L3-Arduino-Types-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1EmmaZ6IgwL7HYOUK0-HLYPTNzmgEQ-oG/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1EmmaZ6IgwL7HYOUK0-HLYPTNzmgEQ-oG) |
-| Y3S6-CSE603-IOT-M3-L4-Arduino-Working-Principle-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1k5lAZyG4IojWSg5I7cE3BKex94YBO3Vw/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1k5lAZyG4IojWSg5I7cE3BKex94YBO3Vw) |
+1. [L1 · Arduino Board](https://drive.google.com/file/d/18RdP9VCQcTEsBRjVaQkfLB7FPOR92VLw/view?usp=drivesdk)
+2. [L2–L4 · Arduino](https://docs.google.com/document/d/1HX-hiN54ayjmsrUMkoi9LbXP2EPF7Ab9tKibg17vft0/edit?usp=drivesdk)
+3. [L2 · Microcontroller](https://drive.google.com/file/d/1Is1H_r2jjJTPdam5jYkhyb8aKYHrQZHV/view?usp=drivesdk)
+4. [L3 · Arduino Types](https://drive.google.com/file/d/1EmmaZ6IgwL7HYOUK0-HLYPTNzmgEQ-oG/view?usp=drivesdk)
+5. [L4 · Arduino Working Principle](https://drive.google.com/file/d/1k5lAZyG4IojWSg5I7cE3BKex94YBO3Vw/view?usp=drivesdk)
 
 </details>
 
@@ -129,12 +121,10 @@ description: Internet of Things (IoT)
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-CSE603-IOT-M4-L1-Arduino-GSM-Shield-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1tPP4kwcknk3sIsBKblSThfvCRTv-JXiS/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1tPP4kwcknk3sIsBKblSThfvCRTv-JXiS) |
-| Y3S6-CSE603-IOT-M4-L1-L3-Arduino-Programming-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://docs.google.com/document/d/1CFT8FjS-CNz2bck5G7Dl0FCP9i7tiVOtjJJry2vVRKA/edit?usp=drivesdk) | — |
-| Y3S6-CSE603-IOT-M4-L2-GPS-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1pcIWHOdfp3x6tvGYis0lDWC6Mb5GvFHo/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1pcIWHOdfp3x6tvGYis0lDWC6Mb5GvFHo) |
-| Y3S6-CSE603-IOT-M4-L3-Connecting-Bluetooth-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1DQyZiM14IlzcjN8gau8EgacNtmxcnani/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1DQyZiM14IlzcjN8gau8EgacNtmxcnani) |
+1. [L1 · Arduino GSM Shield](https://drive.google.com/file/d/1tPP4kwcknk3sIsBKblSThfvCRTv-JXiS/view?usp=drivesdk)
+2. [L1–L3 · Arduino Programming](https://docs.google.com/document/d/1CFT8FjS-CNz2bck5G7Dl0FCP9i7tiVOtjJJry2vVRKA/edit?usp=drivesdk)
+3. [L2 · GPS](https://drive.google.com/file/d/1pcIWHOdfp3x6tvGYis0lDWC6Mb5GvFHo/view?usp=drivesdk)
+4. [L3 · Connecting Bluetooth](https://drive.google.com/file/d/1DQyZiM14IlzcjN8gau8EgacNtmxcnani/view?usp=drivesdk)
 
 </details>
 
@@ -155,37 +145,33 @@ description: Internet of Things (IoT)
 
 ## Notes
 
-| Notes | Web | PDF | Download |
-| --- | :---: | :---: | :---: |
-| Y3S6-CSE603-IOT-M1-Notes-Introduction-to-IoT-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m1-introduction-to-the-internet-of-things.html) | [🔗](https://drive.google.com/file/d/1ok7u-9RqbreGHykn6tGuENwwxjibMFPZ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1ok7u-9RqbreGHykn6tGuENwwxjibMFPZ) |
-| Y3S6-CSE603-IOT-M2-Notes-IoT-Architectural-Overview-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m2-architectural-overview-and-technology-fundamentals.html) | [🔗](https://drive.google.com/file/d/1xYBsB_ObWCuJYL0Y8Kd1J-LdF2ZA20CA/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1xYBsB_ObWCuJYL0Y8Kd1J-LdF2ZA20CA) |
-| Y3S6-CSE603-IOT-M3-Notes-The-Arduino-Platform-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m3-the-arduino-platform.html) | [🔗](https://drive.google.com/file/d/13JzXbpl67W-TE8K08K44sUEOIqJwFUv0/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=13JzXbpl67W-TE8K08K44sUEOIqJwFUv0) |
-| Y3S6-CSE603-IOT-M4-Notes-Arduino-Programming+Sensor-Interfacing-BTECH-CSE+IT-2023-27 | [🌐](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m4-arduino-programming-and-sensor-interfacing.html) | [🔗](https://drive.google.com/file/d/1osAfxez-YVCkwZlDtW6OYgCAXcHOxaTU/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1osAfxez-YVCkwZlDtW6OYgCAXcHOxaTU) |
+1. [M1 · Notes · Introduction To IoT](https://drive.google.com/file/d/1ok7u-9RqbreGHykn6tGuENwwxjibMFPZ/view?usp=drivesdk)
+   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m1-introduction-to-the-internet-of-things.html)
+2. [M2 · Notes · IoT Architectural Overview](https://drive.google.com/file/d/1xYBsB_ObWCuJYL0Y8Kd1J-LdF2ZA20CA/view?usp=drivesdk)
+   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m2-architectural-overview-and-technology-fundamentals.html)
+3. [M3 · Notes · The Arduino Platform](https://drive.google.com/file/d/13JzXbpl67W-TE8K08K44sUEOIqJwFUv0/view?usp=drivesdk)
+   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m3-the-arduino-platform.html)
+4. [M4 · Notes · Arduino Programming & Sensor Interfacing](https://drive.google.com/file/d/1osAfxez-YVCkwZlDtW6OYgCAXcHOxaTU/view?usp=drivesdk)
+   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m4-arduino-programming-and-sensor-interfacing.html)
 
 ## Question Directory
 
 ### Assignments
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-CSE603-IOT-Assignment-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://docs.google.com/document/d/1Dy-r4KnFSjeOQKsxs_rKSQL8UlPFupiiUGn76U2VRUE/edit?usp=drive_link) | — |
-| Y3S6-CSE603-IOT-Assignment-Solutions-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Vgc2XmuwfOR68Dyp8aKDKuQJijSWebfy/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Vgc2XmuwfOR68Dyp8aKDKuQJijSWebfy) |
+1. [Assignment](https://docs.google.com/document/d/1Dy-r4KnFSjeOQKsxs_rKSQL8UlPFupiiUGn76U2VRUE/edit?usp=drive_link)
+2. [Assignment · Solutions](https://drive.google.com/file/d/1Vgc2XmuwfOR68Dyp8aKDKuQJijSWebfy/view?usp=drivesdk)
 
 ### Mid-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-CSE603-IOT-MidSem-PYQ-APR26-SETA-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1vduS3NMh1sK7j0xXWzb5da8aL8hTL2gf/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1vduS3NMh1sK7j0xXWzb5da8aL8hTL2gf) |
-| Y3S6-CSE603-IOT-MidSem-PYQ-APR26-SETB-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1reI_f7XlVke7O6r7iRHVm7QyQEQyF97_/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1reI_f7XlVke7O6r7iRHVm7QyQEQyF97_) |
+1. [Mid-Sem · APR26 · Set A · 2023-27](https://drive.google.com/file/d/1vduS3NMh1sK7j0xXWzb5da8aL8hTL2gf/view?usp=drivesdk)
+2. [Mid-Sem · APR26 · Set B · 2023-27](https://drive.google.com/file/d/1reI_f7XlVke7O6r7iRHVm7QyQEQyF97_/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S6-CSE603-IOT-EndSem-PYQ-JUN22-BTECH-CSE+IT-2019-23 | [🔗](https://drive.google.com/file/d/1t1Vl6gh5hkCzbHlKGe-uWJUgn7KrC3ry/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1t1Vl6gh5hkCzbHlKGe-uWJUgn7KrC3ry) |
-| Y3S6-CSE603-IOT-EndSem-PYQ-JUN22-Solutions-BTECH-CSE+IT-2019-23 | [🔗](https://drive.google.com/file/d/1iCGT8byP9vxP9WaSSFBbdImjC7y3WMP2/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1iCGT8byP9vxP9WaSSFBbdImjC7y3WMP2) |
-| Y3S6-CSE603-IOT-EndSem-PYQ-JUN24-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/1zIh0cLak7grXLQxFmcON3TL4L40Myotr/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1zIh0cLak7grXLQxFmcON3TL4L40Myotr) |
-| Y3S6-CSE603-IOT-EndSem-PYQ-JUN24-Solutions-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/19lAaadM027PXUh06SRiDuvPE5D3sUXKa/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=19lAaadM027PXUh06SRiDuvPE5D3sUXKa) |
+1. [End-Sem · JUN22 · 2019-23](https://drive.google.com/file/d/1t1Vl6gh5hkCzbHlKGe-uWJUgn7KrC3ry/view?usp=drivesdk)
+2. [End-Sem · JUN22 · Solutions · 2019-23](https://drive.google.com/file/d/1iCGT8byP9vxP9WaSSFBbdImjC7y3WMP2/view?usp=drivesdk)
+3. [End-Sem · JUN24 · 2021-25](https://drive.google.com/file/d/1zIh0cLak7grXLQxFmcON3TL4L40Myotr/view?usp=drivesdk)
+4. [End-Sem · JUN24 · Solutions · 2021-25](https://drive.google.com/file/d/19lAaadM027PXUh06SRiDuvPE5D3sUXKa/view?usp=drivesdk)
 
 ***
 

@@ -8,11 +8,9 @@ description: Introduction to Android Application Development
 
 {% file src="../.gitbook/assets/Y3S5-CSE503-SYLLABUS-BTECH-CSE-IT.pdf" %}
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE503-IAAD-Syllabus-Old-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1wPKiD-7aDYG86g6_RoAW_CM2vrU9ctRH/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1wPKiD-7aDYG86g6_RoAW_CM2vrU9ctRH) |
-| Y3S5-CSE503-IAAD-Syllabus-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1gP7d4QaeHXm1VmENKCrUGVa0yBOgM6zN/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1gP7d4QaeHXm1VmENKCrUGVa0yBOgM6zN) |
-| Y3S5-CSE503-IAAD-Syllabus-Mapped-QB-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1MDj8lYfJGisAGIr-0UzF-MrDq43AOj6i/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1MDj8lYfJGisAGIr-0UzF-MrDq43AOj6i) |
+1. [Syllabus · Old](https://drive.google.com/file/d/1wPKiD-7aDYG86g6_RoAW_CM2vrU9ctRH/view?usp=drivesdk)
+2. [Syllabus](https://drive.google.com/file/d/1gP7d4QaeHXm1VmENKCrUGVa0yBOgM6zN/view?usp=drivesdk)
+3. [Syllabus · Mapped QB](https://drive.google.com/file/d/1MDj8lYfJGisAGIr-0UzF-MrDq43AOj6i/view?usp=drivesdk)
 
 ## Resources
 
@@ -38,9 +36,7 @@ description: Introduction to Android Application Development
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE503-IAAD-M1-Complete-Lectures-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1qNsy2ONdhmRDEVDo-ToWc3z4ymgk-Ebr/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1qNsy2ONdhmRDEVDo-ToWc3z4ymgk-Ebr) |
+1. [Complete Lectures](https://drive.google.com/file/d/1qNsy2ONdhmRDEVDo-ToWc3z4ymgk-Ebr/view?usp=drivesdk)
 
 </details>
 
@@ -64,9 +60,7 @@ description: Introduction to Android Application Development
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE503-IAAD-M2-Complete-Lectures-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1pdmDqCGhD__RBGY4u6ImFSpuyycZlVk4/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1pdmDqCGhD__RBGY4u6ImFSpuyycZlVk4) |
+1. [Complete Lectures](https://drive.google.com/file/d/1pdmDqCGhD__RBGY4u6ImFSpuyycZlVk4/view?usp=drivesdk)
 
 </details>
 
@@ -88,9 +82,7 @@ description: Introduction to Android Application Development
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE503-IAAD-M3-Complete-Lectures-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1IzXxphK2PiTjrgNkzfVcQ_thCkGh6gB1/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1IzXxphK2PiTjrgNkzfVcQ_thCkGh6gB1) |
+1. [Complete Lectures](https://drive.google.com/file/d/1IzXxphK2PiTjrgNkzfVcQ_thCkGh6gB1/view?usp=drivesdk)
 
 </details>
 
@@ -110,9 +102,7 @@ description: Introduction to Android Application Development
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE503-IAAD-M4-Complete-Lectures-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1N97HhG1KQTDaEqyvIG2wLL9tSMlA44C4/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1N97HhG1KQTDaEqyvIG2wLL9tSMlA44C4) |
+1. [Complete Lectures](https://drive.google.com/file/d/1N97HhG1KQTDaEqyvIG2wLL9tSMlA44C4/view?usp=drivesdk)
 
 </details>
 
@@ -129,59 +119,49 @@ description: Introduction to Android Application Development
 
 ***
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE503-IAAD-M5-Complete-Lectures-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1tWtei8DnSTXgllZnjMfa48xeFM-LgoQl/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1tWtei8DnSTXgllZnjMfa48xeFM-LgoQl) |
+1. [Complete Lectures](https://drive.google.com/file/d/1tWtei8DnSTXgllZnjMfa48xeFM-LgoQl/view?usp=drivesdk)
 
 </details>
 
 ## Notes
 
-| Notes | PDF | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE503-IAAD-M1-Notes-Android-Intro-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/1th9azWcThqr7ZJY5PUZEueXRuYAQT2AW/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1th9azWcThqr7ZJY5PUZEueXRuYAQT2AW) |
-| Y3S5-CSE503-IAAD-M1-Notes-Introduction-to-Android-Development-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1nsdh12ZbfbchZUL0t-ArN2rGqkRb0SJC/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1nsdh12ZbfbchZUL0t-ArN2rGqkRb0SJC) |
-| Y3S5-CSE503-IAAD-M2-Notes-UI-Design+Layouts-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1eZj_tsdxdH0Kj7ujl_zXBKCKG8716gjH/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1eZj_tsdxdH0Kj7ujl_zXBKCKG8716gjH) |
-| Y3S5-CSE503-IAAD-M2-Notes-UI-Design+Layouts-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/166hdb9sl_-YZQMWp3fzyeQ5jLdYx7g9r/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=166hdb9sl_-YZQMWp3fzyeQ5jLdYx7g9r) |
-| Y3S5-CSE503-IAAD-M3-Notes-Data-Storage+Networking-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1xtS-lPe8qIVs9eVB8hvuOgtKwZvic3wE/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1xtS-lPe8qIVs9eVB8hvuOgtKwZvic3wE) |
-| Y3S5-CSE503-IAAD-M4-Notes-Advanced-Features-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1XeFgTN_e6dRQ8DAzNouDyMhSp7md86Nn/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1XeFgTN_e6dRQ8DAzNouDyMhSp7md86Nn) |
-| Y3S5-CSE503-IAAD-M5-Notes-Publishing+Optimization-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1lrF0A6YkT-x0w7fNkvweO9IYQX8ZYuAY/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1lrF0A6YkT-x0w7fNkvweO9IYQX8ZYuAY) |
-| Y3S5-CSE503-IAAD-Notes-EndSem-QB-Solutions+Keynotes-BTECH-CSE+IT-2023-27 | [🔗](https://docs.google.com/document/d/1_EdFVHmay6ueSvxqUvWeC7wx2lTbVjMstBSall2JHRA/edit?usp=drivesdk) | — |
-| Y3S5-CSE503-IAAD-Notes-Exam-Prep-Book-Syllabus+Keynotes-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1rEYppvTmqWar5Jt2D8sElnE4rr1qSExr/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1rEYppvTmqWar5Jt2D8sElnE4rr1qSExr) |
-| Y3S5-CSE503-IAAD-Notes-MidSem-M1+M2-QB-Solutions-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1H0cIzh4ymaUQmMpXNmFNot2yUK4Of2NJ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1H0cIzh4ymaUQmMpXNmFNot2yUK4Of2NJ) |
-| Y3S5-CSE503-IAAD-Notes-MidSem-M1+M2-QB-Solutions-Doc-BTECH-CSE+IT-2023-27 | [🔗](https://docs.google.com/document/d/1zCaQgSt030vT2nw5wEgtBQJ-rRrZn1MxuUib6Tf0yO0/edit?usp=drive_link) | — |
+1. [M1 · Notes · Android Intro \*](https://drive.google.com/file/d/1th9azWcThqr7ZJY5PUZEueXRuYAQT2AW/view?usp=drivesdk)
+2. [M1 · Notes · Introduction To Android Development](https://drive.google.com/file/d/1nsdh12ZbfbchZUL0t-ArN2rGqkRb0SJC/view?usp=drivesdk)
+3. [M2 · Notes · UI Design & Layouts · 2023-27](https://drive.google.com/file/d/1eZj_tsdxdH0Kj7ujl_zXBKCKG8716gjH/view?usp=drivesdk)
+4. [M2 · Notes · UI Design & Layouts · 2024-28 \*](https://drive.google.com/file/d/166hdb9sl_-YZQMWp3fzyeQ5jLdYx7g9r/view?usp=drivesdk)
+5. [M3 · Notes · Data Storage & Networking](https://drive.google.com/file/d/1xtS-lPe8qIVs9eVB8hvuOgtKwZvic3wE/view?usp=drivesdk)
+6. [M4 · Notes · Advanced Features](https://drive.google.com/file/d/1XeFgTN_e6dRQ8DAzNouDyMhSp7md86Nn/view?usp=drivesdk)
+7. [M5 · Notes · Publishing & Optimization](https://drive.google.com/file/d/1lrF0A6YkT-x0w7fNkvweO9IYQX8ZYuAY/view?usp=drivesdk)
+8. [Notes · End-Sem QB Solutions & Keynotes](https://docs.google.com/document/d/1_EdFVHmay6ueSvxqUvWeC7wx2lTbVjMstBSall2JHRA/edit?usp=drivesdk)
+9. [Notes · Exam Prep Book Syllabus & Keynotes](https://drive.google.com/file/d/1rEYppvTmqWar5Jt2D8sElnE4rr1qSExr/view?usp=drivesdk)
+10. [Notes · Mid-Sem · M1 & M2 · QB · Solutions](https://drive.google.com/file/d/1H0cIzh4ymaUQmMpXNmFNot2yUK4Of2NJ/view?usp=drivesdk)
+11. [Notes · Mid-Sem · M1 & M2 · QB · Solutions · Doc](https://docs.google.com/document/d/1zCaQgSt030vT2nw5wEgtBQJ-rRrZn1MxuUib6Tf0yO0/edit?usp=drive_link)
 
-> \*Credit: Parikshit Singh Bais (BTECH CSE - A \[2024-2028]), shared: CSE503-IAAD-M1-Notes-Android-Intro, CSE503-IAAD-M2-Notes-UI-Design+Layouts
+> \*Credit: Parikshit Singh Bais (BTECH CSE - A \[2024-2028]), shared: M1 · Notes · Android Intro, M2 · Notes · UI Design & Layouts · 2024-28
 
 ## Question Directory
 
 ### Assignments
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE503-IAAD-Assignment+Question-Bank-EndSem-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1sPCNi5rVjATRQgzCeftm367A9InYb6CO/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1sPCNi5rVjATRQgzCeftm367A9InYb6CO) |
-| Y3S5-CSE503-IAAD-Assignment+Question-Bank-MidSem-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1RCC5JTcPSIYrJLjRSgza2uECbqnOhiq1/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1RCC5JTcPSIYrJLjRSgza2uECbqnOhiq1) |
+1. [Assignment & Question Bank End-Sem](https://drive.google.com/file/d/1sPCNi5rVjATRQgzCeftm367A9InYb6CO/view?usp=drivesdk)
+2. [Assignment & Question Bank Mid-Sem](https://drive.google.com/file/d/1RCC5JTcPSIYrJLjRSgza2uECbqnOhiq1/view?usp=drivesdk)
 
 ### Mid-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE503-IAAD-MidSem-PYQ-OCT25-SETA-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1s0HBzpLiHqHDzf4Qord1lK85HAgfRQMG/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1s0HBzpLiHqHDzf4Qord1lK85HAgfRQMG) |
-| Y3S5-CSE503-IAAD-MidSem-PYQ-OCT25-SETB-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1hQ0E8w858Pd4ZiNUjpOs4sYZoY6uWYF5/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1hQ0E8w858Pd4ZiNUjpOs4sYZoY6uWYF5) |
-| Y3S5-CSE503-IAAD-MidSem-PYQ-OCT26-SETA-BTECH-CSE+IT-2024-28 \* | [🔗](https://drive.google.com/file/d/12U-VraFDoJ4HE6nu7-vAdnE6qZALUaix/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=12U-VraFDoJ4HE6nu7-vAdnE6qZALUaix) |
+1. [Mid-Sem · OCT25 · Set A · 2023-27](https://drive.google.com/file/d/1s0HBzpLiHqHDzf4Qord1lK85HAgfRQMG/view?usp=drivesdk)
+2. [Mid-Sem · OCT25 · Set B · 2023-27](https://drive.google.com/file/d/1hQ0E8w858Pd4ZiNUjpOs4sYZoY6uWYF5/view?usp=drivesdk)
+3. [Mid-Sem · OCT26 · Set A · 2024-28 \*](https://drive.google.com/file/d/12U-VraFDoJ4HE6nu7-vAdnE6qZALUaix/view?usp=drivesdk)
 
-> \*Credit: Adarsh Singh (BTECH CSE \[2024-2028]), shared: CSE503-IAAD-MidSem-PYQ-OCT26-SETA
+> \*Credit: Adarsh Singh (BTECH CSE \[2024-2028]), shared: Mid-Sem · OCT26 · Set A · 2024-28
 
 ### End-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y3S5-CSE503-IAAD-EndSem-PYQ-APR17-BTECH-CSE+IT-2014-18 | [🔗](https://drive.google.com/file/d/1gsq9Ow-MENsgjz-brQ-8Y44pQkHKd7Sq/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1gsq9Ow-MENsgjz-brQ-8Y44pQkHKd7Sq) |
-| Y3S5-CSE503-IAAD-EndSem-PYQ-APR18-BTECH-CSE+IT-2015-19 | [🔗](https://drive.google.com/file/d/1_GRuIeJrgx7FEmPMoPUJbL12pjRDRpJy/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1_GRuIeJrgx7FEmPMoPUJbL12pjRDRpJy) |
-| Y3S5-CSE503-IAAD-EndSem-PYQ-JAN23-BTECH-CSE+IT-2020-24 | [🔗](https://drive.google.com/file/d/1e24NDxOaGXiijByT9yeMBAtwsAoOVtvU/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1e24NDxOaGXiijByT9yeMBAtwsAoOVtvU) |
-| Y3S5-CSE503-IAAD-EndSem-PYQ-DEC23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/1lZRLtOwgzRiN8aIEcekb7s9_zytRcF4-/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1lZRLtOwgzRiN8aIEcekb7s9_zytRcF4-) |
-| Y3S5-CSE503-IAAD-EndSem-PYQ-DEC24-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/1LWx9h6UcGyT292keAITqBpluPXS33zvn/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1LWx9h6UcGyT292keAITqBpluPXS33zvn) |
-| Y3S5-CSE503-IAAD-EndSem-PYQ-DEC25-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1Z8QfS1LTP-5G6ePWBvZbBMPxoPo3znBn/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1Z8QfS1LTP-5G6ePWBvZbBMPxoPo3znBn) |
+1. [End-Sem · APR17 · 2014-18](https://drive.google.com/file/d/1gsq9Ow-MENsgjz-brQ-8Y44pQkHKd7Sq/view?usp=drivesdk)
+2. [End-Sem · APR18 · 2015-19](https://drive.google.com/file/d/1_GRuIeJrgx7FEmPMoPUJbL12pjRDRpJy/view?usp=drivesdk)
+3. [End-Sem · JAN23 · 2020-24](https://drive.google.com/file/d/1e24NDxOaGXiijByT9yeMBAtwsAoOVtvU/view?usp=drivesdk)
+4. [End-Sem · DEC23 · 2021-25](https://drive.google.com/file/d/1lZRLtOwgzRiN8aIEcekb7s9_zytRcF4-/view?usp=drivesdk)
+5. [End-Sem · DEC24 · 2022-26](https://drive.google.com/file/d/1LWx9h6UcGyT292keAITqBpluPXS33zvn/view?usp=drivesdk)
+6. [End-Sem · DEC25 · 2023-27](https://drive.google.com/file/d/1Z8QfS1LTP-5G6ePWBvZbBMPxoPo3znBn/view?usp=drivesdk)
 
 ## External Sources
 

@@ -28,35 +28,35 @@ description: Programming for Problem Solving
 
 ***
 
-* [C - Overview](https://www.tutorialspoint.com/cprogramming/c_overview.htm)
-* [C - Features](https://www.tutorialspoint.com/cprogramming/c_features.htm)
-* [C - History](https://www.tutorialspoint.com/cprogramming/c_history.htm)
-* [C - Environment Setup](https://www.tutorialspoint.com/cprogramming/c_environment_setup.htm)
-* [C - Program Structure](https://www.tutorialspoint.com/cprogramming/c_program_structure.htm)
-* [C - Hello World](https://www.tutorialspoint.com/cprogramming/c_hello_world.htm)
-* [C - Compilation Process](https://www.tutorialspoint.com/cprogramming/c_compilation_process.htm)
-* [C - Comments](https://www.tutorialspoint.com/cprogramming/c_comments.htm)
-* [C - Tokens](https://www.tutorialspoint.com/cprogramming/c_tokens.htm)
-* [C - Keywords](https://www.tutorialspoint.com/cprogramming/c_keywords.htm)
-* [C - Identifiers](https://www.tutorialspoint.com/cprogramming/c_identifiers.htm)
-* [C - User Input](https://www.tutorialspoint.com/cprogramming/c_user_input.htm)
-* [C - Preprocessors](https://www.tutorialspoint.com/cprogramming/c_preprocessors.htm)
-* [C - Header Files](https://www.tutorialspoint.com/cprogramming/c_header_files.htm)
-* [C - Basic Syntax](https://www.tutorialspoint.com/cprogramming/c_basic_syntax.htm)
-* [C - Data Types](https://www.tutorialspoint.com/cprogramming/c_data_types.htm)
-* [C - Variables](https://www.tutorialspoint.com/cprogramming/c_variables.htm)
-* [C - Integer Promotions](https://www.tutorialspoint.com/cprogramming/c_integer_promotions.htm)
-* [C - Type Conversion](https://www.tutorialspoint.com/cprogramming/c_type_conversion.htm)
-* [C - Type Casting](https://www.tutorialspoint.com/cprogramming/c_type_casting.htm)
-* [C - Booleans](https://www.tutorialspoint.com/cprogramming/c_booleans.htm)
-* [C - Constants](https://www.tutorialspoint.com/cprogramming/c_constants.htm)
-* [C - Literals](https://www.tutorialspoint.com/cprogramming/c_literals.htm)
-* [C - Escape sequences](https://www.tutorialspoint.com/cprogramming/c_escape_sequences.htm)
-* [C - Format Specifiers](https://www.tutorialspoint.com/cprogramming/c_format_specifiers.htm)
-* [C - Memory Management](https://www.tutorialspoint.com/cprogramming/c_memory_management.htm)
-* [C - Memory Address](https://www.tutorialspoint.com/cprogramming/c_memory_address.htm)
-* [C - Storage Classes](https://www.tutorialspoint.com/cprogramming/c_storage_classes.htm)
-* [C - Error Handling](https://www.tutorialspoint.com/cprogramming/c_error_handling.htm)
+1. [C - Overview](https://www.tutorialspoint.com/cprogramming/c_overview.htm)
+2. [C - Features](https://www.tutorialspoint.com/cprogramming/c_features.htm)
+3. [C - History](https://www.tutorialspoint.com/cprogramming/c_history.htm)
+4. [C - Environment Setup](https://www.tutorialspoint.com/cprogramming/c_environment_setup.htm)
+5. [C - Program Structure](https://www.tutorialspoint.com/cprogramming/c_program_structure.htm)
+6. [C - Hello World](https://www.tutorialspoint.com/cprogramming/c_hello_world.htm)
+7. [C - Compilation Process](https://www.tutorialspoint.com/cprogramming/c_compilation_process.htm)
+8. [C - Comments](https://www.tutorialspoint.com/cprogramming/c_comments.htm)
+9. [C - Tokens](https://www.tutorialspoint.com/cprogramming/c_tokens.htm)
+10. [C - Keywords](https://www.tutorialspoint.com/cprogramming/c_keywords.htm)
+11. [C - Identifiers](https://www.tutorialspoint.com/cprogramming/c_identifiers.htm)
+12. [C - User Input](https://www.tutorialspoint.com/cprogramming/c_user_input.htm)
+13. [C - Preprocessors](https://www.tutorialspoint.com/cprogramming/c_preprocessors.htm)
+14. [C - Header Files](https://www.tutorialspoint.com/cprogramming/c_header_files.htm)
+15. [C - Basic Syntax](https://www.tutorialspoint.com/cprogramming/c_basic_syntax.htm)
+16. [C - Data Types](https://www.tutorialspoint.com/cprogramming/c_data_types.htm)
+17. [C - Variables](https://www.tutorialspoint.com/cprogramming/c_variables.htm)
+18. [C - Integer Promotions](https://www.tutorialspoint.com/cprogramming/c_integer_promotions.htm)
+19. [C - Type Conversion](https://www.tutorialspoint.com/cprogramming/c_type_conversion.htm)
+20. [C - Type Casting](https://www.tutorialspoint.com/cprogramming/c_type_casting.htm)
+21. [C - Booleans](https://www.tutorialspoint.com/cprogramming/c_booleans.htm)
+22. [C - Constants](https://www.tutorialspoint.com/cprogramming/c_constants.htm)
+23. [C - Literals](https://www.tutorialspoint.com/cprogramming/c_literals.htm)
+24. [C - Escape sequences](https://www.tutorialspoint.com/cprogramming/c_escape_sequences.htm)
+25. [C - Format Specifiers](https://www.tutorialspoint.com/cprogramming/c_format_specifiers.htm)
+26. [C - Memory Management](https://www.tutorialspoint.com/cprogramming/c_memory_management.htm)
+27. [C - Memory Address](https://www.tutorialspoint.com/cprogramming/c_memory_address.htm)
+28. [C - Storage Classes](https://www.tutorialspoint.com/cprogramming/c_storage_classes.htm)
+29. [C - Error Handling](https://www.tutorialspoint.com/cprogramming/c_error_handling.htm)
 
 </details>
 
@@ -71,32 +71,32 @@ description: Programming for Problem Solving
 
 ***
 
-* [C - Operators](https://www.tutorialspoint.com/cprogramming/c_operators.htm)
-* [C - Arithmetic Operators](https://www.tutorialspoint.com/cprogramming/c_arithmetic_operators.htm)
-* [C - Relational Operators](https://www.tutorialspoint.com/cprogramming/c_relational_operators.htm)
-* [C - Logical Operators](https://www.tutorialspoint.com/cprogramming/c_logical_operators.htm)
-* [C - Bitwise Operators](https://www.tutorialspoint.com/cprogramming/c_bitwise_operators.htm)
-* [C - Assignment Operators](https://www.tutorialspoint.com/cprogramming/c_assignment_operators.htm)
-* [C - Unary Operators](https://www.tutorialspoint.com/cprogramming/c_unary_operators.htm)
-* [C - Increment and Decrement Operators](https://www.tutorialspoint.com/cprogramming/c_increment_and_decrement_operators.htm)
-* [C - Ternary Operator](https://www.tutorialspoint.com/cprogramming/c_ternary_operator.htm)
-* [C - sizeof Operator](https://www.tutorialspoint.com/cprogramming/c_sizeof_operator.htm)
-* [C - Operator Precedence](https://www.tutorialspoint.com/cprogramming/c_operators_precedence.htm)
-* [C - Misc Operators](https://www.tutorialspoint.com/cprogramming/c_misc_operators.htm)
-* [C - Decision Making](https://www.tutorialspoint.com/cprogramming/c_decision_making.htm)
-* [C - if statement](https://www.tutorialspoint.com/cprogramming/if_statement_in_c.htm)
-* [C - if...else statement](https://www.tutorialspoint.com/cprogramming/if_else_statement_in_c.htm)
-* [C - nested if statements](https://www.tutorialspoint.com/cprogramming/nested_if_statements_in_c.htm)
-* [C - switch statement](https://www.tutorialspoint.com/cprogramming/switch_statement_in_c.htm)
-* [C - Loops](https://www.tutorialspoint.com/cprogramming/c_loops.htm)
-* [C - While loop](https://www.tutorialspoint.com/cprogramming/c_while_loop.htm)
-* [C - For loop](https://www.tutorialspoint.com/cprogramming/c_for_loop.htm)
-* [C - Do...while loop](https://www.tutorialspoint.com/cprogramming/c_do_while_loop.htm)
-* [C - Nested loop](https://www.tutorialspoint.com/cprogramming/c_nested_loops.htm)
-* [C - Infinite loop](https://www.tutorialspoint.com/cprogramming/c_infinite_loop.htm)
-* [C - Break Statement](https://www.tutorialspoint.com/cprogramming/c_break_statement.htm)
-* [C - Continue Statement](https://www.tutorialspoint.com/cprogramming/c_continue_statement.htm)
-* [C - goto Statement](https://www.tutorialspoint.com/cprogramming/c_goto_statement.htm)
+1. [C - Operators](https://www.tutorialspoint.com/cprogramming/c_operators.htm)
+2. [C - Arithmetic Operators](https://www.tutorialspoint.com/cprogramming/c_arithmetic_operators.htm)
+3. [C - Relational Operators](https://www.tutorialspoint.com/cprogramming/c_relational_operators.htm)
+4. [C - Logical Operators](https://www.tutorialspoint.com/cprogramming/c_logical_operators.htm)
+5. [C - Bitwise Operators](https://www.tutorialspoint.com/cprogramming/c_bitwise_operators.htm)
+6. [C - Assignment Operators](https://www.tutorialspoint.com/cprogramming/c_assignment_operators.htm)
+7. [C - Unary Operators](https://www.tutorialspoint.com/cprogramming/c_unary_operators.htm)
+8. [C - Increment and Decrement Operators](https://www.tutorialspoint.com/cprogramming/c_increment_and_decrement_operators.htm)
+9. [C - Ternary Operator](https://www.tutorialspoint.com/cprogramming/c_ternary_operator.htm)
+10. [C - sizeof Operator](https://www.tutorialspoint.com/cprogramming/c_sizeof_operator.htm)
+11. [C - Operator Precedence](https://www.tutorialspoint.com/cprogramming/c_operators_precedence.htm)
+12. [C - Misc Operators](https://www.tutorialspoint.com/cprogramming/c_misc_operators.htm)
+13. [C - Decision Making](https://www.tutorialspoint.com/cprogramming/c_decision_making.htm)
+14. [C - if statement](https://www.tutorialspoint.com/cprogramming/if_statement_in_c.htm)
+15. [C - if...else statement](https://www.tutorialspoint.com/cprogramming/if_else_statement_in_c.htm)
+16. [C - nested if statements](https://www.tutorialspoint.com/cprogramming/nested_if_statements_in_c.htm)
+17. [C - switch statement](https://www.tutorialspoint.com/cprogramming/switch_statement_in_c.htm)
+18. [C - Loops](https://www.tutorialspoint.com/cprogramming/c_loops.htm)
+19. [C - While loop](https://www.tutorialspoint.com/cprogramming/c_while_loop.htm)
+20. [C - For loop](https://www.tutorialspoint.com/cprogramming/c_for_loop.htm)
+21. [C - Do...while loop](https://www.tutorialspoint.com/cprogramming/c_do_while_loop.htm)
+22. [C - Nested loop](https://www.tutorialspoint.com/cprogramming/c_nested_loops.htm)
+23. [C - Infinite loop](https://www.tutorialspoint.com/cprogramming/c_infinite_loop.htm)
+24. [C - Break Statement](https://www.tutorialspoint.com/cprogramming/c_break_statement.htm)
+25. [C - Continue Statement](https://www.tutorialspoint.com/cprogramming/c_continue_statement.htm)
+26. [C - goto Statement](https://www.tutorialspoint.com/cprogramming/c_goto_statement.htm)
 
 </details>
 
@@ -109,12 +109,12 @@ description: Programming for Problem Solving
 
 ***
 
-* [C - Arrays](https://www.tutorialspoint.com/cprogramming/c_arrays.htm)
-* [C - Properties of Array](https://www.tutorialspoint.com/cprogramming/c_properties_of_array.htm)
-* [C - Multi-Dimensional Arrays](https://www.tutorialspoint.com/cprogramming/c_multi_dimensional_arrays.htm)
-* [C - Passing Arrays to Function](https://www.tutorialspoint.com/cprogramming/c_passing_arrays_to_functions.htm)
-* [C - Return Array from Function](https://www.tutorialspoint.com/cprogramming/c_return_arrays_from_function.htm)
-* [C - Variable Length Arrays](https://www.tutorialspoint.com/cprogramming/c_variable_length_arrays.htm)
+1. [C - Arrays](https://www.tutorialspoint.com/cprogramming/c_arrays.htm)
+2. [C - Properties of Array](https://www.tutorialspoint.com/cprogramming/c_properties_of_array.htm)
+3. [C - Multi-Dimensional Arrays](https://www.tutorialspoint.com/cprogramming/c_multi_dimensional_arrays.htm)
+4. [C - Passing Arrays to Function](https://www.tutorialspoint.com/cprogramming/c_passing_arrays_to_functions.htm)
+5. [C - Return Array from Function](https://www.tutorialspoint.com/cprogramming/c_return_arrays_from_function.htm)
+6. [C - Variable Length Arrays](https://www.tutorialspoint.com/cprogramming/c_variable_length_arrays.htm)
 
 </details>
 
@@ -132,10 +132,10 @@ description: Programming for Problem Solving
 
 ***
 
-* [C - Searching Algorithms](https://www.tutorialspoint.com/data_structures_algorithms/searching_algorithms.htm)
-* [C - Linear Search Algorithm](https://www.tutorialspoint.com/data_structures_algorithms/linear_search_algorithm.htm)
-* [C - Binary Search Algorithm](https://www.tutorialspoint.com/data_structures_algorithms/binary_search_algorithm.htm)
-* [C - Sorting Algorithms](https://www.tutorialspoint.com/data_structures_algorithms/sorting_algorithms.htm)
+1. [C - Searching Algorithms](https://www.tutorialspoint.com/data_structures_algorithms/searching_algorithms.htm)
+2. [C - Linear Search Algorithm](https://www.tutorialspoint.com/data_structures_algorithms/linear_search_algorithm.htm)
+3. [C - Binary Search Algorithm](https://www.tutorialspoint.com/data_structures_algorithms/binary_search_algorithm.htm)
+4. [C - Sorting Algorithms](https://www.tutorialspoint.com/data_structures_algorithms/sorting_algorithms.htm)
 
 </details>
 
@@ -150,14 +150,14 @@ description: Programming for Problem Solving
 
 ***
 
-* [C - Functions](https://www.tutorialspoint.com/cprogramming/c_functions.htm)
-* [C - Main Function](https://www.tutorialspoint.com/cprogramming/c_main_function.htm)
-* [C - Function call by Value](https://www.tutorialspoint.com/cprogramming/c_function_call_by_value.htm)
-* [C - Function call by reference](https://www.tutorialspoint.com/cprogramming/c_function_call_by_reference.htm)
-* [C - Nested Functions](https://www.tutorialspoint.com/cprogramming/c_nested_functions.htm)
-* [C - User-Defined Functions](https://www.tutorialspoint.com/cprogramming/c_user_defined_functions.htm)
-* [C - Callback Function](https://www.tutorialspoint.com/cprogramming/c_callback_function.htm)
-* [C - Return Statement](https://www.tutorialspoint.com/cprogramming/c_return_statement.htm)
+1. [C - Functions](https://www.tutorialspoint.com/cprogramming/c_functions.htm)
+2. [C - Main Function](https://www.tutorialspoint.com/cprogramming/c_main_function.htm)
+3. [C - Function call by Value](https://www.tutorialspoint.com/cprogramming/c_function_call_by_value.htm)
+4. [C - Function call by reference](https://www.tutorialspoint.com/cprogramming/c_function_call_by_reference.htm)
+5. [C - Nested Functions](https://www.tutorialspoint.com/cprogramming/c_nested_functions.htm)
+6. [C - User-Defined Functions](https://www.tutorialspoint.com/cprogramming/c_user_defined_functions.htm)
+7. [C - Callback Function](https://www.tutorialspoint.com/cprogramming/c_callback_function.htm)
+8. [C - Return Statement](https://www.tutorialspoint.com/cprogramming/c_return_statement.htm)
 
 </details>
 
@@ -174,7 +174,7 @@ description: Programming for Problem Solving
 
 ***
 
-* [C - Recursion](https://www.tutorialspoint.com/cprogramming/c_recursion.htm)
+1. [C - Recursion](https://www.tutorialspoint.com/cprogramming/c_recursion.htm)
 
 </details>
 
@@ -187,10 +187,10 @@ description: Programming for Problem Solving
 
 ***
 
-* [C - Structures](https://www.tutorialspoint.com/cprogramming/c_structures.htm)
-* [C - Unions](https://www.tutorialspoint.com/cprogramming/c_unions.htm)
-* [C - Enumeration (or enum)](https://www.tutorialspoint.com/cprogramming/c_enumeration_or_enum.htm)
-* [C - Typedef](https://www.tutorialspoint.com/cprogramming/c_typedef.htm)
+1. [C - Structures](https://www.tutorialspoint.com/cprogramming/c_structures.htm)
+2. [C - Unions](https://www.tutorialspoint.com/cprogramming/c_unions.htm)
+3. [C - Enumeration (or enum)](https://www.tutorialspoint.com/cprogramming/c_enumeration_or_enum.htm)
+4. [C - Typedef](https://www.tutorialspoint.com/cprogramming/c_typedef.htm)
 
 </details>
 
@@ -204,16 +204,16 @@ description: Programming for Problem Solving
 
 ***
 
-* [C - Pointers](https://www.tutorialspoint.com/cprogramming/c_pointers.htm)
-* [C - Pointer Arithmetics](https://www.tutorialspoint.com/cprogramming/c_pointer_arithmetic.htm)
-* [C - Dereference Pointer](https://www.tutorialspoint.com/cprogramming/c_dereference_pointer.htm)
-* [C - NULL Pointer](https://www.tutorialspoint.com/cprogramming/c_null_pointer.htm)
-* [C - Pointer to Pointer](https://www.tutorialspoint.com/cprogramming/c_pointer_to_pointer.htm)
-* [C - Pointer to an Array](https://www.tutorialspoint.com/cprogramming/c_pointer_to_an_array.htm)
-* [C - Pointers to Structures](https://www.tutorialspoint.com/cprogramming/c_pointers_to_structures.htm)
-* [C - Function Pointers](https://www.tutorialspoint.com/cprogramming/c_function_pointers.htm)
-* [C - Passing Pointers to Functions](https://www.tutorialspoint.com/cprogramming/c_passing_pointers_to_functions.htm)
-* [C - Return Pointer from Functions](https://www.tutorialspoint.com/cprogramming/c_return_pointer_from_functions.htm)
+1. [C - Pointers](https://www.tutorialspoint.com/cprogramming/c_pointers.htm)
+2. [C - Pointer Arithmetics](https://www.tutorialspoint.com/cprogramming/c_pointer_arithmetic.htm)
+3. [C - Dereference Pointer](https://www.tutorialspoint.com/cprogramming/c_dereference_pointer.htm)
+4. [C - NULL Pointer](https://www.tutorialspoint.com/cprogramming/c_null_pointer.htm)
+5. [C - Pointer to Pointer](https://www.tutorialspoint.com/cprogramming/c_pointer_to_pointer.htm)
+6. [C - Pointer to an Array](https://www.tutorialspoint.com/cprogramming/c_pointer_to_an_array.htm)
+7. [C - Pointers to Structures](https://www.tutorialspoint.com/cprogramming/c_pointers_to_structures.htm)
+8. [C - Function Pointers](https://www.tutorialspoint.com/cprogramming/c_function_pointers.htm)
+9. [C - Passing Pointers to Functions](https://www.tutorialspoint.com/cprogramming/c_passing_pointers_to_functions.htm)
+10. [C - Return Pointer from Functions](https://www.tutorialspoint.com/cprogramming/c_return_pointer_from_functions.htm)
 
 </details>
 
@@ -225,56 +225,43 @@ description: Programming for Problem Solving
 
 ***
 
-* [C - Input & Output](https://www.tutorialspoint.com/cprogramming/c_input_output.htm)
-* [C - File I/O (File Handling)](https://www.tutorialspoint.com/cprogramming/c_file_io.htm)
+1. [C - Input & Output](https://www.tutorialspoint.com/cprogramming/c_input_output.htm)
+2. [C - File I/O (File Handling)](https://www.tutorialspoint.com/cprogramming/c_file_io.htm)
 
 </details>
 
 ## Notes
 
-| Notes | PDF | Download |
-| --- | :---: | :---: |
-| Y1S1-CSE104-PPS-Lecture-Notes-C-Programming-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1jQosuclvfHczGwY1dCHbG0O0-nhozsPN/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1jQosuclvfHczGwY1dCHbG0O0-nhozsPN) |
-| Y1S1-CSE104-PPS-Notes-Fast-Revision-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1xmDDsoAySFJStV_n_JXHJrckiQwrOYgY/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1xmDDsoAySFJStV_n_JXHJrckiQwrOYgY) |
-| Y1S1-CSE104-PPS-Notes-Important-Code-Qs-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/184oyo9fwS43u37CgqEbfggj8zM188quE/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=184oyo9fwS43u37CgqEbfggj8zM188quE) |
-| Y1S1-CSE104-PPS-Notes-MidSem-Short-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1zKWqv5fL7Kb1cejb3JRGQ1QGcESVxQyo/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1zKWqv5fL7Kb1cejb3JRGQ1QGcESVxQyo) |
-| Y1S1-CSE104-PPS-Notes-Short-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1O6meRPYAZLRLMwajiIC-dPb1LovhE-9r/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1O6meRPYAZLRLMwajiIC-dPb1LovhE-9r) |
+1. [Lecture Notes · C Programming](https://drive.google.com/file/d/1jQosuclvfHczGwY1dCHbG0O0-nhozsPN/view?usp=drivesdk)
+2. [Notes · Fast Revision](https://drive.google.com/file/d/1xmDDsoAySFJStV_n_JXHJrckiQwrOYgY/view?usp=drivesdk)
+3. [Notes · Important Code Qs](https://drive.google.com/file/d/184oyo9fwS43u37CgqEbfggj8zM188quE/view?usp=drivesdk)
+4. [Notes · Mid-Sem Short](https://drive.google.com/file/d/1zKWqv5fL7Kb1cejb3JRGQ1QGcESVxQyo/view?usp=drivesdk)
+5. [Notes · Short](https://drive.google.com/file/d/1O6meRPYAZLRLMwajiIC-dPb1LovhE-9r/view?usp=drivesdk)
 
 ## Question Directory
 
 ### Question Bank
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y1S1-CSE104-PPS-C-Programs-with-Solutions-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1K-9cLcZRyKE7L4nTLVlZz8OpgeqXQU-I/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1K-9cLcZRyKE7L4nTLVlZz8OpgeqXQU-I) |
+1. [C Programs With · Solutions](https://drive.google.com/file/d/1K-9cLcZRyKE7L4nTLVlZz8OpgeqXQU-I/view?usp=drivesdk)
 
 ### Assignments
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y1S1-CSE104-PPS-Assignment-Response-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1vE_iTBcSDO3WyFLiXbANJV4qTcdF6rq_/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1vE_iTBcSDO3WyFLiXbANJV4qTcdF6rq_) |
-| Y1S1-CSE104-PPS-Assignment-Theory-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1h-sAbQ3Tn2H0BuJS6wUYuRQmvWpgPEm9/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1h-sAbQ3Tn2H0BuJS6wUYuRQmvWpgPEm9) |
-
-* [Solutions to Assignment](https://www.notion.so/mantavyam/Assignment-Theory-CSE-e66686dce1df4eedb9258dbf4a10c1bc)
+1. [Assignment Response](https://drive.google.com/file/d/1vE_iTBcSDO3WyFLiXbANJV4qTcdF6rq_/view?usp=drivesdk)
+2. [Assignment · Theory](https://drive.google.com/file/d/1h-sAbQ3Tn2H0BuJS6wUYuRQmvWpgPEm9/view?usp=drivesdk)
+3. [Solutions to Assignment](https://www.notion.so/mantavyam/Assignment-Theory-CSE-e66686dce1df4eedb9258dbf4a10c1bc)
 
 ### Mid-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y1S1-CSE104-PPS-MidSem-PYQ-OCT23-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/13KCGaG2EyC4GYDuuR6DDw7VJWYwtc4q9/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=13KCGaG2EyC4GYDuuR6DDw7VJWYwtc4q9) |
+1. [Mid-Sem · OCT23 · 2023-27](https://drive.google.com/file/d/13KCGaG2EyC4GYDuuR6DDw7VJWYwtc4q9/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y1S1-CSE104-PPS-EndSem-PYQ-JAN23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/1DNu-pFxCzLkwqnOVNCpkWshmJMVAXJzq/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1DNu-pFxCzLkwqnOVNCpkWshmJMVAXJzq) |
-| Y1S1-CSE104-PPS-EndSem-PYQ-JAN24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1b3h-A5TyzEnviqzk_4e4_1g6ofINF-IR/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1b3h-A5TyzEnviqzk_4e4_1g6ofINF-IR) |
+1. [End-Sem · JAN23 · 2022-26](https://drive.google.com/file/d/1DNu-pFxCzLkwqnOVNCpkWshmJMVAXJzq/view?usp=drivesdk)
+2. [End-Sem · JAN24 · 2023-27](https://drive.google.com/file/d/1b3h-A5TyzEnviqzk_4e4_1g6ofINF-IR/view?usp=drivesdk)
 
 ### Back Papers
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y1S1-CSE104-PPS-Back-PYQ-NOV24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/15PZSkr3wYiaienEZzz3NFYv4FBjldsue/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=15PZSkr3wYiaienEZzz3NFYv4FBjldsue) |
+1. [Back Paper · NOV24 · 2023-27](https://drive.google.com/file/d/15PZSkr3wYiaienEZzz3NFYv4FBjldsue/view?usp=drivesdk)
 
 ## External Sources
 

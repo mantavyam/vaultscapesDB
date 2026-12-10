@@ -140,33 +140,25 @@ description: Digital Electronics and Logic Design
 
 ## Notes
 
-| Notes | PDF | Download |
-| --- | :---: | :---: |
-| Y2S3-ECE306-DELD-Notes-All-Logic-Gates-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1PK6VAYMD_AIAOHpF4hg8Epz0WQqFEI4V/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1PK6VAYMD_AIAOHpF4hg8Epz0WQqFEI4V) |
-| Y2S3-ECE306-DELD-Notes-All-Modules-Topicwise-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1PDQ7A5Hi39XjhWOBbi3tY7Iz_aIumvQ0/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1PDQ7A5Hi39XjhWOBbi3tY7Iz_aIumvQ0) |
-| Y2S3-ECE306-DELD-Notes-Viva-Short-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1POyQFSRP-zXKZvn28MQ3xWBhYSH0omnJ/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1POyQFSRP-zXKZvn28MQ3xWBhYSH0omnJ) |
+1. [Notes · All Logic Gates](https://drive.google.com/file/d/1PK6VAYMD_AIAOHpF4hg8Epz0WQqFEI4V/view?usp=drivesdk)
+2. [Notes · All Modules Topicwise](https://drive.google.com/file/d/1PDQ7A5Hi39XjhWOBbi3tY7Iz_aIumvQ0/view?usp=drivesdk)
+3. [Notes · Viva Short](https://drive.google.com/file/d/1POyQFSRP-zXKZvn28MQ3xWBhYSH0omnJ/view?usp=drivesdk)
 
 ## Question Directory
 
 ### Mid-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y2S3-ECE306-DELD-MidSem-PYQ-OCT24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1v4yxOhZ5TWvpmcsR9Cq12YJ0CdbAhCpV/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1v4yxOhZ5TWvpmcsR9Cq12YJ0CdbAhCpV) |
+1. [Mid-Sem · OCT24 · 2023-27](https://drive.google.com/file/d/1v4yxOhZ5TWvpmcsR9Cq12YJ0CdbAhCpV/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y2S3-ECE306-DELD-EndSem-PYQ-JAN23-BTECH-CSE+IT-2021-25 | [🔗](https://drive.google.com/file/d/10R71lf3tzZCbdkiz5WqpeHLRXo3-I9k5/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=10R71lf3tzZCbdkiz5WqpeHLRXo3-I9k5) |
-| Y2S3-ECE306-DELD-EndSem-PYQ-DEC23-BTECH-CSE+IT-2022-26 | [🔗](https://drive.google.com/file/d/11F5eswWDgpxf2p3CWkHauklI0K0SL3RH/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=11F5eswWDgpxf2p3CWkHauklI0K0SL3RH) |
-| Y2S3-ECE306-DELD-EndSem-PYQ-DEC24-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1MBWa8KzZBg4qHloOhdh27b1XWqfpt0K3/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1MBWa8KzZBg4qHloOhdh27b1XWqfpt0K3) |
+1. [End-Sem · JAN23 · 2021-25](https://drive.google.com/file/d/10R71lf3tzZCbdkiz5WqpeHLRXo3-I9k5/view?usp=drivesdk)
+2. [End-Sem · DEC23 · 2022-26](https://drive.google.com/file/d/11F5eswWDgpxf2p3CWkHauklI0K0SL3RH/view?usp=drivesdk)
+3. [End-Sem · DEC24 · 2023-27](https://drive.google.com/file/d/1MBWa8KzZBg4qHloOhdh27b1XWqfpt0K3/view?usp=drivesdk)
 
 ### Back Papers
 
-| Content | View | Download |
-| --- | :---: | :---: |
-| Y2S3-ECE306-DELD-Back-PYQ-NOV25-BTECH-CSE+IT-2023-27 | [🔗](https://drive.google.com/file/d/1mLt7iFYPccQFDnP7puq_e-XSwsNLLLCE/view?usp=drivesdk) | [\[⤓\]](https://drive.google.com/uc?export=download&id=1mLt7iFYPccQFDnP7puq_e-XSwsNLLLCE) |
+1. [Back Paper · NOV25 · 2023-27](https://drive.google.com/file/d/1mLt7iFYPccQFDnP7puq_e-XSwsNLLLCE/view?usp=drivesdk)
 
 ***
 
