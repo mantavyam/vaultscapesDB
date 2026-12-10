@@ -8,9 +8,11 @@ description: Advanced Java Programming
 
 {% file src="../.gitbook/assets/Y3S5-CSE504-SYLLABUS-BTECH-CSE-IT.pdf" %}
 
-1. [Syllabus · Old](https://drive.google.com/file/d/1C0diuMquV1zJgEm4bv2TZLS5Te2Tfeo4/view?usp=drivesdk)
-2. [Syllabus](https://drive.google.com/file/d/1k4zfkoHeoYAcpALANG1hE0UNBvrVYSQU/view?usp=drivesdk)
-3. [Syllabus · Structured Topics](https://drive.google.com/file/d/1caKshK0zjMCKtVR9uXEbYFuIu037O4VO/view?usp=drivesdk)
+[Syllabus · Old](https://drive.google.com/file/d/1C0diuMquV1zJgEm4bv2TZLS5Te2Tfeo4/view?usp=drivesdk)
+
+[Syllabus](https://drive.google.com/file/d/1k4zfkoHeoYAcpALANG1hE0UNBvrVYSQU/view?usp=drivesdk)
+
+[Syllabus · Structured Topics](https://drive.google.com/file/d/1caKshK0zjMCKtVR9uXEbYFuIu037O4VO/view?usp=drivesdk)
 
 ## Resources
 
@@ -32,11 +34,15 @@ description: Advanced Java Programming
 
 ***
 
-1. [L1 · Introduction To J2EE](https://drive.google.com/file/d/1Z9WrC4x7YYsglKp_3k_fqQe-9U5cqsov/view?usp=drivesdk)
-2. [L2 · JSP](https://drive.google.com/file/d/1DnjRlhMx47S8ygOgEQmkt2oh8C0hlftA/view?usp=drivesdk)
-3. [L3 · MVC Architecture](https://drive.google.com/file/d/1TN3dvo57VTryUlnUnpOT1acmBN2b4WS1/view?usp=drivesdk)
-4. [L4 · Servlets](https://drive.google.com/file/d/1y3EMnjsS8jBPL9WY653wTtRn0EtMHPC0/view?usp=drivesdk)
-5. [L5 · Servlets API](https://drive.google.com/file/d/12cGh6pJkVnnPpjH8Txf7pNBHmu2yj_fx/view?usp=drivesdk)
+[L1 · Introduction To J2EE](https://drive.google.com/file/d/1Z9WrC4x7YYsglKp_3k_fqQe-9U5cqsov/view?usp=drivesdk)
+
+[L2 · JSP](https://drive.google.com/file/d/1DnjRlhMx47S8ygOgEQmkt2oh8C0hlftA/view?usp=drivesdk)
+
+[L3 · MVC Architecture](https://drive.google.com/file/d/1TN3dvo57VTryUlnUnpOT1acmBN2b4WS1/view?usp=drivesdk)
+
+[L4 · Servlets](https://drive.google.com/file/d/1y3EMnjsS8jBPL9WY653wTtRn0EtMHPC0/view?usp=drivesdk)
+
+[L5 · Servlets API](https://drive.google.com/file/d/12cGh6pJkVnnPpjH8Txf7pNBHmu2yj_fx/view?usp=drivesdk)
 
 </details>
 
@@ -58,7 +64,7 @@ description: Advanced Java Programming
 
 ***
 
-1. [JDBC Programming](https://drive.google.com/file/d/1xK-6VCRGTucwKgOhxZ9_m_bQ8COQYWIp/view?usp=drivesdk)
+[JDBC Programming](https://drive.google.com/file/d/1xK-6VCRGTucwKgOhxZ9_m_bQ8COQYWIp/view?usp=drivesdk)
 
 </details>
 
@@ -79,11 +85,15 @@ description: Advanced Java Programming
 
 ***
 
-1. [AOP](https://drive.google.com/file/d/1CPdnMdJsXa57clWOZlLNNRLErAR3CJpj/view?usp=drivesdk)
-2. [Intro To Spring](https://drive.google.com/file/d/1JUw64BY8NFLJ_C5bWjdowc89QpnPDmpZ/view?usp=drivesdk)
-3. [Spring Boot MVC](https://drive.google.com/file/d/1mSe0K_n-Rd1De3GbEN9f69-OHfmuKIFm/view?usp=drivesdk)
-4. [Spring Examples](https://drive.google.com/file/d/1iPvhi-ys-_F8wt2QPK41xuyQ4VftocW7/view?usp=drivesdk)
-5. [Spring Microservices](https://drive.google.com/file/d/1xLNxQ6d4gLj-dW_7BlchiQf-DXh0ejg7/view?usp=drivesdk)
+[AOP](https://drive.google.com/file/d/1CPdnMdJsXa57clWOZlLNNRLErAR3CJpj/view?usp=drivesdk)
+
+[Intro To Spring](https://drive.google.com/file/d/1JUw64BY8NFLJ_C5bWjdowc89QpnPDmpZ/view?usp=drivesdk)
+
+[Spring Boot MVC](https://drive.google.com/file/d/1mSe0K_n-Rd1De3GbEN9f69-OHfmuKIFm/view?usp=drivesdk)
+
+[Spring Examples](https://drive.google.com/file/d/1iPvhi-ys-_F8wt2QPK41xuyQ4VftocW7/view?usp=drivesdk)
+
+[Spring Microservices](https://drive.google.com/file/d/1xLNxQ6d4gLj-dW_7BlchiQf-DXh0ejg7/view?usp=drivesdk)
 
 </details>
 
@@ -105,9 +115,11 @@ description: Advanced Java Programming
 
 ***
 
-1. [Complete Spring Boot](https://drive.google.com/file/d/1gLqkM2hkoZ2xn1l1GvotCZ67EDMBvpgS/view?usp=drivesdk)
-2. [Spring Annotations](https://drive.google.com/file/d/1gRGObPW8W1NyTOqzgjZLQcLpJxbymTyr/view?usp=drivesdk)
-3. [Spring Data JPA](https://drive.google.com/file/d/1cGNrrjsAXUUNmXOITxOC34k7oah5mw58/view?usp=drivesdk)
+[Complete Spring Boot](https://drive.google.com/file/d/1gLqkM2hkoZ2xn1l1GvotCZ67EDMBvpgS/view?usp=drivesdk)
+
+[Spring Annotations](https://drive.google.com/file/d/1gRGObPW8W1NyTOqzgjZLQcLpJxbymTyr/view?usp=drivesdk)
+
+[Spring Data JPA](https://drive.google.com/file/d/1cGNrrjsAXUUNmXOITxOC34k7oah5mw58/view?usp=drivesdk)
 
 </details>
 
@@ -133,46 +145,61 @@ description: Advanced Java Programming
 
 ***
 
-1. [Microservices With Spring Docker Kubernetes](https://drive.google.com/file/d/1F0RqYmoDddM5ORSdIphBSbDIwQ6SSWMh/view?usp=drivesdk)
+[Microservices With Spring Docker Kubernetes](https://drive.google.com/file/d/1F0RqYmoDddM5ORSdIphBSbDIwQ6SSWMh/view?usp=drivesdk)
 
 </details>
 
 ## Notes
 
-1. [M1 · Notes · Basics Of Web Development](https://drive.google.com/file/d/1yrT--pyChmjKdzFhJ3GZdZ-s2hx8m97f/view?usp=drivesdk)
-2. [M2 · Notes · JDBC](https://drive.google.com/file/d/1MelLc8hgGSKec5zDX3O8DMuMwKKKYp6Z/view?usp=drivesdk)
-3. [M3 · Notes · Spring Fundamentals](https://drive.google.com/file/d/1C0_oG2cai9JWkCUVpN5aXX-VB7-ALWuX/view?usp=drivesdk)
-4. [M4 · Notes · Spring Boot Basics](https://drive.google.com/file/d/1ShkcNr_K2D1zsVlWj4nh5EkSzwgYozKz/view?usp=drivesdk)
-5. [M5 · Notes · Building Microservices With Spring Boot](https://drive.google.com/file/d/1qz7BdAK7BfFCZk5tCxGP3N_J_OQDBeHB/view?usp=drivesdk)
-6. [Notes · Exam Prep Book Syllabus & Keynotes](https://drive.google.com/file/d/1hSuZF72k0ecTgORgStqKmykgsShv2hma/view?usp=drivesdk)
-7. [Notes · Keynotes, Syllabus, PYQ & QB](https://docs.google.com/document/d/1G6YCfVUwcf8UhL4DK4yOqSEzyt9Oa2bAVtKLZ6hhEOE/edit?usp=drivesdk)
+[M1 · Notes · Basics Of Web Development](https://drive.google.com/file/d/1yrT--pyChmjKdzFhJ3GZdZ-s2hx8m97f/view?usp=drivesdk)
+
+[M2 · Notes · JDBC](https://drive.google.com/file/d/1MelLc8hgGSKec5zDX3O8DMuMwKKKYp6Z/view?usp=drivesdk)
+
+[M3 · Notes · Spring Fundamentals](https://drive.google.com/file/d/1C0_oG2cai9JWkCUVpN5aXX-VB7-ALWuX/view?usp=drivesdk)
+
+[M4 · Notes · Spring Boot Basics](https://drive.google.com/file/d/1ShkcNr_K2D1zsVlWj4nh5EkSzwgYozKz/view?usp=drivesdk)
+
+[M5 · Notes · Building Microservices With Spring Boot](https://drive.google.com/file/d/1qz7BdAK7BfFCZk5tCxGP3N_J_OQDBeHB/view?usp=drivesdk)
+
+[Notes · Exam Prep Book Syllabus & Keynotes](https://drive.google.com/file/d/1hSuZF72k0ecTgORgStqKmykgsShv2hma/view?usp=drivesdk)
+
+[Notes · Keynotes, Syllabus, PYQ & QB](https://docs.google.com/document/d/1G6YCfVUwcf8UhL4DK4yOqSEzyt9Oa2bAVtKLZ6hhEOE/edit?usp=drivesdk)
 
 ## Question Directory
 
 ### Question Bank
 
-1. [Question Bank](https://drive.google.com/file/d/1ypuT9yj7CMFYAIG0-Mwzix_uXrlGd_UX/view?usp=drivesdk)
+[Question Bank](https://drive.google.com/file/d/1ypuT9yj7CMFYAIG0-Mwzix_uXrlGd_UX/view?usp=drivesdk)
 
 ### Assignments
 
-1. [Assignment 1](https://drive.google.com/file/d/169kdLQjqUF_IMK2326euXw1KC9zeTcxn/view?usp=drivesdk)
-2. [Assignment 2](https://drive.google.com/file/d/10IIFaaNUfFJHSPPky672Bve6AxQr7g_9/view?usp=drivesdk)
-3. [Assignment 3](https://drive.google.com/file/d/1lz1lAZB2nzOkQkneK6c0OagoQqgozUvg/view?usp=drivesdk)
+[Assignment 1](https://drive.google.com/file/d/169kdLQjqUF_IMK2326euXw1KC9zeTcxn/view?usp=drivesdk)
+
+[Assignment 2](https://drive.google.com/file/d/10IIFaaNUfFJHSPPky672Bve6AxQr7g_9/view?usp=drivesdk)
+
+[Assignment 3](https://drive.google.com/file/d/1lz1lAZB2nzOkQkneK6c0OagoQqgozUvg/view?usp=drivesdk)
 
 ### Mid-Sem PYQ
 
-1. [Mid-Sem · OCT25 · Set A · 2023-27](https://drive.google.com/file/d/1QYGnXc-u-9qWv_OscUZRYwFHXqU6Z8Nj/view?usp=drivesdk)
-2. [Mid-Sem · OCT25 · Set B · 2023-27](https://drive.google.com/file/d/1fbJIwxb7qTomn2M5x6mDiAzvdbWBX9Eh/view?usp=drivesdk)
+[Mid-Sem · OCT25 · Set A · 2023-27](https://drive.google.com/file/d/1QYGnXc-u-9qWv_OscUZRYwFHXqU6Z8Nj/view?usp=drivesdk)
+
+[Mid-Sem · OCT25 · Set B · 2023-27](https://drive.google.com/file/d/1fbJIwxb7qTomn2M5x6mDiAzvdbWBX9Eh/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-1. [End-Sem · APR17 · 2014-18](https://drive.google.com/file/d/1D9EfNgakF5RQjX2RS4B6YQRJMtkjFub1/view?usp=drivesdk)
-2. [End-Sem · APR18 · 2015-19](https://drive.google.com/file/d/1JTTCJFevUbhuCV-ri9MIfSLuzF1Ehsmp/view?usp=drivesdk)
-3. [End-Sem · APR19 · 2016-20](https://drive.google.com/file/d/1BgEXMBMksi8y9eBGsva8nMXx1hRkDKbN/view?usp=drivesdk)
-4. [End-Sem · JAN23 · 2020-24](https://drive.google.com/file/d/1XzL6h3SbOizW-Mhb0LbhmpuZDutCFraM/view?usp=drivesdk)
-5. [End-Sem · DEC23 · 2021-25](https://drive.google.com/file/d/1ksR5HfZjR86R_xIMLnyRlKHEzXHpNYUb/view?usp=drivesdk)
-6. [End-Sem · DEC24 · 2022-26](https://drive.google.com/file/d/1GZyItvBG2hKpM8D3dZt1UpMqd5F4N6CW/view?usp=drivesdk)
-7. [End-Sem · DEC25 · 2023-27](https://drive.google.com/file/d/1drL73O6E_9AkA9KH64MwUwBe-5HO2-mK/view?usp=drivesdk)
+[End-Sem · APR17 · 2014-18](https://drive.google.com/file/d/1D9EfNgakF5RQjX2RS4B6YQRJMtkjFub1/view?usp=drivesdk)
+
+[End-Sem · APR18 · 2015-19](https://drive.google.com/file/d/1JTTCJFevUbhuCV-ri9MIfSLuzF1Ehsmp/view?usp=drivesdk)
+
+[End-Sem · APR19 · 2016-20](https://drive.google.com/file/d/1BgEXMBMksi8y9eBGsva8nMXx1hRkDKbN/view?usp=drivesdk)
+
+[End-Sem · JAN23 · 2020-24](https://drive.google.com/file/d/1XzL6h3SbOizW-Mhb0LbhmpuZDutCFraM/view?usp=drivesdk)
+
+[End-Sem · DEC23 · 2021-25](https://drive.google.com/file/d/1ksR5HfZjR86R_xIMLnyRlKHEzXHpNYUb/view?usp=drivesdk)
+
+[End-Sem · DEC24 · 2022-26](https://drive.google.com/file/d/1GZyItvBG2hKpM8D3dZt1UpMqd5F4N6CW/view?usp=drivesdk)
+
+[End-Sem · DEC25 · 2023-27](https://drive.google.com/file/d/1drL73O6E_9AkA9KH64MwUwBe-5HO2-mK/view?usp=drivesdk)
 
 ## External Sources
 

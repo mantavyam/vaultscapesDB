@@ -26,17 +26,27 @@ description: Basic Electrical Engineering
 
 ***
 
-1. [Resistors (R)](https://www.tutorialspoint.com/basic-circuit-elements-resistor-inductor-and-capacitor)
-2. [Voltage Divider Rule (VDR)](https://www.electricaltechnology.org/2021/06/voltage-divider-rule.html)
-3. [Current Divider Rule (CDR)](https://www.electricaltechnology.org/2021/06/current-divider-rule.html)
-4. [Voltage and current sources](https://www.tutorialspoint.com/independent-and-dependent-voltage-and-current-sources)
-5. [Kirchhoff’s Current Law (KCL)](https://www.electronics-tutorials.ws/dccircuits/kirchhoffs-current-law.html)
-6. [Kirchhoff’s Voltage Law (KVL)](https://www.electronics-tutorials.ws/dccircuits/kirchhoffs-voltage-law.html)
-7. [Analysis of simple circuits with DC excitation](https://youtu.be/e7tPAB3CtIo?si=lBaeTnij_bUZIgb0)
-8. [Superposition theorem](https://web.iitd.ac.in/~vivekv/ELL100/L8_VV.pdf)
-9. [Thevenin’s theorem](https://www.electricaltechnology.org/2014/01/thevenins-theorem.html)
-10. [Norton’s theorem](https://www.electricaltechnology.org/2014/01/norton-theorem.html)
-11. [First-order RL and RC circuits](https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/4b6a5fe626d65de20ceb97d8d23f38a4_transient1_rl_rc.pdf)
+[Resistors (R)](https://www.tutorialspoint.com/basic-circuit-elements-resistor-inductor-and-capacitor)
+
+[Voltage Divider Rule (VDR)](https://www.electricaltechnology.org/2021/06/voltage-divider-rule.html)
+
+[Current Divider Rule (CDR)](https://www.electricaltechnology.org/2021/06/current-divider-rule.html)
+
+[Voltage and current sources](https://www.tutorialspoint.com/independent-and-dependent-voltage-and-current-sources)
+
+[Kirchhoff’s Current Law (KCL)](https://www.electronics-tutorials.ws/dccircuits/kirchhoffs-current-law.html)
+
+[Kirchhoff’s Voltage Law (KVL)](https://www.electronics-tutorials.ws/dccircuits/kirchhoffs-voltage-law.html)
+
+[Analysis of simple circuits with DC excitation](https://youtu.be/e7tPAB3CtIo?si=lBaeTnij_bUZIgb0)
+
+[Superposition theorem](https://web.iitd.ac.in/~vivekv/ELL100/L8_VV.pdf)
+
+[Thevenin’s theorem](https://www.electricaltechnology.org/2014/01/thevenins-theorem.html)
+
+[Norton’s theorem](https://www.electricaltechnology.org/2014/01/norton-theorem.html)
+
+[First-order RL and RC circuits](https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/4b6a5fe626d65de20ceb97d8d23f38a4_transient1_rl_rc.pdf)
 
 </details>
 
@@ -58,15 +68,23 @@ description: Basic Electrical Engineering
 
 ***
 
-1. [Sinusoidal Waveforms](https://www.electronics-tutorials.ws/accircuits/sinusoidal-waveform.html)
-2. [Peak and RMS values](https://circuitglobe.com/what-is-peak-value-average-value-and-rms-value.html)
-3. [Phasor representation](https://www.electronics-tutorials.ws/accircuits/phasors.html)
-4. [Power factor: Real / Reactive / Apparent](https://unacademy.com/content/neet-ug/study-material/physics/types-of-power-used-in-ac-circuit/)
-5. [AC Circuit Analysis](https://www.cecmohali.org/public/documents/applied/material/notes/Module%202(AC%20circuits).pdf)
-6. [Three-Phase Circuits](https://www.electrical4u.com/three-phase-circuit-star-and-delta-system/)
-7. [Balanced circuits](https://www.gvpcew.ac.in/Material/EEE/ECA-II%20CHAPTER%201.pdf)
-8. [Star to Delta & Delta to Star Conversion. Y-Δ Transformation](https://www.electricaltechnology.org/2020/08/star-delta-transformation-delta-to-star-conversion.html)
-9. [Voltage and current relations in star and delta connections](https://www.tutorialspoint.com/voltage-and-currents-in-star-and-delta-connected-systems)
+[Sinusoidal Waveforms](https://www.electronics-tutorials.ws/accircuits/sinusoidal-waveform.html)
+
+[Peak and RMS values](https://circuitglobe.com/what-is-peak-value-average-value-and-rms-value.html)
+
+[Phasor representation](https://www.electronics-tutorials.ws/accircuits/phasors.html)
+
+[Power factor: Real / Reactive / Apparent](https://unacademy.com/content/neet-ug/study-material/physics/types-of-power-used-in-ac-circuit/)
+
+[AC Circuit Analysis](https://www.cecmohali.org/public/documents/applied/material/notes/Module%202(AC%20circuits).pdf)
+
+[Three-Phase Circuits](https://www.electrical4u.com/three-phase-circuit-star-and-delta-system/)
+
+[Balanced circuits](https://www.gvpcew.ac.in/Material/EEE/ECA-II%20CHAPTER%201.pdf)
+
+[Star to Delta & Delta to Star Conversion. Y-Δ Transformation](https://www.electricaltechnology.org/2020/08/star-delta-transformation-delta-to-star-conversion.html)
+
+[Voltage and current relations in star and delta connections](https://www.tutorialspoint.com/voltage-and-currents-in-star-and-delta-connected-systems)
 
 </details>
 
@@ -84,13 +102,19 @@ description: Basic Electrical Engineering
 
 ***
 
-1. [B-H characteristics](https://jcboseust.ac.in/assets/electrical/images/notes/bee3_magnetic_materials.pdf)
-2. [Magnetic Materials](https://ocw.mit.edu/courses/6-007-electromagnetic-energy-from-motors-to-lasers-spring-2011/6f69bf2c5e5f71fca37cc0f2c2637cbe_MIT6_007S11_lec10.pdf)
-3. [Ideal and practical transformers](https://www.scribd.com/document/434432671/ideal-and-practical-transformer-docx)
-4. [Equivalent circuit](https://www.electricaleasy.com/2014/04/equivalent-circuit-of-transformer.html)
-5. [Transformer losses](https://www.tutorialspoint.com/electrical_machines/electrical_machines_losses_in_transformer.htm)
-6. [Regulation and efficiency](https://www.javatpoint.com/regulation-and-efficiency-of-transformer)
-7. [Auto-transformer](https://jcboseust.ac.in/assets/electrical/images/notes/bee_auto_transformer.pdf)
+[B-H characteristics](https://jcboseust.ac.in/assets/electrical/images/notes/bee3_magnetic_materials.pdf)
+
+[Magnetic Materials](https://ocw.mit.edu/courses/6-007-electromagnetic-energy-from-motors-to-lasers-spring-2011/6f69bf2c5e5f71fca37cc0f2c2637cbe_MIT6_007S11_lec10.pdf)
+
+[Ideal and practical transformers](https://www.scribd.com/document/434432671/ideal-and-practical-transformer-docx)
+
+[Equivalent circuit](https://www.electricaleasy.com/2014/04/equivalent-circuit-of-transformer.html)
+
+[Transformer losses](https://www.tutorialspoint.com/electrical_machines/electrical_machines_losses_in_transformer.htm)
+
+[Regulation and efficiency](https://www.javatpoint.com/regulation-and-efficiency-of-transformer)
+
+[Auto-transformer](https://jcboseust.ac.in/assets/electrical/images/notes/bee_auto_transformer.pdf)
 
 </details>
 
@@ -107,10 +131,13 @@ description: Basic Electrical Engineering
 
 ***
 
-1. [Single-Phase Induction Motor: Construction + Working principle](https://www.geeksforgeeks.org/single-phase-induction-motor/)
-2. [DC Motor](https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture4.pdf)
-3. [Speed control of separately excited DC motor](https://www.scribd.com/document/400823452/Speed-Control-of-Dc-Separately-Excited-Motor)
-4. [Synchronous Generator: Construction + Working principle](https://assets.cgc.ac.in/appFiles/MarwadiWebAPI/EContent/EContent_3_2024_11_13_10_03_45_SynchronousGeneratorDCGeneratorpdf__2024_07_12_15_29_21.pdf)
+[Single-Phase Induction Motor: Construction + Working principle](https://www.geeksforgeeks.org/single-phase-induction-motor/)
+
+[DC Motor](https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture4.pdf)
+
+[Speed control of separately excited DC motor](https://www.scribd.com/document/400823452/Speed-Control-of-Dc-Separately-Excited-Motor)
+
+[Synchronous Generator: Construction + Working principle](https://assets.cgc.ac.in/appFiles/MarwadiWebAPI/EContent/EContent_3_2024_11_13_10_03_45_SynchronousGeneratorDCGeneratorpdf__2024_07_12_15_29_21.pdf)
 
 </details>
 
@@ -126,34 +153,41 @@ description: Basic Electrical Engineering
 
 ***
 
-1. [DC-DC Converters](https://vikramuniv.ac.in/files/wp-content/uploads/BE_6th_sem__PE_Garima_solanki.pdf)
-2. [DC-AC Converters](https://www.idc-online.com/technical_references/pdfs/electrical_engineering/Introduction_to_Voltage_Source_Inverters.pdf)
-3. [Sinusoidal modulation](https://www.scribd.com/document/505096270/spwm)
+[DC-DC Converters](https://vikramuniv.ac.in/files/wp-content/uploads/BE_6th_sem__PE_Garima_solanki.pdf)
+
+[DC-AC Converters](https://www.idc-online.com/technical_references/pdfs/electrical_engineering/Introduction_to_Voltage_Source_Inverters.pdf)
+
+[Sinusoidal modulation](https://www.scribd.com/document/505096270/spwm)
 
 </details>
 
 ## Notes
 
-1. [Notes · All Modules Keynotes](https://drive.google.com/file/d/1F54V3KCnloyJmMjaVy2XY6auSjBXyEE5/view?usp=drivesdk)
-2. [Notes · Topics Outline](https://drive.google.com/file/d/1YXSvAXuE-da-ZKwL_d7O_gHxJ7Gy4E2n/view?usp=drivesdk)
+[Notes · All Modules Keynotes](https://drive.google.com/file/d/1F54V3KCnloyJmMjaVy2XY6auSjBXyEE5/view?usp=drivesdk)
+
+[Notes · Topics Outline](https://drive.google.com/file/d/1YXSvAXuE-da-ZKwL_d7O_gHxJ7Gy4E2n/view?usp=drivesdk)
 
 ## Question Directory
 
 ### Assignments
 
-1. [Assignment](https://drive.google.com/file/d/14qt68EAQ5HHxh99H84321nPhYKITY0cN/view?usp=drivesdk)
+[Assignment](https://drive.google.com/file/d/14qt68EAQ5HHxh99H84321nPhYKITY0cN/view?usp=drivesdk)
 
 ### Mid-Sem PYQ
 
-1. [Mid-Sem · APR24 · 2023-27](https://drive.google.com/file/d/1I8YeZteiYTN2_nBbsTVKtrnj5bzM14yi/view?usp=drivesdk)
-2. [Mid-Sem · APR25 · 2024-28](https://drive.google.com/file/d/1zmvE1x_-tzRYB8ofN6jK36AYXLKt_RkE/view?usp=drivesdk)
+[Mid-Sem · APR24 · 2023-27](https://drive.google.com/file/d/1I8YeZteiYTN2_nBbsTVKtrnj5bzM14yi/view?usp=drivesdk)
+
+[Mid-Sem · APR25 · 2024-28](https://drive.google.com/file/d/1zmvE1x_-tzRYB8ofN6jK36AYXLKt_RkE/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-1. [End-Sem · JUN22 · 2021-25](https://drive.google.com/file/d/1OZJ5Dp2mf1x0qvVQGuF_2V04uTFnEbnu/view?usp=drivesdk)
-2. [End-Sem · JUN23 · 2022-26](https://drive.google.com/file/d/14F2oewjl5puBbR2em2c_cysZSW7fEq6G/view?usp=drivesdk)
-3. [End-Sem · JUN24 · 2023-27](https://drive.google.com/file/d/1e5-mWT6MoVjVSkUHjl-Ee5CCX_yxfsxn/view?usp=drivesdk)
-4. [End-Sem · JUN25 · 2024-28](https://drive.google.com/file/d/1x2_H0TJ8imf-Dram5RnJjLUD_NpZvR_h/view?usp=drivesdk)
+[End-Sem · JUN22 · 2021-25](https://drive.google.com/file/d/1OZJ5Dp2mf1x0qvVQGuF_2V04uTFnEbnu/view?usp=drivesdk)
+
+[End-Sem · JUN23 · 2022-26](https://drive.google.com/file/d/14F2oewjl5puBbR2em2c_cysZSW7fEq6G/view?usp=drivesdk)
+
+[End-Sem · JUN24 · 2023-27](https://drive.google.com/file/d/1e5-mWT6MoVjVSkUHjl-Ee5CCX_yxfsxn/view?usp=drivesdk)
+
+[End-Sem · JUN25 · 2024-28](https://drive.google.com/file/d/1x2_H0TJ8imf-Dram5RnJjLUD_NpZvR_h/view?usp=drivesdk)
 
 ## External Sources
 

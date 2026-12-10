@@ -8,8 +8,9 @@ description: Data Analytics
 
 {% file src="../.gitbook/assets/CSE704-Syllabus-BTECH-CSE+IT.docx.pdf" %}
 
-1. [Syllabus · Doc](https://docs.google.com/document/d/1WSDSHGe8BzqeVv3CY8uJRRZ9v6lw6Jdfg1sHbZoTI_Q/edit?usp=drivesdk)
-2. [Syllabus](https://drive.google.com/file/d/1L_caWBcwYoF30WrW9B50cjWiqt8mfjJL/view?usp=drivesdk)
+[Syllabus · Doc](https://docs.google.com/document/d/1WSDSHGe8BzqeVv3CY8uJRRZ9v6lw6Jdfg1sHbZoTI_Q/edit?usp=drivesdk)
+
+[Syllabus](https://drive.google.com/file/d/1L_caWBcwYoF30WrW9B50cjWiqt8mfjJL/view?usp=drivesdk)
 
 ## Resources
 
@@ -33,7 +34,7 @@ description: Data Analytics
 
 ***
 
-1. [Introduction To Big Data \*](https://drive.google.com/file/d/1hWou9MtIfQN7EyUbCUrqZPHDlXNiBFHm/view?usp=drivesdk)
+[Introduction To Big Data \*](https://drive.google.com/file/d/1hWou9MtIfQN7EyUbCUrqZPHDlXNiBFHm/view?usp=drivesdk)
 
 </details>
 
@@ -58,7 +59,7 @@ description: Data Analytics
 
 ***
 
-1. [Clustering & Classification \*](https://drive.google.com/file/d/1T4y2NXs_l1SgHxq2v4vBr683RdT7WoLb/view?usp=drivesdk)
+[Clustering & Classification \*](https://drive.google.com/file/d/1T4y2NXs_l1SgHxq2v4vBr683RdT7WoLb/view?usp=drivesdk)
 
 </details>
 
@@ -86,7 +87,7 @@ description: Data Analytics
 
 ***
 
-1. [Association & Recommendation \*](https://drive.google.com/file/d/1VFUsazzgBVrAIZplmX8ibvEE_onp3B6Z/view?usp=drivesdk)
+[Association & Recommendation \*](https://drive.google.com/file/d/1VFUsazzgBVrAIZplmX8ibvEE_onp3B6Z/view?usp=drivesdk)
 
 </details>
 
@@ -112,7 +113,7 @@ description: Data Analytics
 
 ***
 
-1. [NoSQL & Data Visualisation \*](https://drive.google.com/file/d/1xunVvWDcx0Xowz4F74B0Jkqtf41N4peB/view?usp=drivesdk)
+[NoSQL & Data Visualisation \*](https://drive.google.com/file/d/1xunVvWDcx0Xowz4F74B0Jkqtf41N4peB/view?usp=drivesdk)
 
 </details>
 
@@ -120,27 +121,37 @@ description: Data Analytics
 
 ## Notes
 
-1. [M1 · Notes · Introduction To Big Data](https://drive.google.com/file/d/1V4SuWVyMAaLxS3Xv6zCFE-6QkejpYGfL/view?usp=drivesdk)
-   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m1-introduction-to-big-data.html)
-2. [M2 · Notes · Clustering & Classification](https://drive.google.com/file/d/1HsSamkNFQsAa9EHibUKq90fJdPqtA7zc/view?usp=drivesdk)
-   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m2-clustering-and-classification.html)
-3. [M3 · Notes · Association & Recommendation System](https://drive.google.com/file/d/1M6200zDbZ3OwCrkSLVprc84yR2MZZlwp/view?usp=drivesdk)
-   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m3-association-and-recommendation-system.html)
-4. [M4 · Notes · NoSQL Data Management & Visualization](https://drive.google.com/file/d/1SMUqY9sITxwd0JgjXP0JxX6YSfK5pGxG/view?usp=drivesdk)
-   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m4-nosql-data-management-and-visualization.html)
+[M1 · Notes · Introduction To Big Data](https://drive.google.com/file/d/1V4SuWVyMAaLxS3Xv6zCFE-6QkejpYGfL/view?usp=drivesdk)
+
+* [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m1-introduction-to-big-data.html)
+
+[M2 · Notes · Clustering & Classification](https://drive.google.com/file/d/1HsSamkNFQsAa9EHibUKq90fJdPqtA7zc/view?usp=drivesdk)
+
+* [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m2-clustering-and-classification.html)
+
+[M3 · Notes · Association & Recommendation System](https://drive.google.com/file/d/1M6200zDbZ3OwCrkSLVprc84yR2MZZlwp/view?usp=drivesdk)
+
+* [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m3-association-and-recommendation-system.html)
+
+[M4 · Notes · NoSQL Data Management & Visualization](https://drive.google.com/file/d/1SMUqY9sITxwd0JgjXP0JxX6YSfK5pGxG/view?usp=drivesdk)
+
+* [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-7/cse704/m4-nosql-data-management-and-visualization.html)
 
 ## Question Directory
 
 ### Assignments
 
-1. [Assignment · 1 & Quiz](https://docs.google.com/document/d/1HHRbfIpinFaEyjYlXrIK645pfu7KoUDz4UvbYNDJvec/edit?usp=drivesdk)
-2. [Assignment 2](https://drive.google.com/file/d/1-C3Xa8cmy_CpeOVfcUFZAQ20Xk_45iwR/view?usp=drivesdk)
+[Assignment · 1 & Quiz](https://docs.google.com/document/d/1HHRbfIpinFaEyjYlXrIK645pfu7KoUDz4UvbYNDJvec/edit?usp=drivesdk)
+
+[Assignment 2](https://drive.google.com/file/d/1-C3Xa8cmy_CpeOVfcUFZAQ20Xk_45iwR/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-1. [End-Sem · JAN23 · 2019-23](https://drive.google.com/file/d/1gJgh1slJqL8clfJXW-6SssJ8k5EDcJ_A/view?usp=drivesdk)
-2. [End-Sem · DEC23 · 2020-24](https://drive.google.com/file/d/1k0vgopEUi-xirNWWGc3D1r0B23CqAsWd/view?usp=drivesdk)
-3. [End-Sem · DEC24 · 2021-25](https://drive.google.com/file/d/1sIy-4PpEA4y5PKjhNSTAtBCLoLEt3Lvx/view?usp=drivesdk)
+[End-Sem · JAN23 · 2019-23](https://drive.google.com/file/d/1gJgh1slJqL8clfJXW-6SssJ8k5EDcJ_A/view?usp=drivesdk)
+
+[End-Sem · DEC23 · 2020-24](https://drive.google.com/file/d/1k0vgopEUi-xirNWWGc3D1r0B23CqAsWd/view?usp=drivesdk)
+
+[End-Sem · DEC24 · 2021-25](https://drive.google.com/file/d/1sIy-4PpEA4y5PKjhNSTAtBCLoLEt3Lvx/view?usp=drivesdk)
 
 ***
 

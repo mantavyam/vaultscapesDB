@@ -23,7 +23,7 @@ description: Applied Chemistry
 
 ***
 
-1. [Chemical Bonding](https://drive.google.com/file/d/1ud_fk76Vv7ck9WOW08Y7WRZmkIDp_3Qr/view?usp=drivesdk)
+[Chemical Bonding](https://drive.google.com/file/d/1ud_fk76Vv7ck9WOW08Y7WRZmkIDp_3Qr/view?usp=drivesdk)
 
 </details>
 
@@ -46,7 +46,7 @@ description: Applied Chemistry
 
 ***
 
-1. [Thermodynamics & Equilibrium](https://drive.google.com/file/d/1uD4mcDSetOypae4S0ozeNuBiJoYPx3jc/view?usp=drivesdk)
+[Thermodynamics & Equilibrium](https://drive.google.com/file/d/1uD4mcDSetOypae4S0ozeNuBiJoYPx3jc/view?usp=drivesdk)
 
 </details>
 
@@ -63,7 +63,7 @@ description: Applied Chemistry
 
 ***
 
-1. [Stereochemistry](https://drive.google.com/file/d/1MrAXfjue5q-DGCmSa1hGL9ImSPe9FfHZ/view?usp=drivesdk)
+[Stereochemistry](https://drive.google.com/file/d/1MrAXfjue5q-DGCmSa1hGL9ImSPe9FfHZ/view?usp=drivesdk)
 
 </details>
 
@@ -82,7 +82,7 @@ description: Applied Chemistry
 
 ***
 
-1. [Polymers](https://drive.google.com/file/d/1AXPKNxQo7Z2OB8pHF7AtFm9BgqVI1zy5/view?usp=drivesdk)
+[Polymers](https://drive.google.com/file/d/1AXPKNxQo7Z2OB8pHF7AtFm9BgqVI1zy5/view?usp=drivesdk)
 
 </details>
 
@@ -104,7 +104,7 @@ description: Applied Chemistry
 
 ***
 
-1. [Water Treatment](https://drive.google.com/file/d/1U41L0iqglp1yqoM3gF5Mpz7JB3_aQTs6/view?usp=drivesdk)
+[Water Treatment](https://drive.google.com/file/d/1U41L0iqglp1yqoM3gF5Mpz7JB3_aQTs6/view?usp=drivesdk)
 
 </details>
 
@@ -120,47 +120,63 @@ description: Applied Chemistry
 
 ***
 
-1. [L1 · IR Spectroscopy](https://drive.google.com/file/d/1_Has133txS3KhYqOAL2IwdmpArvXLV_3/view?usp=drivesdk)
-2. [L2 · UV Spectroscopy](https://drive.google.com/file/d/1aMaHZ9Y1ON4Qz7pmmYvlMHoxBvw_fIFc/view?usp=drivesdk)
-3. [L3 · NMR Spectroscopy](https://drive.google.com/file/d/1M29KLG8ARXNSYt-QHLUCNlUd8l7hp-IX/view?usp=drivesdk)
-4. [Spectroscopy Techniques: IR/UV/NMR](https://youtu.be/YaHAgI6Vao0?si=gOYsto-8MmnQEeZe)
+[L1 · IR Spectroscopy](https://drive.google.com/file/d/1_Has133txS3KhYqOAL2IwdmpArvXLV_3/view?usp=drivesdk)
+
+[L2 · UV Spectroscopy](https://drive.google.com/file/d/1aMaHZ9Y1ON4Qz7pmmYvlMHoxBvw_fIFc/view?usp=drivesdk)
+
+[L3 · NMR Spectroscopy](https://drive.google.com/file/d/1M29KLG8ARXNSYt-QHLUCNlUd8l7hp-IX/view?usp=drivesdk)
+
+[Spectroscopy Techniques: IR/UV/NMR](https://youtu.be/YaHAgI6Vao0?si=gOYsto-8MmnQEeZe)
 
 </details>
 
 ## Notes
 
-1. [M1 · Notes · Chemical Bonding](https://drive.google.com/file/d/1St9sjwgBc4Nw1GBQa66TGNfm2MKpSwQB/view?usp=drivesdk)
-2. [M2 · Notes · Thermodynamics](https://drive.google.com/file/d/1Z2AR3ZHrvifDW655luXnzATIT7KBVjH2/view?usp=drivesdk)
-3. [M3 · Notes · Stereochemistry](https://drive.google.com/file/d/1Ujk3SqhW49sY6aZKnMqjFqNRucDK5OY0/view?usp=drivesdk)
-4. [M4 · Notes · Polymers](https://drive.google.com/file/d/1uJOl6M_2ScP3ICvCVHdxrJP7Rw5QhEu7/view?usp=drivesdk)
-5. [M5 & M6 · Notes · Water & Spectroscopy](https://drive.google.com/file/d/1IgcRMEAJexFUQjnTwY-g23JQVyp_gX9s/view?usp=drivesdk)
-6. [M6 · Notes · Spectroscopy One Page](https://drive.google.com/file/d/1szrfLK7t2WCAsbjbmREi2lHNdSy7R1wE/view?usp=drivesdk)
-7. [Notes · Important Concepts](https://drive.google.com/file/d/1kSFLZZQVW9XlzTM3PaO53VQ4TLXlvSr3/view?usp=drivesdk)
-8. [Notes · Mid-Sem Short](https://drive.google.com/file/d/1QluvSru5bJqXwGTPmhHUSq6eD0ISRPWg/view?usp=drivesdk)
+[M1 · Notes · Chemical Bonding](https://drive.google.com/file/d/1St9sjwgBc4Nw1GBQa66TGNfm2MKpSwQB/view?usp=drivesdk)
+
+[M2 · Notes · Thermodynamics](https://drive.google.com/file/d/1Z2AR3ZHrvifDW655luXnzATIT7KBVjH2/view?usp=drivesdk)
+
+[M3 · Notes · Stereochemistry](https://drive.google.com/file/d/1Ujk3SqhW49sY6aZKnMqjFqNRucDK5OY0/view?usp=drivesdk)
+
+[M4 · Notes · Polymers](https://drive.google.com/file/d/1uJOl6M_2ScP3ICvCVHdxrJP7Rw5QhEu7/view?usp=drivesdk)
+
+[M5 & M6 · Notes · Water & Spectroscopy](https://drive.google.com/file/d/1IgcRMEAJexFUQjnTwY-g23JQVyp_gX9s/view?usp=drivesdk)
+
+[M6 · Notes · Spectroscopy One Page](https://drive.google.com/file/d/1szrfLK7t2WCAsbjbmREi2lHNdSy7R1wE/view?usp=drivesdk)
+
+[Notes · Important Concepts](https://drive.google.com/file/d/1kSFLZZQVW9XlzTM3PaO53VQ4TLXlvSr3/view?usp=drivesdk)
+
+[Notes · Mid-Sem Short](https://drive.google.com/file/d/1QluvSru5bJqXwGTPmhHUSq6eD0ISRPWg/view?usp=drivesdk)
 
 ## Question Directory
 
 ### Assignments
 
-1. [Assignment · Back · NOV24](https://drive.google.com/file/d/1FP5DLmogl1GtV78NnXZpoOh1shqKwWmW/view?usp=drivesdk)
-2. [Assignment · End-Sem](https://drive.google.com/file/d/1y-xKGEWA8gYxcKD9fNIeKuohxTYEvj9h/view?usp=drivesdk)
-3. [Assignment Response](https://drive.google.com/file/d/1OayNj5pGep1708RaPGaGTdSNwLMC22xV/view?usp=drivesdk)
+[Assignment · Back · NOV24](https://drive.google.com/file/d/1FP5DLmogl1GtV78NnXZpoOh1shqKwWmW/view?usp=drivesdk)
+
+[Assignment · End-Sem](https://drive.google.com/file/d/1y-xKGEWA8gYxcKD9fNIeKuohxTYEvj9h/view?usp=drivesdk)
+
+[Assignment Response](https://drive.google.com/file/d/1OayNj5pGep1708RaPGaGTdSNwLMC22xV/view?usp=drivesdk)
 
 ### Mid-Sem PYQ
 
-1. [Mid-Sem · OCT23 · 2023-27](https://drive.google.com/file/d/1K6IJw-AKF7U2BxNUBqoVT9AFZ1wgci-Q/view?usp=drivesdk)
-2. [Mid-Sem · APR25 · 2024-28](https://drive.google.com/file/d/1-4Z1Apu4ukBTYGU6thB1XVUEm0Btlj7f/view?usp=drivesdk)
+[Mid-Sem · OCT23 · 2023-27](https://drive.google.com/file/d/1K6IJw-AKF7U2BxNUBqoVT9AFZ1wgci-Q/view?usp=drivesdk)
+
+[Mid-Sem · APR25 · 2024-28](https://drive.google.com/file/d/1-4Z1Apu4ukBTYGU6thB1XVUEm0Btlj7f/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-1. [End-Sem · JAN23 · 2022-26](https://drive.google.com/file/d/1EEjQ9WBKbXe_XA5IEFZuqGFoEIrBtP-4/view?usp=drivesdk)
-2. [End-Sem · JAN24 · 2023-27](https://drive.google.com/file/d/1KygNQF40xNW8Kaathp37X3Y0VXowXfdN/view?usp=drivesdk)
-3. [End-Sem · JUN25 · 2024-28](https://drive.google.com/file/d/1xcaY9s7hUJKVF4RtDNkIYQvM0lwwOrpg/view?usp=drivesdk)
-4. [End-Sem · JAN23](https://file.notion.so/f/f/a55e0ddd-0663-44e4-aa54-2e6bc5b00199/97005b04-bad4-447d-92eb-0aca5f2128c1/Chem_PYQ.jpg?downloadName=Chem+PYQ.jpg&expirationTimestamp=1736956800000&id=ccf5f656-2145-4e47-b911-ef3446d8d868&signature=TUA3vo-vXqZaItfZDz5LtMmbDVK48UqN3E4m689zFfI&spaceId=a55e0ddd-0663-44e4-aa54-2e6bc5b00199&table=block)
+[End-Sem · JAN23 · 2022-26](https://drive.google.com/file/d/1EEjQ9WBKbXe_XA5IEFZuqGFoEIrBtP-4/view?usp=drivesdk)
+
+[End-Sem · JAN24 · 2023-27](https://drive.google.com/file/d/1KygNQF40xNW8Kaathp37X3Y0VXowXfdN/view?usp=drivesdk)
+
+[End-Sem · JUN25 · 2024-28](https://drive.google.com/file/d/1xcaY9s7hUJKVF4RtDNkIYQvM0lwwOrpg/view?usp=drivesdk)
+
+[End-Sem · JAN23](https://file.notion.so/f/f/a55e0ddd-0663-44e4-aa54-2e6bc5b00199/97005b04-bad4-447d-92eb-0aca5f2128c1/Chem_PYQ.jpg?downloadName=Chem+PYQ.jpg&expirationTimestamp=1736956800000&id=ccf5f656-2145-4e47-b911-ef3446d8d868&signature=TUA3vo-vXqZaItfZDz5LtMmbDVK48UqN3E4m689zFfI&spaceId=a55e0ddd-0663-44e4-aa54-2e6bc5b00199&table=block)
 
 ### Back Papers
 
-1. [Back Paper · NOV24 · 2023-27](https://drive.google.com/file/d/13_mslOhgFzRmCMahSb1E5voMK7KsWtbA/view?usp=drivesdk)
+[Back Paper · NOV24 · 2023-27](https://drive.google.com/file/d/13_mslOhgFzRmCMahSb1E5voMK7KsWtbA/view?usp=drivesdk)
 
 ## External Sources
 

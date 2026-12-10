@@ -311,7 +311,7 @@ def display(items, ctx=None):
 
 
 def raw_tables(md):
-    """Hand-written View/Download tables in config blocks -> the same numbered link list.
+    """Hand-written View/Download tables in config blocks -> the same plain link lines.
     Tables inside {% tabs %} are GitBook special content and stay as written."""
     out, rows, in_tabs = [], [], False
 
@@ -329,7 +329,7 @@ def raw_tables(md):
             url = next((m.group(1) for c in cells[1:] for m in [re.search(r'\]\((https?://[^)]+)\)', c)] if m), None)
             if url:
                 links.append(f'[{esc(label(cells[0]))}]({url})')
-        out.extend(numbered(links)[:-1] if links and len(links) == len(rows) - 2 else rows)
+        out.extend(plain(links)[:-1] if links and len(links) == len(rows) - 2 else rows)
         rows.clear()
     for line in md.split('\n'):
         if '{% tabs %}' in line:
@@ -365,12 +365,13 @@ def marks(items, ctx=None):
     return lab, [y for n in notes for y in (n, '')]   # one blockquote per credit
 
 
-def numbered(rows):
-    return [f'{i}. {r}' for i, r in enumerate(rows, 1)] + ['']
+def plain(rows):
+    """Plain text hyperlinks, one per paragraph (no list markers)."""
+    return [y for r in rows for y in (r, '')]
 
 
 def table(items, lab=None, ctx=None):
-    """One numbered line per file: the short label links to the file (Drive viewer, which has
+    """One plain link line per file: the short label links to the file (Drive viewer, which has
     its own download button), so each line reads on one line on a phone.
     With `lab` (from a marks() over a wider list) items get its stars and no footnote here."""
     lab, foot = (lab, []) if lab else marks(items, ctx)
@@ -378,7 +379,7 @@ def table(items, lab=None, ctx=None):
     rows = [f'[{lab(x)}]({x["view"]})' for x in items if x['type'] == 'file']
     rows += [f'[{lab(x)}]({x["url"]})' for x in items if x['type'] in ('video', 'web')]
     if rows:
-        out += numbered(rows)
+        out += plain(rows)
     return '\n'.join(out + foot)
 
 
@@ -388,12 +389,10 @@ def notes_table(items, ctx=None):
     files = [x for x in items if x['type'] == 'file']
     rest = [x for x in items if x['type'] != 'file']
     out = []
-    for n, x in enumerate(files, 1):
-        out.append(f'{n}. [{lab(x)}]({x["view"] or x.get("web")})')
+    for x in files:
+        out += [f'[{lab(x)}]({x["view"] or x.get("web")})', '']
         if x.get('web') and x['view']:
-            out.append(f'   1. [Read On The Web]({x["web"]})')
-    if files:
-        out.append('')
+            out += [f'* [Read On The Web]({x["web"]})', '']
     if rest:
         out.append(table(rest, lab))
     return '\n'.join(out + foot)

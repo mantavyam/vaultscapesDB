@@ -42,8 +42,8 @@ No `X` prefixes, and the year tag matches the folder it sits in.
     ## Syllabus                        official PDF, plus syllabus extras list
     ## Resources                       (labs: ## Experiments)
        general list, then one <details> per module:
-       <summary>M1: Title</summary> → nested topic tree → *** → numbered link lists
-    ## Notes                           numbered list; web page nested under its PDF
+       <summary>M1: Title</summary> → nested topic tree → *** → plain link lines
+    ## Notes                           plain link lines; web page as a bullet under its PDF
     ## Question Directory              ### Question Bank, Assignments, Mid-Sem PYQ, End-Sem PYQ, Back Papers, Expected Questions
     ## External Sources                third-party links, kept as they were
     ***  then footer                   app, Discord, credit form, feedback form: each an embed with a one-line caption saying why to click
@@ -61,13 +61,13 @@ The semester README holds:
   - CSE104: the Important Codes were moved to the CSE124 Question Directory.
   - CSE224: each experiment's C++ solution stays inside that experiment (`module_bodies`).
   - NTP330: the step-by-step Term Paper guide (with its stepper) is kept as written (`verbatim`); only the frontmatter, H1, Resources table and footer are standard.
-  - CSE202: the DSA Articles library keeps its categories, as numbered link lists (`raw`, bucket `resources_end`).
+  - CSE202: the DSA Articles library keeps its categories, as plain link lines (`raw`, bucket `resources_end`).
 
 **Other branches:** Mechanical and other branches' PYQs get no subject or branch page. They are listed only on the semester README, after the CSE/IT papers, under `### Other Branches`: any Drive file whose code has no page in the semester config lands there. Their names carry the branch, via the optional 9th TSV column (e.g. `BTECH-ECE`; default `BTECH-CSE+IT`). Semester-wide files use code `ALL` (`YxSy-ALL-SUBJECTS-…`) and go under the README Syllabus.
 
 Link presentation (no tables: on a phone a table squeezes long names into a column):
-- **Every file is one numbered line**, its short label linking to the Drive viewer (which has its own download button; GitBook adds its own link arrow, so no glyphs). Videos and readings use the same list. Accordion `<summary>` headers are never bold.
-- **Notes:** the PDF line, with its site page nested under it: `   1. [Read On The Web](…)`. Web-only notes link straight to the site page.
+- **Every file is one plain link line** (its own paragraph, no list marker), its short label linking to the Drive viewer (which has its own download button; GitBook adds its own link arrow, so no glyphs). Videos and readings use the same list. Accordion `<summary>` headers are never bold.
+- **Notes:** the PDF line, with its site page as a bullet under it: `* [Read On The Web](…)`. Web-only notes link straight to the site page.
 - **Short labels** (`labels.py`): the Drive name minus what the page already says (semester, course, tag, branch), in the same order, segments joined by ` · `:
   `Y3S6-CSE604-PST-M1-L6-Array-of-Pointers-vs-Pointer-to-Array-BTECH-CSE+IT-2023-27` → `M1 · L6 · Array Of Pointers Vs Pointer To Array`;
   `…-EndSem-PYQ-JUN24-Solutions-BTECH-CSE+IT-2021-25` → `End-Sem · JUN24 · Solutions · 2021-25` (batch only on exam papers).

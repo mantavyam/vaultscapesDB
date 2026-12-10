@@ -30,7 +30,7 @@ description: Operating Systems
 
 ***
 
-1. [Introduction & Evolution](https://drive.google.com/file/d/14-HQoq8fanCRH4yGmFSqsS4aNdwGoQD9/view?usp=drivesdk)
+[Introduction & Evolution](https://drive.google.com/file/d/14-HQoq8fanCRH4yGmFSqsS4aNdwGoQD9/view?usp=drivesdk)
 
 </details>
 
@@ -69,8 +69,9 @@ description: Operating Systems
 
 ***
 
-1. [Process Management Part 1](https://drive.google.com/file/d/1-eT3DU2EFgopPmesHtPtwdM56qOG9NSh/view?usp=drivesdk)
-2. [Process Synchronization Part 2](https://drive.google.com/file/d/1-eD_MWS4WYY5VF8TwcSEs6J2lZqYQGC9/view?usp=drivesdk)
+[Process Management Part 1](https://drive.google.com/file/d/1-eT3DU2EFgopPmesHtPtwdM56qOG9NSh/view?usp=drivesdk)
+
+[Process Synchronization Part 2](https://drive.google.com/file/d/1-eD_MWS4WYY5VF8TwcSEs6J2lZqYQGC9/view?usp=drivesdk)
 
 </details>
 
@@ -93,7 +94,7 @@ description: Operating Systems
 
 ***
 
-1. [Memory Management](https://drive.google.com/file/d/1Vk40TUq6Mfd9Nv7WzZzLWNWgFdS1gyfM/view?usp=drivesdk)
+[Memory Management](https://drive.google.com/file/d/1Vk40TUq6Mfd9Nv7WzZzLWNWgFdS1gyfM/view?usp=drivesdk)
 
 </details>
 
@@ -110,7 +111,7 @@ description: Operating Systems
 
 ***
 
-1. [Device Management](https://drive.google.com/file/d/1F7N9Dcce-S_c-KkP8SV2SLeT_TU3gpJ6/view?usp=drivesdk)
+[Device Management](https://drive.google.com/file/d/1F7N9Dcce-S_c-KkP8SV2SLeT_TU3gpJ6/view?usp=drivesdk)
 
 </details>
 
@@ -130,42 +131,49 @@ description: Operating Systems
 
 ***
 
-1. [File Systems & IO System](https://drive.google.com/file/d/1Hf1UMEYP0Glv1ZMW1uoLJ6AZGOQUcx5P/view?usp=drivesdk)
+[File Systems & IO System](https://drive.google.com/file/d/1Hf1UMEYP0Glv1ZMW1uoLJ6AZGOQUcx5P/view?usp=drivesdk)
 
 </details>
 
 ## Notes
 
-1. [M1 · Notes · Evolution Full](https://drive.google.com/file/d/1PuI3Z-n0hgfTaBcJlnDoHNFk3zzfNK_r/view?usp=drivesdk)
-2. [M2 · Notes · Process Full](https://drive.google.com/file/d/1Q0M9Wz3amh8EmOuN8GP_SIBQGq869Usb/view?usp=drivesdk)
-3. [M3 · Notes · Memory Full](https://drive.google.com/file/d/160PCaPCtaA2w6QVCRnR2V-bLS6GS443a/view?usp=drivesdk)
-4. [M4 · Notes · Device Full](https://drive.google.com/file/d/1bsT1EOKsuohnr0l4jTxB4y_Y7UjTDB5P/view?usp=drivesdk)
-5. [Notes · Mid-Sem Short · M1 & M2](https://drive.google.com/file/d/1dYg4_Wq6x5NVW2SM8WRaie25IUwdQs9L/view?usp=drivesdk)
+[M1 · Notes · Evolution Full](https://drive.google.com/file/d/1PuI3Z-n0hgfTaBcJlnDoHNFk3zzfNK_r/view?usp=drivesdk)
+
+[M2 · Notes · Process Full](https://drive.google.com/file/d/1Q0M9Wz3amh8EmOuN8GP_SIBQGq869Usb/view?usp=drivesdk)
+
+[M3 · Notes · Memory Full](https://drive.google.com/file/d/160PCaPCtaA2w6QVCRnR2V-bLS6GS443a/view?usp=drivesdk)
+
+[M4 · Notes · Device Full](https://drive.google.com/file/d/1bsT1EOKsuohnr0l4jTxB4y_Y7UjTDB5P/view?usp=drivesdk)
+
+[Notes · Mid-Sem Short · M1 & M2](https://drive.google.com/file/d/1dYg4_Wq6x5NVW2SM8WRaie25IUwdQs9L/view?usp=drivesdk)
 
 ## Question Directory
 
 ### Question Bank
 
-1. [Question Bank](https://drive.google.com/file/d/1DXLDE_ycf3uMcHha57plojtLu4UPgLt9/view?usp=drivesdk)
+[Question Bank](https://drive.google.com/file/d/1DXLDE_ycf3uMcHha57plojtLu4UPgLt9/view?usp=drivesdk)
 
 ### Assignments
 
-1. [Assignment 1](https://drive.google.com/file/d/1JF579lYocdgoekXg0EEmDwxlLhP7f2XP/view?usp=drivesdk)
+[Assignment 1](https://drive.google.com/file/d/1JF579lYocdgoekXg0EEmDwxlLhP7f2XP/view?usp=drivesdk)
 
 ### Mid-Sem PYQ
 
-1. [Mid-Sem · APR25 · 2023-27](https://drive.google.com/file/d/1qMajk2OWCY4SGxSyM1PRDtyN4GoMzUJe/view?usp=drivesdk)
+[Mid-Sem · APR25 · 2023-27](https://drive.google.com/file/d/1qMajk2OWCY4SGxSyM1PRDtyN4GoMzUJe/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-1. [End-Sem · MAY22 · 2020-24](https://drive.google.com/file/d/1UaUD_pU7e_-VcTMsZHkF0M4siH-fx6cr/view?usp=drivesdk)
-2. [End-Sem · JUN23 · 2021-25](https://drive.google.com/file/d/1ECC14zNqsOCIW6BXM_2nWRk75IBYIEgS/view?usp=drivesdk)
-3. [End-Sem · JUN24 · 2022-26](https://drive.google.com/file/d/1IROdO-92Ue1i9IVKwDndy6Y6xbRoH-W8/view?usp=drivesdk)
-4. [End-Sem · JUN25 · 2023-27](https://drive.google.com/file/d/1XCAy-0T_vjVCEJOSn_EyCJIy3YtLuwBN/view?usp=drivesdk)
+[End-Sem · MAY22 · 2020-24](https://drive.google.com/file/d/1UaUD_pU7e_-VcTMsZHkF0M4siH-fx6cr/view?usp=drivesdk)
+
+[End-Sem · JUN23 · 2021-25](https://drive.google.com/file/d/1ECC14zNqsOCIW6BXM_2nWRk75IBYIEgS/view?usp=drivesdk)
+
+[End-Sem · JUN24 · 2022-26](https://drive.google.com/file/d/1IROdO-92Ue1i9IVKwDndy6Y6xbRoH-W8/view?usp=drivesdk)
+
+[End-Sem · JUN25 · 2023-27](https://drive.google.com/file/d/1XCAy-0T_vjVCEJOSn_EyCJIy3YtLuwBN/view?usp=drivesdk)
 
 ### Back Papers
 
-1. [Back Paper · MAY26 · 2023-27](https://drive.google.com/file/d/1jEmnjjtE8G4k8OzGlXywFTPopdv7-DVh/view?usp=drivesdk)
+[Back Paper · MAY26 · 2023-27](https://drive.google.com/file/d/1jEmnjjtE8G4k8OzGlXywFTPopdv7-DVh/view?usp=drivesdk)
 
 ## External Sources
 

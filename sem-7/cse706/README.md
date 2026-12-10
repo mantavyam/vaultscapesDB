@@ -8,7 +8,7 @@ description: Application of Cyber Security
 
 {% file src="../.gitbook/assets/CSE706-Syllabus-BTECH-CSE.pdf" %}
 
-1. [Syllabus](https://drive.google.com/file/d/1NLqzxo6ZdfDn8uXBENycyMA_poXDmPBc/view?usp=drivesdk)
+[Syllabus](https://drive.google.com/file/d/1NLqzxo6ZdfDn8uXBENycyMA_poXDmPBc/view?usp=drivesdk)
 
 ## Resources
 
@@ -28,7 +28,7 @@ description: Application of Cyber Security
 
 ***
 
-1. [Digital Security Primitives \*](https://drive.google.com/file/d/114Kv4cNH3ILWaP0CLm-OXvmp6Rv4RJLI/view?usp=drivesdk)
+[Digital Security Primitives \*](https://drive.google.com/file/d/114Kv4cNH3ILWaP0CLm-OXvmp6Rv4RJLI/view?usp=drivesdk)
 
 </details>
 
@@ -51,7 +51,7 @@ description: Application of Cyber Security
 
 ***
 
-1. [Detecting & Preventing Attacks \*](https://drive.google.com/file/d/18dRrfMbhArjgewpule1fp_psPJ_CiJW2/view?usp=drivesdk)
+[Detecting & Preventing Attacks \*](https://drive.google.com/file/d/18dRrfMbhArjgewpule1fp_psPJ_CiJW2/view?usp=drivesdk)
 
 </details>
 
@@ -72,7 +72,7 @@ description: Application of Cyber Security
 
 ***
 
-1. [Communication Characteristics & Deployment Mechanisms \*](https://drive.google.com/file/d/1uPYros-tItA1epWwUT-o9iE2cxXfcp54/view?usp=drivesdk)
+[Communication Characteristics & Deployment Mechanisms \*](https://drive.google.com/file/d/1uPYros-tItA1epWwUT-o9iE2cxXfcp54/view?usp=drivesdk)
 
 </details>
 
@@ -106,7 +106,7 @@ description: Application of Cyber Security
 
 ***
 
-1. [Cyber Security Issues \*](https://drive.google.com/file/d/1Qj9TWFhqtC7-1vw7NXWg3Mep0PnxKVr6/view?usp=drivesdk)
+[Cyber Security Issues \*](https://drive.google.com/file/d/1Qj9TWFhqtC7-1vw7NXWg3Mep0PnxKVr6/view?usp=drivesdk)
 
 </details>
 

@@ -8,7 +8,7 @@ description: Communication Skills – VI
 
 {% file src="../.gitbook/assets/BCU641-Syllabus-BTECH-CSE+IT.pdf" %}
 
-1. [Syllabus](https://drive.google.com/file/d/1ZMyK-TdlX_x2WpIr8dXUZQiSM3dh36_-/view?usp=drivesdk)
+[Syllabus](https://drive.google.com/file/d/1ZMyK-TdlX_x2WpIr8dXUZQiSM3dh36_-/view?usp=drivesdk)
 
 ## Resources
 
@@ -25,7 +25,7 @@ description: Communication Skills – VI
 
 ***
 
-1. [Social Communication Essentials](https://drive.google.com/file/d/1UmI9LtVedHDON43oPGALqTbqbhB266OV/view?usp=drivesdk)
+[Social Communication Essentials](https://drive.google.com/file/d/1UmI9LtVedHDON43oPGALqTbqbhB266OV/view?usp=drivesdk)
 
 </details>
 
@@ -48,7 +48,7 @@ description: Communication Skills – VI
 
 ***
 
-1. [Workplace Interpersonal Skills](https://drive.google.com/file/d/1ZYp9O3gnF5TU2qBtTNS-jUZxEiEvnrmX/view?usp=drivesdk)
+[Workplace Interpersonal Skills](https://drive.google.com/file/d/1ZYp9O3gnF5TU2qBtTNS-jUZxEiEvnrmX/view?usp=drivesdk)
 
 </details>
 
@@ -80,35 +80,47 @@ description: Communication Skills – VI
 
 ***
 
-1. [Prose 1 Secret Of Socrates](https://drive.google.com/file/d/1Yn44ztyjM9XKHxqLkO4XzNzIcDxUJFDz/view?usp=drivesdk)
-2. [Prose 2 My Financial Career](https://drive.google.com/file/d/1XkvGOqzhflwRLZQn2-4rCge9xc4NQE2w/view?usp=drivesdk)
-3. [Prose 3 The Luncheon](https://drive.google.com/file/d/1FQbg4_GCtwBKQIIYY7SUruD9ZkAY4VEK/view?usp=drivesdk)
-4. [Prose 4 The National Flag](https://drive.google.com/file/d/1oJ5Y_prOQQLjDa5RYcXwLi76cyyIRa6D/view?usp=drivesdk)
+[Prose 1 Secret Of Socrates](https://drive.google.com/file/d/1Yn44ztyjM9XKHxqLkO4XzNzIcDxUJFDz/view?usp=drivesdk)
+
+[Prose 2 My Financial Career](https://drive.google.com/file/d/1XkvGOqzhflwRLZQn2-4rCge9xc4NQE2w/view?usp=drivesdk)
+
+[Prose 3 The Luncheon](https://drive.google.com/file/d/1FQbg4_GCtwBKQIIYY7SUruD9ZkAY4VEK/view?usp=drivesdk)
+
+[Prose 4 The National Flag](https://drive.google.com/file/d/1oJ5Y_prOQQLjDa5RYcXwLi76cyyIRa6D/view?usp=drivesdk)
 
 </details>
 
 ## Notes
 
-1. [M1 · Notes · Social Communication Essentials](https://drive.google.com/file/d/1QBkNG-EPj3Y-CW9v_OiARB5H9rguyY2V/view?usp=drivesdk)
-   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/bcu641/m1-social-communication-essentials.html)
-2. [M2 · Notes · Workplace Interpersonal Skills](https://drive.google.com/file/d/1XtTw5yvFyUzH16RyUiwn_mKY2xTOCNDo/view?usp=drivesdk)
-   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/bcu641/m2-workplace-interpersonal-skills.html)
-3. [M3 · Notes · Verbal Ability](https://drive.google.com/file/d/1V37iPiA3YUd9oEAQtira8nhnbz5vn3ik/view?usp=drivesdk)
-   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/bcu641/m3-verbal-ability.html)
-4. [M4 · Notes · Prose](https://drive.google.com/file/d/1-aFxUr3RVNscg1-bOGNXIfohS2qxpir9/view?usp=drivesdk)
-   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/bcu641/m4-prose.html)
-5. [Notes · All Modules Syllabus Outline](https://docs.google.com/document/d/1fIKGd61IBpwOnlgBHIoj9YusLqFAYLRuXf-4tIv2g_g/edit?usp=drivesdk)
+[M1 · Notes · Social Communication Essentials](https://drive.google.com/file/d/1QBkNG-EPj3Y-CW9v_OiARB5H9rguyY2V/view?usp=drivesdk)
+
+* [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/bcu641/m1-social-communication-essentials.html)
+
+[M2 · Notes · Workplace Interpersonal Skills](https://drive.google.com/file/d/1XtTw5yvFyUzH16RyUiwn_mKY2xTOCNDo/view?usp=drivesdk)
+
+* [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/bcu641/m2-workplace-interpersonal-skills.html)
+
+[M3 · Notes · Verbal Ability](https://drive.google.com/file/d/1V37iPiA3YUd9oEAQtira8nhnbz5vn3ik/view?usp=drivesdk)
+
+* [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/bcu641/m3-verbal-ability.html)
+
+[M4 · Notes · Prose](https://drive.google.com/file/d/1-aFxUr3RVNscg1-bOGNXIfohS2qxpir9/view?usp=drivesdk)
+
+* [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/bcu641/m4-prose.html)
+
+[Notes · All Modules Syllabus Outline](https://docs.google.com/document/d/1fIKGd61IBpwOnlgBHIoj9YusLqFAYLRuXf-4tIv2g_g/edit?usp=drivesdk)
 
 ## Question Directory
 
 ### Assignments
 
-1. [Assignment](https://drive.google.com/file/d/1aLYsTQSWtqNyKPoR3bHV7vgpJXXZ87LC/view?usp=drivesdk)
-2. [Assignment · Doc](https://docs.google.com/document/d/1l9OStzQS1BcteLI31HWJgKP_vEvgFBIEBjyWwTimHoA/edit?usp=drivesdk)
+[Assignment](https://drive.google.com/file/d/1aLYsTQSWtqNyKPoR3bHV7vgpJXXZ87LC/view?usp=drivesdk)
+
+[Assignment · Doc](https://docs.google.com/document/d/1l9OStzQS1BcteLI31HWJgKP_vEvgFBIEBjyWwTimHoA/edit?usp=drivesdk)
 
 ### End-Sem PYQ
 
-1. [End-Sem · JUN26 · 2023-27](https://drive.google.com/file/d/1YEM0k7CtkOzy1CTCnulecz9wSHANIjwr/view?usp=drivesdk)
+[End-Sem · JUN26 · 2023-27](https://drive.google.com/file/d/1YEM0k7CtkOzy1CTCnulecz9wSHANIjwr/view?usp=drivesdk)
 
 ***
 

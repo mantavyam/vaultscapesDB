@@ -8,7 +8,7 @@ description: Software Engineering
 
 {% file src="../.gitbook/assets/CSE605-Syllabus-Software-Engineering-BTECH-CSE+IT.pdf" %}
 
-1. [Syllabus](https://drive.google.com/file/d/11Pae4Wo3PCkc0HDNzQYE3UQlp5sd0XT5/view?usp=drivesdk)
+[Syllabus](https://drive.google.com/file/d/11Pae4Wo3PCkc0HDNzQYE3UQlp5sd0XT5/view?usp=drivesdk)
 
 ## Resources
 
@@ -27,8 +27,9 @@ description: Software Engineering
 
 ***
 
-1. [L1 · Introduction](https://drive.google.com/file/d/1pQOJaVTuqmddEW3NGA9QNphXkb_6CGAe/view?usp=drivesdk)
-2. [L2 · Introduction](https://drive.google.com/file/d/1glRPKpwI81n44X4NBnPB38ns2NDDvjQ5/view?usp=drivesdk)
+[L1 · Introduction](https://drive.google.com/file/d/1pQOJaVTuqmddEW3NGA9QNphXkb_6CGAe/view?usp=drivesdk)
+
+[L2 · Introduction](https://drive.google.com/file/d/1glRPKpwI81n44X4NBnPB38ns2NDDvjQ5/view?usp=drivesdk)
 
 </details>
 
@@ -53,7 +54,7 @@ description: Software Engineering
 
 ***
 
-1. [Complete Lectures](https://drive.google.com/file/d/1OKm2uG1LygFqpXmuYLzsPCxRNkiWiWsD/view?usp=drivesdk)
+[Complete Lectures](https://drive.google.com/file/d/1OKm2uG1LygFqpXmuYLzsPCxRNkiWiWsD/view?usp=drivesdk)
 
 </details>
 
@@ -80,7 +81,7 @@ description: Software Engineering
 
 ***
 
-1. [Complete Lectures · Doc](https://drive.google.com/file/d/1HC2EEGyIeMddGGbsmewR6oVsU4BUjpOi/view?usp=drivesdk)
+[Complete Lectures · Doc](https://drive.google.com/file/d/1HC2EEGyIeMddGGbsmewR6oVsU4BUjpOi/view?usp=drivesdk)
 
 </details>
 
@@ -117,7 +118,7 @@ description: Software Engineering
 
 ***
 
-1. [Complete Lectures · Doc](https://drive.google.com/file/d/196nWWgOC-slB3_yBGMV8I3vHMRQOfOUa/view?usp=drivesdk)
+[Complete Lectures · Doc](https://drive.google.com/file/d/196nWWgOC-slB3_yBGMV8I3vHMRQOfOUa/view?usp=drivesdk)
 
 </details>
 
@@ -136,46 +137,65 @@ description: Software Engineering
 
 ***
 
-1. [Complete Lectures · Doc](https://drive.google.com/file/d/1sAGuQE67o11Q3x1c3TEF1nDqPilQhLcG/view?usp=drivesdk)
-2. [L1 · UML Intro](https://drive.google.com/file/d/1eDRlFJNMd0SpJ4OUd-bA5YOistTqUrsw/view?usp=drivesdk)
-3. [L2 · UML Types](https://drive.google.com/file/d/1hehLkQ4dzPyBI2oFq0DEBKq8vmqxuvKB/view?usp=drivesdk)
-4. [L3 · UML Drawing](https://drive.google.com/file/d/1zan1fXibo-EZzEpjVWxtP0-Ky8HIPvo5/view?usp=drivesdk)
+[Complete Lectures · Doc](https://drive.google.com/file/d/1sAGuQE67o11Q3x1c3TEF1nDqPilQhLcG/view?usp=drivesdk)
+
+[L1 · UML Intro](https://drive.google.com/file/d/1eDRlFJNMd0SpJ4OUd-bA5YOistTqUrsw/view?usp=drivesdk)
+
+[L2 · UML Types](https://drive.google.com/file/d/1hehLkQ4dzPyBI2oFq0DEBKq8vmqxuvKB/view?usp=drivesdk)
+
+[L3 · UML Drawing](https://drive.google.com/file/d/1zan1fXibo-EZzEpjVWxtP0-Ky8HIPvo5/view?usp=drivesdk)
 
 </details>
 
 ## Notes
 
-1. [M1 · Notes · Introduction To Software Engineering](https://drive.google.com/file/d/1UO2wpGe7CLkSmcVndcvauNhKKbqBNSjI/view?usp=drivesdk)
-   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/cse605/m1-introduction-to-software-engineering.html)
-2. [M2 · Notes · Numericals](https://drive.google.com/file/d/1kILaWUJwG3vNzxI40kIsvNgc5z5DnnLT/view?usp=drivesdk)
-3. [M2 · Notes · Numericals Version 2](https://drive.google.com/file/d/1BHf2p41BxB-wZgQurWyp07aMiehq0hQ8/view?usp=drivesdk)
-4. [M2 · Notes · Software Metrics & Project Planning](https://drive.google.com/file/d/1S_Emn1_l4hCjwLGAQs1smS1Zr_z2AYHT/view?usp=drivesdk)
-   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/cse605/m2-software-metrics-and-project-planning.html)
-5. [M3 · Notes · Software Requirement Analysis Design And Coding](https://mantavyam.github.io/vaultscapesDB/sem-6/cse605/m3-software-requirement-analysis-design-and-coding.html)
-6. [M4 · Notes · Software Reliability Testing And Maintenance](https://mantavyam.github.io/vaultscapesDB/sem-6/cse605/m4-software-reliability-testing-and-maintenance.html)
-7. [M5 · Notes · Object Modeling & UML Diagrams](https://mantavyam.github.io/vaultscapesDB/sem-6/cse605/m5-object-modeling-and-uml-diagrams.html)
-8. [Notes · All Modules Outline](https://docs.google.com/document/d/1IvaVnO5--09INicNXaTDGbmzUWb4pvsAb-IhKZq-GYg/edit?usp=drivesdk)
+[M1 · Notes · Introduction To Software Engineering](https://drive.google.com/file/d/1UO2wpGe7CLkSmcVndcvauNhKKbqBNSjI/view?usp=drivesdk)
+
+* [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/cse605/m1-introduction-to-software-engineering.html)
+
+[M2 · Notes · Numericals](https://drive.google.com/file/d/1kILaWUJwG3vNzxI40kIsvNgc5z5DnnLT/view?usp=drivesdk)
+
+[M2 · Notes · Numericals Version 2](https://drive.google.com/file/d/1BHf2p41BxB-wZgQurWyp07aMiehq0hQ8/view?usp=drivesdk)
+
+[M2 · Notes · Software Metrics & Project Planning](https://drive.google.com/file/d/1S_Emn1_l4hCjwLGAQs1smS1Zr_z2AYHT/view?usp=drivesdk)
+
+* [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/cse605/m2-software-metrics-and-project-planning.html)
+
+[M3 · Notes · Software Requirement Analysis Design And Coding](https://mantavyam.github.io/vaultscapesDB/sem-6/cse605/m3-software-requirement-analysis-design-and-coding.html)
+
+[M4 · Notes · Software Reliability Testing And Maintenance](https://mantavyam.github.io/vaultscapesDB/sem-6/cse605/m4-software-reliability-testing-and-maintenance.html)
+
+[M5 · Notes · Object Modeling & UML Diagrams](https://mantavyam.github.io/vaultscapesDB/sem-6/cse605/m5-object-modeling-and-uml-diagrams.html)
+
+[Notes · All Modules Outline](https://docs.google.com/document/d/1IvaVnO5--09INicNXaTDGbmzUWb4pvsAb-IhKZq-GYg/edit?usp=drivesdk)
 
 ## Question Directory
 
 ### Assignments
 
-1. [Assignment](https://docs.google.com/document/d/1EM1fQbme4XwnkW-yduunOrw1I8rTE2eE/edit?usp=drive_link&ouid=114560226846413789967&rtpof=true&sd=true)
+[Assignment](https://docs.google.com/document/d/1EM1fQbme4XwnkW-yduunOrw1I8rTE2eE/edit?usp=drive_link&ouid=114560226846413789967&rtpof=true&sd=true)
 
 ### Mid-Sem PYQ
 
-1. [Mid-Sem · APR26 · Set A · 2023-27](https://drive.google.com/file/d/1cWcKZhXyR8gzj4H-Bvnt1EcEbFKzg7zX/view?usp=drivesdk)
-2. [Mid-Sem · APR26 · Set B · 2023-27](https://drive.google.com/file/d/1xe32AkrT4uNDuVb1K3lICzNDr6_r7oRC/view?usp=drivesdk)
+[Mid-Sem · APR26 · Set A · 2023-27](https://drive.google.com/file/d/1cWcKZhXyR8gzj4H-Bvnt1EcEbFKzg7zX/view?usp=drivesdk)
+
+[Mid-Sem · APR26 · Set B · 2023-27](https://drive.google.com/file/d/1xe32AkrT4uNDuVb1K3lICzNDr6_r7oRC/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-1. [End-Sem · JUN21 · 2018-22](https://drive.google.com/file/d/1pMMzgeQEYmjkLW5_MOrw7UDVziZc54sx/view?usp=drivesdk)
-2. [End-Sem · JUN21 · Solutions · 2018-22](https://drive.google.com/file/d/18KRBQATZBTvYq2dsziIq3PSFt5uElu_L/view?usp=drivesdk)
-3. [End-Sem · JUN22 · 2019-23](https://drive.google.com/file/d/1iyR7bpk-IVEpOfP6kQQVQ39h9qei1xf4/view?usp=drivesdk)
-4. [End-Sem · JUN23 · 2020-24](https://drive.google.com/file/d/1CBPCTVFRNFnFolE8XgcOaszkzl_IUQVg/view?usp=drivesdk)
-5. [End-Sem · JUN24 · 2021-25](https://drive.google.com/file/d/1dQpWBB_ETTD4q0z034euNDB3RMKUds6s/view?usp=drivesdk)
-6. [End-Sem · JUN24 · Solutions · 2021-25](https://drive.google.com/file/d/1uwEfjcjPiaYwfnttSqPYVAsFlL3b1Duj/view?usp=drivesdk)
-7. [End-Sem · JUN26 · 2023-27](https://drive.google.com/file/d/1hLRVJjqoGJGfJNH3mUv_v9n4-gkMoGmq/view?usp=drivesdk)
+[End-Sem · JUN21 · 2018-22](https://drive.google.com/file/d/1pMMzgeQEYmjkLW5_MOrw7UDVziZc54sx/view?usp=drivesdk)
+
+[End-Sem · JUN21 · Solutions · 2018-22](https://drive.google.com/file/d/18KRBQATZBTvYq2dsziIq3PSFt5uElu_L/view?usp=drivesdk)
+
+[End-Sem · JUN22 · 2019-23](https://drive.google.com/file/d/1iyR7bpk-IVEpOfP6kQQVQ39h9qei1xf4/view?usp=drivesdk)
+
+[End-Sem · JUN23 · 2020-24](https://drive.google.com/file/d/1CBPCTVFRNFnFolE8XgcOaszkzl_IUQVg/view?usp=drivesdk)
+
+[End-Sem · JUN24 · 2021-25](https://drive.google.com/file/d/1dQpWBB_ETTD4q0z034euNDB3RMKUds6s/view?usp=drivesdk)
+
+[End-Sem · JUN24 · Solutions · 2021-25](https://drive.google.com/file/d/1uwEfjcjPiaYwfnttSqPYVAsFlL3b1Duj/view?usp=drivesdk)
+
+[End-Sem · JUN26 · 2023-27](https://drive.google.com/file/d/1hLRVJjqoGJGfJNH3mUv_v9n4-gkMoGmq/view?usp=drivesdk)
 
 ***
 

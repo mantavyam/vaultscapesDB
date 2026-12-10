@@ -38,12 +38,17 @@ description: Java Programming
 
 ***
 
-1. [L1.1 · Introduction & Evolution Of Java](https://drive.google.com/file/d/1ahvNcFZjl8u7M1hbYFeJsE63wEbjQbMt/view?usp=drivesdk)
-2. [L1.2 · Java Execution Platform](https://drive.google.com/file/d/1Sp5XWaf-mPwPL5y8LMATCLGbddjbHiRP/view?usp=drivesdk)
-3. [L1.3 · Syntax & Data Types](https://drive.google.com/file/d/1fD_7UuhAI41OBz9pLE5yzwTm28NyRRKD/view?usp=drivesdk)
-4. [L1.4 · Variables & Arrays](https://drive.google.com/file/d/1xn2orZxMp-PNVrBOgoBWaxoSXCukzkiH/view?usp=drivesdk)
-5. [L1.5 · Operators](https://drive.google.com/file/d/13J42Lf_UZVB0sQkKkZhTvrG2qTC3L16P/view?usp=drivesdk)
-6. [L1.6 · Control Flow](https://drive.google.com/file/d/1_IRsZuLKbWRBK29Uuex-qjpAM5395zql/view?usp=drivesdk)
+[L1.1 · Introduction & Evolution Of Java](https://drive.google.com/file/d/1ahvNcFZjl8u7M1hbYFeJsE63wEbjQbMt/view?usp=drivesdk)
+
+[L1.2 · Java Execution Platform](https://drive.google.com/file/d/1Sp5XWaf-mPwPL5y8LMATCLGbddjbHiRP/view?usp=drivesdk)
+
+[L1.3 · Syntax & Data Types](https://drive.google.com/file/d/1fD_7UuhAI41OBz9pLE5yzwTm28NyRRKD/view?usp=drivesdk)
+
+[L1.4 · Variables & Arrays](https://drive.google.com/file/d/1xn2orZxMp-PNVrBOgoBWaxoSXCukzkiH/view?usp=drivesdk)
+
+[L1.5 · Operators](https://drive.google.com/file/d/13J42Lf_UZVB0sQkKkZhTvrG2qTC3L16P/view?usp=drivesdk)
+
+[L1.6 · Control Flow](https://drive.google.com/file/d/1_IRsZuLKbWRBK29Uuex-qjpAM5395zql/view?usp=drivesdk)
 
 </details>
 
@@ -66,10 +71,13 @@ description: Java Programming
 
 ***
 
-1. [L2.1 · Classes](https://drive.google.com/file/d/1KPE-FcGBkSKkbAsO-xZMAOaRlMNZ3_sn/view?usp=drivesdk)
-2. [L2.2 · Inheritance](https://drive.google.com/file/d/1kGVzgggb7Ritdw3ByCGduT9GJXhhfKsK/view?usp=drivesdk)
-3. [L2.3 · Polymorphism](https://drive.google.com/file/d/19G27EP6oEtih6DLVSgoPFvkdF-rzfHGn/view?usp=drivesdk)
-4. [L2.4 · Packages & Interfaces](https://drive.google.com/file/d/1Jcw-ZOfKPt8981nJaWW98M2AqEqr6UIW/view?usp=drivesdk)
+[L2.1 · Classes](https://drive.google.com/file/d/1KPE-FcGBkSKkbAsO-xZMAOaRlMNZ3_sn/view?usp=drivesdk)
+
+[L2.2 · Inheritance](https://drive.google.com/file/d/1kGVzgggb7Ritdw3ByCGduT9GJXhhfKsK/view?usp=drivesdk)
+
+[L2.3 · Polymorphism](https://drive.google.com/file/d/19G27EP6oEtih6DLVSgoPFvkdF-rzfHGn/view?usp=drivesdk)
+
+[L2.4 · Packages & Interfaces](https://drive.google.com/file/d/1Jcw-ZOfKPt8981nJaWW98M2AqEqr6UIW/view?usp=drivesdk)
 
 </details>
 
@@ -95,8 +103,9 @@ description: Java Programming
 
 ***
 
-1. [L3.1 · Multithreaded Programming](https://drive.google.com/file/d/1Jv39X31wSpfGoSC7mvu7TA36XDKYgJ7M/view?usp=drivesdk)
-2. [L3.2 · Exception Handling](https://drive.google.com/file/d/1Juw12ytcFlCd1iHH7cx-uMlLqUMQFX97/view?usp=drivesdk)
+[L3.1 · Multithreaded Programming](https://drive.google.com/file/d/1Jv39X31wSpfGoSC7mvu7TA36XDKYgJ7M/view?usp=drivesdk)
+
+[L3.2 · Exception Handling](https://drive.google.com/file/d/1Juw12ytcFlCd1iHH7cx-uMlLqUMQFX97/view?usp=drivesdk)
 
 </details>
 
@@ -120,9 +129,11 @@ description: Java Programming
 
 ***
 
-1. [L4.1 · AWT](https://drive.google.com/file/d/1JrM8jPXYn0eZNCiM_QfID-12TdL26uaD/view?usp=drivesdk)
-2. [L4.2 · Layout Managers](https://drive.google.com/file/d/1JmbcXjM9u4oIcqaTITMd5C4Gfx8grIcS/view?usp=drivesdk)
-3. [L4.3 · Swing](https://drive.google.com/file/d/1Jf9wWeeG9WBoeVt5eSCWFv_fhIyaiowr/view?usp=drivesdk)
+[L4.1 · AWT](https://drive.google.com/file/d/1JrM8jPXYn0eZNCiM_QfID-12TdL26uaD/view?usp=drivesdk)
+
+[L4.2 · Layout Managers](https://drive.google.com/file/d/1JmbcXjM9u4oIcqaTITMd5C4Gfx8grIcS/view?usp=drivesdk)
+
+[L4.3 · Swing](https://drive.google.com/file/d/1Jf9wWeeG9WBoeVt5eSCWFv_fhIyaiowr/view?usp=drivesdk)
 
 </details>
 
@@ -138,39 +149,47 @@ description: Java Programming
 
 ***
 
-1. [L5.1 · Event Handling](https://docs.google.com/presentation/d/1jtFbzaqn2tFxCS4eM5cncFslHDgCCvJt/edit?usp=sharing&ouid=114560226846413789967&rtpof=true&sd=true)
+[L5.1 · Event Handling](https://docs.google.com/presentation/d/1jtFbzaqn2tFxCS4eM5cncFslHDgCCvJt/edit?usp=sharing&ouid=114560226846413789967&rtpof=true&sd=true)
 
 </details>
 
 ## Notes
 
-1. [Notes · All Modules Full](https://drive.google.com/file/d/1XwWUBfasxrXeSPCAZWbezYEL1dyyXJQo/view?usp=drivesdk)
-2. [Notes · Mid-Sem · M1 & M2 · Concept Outline](https://drive.google.com/file/d/1arcKn0epmsOa5NckrzvWC6z4Vc65d3VS/view?usp=drivesdk)
-3. [Notes · Mid-Sem Short · M1 & M2](https://drive.google.com/file/d/1JxtijaWtZ92wU3CsG2iA3Px3NDBBFoZO/view?usp=drivesdk)
-4. [Notes · One Shot Short Complete](https://drive.google.com/file/d/18lbu2XFTbpj8mQBm-JEYcoAepho5S6OO/view?usp=drivesdk)
-5. [PYQ · Answers](https://drive.google.com/file/d/1o66Tz76lNm2Oaht7cClqLZUzoeABdtLB/view?usp=drivesdk)
+[Notes · All Modules Full](https://drive.google.com/file/d/1XwWUBfasxrXeSPCAZWbezYEL1dyyXJQo/view?usp=drivesdk)
+
+[Notes · Mid-Sem · M1 & M2 · Concept Outline](https://drive.google.com/file/d/1arcKn0epmsOa5NckrzvWC6z4Vc65d3VS/view?usp=drivesdk)
+
+[Notes · Mid-Sem Short · M1 & M2](https://drive.google.com/file/d/1JxtijaWtZ92wU3CsG2iA3Px3NDBBFoZO/view?usp=drivesdk)
+
+[Notes · One Shot Short Complete](https://drive.google.com/file/d/18lbu2XFTbpj8mQBm-JEYcoAepho5S6OO/view?usp=drivesdk)
+
+[PYQ · Answers](https://drive.google.com/file/d/1o66Tz76lNm2Oaht7cClqLZUzoeABdtLB/view?usp=drivesdk)
 
 ## Question Directory
 
 ### Question Bank
 
-1. [Question Bank & Session Plan](https://docs.google.com/document/d/1X93a7Kg2PvKgTjwq8YQqDV4JlMNsOck3/edit?usp=drive_link&ouid=114560226846413789967&rtpof=true&sd=true)
+[Question Bank & Session Plan](https://docs.google.com/document/d/1X93a7Kg2PvKgTjwq8YQqDV4JlMNsOck3/edit?usp=drive_link&ouid=114560226846413789967&rtpof=true&sd=true)
 
 ### Mid-Sem PYQ
 
-1. [Mid-Sem · APR25 · SET1 · 2023-27](https://drive.google.com/file/d/1lAG2iwuteAw0KNVIlpFStckC7DUblDCb/view?usp=drivesdk)
-2. [Mid-Sem · APR25 · SET2 · 2023-27](https://drive.google.com/file/d/19jKfKhB7IcyOU2HutDOv_F4G9XNvXmq6/view?usp=drivesdk)
+[Mid-Sem · APR25 · SET1 · 2023-27](https://drive.google.com/file/d/1lAG2iwuteAw0KNVIlpFStckC7DUblDCb/view?usp=drivesdk)
+
+[Mid-Sem · APR25 · SET2 · 2023-27](https://drive.google.com/file/d/19jKfKhB7IcyOU2HutDOv_F4G9XNvXmq6/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-1. [End-Sem · MAY22 · 2020-24](https://drive.google.com/file/d/1inVzyv-T7CKJ4RFtHAHwsF0c7xHvxcDc/view?usp=drivesdk)
-2. [End-Sem · JUN23 · 2021-25](https://drive.google.com/file/d/1yX9Ub9FMs41oKJHsCG04FhLsL-9DErtS/view?usp=drivesdk)
-3. [End-Sem · JUN24 · 2022-26](https://drive.google.com/file/d/1MyOAF97ngMtzOKwJ0N0LaJJtslF8UQ36/view?usp=drivesdk)
-4. [End-Sem · JUN25 · 2023-27](https://drive.google.com/file/d/1XoFFDiN_8Z6fTycPGLC8q6CGQWlAad2u/view?usp=drivesdk)
+[End-Sem · MAY22 · 2020-24](https://drive.google.com/file/d/1inVzyv-T7CKJ4RFtHAHwsF0c7xHvxcDc/view?usp=drivesdk)
+
+[End-Sem · JUN23 · 2021-25](https://drive.google.com/file/d/1yX9Ub9FMs41oKJHsCG04FhLsL-9DErtS/view?usp=drivesdk)
+
+[End-Sem · JUN24 · 2022-26](https://drive.google.com/file/d/1MyOAF97ngMtzOKwJ0N0LaJJtslF8UQ36/view?usp=drivesdk)
+
+[End-Sem · JUN25 · 2023-27](https://drive.google.com/file/d/1XoFFDiN_8Z6fTycPGLC8q6CGQWlAad2u/view?usp=drivesdk)
 
 ### Back Papers
 
-1. [Back Paper · MAY26 · 2023-27](https://drive.google.com/file/d/18trEdyRhq1c5XbhD2_uUMVOPoyaRqF-c/view?usp=drivesdk)
+[Back Paper · MAY26 · 2023-27](https://drive.google.com/file/d/18trEdyRhq1c5XbhD2_uUMVOPoyaRqF-c/view?usp=drivesdk)
 
 ## External Sources
 

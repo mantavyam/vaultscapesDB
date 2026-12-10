@@ -140,25 +140,29 @@ description: Digital Electronics and Logic Design
 
 ## Notes
 
-1. [Notes · All Logic Gates](https://drive.google.com/file/d/1PK6VAYMD_AIAOHpF4hg8Epz0WQqFEI4V/view?usp=drivesdk)
-2. [Notes · All Modules Topicwise](https://drive.google.com/file/d/1PDQ7A5Hi39XjhWOBbi3tY7Iz_aIumvQ0/view?usp=drivesdk)
-3. [Notes · Viva Short](https://drive.google.com/file/d/1POyQFSRP-zXKZvn28MQ3xWBhYSH0omnJ/view?usp=drivesdk)
+[Notes · All Logic Gates](https://drive.google.com/file/d/1PK6VAYMD_AIAOHpF4hg8Epz0WQqFEI4V/view?usp=drivesdk)
+
+[Notes · All Modules Topicwise](https://drive.google.com/file/d/1PDQ7A5Hi39XjhWOBbi3tY7Iz_aIumvQ0/view?usp=drivesdk)
+
+[Notes · Viva Short](https://drive.google.com/file/d/1POyQFSRP-zXKZvn28MQ3xWBhYSH0omnJ/view?usp=drivesdk)
 
 ## Question Directory
 
 ### Mid-Sem PYQ
 
-1. [Mid-Sem · OCT24 · 2023-27](https://drive.google.com/file/d/1v4yxOhZ5TWvpmcsR9Cq12YJ0CdbAhCpV/view?usp=drivesdk)
+[Mid-Sem · OCT24 · 2023-27](https://drive.google.com/file/d/1v4yxOhZ5TWvpmcsR9Cq12YJ0CdbAhCpV/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-1. [End-Sem · JAN23 · 2021-25](https://drive.google.com/file/d/10R71lf3tzZCbdkiz5WqpeHLRXo3-I9k5/view?usp=drivesdk)
-2. [End-Sem · DEC23 · 2022-26](https://drive.google.com/file/d/11F5eswWDgpxf2p3CWkHauklI0K0SL3RH/view?usp=drivesdk)
-3. [End-Sem · DEC24 · 2023-27](https://drive.google.com/file/d/1MBWa8KzZBg4qHloOhdh27b1XWqfpt0K3/view?usp=drivesdk)
+[End-Sem · JAN23 · 2021-25](https://drive.google.com/file/d/10R71lf3tzZCbdkiz5WqpeHLRXo3-I9k5/view?usp=drivesdk)
+
+[End-Sem · DEC23 · 2022-26](https://drive.google.com/file/d/11F5eswWDgpxf2p3CWkHauklI0K0SL3RH/view?usp=drivesdk)
+
+[End-Sem · DEC24 · 2023-27](https://drive.google.com/file/d/1MBWa8KzZBg4qHloOhdh27b1XWqfpt0K3/view?usp=drivesdk)
 
 ### Back Papers
 
-1. [Back Paper · NOV25 · 2023-27](https://drive.google.com/file/d/1mLt7iFYPccQFDnP7puq_e-XSwsNLLLCE/view?usp=drivesdk)
+[Back Paper · NOV25 · 2023-27](https://drive.google.com/file/d/1mLt7iFYPccQFDnP7puq_e-XSwsNLLLCE/view?usp=drivesdk)
 
 ***
 

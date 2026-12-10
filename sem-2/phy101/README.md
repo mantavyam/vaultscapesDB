@@ -34,20 +34,33 @@ description: Applied Physics – I
 
 ***
 
-1. [Gauss Law Applications](https://drive.google.com/file/d/1-rvyM_9WL6RKWod3zxHwUEUZTix66S6Y/view?usp=drivesdk)
-2. [Gauss Law Differential Form](https://drive.google.com/file/d/11BmLoGnGZ7hUAjTGqKgTxJ_X18AnfIaA/view?usp=drivesdk)
-3. [Maxwells Equations](https://drive.google.com/file/d/1AZIqm4rng0ZpSmN0K9IStzzkKNg59-lX/view?usp=drivesdk)
-4. [Scalar and Vector Fields](https://www.iitg.ac.in/physics/fac/charu/courses/ph102/ph102_lec_01.pdf)
-5. [Equipotential surfaces](https://www.savemyexams.com/dp/physics/ib/23/hl/revision-notes/fields/electric-and-magnetic-fields/electric-equipotential-surfaces/)
-6. [Line, surface, and volume integrals](https://phyweb.physics.nus.edu.sg/~phylimhs/LineSurfVolInt2.pdf)
-7. [Gauss divergence theorem](https://www.elearning.panchakotmv.ac.in/files/C44D075516012839610.pdf)
-8. [Stokes theorem](https://math.mit.edu/~jorloff/suppnotes/suppnotes02/v13.pdf)
-9. [Ampere’s Law](https://www.sfu.ca/~mxchen/phys1021003/P102LN1819B.pdf)
-10. [Displacement current](https://web.mit.edu/sahughes/www/8.022/lec19.pdf)
-11. [Faraday’s Law](https://web.mit.edu/8.02t/www/802TEAL3D/visualizations/coursenotes/modules/guide10.pdf)
-12. [Maxwell’s Equations](https://uspas.fnal.gov/materials/18ODU/2L%20Maxwell's_Equations.pdf)
-13. [EM wave propagation in free space](https://www.lpl.arizona.edu/hamilton/sites/lpl.arizona.edu.hamilton/files/courses/ptys551/Chapters/Electromagnetic_Waves_in_Free_Space.pdf)
-14. [Poynting vector](https://www.rcet.org.in/uploads/academics/rohini_78114304250.pdf)
+[Gauss Law Applications](https://drive.google.com/file/d/1-rvyM_9WL6RKWod3zxHwUEUZTix66S6Y/view?usp=drivesdk)
+
+[Gauss Law Differential Form](https://drive.google.com/file/d/11BmLoGnGZ7hUAjTGqKgTxJ_X18AnfIaA/view?usp=drivesdk)
+
+[Maxwells Equations](https://drive.google.com/file/d/1AZIqm4rng0ZpSmN0K9IStzzkKNg59-lX/view?usp=drivesdk)
+
+[Scalar and Vector Fields](https://www.iitg.ac.in/physics/fac/charu/courses/ph102/ph102_lec_01.pdf)
+
+[Equipotential surfaces](https://www.savemyexams.com/dp/physics/ib/23/hl/revision-notes/fields/electric-and-magnetic-fields/electric-equipotential-surfaces/)
+
+[Line, surface, and volume integrals](https://phyweb.physics.nus.edu.sg/~phylimhs/LineSurfVolInt2.pdf)
+
+[Gauss divergence theorem](https://www.elearning.panchakotmv.ac.in/files/C44D075516012839610.pdf)
+
+[Stokes theorem](https://math.mit.edu/~jorloff/suppnotes/suppnotes02/v13.pdf)
+
+[Ampere’s Law](https://www.sfu.ca/~mxchen/phys1021003/P102LN1819B.pdf)
+
+[Displacement current](https://web.mit.edu/sahughes/www/8.022/lec19.pdf)
+
+[Faraday’s Law](https://web.mit.edu/8.02t/www/802TEAL3D/visualizations/coursenotes/modules/guide10.pdf)
+
+[Maxwell’s Equations](https://uspas.fnal.gov/materials/18ODU/2L%20Maxwell's_Equations.pdf)
+
+[EM wave propagation in free space](https://www.lpl.arizona.edu/hamilton/sites/lpl.arizona.edu.hamilton/files/courses/ptys551/Chapters/Electromagnetic_Waves_in_Free_Space.pdf)
+
+[Poynting vector](https://www.rcet.org.in/uploads/academics/rohini_78114304250.pdf)
 
 </details>
 
@@ -68,13 +81,19 @@ description: Applied Physics – I
 
 ***
 
-1. [Michelson Morley Experiment](https://drive.google.com/file/d/1VU-azxs9Jx8CUgUlgcOeaigyWzhKJkdz/view?usp=drivesdk)
-2. [Michelson-Morley experiment](https://youtu.be/FQGGSNIWm3o?si=Xo2n290ghkBIfcFy)
-3. [Frames of Reference](https://littleflowercollege.edu.in/upload/pdf_upload/ebebcfb27512a3c39e45b1b0382fc49d.pdf)
-4. [Einstein’s Postulates](https://www.phys.ufl.edu/~acosta/phy2061/lectures/Relativity2.pdf)
-5. [Length contraction](https://www.iist.ac.in/sites/default/files/people/relativity.pdf)
-6. [Einstein’s energy-mass equivalence and derivation](https://hal.science/hal-04112104v1/file/the-einstein-s-mass-energy-equivalence-and-the-relativistic-mass-and-momentum-derived-from-the-newton-s-second-law-of-motion.pdf)
-7. [Variation of mass with velocity](https://gnindia.dronacharya.info/APS/Downloads/SubjectInformation/Physics/Unit1/L-7_Variation-of-mass-with-velocities_13022019.pdf)
+[Michelson Morley Experiment](https://drive.google.com/file/d/1VU-azxs9Jx8CUgUlgcOeaigyWzhKJkdz/view?usp=drivesdk)
+
+[Michelson-Morley experiment](https://youtu.be/FQGGSNIWm3o?si=Xo2n290ghkBIfcFy)
+
+[Frames of Reference](https://littleflowercollege.edu.in/upload/pdf_upload/ebebcfb27512a3c39e45b1b0382fc49d.pdf)
+
+[Einstein’s Postulates](https://www.phys.ufl.edu/~acosta/phy2061/lectures/Relativity2.pdf)
+
+[Length contraction](https://www.iist.ac.in/sites/default/files/people/relativity.pdf)
+
+[Einstein’s energy-mass equivalence and derivation](https://hal.science/hal-04112104v1/file/the-einstein-s-mass-energy-equivalence-and-the-relativistic-mass-and-momentum-derived-from-the-newton-s-second-law-of-motion.pdf)
+
+[Variation of mass with velocity](https://gnindia.dronacharya.info/APS/Downloads/SubjectInformation/Physics/Unit1/L-7_Variation-of-mass-with-velocities_13022019.pdf)
 
 </details>
 
@@ -96,15 +115,23 @@ description: Applied Physics – I
 
 ***
 
-1. [Wave-Particle Duality](https://homepage.univie.ac.at/reinhold.bertlmann/pdfs/T2_Skript_Ch_1corr.pdf)
-2. [De-Broglie matter waves](https://jncollegeonline.co.in/attendence/classnotes/files/1624724276.pdf)
-3. [Phase and group velocity](https://bmsce.ac.in/Content/PHY/Applied_physics_consolidated_notes.pdf)
-4. [Wave function and its physical interpretation](https://quantum.phys.cmu.edu/CQT/chaps/cqt02.pdf)
-5. [Operators and expectation values](https://www.iitg.ac.in/asil/QM-03.pdf)
-6. [Schrödinger Wave Equation](https://www.electrical4u.com/schrodinger-wave-equation/)
-7. [Time-dependent form](https://www.astro.uvic.ca/~jwillis/teaching/phys215/phys215_lecture4.pdf)
-8. [Time-independent form](https://www.iitg.ac.in/asil/QM-05.pdf)
-9. [Step potential](https://www.hansrajcollege.ac.in/hCPanel/uploads/elearning/elearning_document/study_material_from_quantum_mechanics_by_N_zettilli.pdf)
+[Wave-Particle Duality](https://homepage.univie.ac.at/reinhold.bertlmann/pdfs/T2_Skript_Ch_1corr.pdf)
+
+[De-Broglie matter waves](https://jncollegeonline.co.in/attendence/classnotes/files/1624724276.pdf)
+
+[Phase and group velocity](https://bmsce.ac.in/Content/PHY/Applied_physics_consolidated_notes.pdf)
+
+[Wave function and its physical interpretation](https://quantum.phys.cmu.edu/CQT/chaps/cqt02.pdf)
+
+[Operators and expectation values](https://www.iitg.ac.in/asil/QM-03.pdf)
+
+[Schrödinger Wave Equation](https://www.electrical4u.com/schrodinger-wave-equation/)
+
+[Time-dependent form](https://www.astro.uvic.ca/~jwillis/teaching/phys215/phys215_lecture4.pdf)
+
+[Time-independent form](https://www.iitg.ac.in/asil/QM-05.pdf)
+
+[Step potential](https://www.hansrajcollege.ac.in/hCPanel/uploads/elearning/elearning_document/study_material_from_quantum_mechanics_by_N_zettilli.pdf)
 
 </details>
 
@@ -129,44 +156,57 @@ description: Applied Physics – I
 
 ***
 
-1. [Band Theory of Solids](https://kdkce.edu.in/writereaddata/fckimagefile/Unit%201-AEM-Band%20Theory%20of%20Solids%20(1).pdf)
-2. [Intrinsic and extrinsic semiconductors](https://methodist.edu.in/web/uploads/files/4.UNIT-2.pdf)
-3. [P-N Junction Diode & Diode equation](https://www.scribd.com/document/440942365/UNIT-4-PN-Junction-Diode-complete-Notes-BEE-docx)
-4. [Breakdown mechanisms: Avalanche and Zener](https://www.rcet.org.in/uploads/academics/rohini_68170921081.pdf)
-5. [Zener Diode and its applications](https://ssgmcefablab.in/faculty/KamleshKahar/MATERIAL/Zener%20diode.pdf)
-6. [Photoconductivity and Photovoltaics](https://www.scribd.com/document/112681544/Photoconductivity)
-7. [Superconductivity](https://www.lkouniv.ac.in/site/writereaddata/siteContent/202004120808039474anupam_tripathi_engg_Meissner_effect.pdf)
+[Band Theory of Solids](https://kdkce.edu.in/writereaddata/fckimagefile/Unit%201-AEM-Band%20Theory%20of%20Solids%20(1).pdf)
+
+[Intrinsic and extrinsic semiconductors](https://methodist.edu.in/web/uploads/files/4.UNIT-2.pdf)
+
+[P-N Junction Diode & Diode equation](https://www.scribd.com/document/440942365/UNIT-4-PN-Junction-Diode-complete-Notes-BEE-docx)
+
+[Breakdown mechanisms: Avalanche and Zener](https://www.rcet.org.in/uploads/academics/rohini_68170921081.pdf)
+
+[Zener Diode and its applications](https://ssgmcefablab.in/faculty/KamleshKahar/MATERIAL/Zener%20diode.pdf)
+
+[Photoconductivity and Photovoltaics](https://www.scribd.com/document/112681544/Photoconductivity)
+
+[Superconductivity](https://www.lkouniv.ac.in/site/writereaddata/siteContent/202004120808039474anupam_tripathi_engg_Meissner_effect.pdf)
 
 </details>
 
 ## Notes
 
-1. [M1 · Notes · Keynotes](https://drive.google.com/file/d/1HLLuE_P41Jb-XrMkDLfYPXDenr7DFynB/view?usp=drivesdk)
-2. [M2 · Notes · Keynotes](https://drive.google.com/file/d/13OdzxLnZ4VvUXYkH3LqOisnRNWXJ6xSr/view?usp=drivesdk)
-3. [Notes · Mid-Sem Short](https://drive.google.com/file/d/1zTNmw7jvBvHU-s6cFQODtTbIqKD7LfEs/view?usp=drivesdk)
-4. [Notes · Topics Outline](https://drive.google.com/file/d/1Er0AlZ7HzP42oqM_GHk3yEv6r199iuAV/view?usp=drivesdk)
+[M1 · Notes · Keynotes](https://drive.google.com/file/d/1HLLuE_P41Jb-XrMkDLfYPXDenr7DFynB/view?usp=drivesdk)
+
+[M2 · Notes · Keynotes](https://drive.google.com/file/d/13OdzxLnZ4VvUXYkH3LqOisnRNWXJ6xSr/view?usp=drivesdk)
+
+[Notes · Mid-Sem Short](https://drive.google.com/file/d/1zTNmw7jvBvHU-s6cFQODtTbIqKD7LfEs/view?usp=drivesdk)
+
+[Notes · Topics Outline](https://drive.google.com/file/d/1Er0AlZ7HzP42oqM_GHk3yEv6r199iuAV/view?usp=drivesdk)
 
 ## Question Directory
 
 ### Assignments
 
-1. [Assignment · M2](https://drive.google.com/file/d/1EJXcc9Kb1BAX768nx_u5jYh42DpHGlV0/view?usp=drivesdk)
-2. [Assignment · M4](https://drive.google.com/file/d/1AH-tllazzu5_1vrhzaRIi6JXKmo53Q2b/view?usp=drivesdk)
+[Assignment · M2](https://drive.google.com/file/d/1EJXcc9Kb1BAX768nx_u5jYh42DpHGlV0/view?usp=drivesdk)
+
+[Assignment · M4](https://drive.google.com/file/d/1AH-tllazzu5_1vrhzaRIi6JXKmo53Q2b/view?usp=drivesdk)
 
 ### Mid-Sem PYQ
 
-1. [Mid-Sem · APR24 · 2023-27](https://drive.google.com/file/d/1xlRg2fvKV3Ff04FHEamDabvKSc0mfxEl/view?usp=drivesdk)
+[Mid-Sem · APR24 · 2023-27](https://drive.google.com/file/d/1xlRg2fvKV3Ff04FHEamDabvKSc0mfxEl/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-1. [End-Sem · JUN22 · 2021-25](https://drive.google.com/file/d/1J0bdkqGmvtcd_V77qML4tun1LZMvH1e_/view?usp=drivesdk)
-2. [End-Sem · JUN22 · Solutions · 2021-25](https://drive.google.com/file/d/16xh1Aho91FEdbT0ULlIONDkNaxBJqwHG/view?usp=drivesdk)
-3. [End-Sem · JUN23 · 2022-26](https://drive.google.com/file/d/1JXn0Sogki1jjja0yD_2Y0PmmezSJqmV6/view?usp=drivesdk)
-4. [End-Sem · JUN24 · 2023-27](https://drive.google.com/file/d/1rbU9SyHbZ0yK45H6fWmTD5LNdutGt2Lf/view?usp=drivesdk)
+[End-Sem · JUN22 · 2021-25](https://drive.google.com/file/d/1J0bdkqGmvtcd_V77qML4tun1LZMvH1e_/view?usp=drivesdk)
+
+[End-Sem · JUN22 · Solutions · 2021-25](https://drive.google.com/file/d/16xh1Aho91FEdbT0ULlIONDkNaxBJqwHG/view?usp=drivesdk)
+
+[End-Sem · JUN23 · 2022-26](https://drive.google.com/file/d/1JXn0Sogki1jjja0yD_2Y0PmmezSJqmV6/view?usp=drivesdk)
+
+[End-Sem · JUN24 · 2023-27](https://drive.google.com/file/d/1rbU9SyHbZ0yK45H6fWmTD5LNdutGt2Lf/view?usp=drivesdk)
 
 ### Back Papers
 
-1. [Back Paper · MAY25 · 2023-27](https://drive.google.com/file/d/16uqTyPi20CxWWzjH6OKXYz8LaBaGnqG9/view?usp=drivesdk)
+[Back Paper · MAY25 · 2023-27](https://drive.google.com/file/d/16uqTyPi20CxWWzjH6OKXYz8LaBaGnqG9/view?usp=drivesdk)
 
 ## External Sources
 

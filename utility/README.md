@@ -32,9 +32,11 @@ Start here. Each pipeline has its own detailed doc.
 Every semester README and subject page has a `## Notes` list (no tables, so long names read on one line on a phone):
 
 ```
-1. [M1 · Notes · Introduction To Data Communications](<drive view>)
-   1. [Read On The Web](<site page>)
-2. [Notes · All Modules](<google doc>)
+[M1 · Notes · Introduction To Data Communications](<drive view>)
+
+* [Read On The Web](<site page>)
+
+[Notes · All Modules](<google doc>)
 ```
 
 A note with only a web version links straight to its site page. Labels come from `content-uniformity/labels.py`; see `content-uniformity/README.md`.

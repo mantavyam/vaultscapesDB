@@ -152,19 +152,21 @@ description: Database Management Systems
 
 ## Notes
 
-1. [Notes · Topics Extract](https://drive.google.com/file/d/1PJqtgV_XchcPUUmRwe7mYeGgiyt25Nft/view?usp=drivesdk)
+[Notes · Topics Extract](https://drive.google.com/file/d/1PJqtgV_XchcPUUmRwe7mYeGgiyt25Nft/view?usp=drivesdk)
 
 ## Question Directory
 
 ### Mid-Sem PYQ
 
-1. [Mid-Sem · OCT24 · 2023-27](https://drive.google.com/file/d/1HF3IF_yj4V7zaVjgDvEQ9N9E77KII4kA/view?usp=drivesdk)
+[Mid-Sem · OCT24 · 2023-27](https://drive.google.com/file/d/1HF3IF_yj4V7zaVjgDvEQ9N9E77KII4kA/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-1. [End-Sem · DEC23 · 2022-26](https://drive.google.com/file/d/10eVRAxshOVndIh51LzoOwLyzvEhuCyjR/view?usp=drivesdk)
-2. [End-Sem · DEC24 · 2023-27](https://drive.google.com/file/d/1ceUaYM0lUefMrIbdrPLCq_2Eto2JO5tn/view?usp=drivesdk)
-3. [End-Sem · DEC25 · 2024-28](https://drive.google.com/file/d/1gmvxXxOj00_MrTeRQMm7kNWQpno32xx9/view?usp=drivesdk)
+[End-Sem · DEC23 · 2022-26](https://drive.google.com/file/d/10eVRAxshOVndIh51LzoOwLyzvEhuCyjR/view?usp=drivesdk)
+
+[End-Sem · DEC24 · 2023-27](https://drive.google.com/file/d/1ceUaYM0lUefMrIbdrPLCq_2Eto2JO5tn/view?usp=drivesdk)
+
+[End-Sem · DEC25 · 2024-28](https://drive.google.com/file/d/1gmvxXxOj00_MrTeRQMm7kNWQpno32xx9/view?usp=drivesdk)
 
 ***
 

@@ -8,12 +8,13 @@ description: Internet of Things (IoT)
 
 {% file src="../.gitbook/assets/CSE603-Sylllabus-BTECH-CSE+IT.pdf" %}
 
-1. [Syllabus](https://drive.google.com/file/d/1eMPNeT_18rEz_rVcaEvFDbfOMnNQQhgT/view?usp=drivesdk)
-2. [Syllabus · Detailed](https://drive.google.com/file/d/1hyKROzU4jvVi1YEYL5qDCqf5pjoohhTe/view?usp=drivesdk)
+[Syllabus](https://drive.google.com/file/d/1eMPNeT_18rEz_rVcaEvFDbfOMnNQQhgT/view?usp=drivesdk)
+
+[Syllabus · Detailed](https://drive.google.com/file/d/1hyKROzU4jvVi1YEYL5qDCqf5pjoohhTe/view?usp=drivesdk)
 
 ## Resources
 
-1. [wokwi.com: wokwi.com](https://wokwi.com/)
+[wokwi.com: wokwi.com](https://wokwi.com/)
 
 <details>
 
@@ -31,10 +32,13 @@ description: Internet of Things (IoT)
 
 ***
 
-1. [L1 · Introduction](https://drive.google.com/file/d/1u4S7hk0s6N4j6W16YPJJ37l6C7VuzG4y/view?usp=drivesdk)
-2. [L2–L3 · Basics Of Sensors & Actuators](https://drive.google.com/file/d/1wx4WiNQ2FIKvDBaadkkvjE0kJ9OvlSpn/view?usp=drivesdk)
-3. [L4 · Cloud Computing](https://drive.google.com/file/d/1Pw2fKJAoc-MSXrRrBoeiJDdlGfIP5n4d/view?usp=drivesdk)
-4. [L5 · Wearable Devices](https://drive.google.com/file/d/1M-1L3Oo7-hykFJdvt9xyq_H4kc0ff88H/view?usp=drivesdk)
+[L1 · Introduction](https://drive.google.com/file/d/1u4S7hk0s6N4j6W16YPJJ37l6C7VuzG4y/view?usp=drivesdk)
+
+[L2–L3 · Basics Of Sensors & Actuators](https://drive.google.com/file/d/1wx4WiNQ2FIKvDBaadkkvjE0kJ9OvlSpn/view?usp=drivesdk)
+
+[L4 · Cloud Computing](https://drive.google.com/file/d/1Pw2fKJAoc-MSXrRrBoeiJDdlGfIP5n4d/view?usp=drivesdk)
+
+[L5 · Wearable Devices](https://drive.google.com/file/d/1M-1L3Oo7-hykFJdvt9xyq_H4kc0ff88H/view?usp=drivesdk)
 
 </details>
 
@@ -60,12 +64,17 @@ description: Internet of Things (IoT)
 
 ***
 
-1. [L1 · IoT Architecture Outline](https://drive.google.com/file/d/1JfHRFvou4jq14V67K_s2ZH0QTJtWsqN1/view?usp=drivesdk)
-2. [L2 · IoT Architecture Standards](https://drive.google.com/file/d/1kQ4EebywMHKr6VK7tE3g2wAfzF1ZF2FP/view?usp=drivesdk)
-3. [L3 · IoT Architecture Devices](https://drive.google.com/file/d/1x6EzGyn356iZM4fDEg20HNoIcwVeTz4E/view?usp=drivesdk)
-4. [L4 · IoT Architecture Gateway & LAN](https://drive.google.com/file/d/1pivwCnNuJ4-LvRQwSJFUhx5OvdjFZv4C/view?usp=drivesdk)
-5. [L5 · Data Management](https://drive.google.com/file/d/1tOqqAUA-RPmW8GEljp6vQLg6uhLWFxYM/view?usp=drivesdk)
-6. [L6 · XaaS](https://drive.google.com/file/d/10Q-Yj3_4Pb3sfDgf2GmOJbGKc5DSxS28/view?usp=drivesdk)
+[L1 · IoT Architecture Outline](https://drive.google.com/file/d/1JfHRFvou4jq14V67K_s2ZH0QTJtWsqN1/view?usp=drivesdk)
+
+[L2 · IoT Architecture Standards](https://drive.google.com/file/d/1kQ4EebywMHKr6VK7tE3g2wAfzF1ZF2FP/view?usp=drivesdk)
+
+[L3 · IoT Architecture Devices](https://drive.google.com/file/d/1x6EzGyn356iZM4fDEg20HNoIcwVeTz4E/view?usp=drivesdk)
+
+[L4 · IoT Architecture Gateway & LAN](https://drive.google.com/file/d/1pivwCnNuJ4-LvRQwSJFUhx5OvdjFZv4C/view?usp=drivesdk)
+
+[L5 · Data Management](https://drive.google.com/file/d/1tOqqAUA-RPmW8GEljp6vQLg6uhLWFxYM/view?usp=drivesdk)
+
+[L6 · XaaS](https://drive.google.com/file/d/10Q-Yj3_4Pb3sfDgf2GmOJbGKc5DSxS28/view?usp=drivesdk)
 
 </details>
 
@@ -90,11 +99,15 @@ description: Internet of Things (IoT)
 
 ***
 
-1. [L1 · Arduino Board](https://drive.google.com/file/d/18RdP9VCQcTEsBRjVaQkfLB7FPOR92VLw/view?usp=drivesdk)
-2. [L2–L4 · Arduino](https://docs.google.com/document/d/1HX-hiN54ayjmsrUMkoi9LbXP2EPF7Ab9tKibg17vft0/edit?usp=drivesdk)
-3. [L2 · Microcontroller](https://drive.google.com/file/d/1Is1H_r2jjJTPdam5jYkhyb8aKYHrQZHV/view?usp=drivesdk)
-4. [L3 · Arduino Types](https://drive.google.com/file/d/1EmmaZ6IgwL7HYOUK0-HLYPTNzmgEQ-oG/view?usp=drivesdk)
-5. [L4 · Arduino Working Principle](https://drive.google.com/file/d/1k5lAZyG4IojWSg5I7cE3BKex94YBO3Vw/view?usp=drivesdk)
+[L1 · Arduino Board](https://drive.google.com/file/d/18RdP9VCQcTEsBRjVaQkfLB7FPOR92VLw/view?usp=drivesdk)
+
+[L2–L4 · Arduino](https://docs.google.com/document/d/1HX-hiN54ayjmsrUMkoi9LbXP2EPF7Ab9tKibg17vft0/edit?usp=drivesdk)
+
+[L2 · Microcontroller](https://drive.google.com/file/d/1Is1H_r2jjJTPdam5jYkhyb8aKYHrQZHV/view?usp=drivesdk)
+
+[L3 · Arduino Types](https://drive.google.com/file/d/1EmmaZ6IgwL7HYOUK0-HLYPTNzmgEQ-oG/view?usp=drivesdk)
+
+[L4 · Arduino Working Principle](https://drive.google.com/file/d/1k5lAZyG4IojWSg5I7cE3BKex94YBO3Vw/view?usp=drivesdk)
 
 </details>
 
@@ -121,10 +134,13 @@ description: Internet of Things (IoT)
 
 ***
 
-1. [L1 · Arduino GSM Shield](https://drive.google.com/file/d/1tPP4kwcknk3sIsBKblSThfvCRTv-JXiS/view?usp=drivesdk)
-2. [L1–L3 · Arduino Programming](https://docs.google.com/document/d/1CFT8FjS-CNz2bck5G7Dl0FCP9i7tiVOtjJJry2vVRKA/edit?usp=drivesdk)
-3. [L2 · GPS](https://drive.google.com/file/d/1pcIWHOdfp3x6tvGYis0lDWC6Mb5GvFHo/view?usp=drivesdk)
-4. [L3 · Connecting Bluetooth](https://drive.google.com/file/d/1DQyZiM14IlzcjN8gau8EgacNtmxcnani/view?usp=drivesdk)
+[L1 · Arduino GSM Shield](https://drive.google.com/file/d/1tPP4kwcknk3sIsBKblSThfvCRTv-JXiS/view?usp=drivesdk)
+
+[L1–L3 · Arduino Programming](https://docs.google.com/document/d/1CFT8FjS-CNz2bck5G7Dl0FCP9i7tiVOtjJJry2vVRKA/edit?usp=drivesdk)
+
+[L2 · GPS](https://drive.google.com/file/d/1pcIWHOdfp3x6tvGYis0lDWC6Mb5GvFHo/view?usp=drivesdk)
+
+[L3 · Connecting Bluetooth](https://drive.google.com/file/d/1DQyZiM14IlzcjN8gau8EgacNtmxcnani/view?usp=drivesdk)
 
 </details>
 
@@ -145,33 +161,45 @@ description: Internet of Things (IoT)
 
 ## Notes
 
-1. [M1 · Notes · Introduction To IoT](https://drive.google.com/file/d/1ok7u-9RqbreGHykn6tGuENwwxjibMFPZ/view?usp=drivesdk)
-   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m1-introduction-to-the-internet-of-things.html)
-2. [M2 · Notes · IoT Architectural Overview](https://drive.google.com/file/d/1xYBsB_ObWCuJYL0Y8Kd1J-LdF2ZA20CA/view?usp=drivesdk)
-   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m2-architectural-overview-and-technology-fundamentals.html)
-3. [M3 · Notes · The Arduino Platform](https://drive.google.com/file/d/13JzXbpl67W-TE8K08K44sUEOIqJwFUv0/view?usp=drivesdk)
-   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m3-the-arduino-platform.html)
-4. [M4 · Notes · Arduino Programming & Sensor Interfacing](https://drive.google.com/file/d/1osAfxez-YVCkwZlDtW6OYgCAXcHOxaTU/view?usp=drivesdk)
-   1. [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m4-arduino-programming-and-sensor-interfacing.html)
+[M1 · Notes · Introduction To IoT](https://drive.google.com/file/d/1ok7u-9RqbreGHykn6tGuENwwxjibMFPZ/view?usp=drivesdk)
+
+* [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m1-introduction-to-the-internet-of-things.html)
+
+[M2 · Notes · IoT Architectural Overview](https://drive.google.com/file/d/1xYBsB_ObWCuJYL0Y8Kd1J-LdF2ZA20CA/view?usp=drivesdk)
+
+* [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m2-architectural-overview-and-technology-fundamentals.html)
+
+[M3 · Notes · The Arduino Platform](https://drive.google.com/file/d/13JzXbpl67W-TE8K08K44sUEOIqJwFUv0/view?usp=drivesdk)
+
+* [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m3-the-arduino-platform.html)
+
+[M4 · Notes · Arduino Programming & Sensor Interfacing](https://drive.google.com/file/d/1osAfxez-YVCkwZlDtW6OYgCAXcHOxaTU/view?usp=drivesdk)
+
+* [Read On The Web](https://mantavyam.github.io/vaultscapesDB/sem-6/cse603/m4-arduino-programming-and-sensor-interfacing.html)
 
 ## Question Directory
 
 ### Assignments
 
-1. [Assignment](https://docs.google.com/document/d/1Dy-r4KnFSjeOQKsxs_rKSQL8UlPFupiiUGn76U2VRUE/edit?usp=drive_link)
-2. [Assignment · Solutions](https://drive.google.com/file/d/1Vgc2XmuwfOR68Dyp8aKDKuQJijSWebfy/view?usp=drivesdk)
+[Assignment](https://docs.google.com/document/d/1Dy-r4KnFSjeOQKsxs_rKSQL8UlPFupiiUGn76U2VRUE/edit?usp=drive_link)
+
+[Assignment · Solutions](https://drive.google.com/file/d/1Vgc2XmuwfOR68Dyp8aKDKuQJijSWebfy/view?usp=drivesdk)
 
 ### Mid-Sem PYQ
 
-1. [Mid-Sem · APR26 · Set A · 2023-27](https://drive.google.com/file/d/1vduS3NMh1sK7j0xXWzb5da8aL8hTL2gf/view?usp=drivesdk)
-2. [Mid-Sem · APR26 · Set B · 2023-27](https://drive.google.com/file/d/1reI_f7XlVke7O6r7iRHVm7QyQEQyF97_/view?usp=drivesdk)
+[Mid-Sem · APR26 · Set A · 2023-27](https://drive.google.com/file/d/1vduS3NMh1sK7j0xXWzb5da8aL8hTL2gf/view?usp=drivesdk)
+
+[Mid-Sem · APR26 · Set B · 2023-27](https://drive.google.com/file/d/1reI_f7XlVke7O6r7iRHVm7QyQEQyF97_/view?usp=drivesdk)
 
 ### End-Sem PYQ
 
-1. [End-Sem · JUN22 · 2019-23](https://drive.google.com/file/d/1t1Vl6gh5hkCzbHlKGe-uWJUgn7KrC3ry/view?usp=drivesdk)
-2. [End-Sem · JUN22 · Solutions · 2019-23](https://drive.google.com/file/d/1iCGT8byP9vxP9WaSSFBbdImjC7y3WMP2/view?usp=drivesdk)
-3. [End-Sem · JUN24 · 2021-25](https://drive.google.com/file/d/1zIh0cLak7grXLQxFmcON3TL4L40Myotr/view?usp=drivesdk)
-4. [End-Sem · JUN24 · Solutions · 2021-25](https://drive.google.com/file/d/19lAaadM027PXUh06SRiDuvPE5D3sUXKa/view?usp=drivesdk)
+[End-Sem · JUN22 · 2019-23](https://drive.google.com/file/d/1t1Vl6gh5hkCzbHlKGe-uWJUgn7KrC3ry/view?usp=drivesdk)
+
+[End-Sem · JUN22 · Solutions · 2019-23](https://drive.google.com/file/d/1iCGT8byP9vxP9WaSSFBbdImjC7y3WMP2/view?usp=drivesdk)
+
+[End-Sem · JUN24 · 2021-25](https://drive.google.com/file/d/1zIh0cLak7grXLQxFmcON3TL4L40Myotr/view?usp=drivesdk)
+
+[End-Sem · JUN24 · Solutions · 2021-25](https://drive.google.com/file/d/19lAaadM027PXUh06SRiDuvPE5D3sUXKa/view?usp=drivesdk)
 
 ***
 
